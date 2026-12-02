@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents</title>
+    <meta name="description" content="Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents. Built with frameworks like">
+    <meta name="keywords" content="designing, custom, evaluation, metrics, data, agents">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html">
+    <meta property="og:title" content="Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents">
+    <meta property="og:description" content="Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents. Built with frameworks like">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk.max-2500x2500.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk.max-2500x2500.jpg"], "datePublished": "2026-12-01T03:44:00", "dateModified": "2026-12-02T12:43:16.994464", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents", "item": "https://railfansday.github.io/artikelsemuanew/artikel/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents. Built with frameworks like Google's Agent Development Kit (ADK) and connected to cloud data warehouses like BigQuery, these agents inspect schemas, validate queries, and s"}}, {"@type": "Question", "name": "What are the key details about Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents?", "acceptedAnswer": {"@type": "Answer", "text": "While ADK makes it straightforward to build an NL2SQL data agent, you need metrics that are tailored to SQL semantics to prove that the agent is accurate, reliable, and ready for production. Built-in ADK criteria, such as the tool_trajectory_avg_score (which checks for an exact match on tool argumen"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-01T03:44:00">
+    <meta property="article:modified_time" content="2026-12-02T12:43:16.994464">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents">
+    <meta name="twitter:description" content="Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents. Built with frameworks like">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk.max-2500x2500.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 8 min read (1694 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents%20https://railfansday.github.io/artikelsemuanew/artikel/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents&url=https://railfansday.github.io/artikelsemuanew/artikel/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents.</li><li style='margin-bottom:6px;'>While ADK makes it straightforward to build an NL2SQL data agent, you need metrics that are tailored to SQL semantics to prove that the agent is accurate, reliable, and ready for production.</li><li style='margin-bottom:6px;'>The evaluator's dilemma stems from a fundamental mismatch between rigid test assertions and flexible SQL semantics.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3384"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3384"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3384"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/designing-custom-evaluation-metrics-in-adk.max-2500x2500.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3384">Enterprise Natural Language to SQL (NL2SQL) systems have evolved from single-shot query translators into autonomous data agents. Built with frameworks like Google's Agent Development Kit (ADK) and connected to cloud data warehouses like BigQuery, these agents inspect schemas, validate queries, and synthesize answers from live data.</p>
+<p>While ADK makes it straightforward to build an NL2SQL data agent, you need metrics that are tailored to SQL semantics to prove that the agent is accurate, reliable, and ready for production. Built-in ADK criteria, such as the tool_trajectory_avg_score (which checks for an exact match on tool arguments, including the raw SQL string) and the response_match_score (which measures word overlap by using ROUGE-1) often fall short because they penalize valid, helpful variations in LLM-generated SQL queries. When you design a custom evaluation metric in ADK, you can replace brittle string or table checks with deterministic, domain-aware evaluation. In this post, we'll walk through the five SQL evaluation traps that break standard benchmarks and show you how to build and run a custom semantic SQL evaluator in ADK.</p>
+<p>The evaluator's dilemma stems from a fundamental mismatch between rigid test assertions and flexible SQL semantics. A generated query can return the exact business answer that a user needs while still failing Exact String Match, comparing raw SQL text, or Naive Table Diff,comparing result tables cell-by-cell by column header and row position.</p>
+<p>Industry observers note that standard evaluation tools assume that there's only one valid way to write a SQL query or structure a result set. This rigidity penalizes capable agents for cosmetic or user-friendly improvements, such as aliasing cryptic column headers or returning helpful context columns.</p>
+<p>To accurately evaluate modern data agents, you can combine built-in and custom metrics in ADK across three layers:.</p>
+<p>Trajectory evaluation (built-in ADK metric): Verify that the agent calls the right database tools in sequence by using the tool_trajectory_avg_score criterion that's configured with the match_type field set to IN_ORDER and the ignore_args field set to true, so the criterion doesn't flag valid SQL syntax variations as tool-argument failures.</p>
+<p>Deterministic semantic equivalence (custom ADK metric): Normalize both the gold-standard result set and the agent's predicted result set into a standard form to verify data equivalence at zero LLM token cost.</p>
+<p>Rubric-Based evaluation (LLM-as-a-Judge metric): Use the rubric_based_final_response_quality_v1 criterion to confirm that any extra context columns are genuinely helpful and that the agent's natural-language summary matches the returned data.</p>
+<p>Before you design your custom deterministic metric in ADK, examine the five SQL scenarios where standard metrics fail.</p>
+<p>When you rely solely on Exact String Match or Naive Table Diff, your evaluation pipeline will flag false negatives across five common scenarios.</p>
+<p>An LLM-powered agent often improves output readability by aliasing column names with the AS keyword. Your database schema might store a cryptic identifier like the prod_sale_rev_fy25 column, whereas the agent presents it as "Revenue FY2025".</p>
+<p>Although the agent's query is more readable for a business user, both Exact String Match and Naive Table Diff fail because the output column headers differ.</p>
+<p>The sequence of columns in a SELECT clause doesn't change the semantic meaning of the returned data. An agent might select the required columns in a different order than the gold-standard query.</p>
+<p>Naive Table Diff marks this query as a failure even though every record contains the exact requested attributes.</p>
+<p>Sources indicate that unless a prompt explicitly requires a sorted ranking with an ORDER BY clause, the SQL standard doesn't guarantee row order. Two identical queries can return rows in different sequences depending on parallel execution plans in distributed warehouses like BigQuery.</p>
+<p>Naive Table Diff fails when it enforces an arbitrary row order on unordered queries. Conversely, if a prompt explicitly asks for a ranked or sorted list, such as "top 5 customers", then your evaluator should enforce row order for that test case.</p>
+<p>According to recent reports, an agent's query might return values in a different but mathematically equivalent data type or numeric precision. For example, a gold-standard query might explicitly cast a column to the DECIMAL(10, 2) data type, while the agent selects the raw numeric column.</p>
+<p>Mathematically, 99.50 and 99.5 are equal, but unnormalized string or type comparisons in a Naive Table Diff flag this result as an error.</p>
+<p>Industry observers note that capable data agents often anticipate follow-up questions by including relevant context columns. When a user asks, "Show me the names of our active projects," a minimal query returns only the project_name column, whereas a helpful agent also includes the project_lead and due_date columns.</p>
+<p>Naive Table Diff rejects the predicted table because it contains three columns instead of one, penalizing the agent for providing useful context.</p>
+<p>When built-in ADK criteria can't express a domain-specific rule like SQL result-set equivalence, ADK lets you author a custom Python metric and register it through the custom_metrics field in your evaluation config. To prevent a flawed query from passing by coincidence, pair this evaluator with realistic, multi-row test fixtures.</p>
+<p>Our custom metric normalizes gold-standard and predicted result sets through a methodical six-step pipeline:.</p>
+<p>Standard value normalization: Cast numbers (int, float, Decimal, and numeric strings) to floats that are rounded to a fixed precision, convert dates and timestamps to ISO-8601 strings, and strip whitespace from text.</p>
+<p>In a recent development, column alignment by value counts: Represent each column as an unordered frequency counter (collections.Counter) of its normalized values. Match each gold column only against predicted columns that share identical value counts, neutralizing column aliases (AS).</p>
+<p>Superset column filtering: When the allow_superset parameter is True, require at least as many predicted columns as gold columns (m &gt;= k), match only the required gold columns, and ignore extra context columns.</p>
+<p>One-to-One column mapping: Identify a valid one-to-one mapping between every gold column and a distinct candidate predicted column.</p>
+<p>Order-invariant row hashing: Project the predicted rows through the candidate column mapping and count the row tuples with the collections.Counter class so the comparison is invariant to row order.</p>
+<p id="sec-mid-3384">Industry observers note that equality verdict: Return a boolean match verdict with the matched column mapping for debugging. The ADK metric wrapper converts the verdict into a pass/fail EvaluationResult object.</p>
+<p>The following sections provide a step by step implementation to build the evaluator in a single Python module (nl2sql_custom_metric.py) and how to wire the evaluator into ADK.</p>
+<p>In a recent development, import the required Python standard library modules alongside ADK's evaluation types. The SemanticSQLEvaluator evaluates the semantic values between the gold result set and the predicted LLM result set. The evaluator uses the _norm helper to resolve complexity 4, the data types and precision problem, by converting integers, floats, Decimal objects, and numeric strings (such as "99.50" returned by database drivers) into rounded floats, formatting dates as ISO strings, and trimming text whitespace. If your schema stores leading-zero codes (like "02134" zip codes) or 64-bit integer IDs as strings, you should keep those columns as strings so they are not converted to floats.</p>
+<p>The following code reveals a sample implementation to configure imports and a class to normalize standard value in nl2sql_custom_metric.py:.</p>
+<p>To implement the evaluate method, perform the following actions:.</p>
+<p>Verify that the row counts and column counts are compatible.</p>
+<p>Normalize both tables (g_mat and p_mat) into 2D matrices.</p>
+<p>Compute a collections.Counter object of value counts(g_cnts and p_cnts) for every column.</p>
+<p>Compare each predicted column to a gold column. If both columns contain the exact same value, it is considered a match.</p>
+<p>When you compute a collections.Counter object, this action helps you solve complexity 1, the column aliases problem, and complexity 5, the superset columns problem. This action also reduces combinatorial explosion on wide tables.,.</p>
+<p>The following code shows a sample implementation to shape validation and column alignment in nl2sql_custom_metric.py:.</p>
+<p>Sources indicate that matching individual column value counts is necessary but not sufficient, because values across columns must also stay aligned in each row. To resolve complexity 2, the column permutations problem, and complexity 3, arbitrary row sorting, iterate over valid one-to-one column mappings (len(set(mapping)) == k) from your pre-filtered candidates and compare the projected rows as unordered tuple counters (collections.Counter):.</p>
+<p>The following code indicates a sample implementation to configure one-to-one column mapping and row hashing in nl2sql_custom_metric.py:.</p>
+<p>To prepare the SemanticSQLEvaluator class into ADK, use the _extract_rows function and the semantic_sql_result_match function.</p>
+<p>The _extract_rows function helps to ensure the final_response field is free of natural-language prose by performing the following actions:.</p>
+<p>Use ADK's get_all_tool_responses(inv.intermediate_data) helper function to retrieve tool responses from intermediate data.</p>
+<p>To grade the final SQL execute, iterate across the tool responses in reverse.</p>
+<p>Industry observers note that return each "rows" list that is returned by the agent's execute_sql_query tool. This result helps to ensure the final_response field is free of natural-language prose.</p>
+<p>The semantic_sql_result_match function checks the score and sets EvalStatus. If score == 1.0, then EvalStatus is set to PASSED. ADK sets the eval_metric.threshold = None before it invokes a custom metric and uses the returned EvalStatus.</p>
+<p>The following code shows a sample implementation to wrap the evaluator as an ADK custom metric in nl2sql_custom_metric.py:.</p>
+<p>To register the semantic_sql_result_match metric inside your eval_config.json file, include the tool_trajectory_avg_score criteria and rubric_based_final_response_quality_v1 rubric. The tool_trajectory_avg_score criteria includes the "ignore_args": true to help ensure ADK verifies that execute_sql_query is called without requiring identical SQL text. The rubric_based_final_response_quality_v1 includes the judge AI model and rubric id and content:.</p>
+<p>The following code highlights a sample implementation to register the custom metric in eval_config.json:.</p>
+<p>In your evaluation set file (nl2sql.evalset.json), each test case records the user prompt, the expected execute_sql_query tool call and its gold-standard tool_responses rows, and the reference natural-language answer.</p>
+<p>The following code highlights a sample implementation to define your evaluation set in nl2sql.evalset.json:.</p>
+<p>Assuming that your ADK agent module (my_nl2sql_agent) exposes an execute_sql_query(sql: str) -&gt; dict tool that returns a {"rows": [...]}, you can run the complete three-layer evaluation suite from your terminal by using the adk eval CLI command.</p>
+<p>It has been revealed that ready to test your own data agent? Install Agent Development Kit (ADK), register the semantic_sql_result_match custom metric in your eval_config.json file. Explore the ADK Custom Metrics documentation and evaluation samples on GitHub to start running evaluations today.</p>
+<p>By Sisira Narayana • 9-minute read.</p>
+<p id="sec-end-3384">By Sergio Villani • 10-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-from-borderless-data-to-borderless-context-context-en-3361.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: From borderless data to borderless context: context engineering for cross-cloud agents</a></li><li><a href="everyone-skips-ads-podcast-platforms-still-need-accurate-metrics-1867.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Everyone skips ads. Podcast platforms still need accurate metrics.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-why-poland-should-abandon-its-proposed-digital-serv-3385.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3385. Latest Update: Why Poland Should Abandon Its Proposed D</a></div>
+        <div><a href="excise-tax-predictability-improves-economic-outcomes-3383.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3383. Excise Tax Predictability Improves Economic Outcomes &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-from-borderless-data-to-borderless-context-context-en-3361.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3361. Tech Report: From borderless data to borderless context: context engineering for cross-cloud agents
+        </a>
+        
+        <a href="tech-report-news-of-the-day-dnd-concerned-newly-introduced-reserv-4203.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4203. Tech Report: News of the day: DND concerned newly introduced reserve force recruits will have second thoughts; Suspected AI cyber attacks compromise some government data; Carney's digital government agency gets new power
+        </a>
+        
+        <a href="tech-report-federal-audit-finds-key-data-collection-gaps-in-yukon-4152.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4152. Tech Report: Federal audit finds key data-collection gaps in Yukon's child care support
+        </a>
+        
+        <a href="tech-report-export-data-breach-affected-4600-people-organizations-4121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4121. Tech Report: Export data breach affected 4,600 people, organizations and 125,000 documents: Anand
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

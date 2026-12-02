@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine</title>
+    <meta name="description" content="Silent failures are the worst kind of infrastructure bug, and they have a way of surviving for years. For the past several provider versions, a null label ">
+    <meta name="keywords" content="terraform, kubernetes, provider, rejects, null, labels">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/terraforms-kubernetes-provider-34-rejects-null-labels-a-two-hour--2418.html">
+    <meta property="og:title" content="Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine">
+    <meta property="og:description" content="Silent failures are the worst kind of infrastructure bug, and they have a way of surviving for years. For the past several provider versions, a null label ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fterraform-kubernetes-provider-3-4-null-labels-role-generate-name-upgrade-routine%2Fhero-1.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/terraforms-kubernetes-provider-34-rejects-null-labels-a-two-hour--2418.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fterraform-kubernetes-provider-3-4-null-labels-role-generate-name-upgrade-routine%2Fhero-1.webp"], "datePublished": "2026-12-02T12:30:00", "dateModified": "2026-12-02T12:32:20.193688", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/terraforms-kubernetes-provider-34-rejects-null-labels-a-two-hour--2418.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine", "item": "https://railfansday.github.io/artikelsemuanew/artikel/terraforms-kubernetes-provider-34-rejects-null-labels-a-two-hour--2418.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Rout?", "acceptedAnswer": {"@type": "Answer", "text": "Silent failures are the worst kind of infrastructure bug, and they have a way of surviving for years. For the past several provider versions, a null label in a Kubernetes namespace was quietly dropped and nobody noticed. Starting with version 3.3.0 of the Terraform Kubernetes provider, that same nul"}}, {"@type": "Question", "name": "What are the key details about Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Rout?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, it's a small change, and the fix is small too. But it will hit any shared module that builds labels from optional variables, so it's worth ten minutes of searching before you bump a version constraint. Here's the routine I'd follow."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-02T12:30:00">
+    <meta property="article:modified_time" content="2026-12-02T12:32:20.193688">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine">
+    <meta name="twitter:description" content="Silent failures are the worst kind of infrastructure bug, and they have a way of surviving for years. For the past several provider versions, a null label ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fterraform-kubernetes-provider-3-4-null-labels-role-generate-name-upgrade-routine%2Fhero-1.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 6 min read (1270 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine%20https://railfansday.github.io/artikelsemuanew/artikel/terraforms-kubernetes-provider-34-rejects-null-labels-a-two-hour--2418.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine&url=https://railfansday.github.io/artikelsemuanew/artikel/terraforms-kubernetes-provider-34-rejects-null-labels-a-two-hour--2418.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Silent failures are the worst kind of infrastructure bug, and they have a way of surviving for years.</li><li style='margin-bottom:6px;'>In a recent development, it's a small change, and the fix is small too.</li><li style='margin-bottom:6px;'>The provider's changelog on GitHub lists the changes in two releases.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2418"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2418"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2418"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Terraform's Kubernetes Provider 3.4 Rejects Null Labels. A Two-Hour Upgrade Routine" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fterraform-kubernetes-provider-3-4-null-labels-role-generate-name-upgrade-routine%2Fhero-1.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2418">Silent failures are the worst kind of infrastructure bug, and they have a way of surviving for years. For the past several provider versions, a null label in a Kubernetes namespace was quietly dropped and nobody noticed. Starting with version 3.3.0 of the Terraform Kubernetes provider, that same null stops your plan cold.</p>
+<p>In a recent development, it's a small change, and the fix is small too. But it will hit any shared module that builds labels from optional variables, so it's worth ten minutes of searching before you bump a version constraint. Here's the routine I'd follow.</p>
+<p>The provider's changelog on GitHub lists the changes in two releases.</p>
+<p>Industry observers note that version 3.3.0, dated October 1, 2026: for kubernetes_namespace_v1, entries in metadata.labels and metadata.annotations must now be non-null strings. "Previously accepted null entries are now rejected during planning; omit those entries or provide string values. Entire maps may still be omitted or set to null.".</p>
+<p>Version 3.4.0, dated October 16, 2026, has two breaking changes for kubernetes_role_v1:.</p>
+<p>Both resources also moved from the older SDKv2 framework to the Plugin Framework. The changelog states configuration syntax and resource identity are preserved. But it warns that you may see small one-time plan differences afterward.</p>
+<p>Both releases bumped dependencies to resolve published security advisories, according to the changelog. For 3.4.0 that includes google.golang.org/grpc and github.com/moby/spdystream. That's a good reason to upgrade soon rather than eventually.</p>
+<p>Industry observers note that you need access to the repositories and modules that declare kubernetes_namespace_v1 and kubernetes_role_v1, a way to run terraform initiative against a non-production environment, and a state backup. If you plan to use moved blocks with kubernetes_role_v1, the changelog notes they need Terraform 1.8 or later.</p>
+<p>Recent findings suggest that search every repository and module for the two resource types. Then look for three patterns: labels or annotations built from variables that can be null, locals that merge optional values, and Roles that set both name and generate_name.</p>
+<p>Shared modules need special attention. A module author who bumps the provider constraint can break every consumer on its next proposal, so treat that like a breaking API change and announce it.</p>
+<p>Here's the part I like. The old provider already dropped null entries, so you can clean them up before upgrading and see no change in the strategy. That means the upgrade pull request contains only the version bump.</p>
+<p>In a recent development, A common pattern is merging default labels with optional overrides. Filter out null values before the merge result reaches the resource:.</p>
+<p>locals {
+labels = {
+for key, value in merge(var.default_labels, var.extra_labels) :
+key =&gt; value if value != null
+}
+}.</p>
+<p>resource "kubernetes_namespace_v1" "app" {
+metadata {
+name = "app"
+labels = local.labels
+}
+}.</p>
+<p>That's plain Terraform and works on any provider version. If a label really needs a value, give it a string instead of null.</p>
+<p>Aisle of servers in a data center.</p>
+<p>Image: Intel Free Press via Wikimedia Commons, CC BY 2.0.</p>
+<p>This is the change most likely to cause real trouble, and the changelog gives two ways out.</p>
+<p>Recent findings suggest that if generate_name is empty, remove it and keep name. That keeps the existing Role and changes nothing in the cluster.</p>
+<p>In a recent development, if you actually want generated names, remove name and keep generate_name. The changelog is explicit that this replaces the Role. A replaced Role can break anything bound to its old name, such as a RoleBinding, so review the dependent bindings and schedule the change for a quiet window if the Role guards a busy workload.</p>
+<p>Image: Google, Inc. via Wikimedia Commons, CC BY 4.0.</p>
+<p>It has been revealed that with the cleanup merged, raise the constraint on a branch. A pessimistic constraint stops a later minor release from arriving unannounced:.</p>
+<p id="sec-mid-2418">terraform {
+required_providers {
+kubernetes = {
+source = "hashicorp/kubernetes"
+version = "~&gt; 3.4"
+}
+}
+}.</p>
+<p>terraform init -upgrade
+terraform plan.</p>
+<p>In a recent development, read the strategy slowly. The changelog says some differences are expected and don't replace anything:.</p>
+<p>Industry observers note that A destroy and create on a namespace or Role isn't on that list. If you see one, stop and investigate before you apply.</p>
+<p>A provider upgrade that works on a laptop can fail in CI because the dependency lock file doesn't list the new version and its checksums for every platform your runners use. Terraform's providers lock command records them:.</p>
+<p>terraform providers lock -platform=linux_amd64 -platform=linux_arm64.</p>
+<p>Adjust the platforms to the ones you actually run. Commit the updated lock file with the version bump.</p>
+<p>Run the blueprint twice. The first can include the one-time in-place updates. The second should be clean. If the second still shows changes, something in your configuration is fighting the provider, and it's better to learn that in development.</p>
+<p>You see an error about a null value in labels. That's the 3.3.0 or 3.4.0 validation. Find the variable or local that produced the null and filter it out, as in step 2.</p>
+<p>You see an error about name and generate_name on a Role. Remove whichever the changelog tells you to, and read the replacement warning before you remove name.</p>
+<p>Imports fail. The changelog notes that import IDs for Roles now require a non-empty namespace and name, and that identity imports default an omitted namespace to default. Update any disaster-recovery scripts that import Roles.</p>
+<p>Moved blocks fail. The changelog says moved blocks from the deprecated kubernetes_role resource need Terraform 1.8 or later. If you pin an older Terraform, upgrade it first. For related notes on that side, our post on Terraform 1.17's minimal refresh and policy changes lists what else moved.</p>
+<p>Apply to a development cluster first, then staging, then production, using the same provider version and state backend setup each time. The goal is for the one-time in-place updates to settle so the production run is a no-op.</p>
+<p>Don't combine the provider bump with other changes. If a plan goes wrong, you want one variable to blame. Keep the old constraint in version control and take a state backup before the first production apply.</p>
+<p>It has been revealed that one caution on rollback. If a Role was replaced and a binding broke, restoring the old configuration won't undo the replacement. You'd need to recreate the binding. If your pipeline runs Terraform through a PR bot, our earlier Atlantis v0.49.0 upgrade checklist is worth reading too, since it changes how Terraform gets into the runner.</p>
+<p>Recent findings suggest that if you use the provider to manage namespaces or Roles, yes, this week. It's a cheap upgrade that removes a class of hidden bugs, and the security dependency bumps are a bonus. If you only manage Deployments and Services, the breaking changes don't touch you, but you'll get the other fixes on your next bump.</p>
+<p>Recent findings suggest that I'd also take a wider lesson. Silent coercion in infrastructure code is a debt. The sooner a provider turns it into an error, the cheaper the fix.</p>
+<p>We haven't run these upgrades ourselves. This post is based on the provider's changelog on GitHub, with extra context from Backtrace's upgrade guide.</p>
+<p>Since provider 3.3.0, kubernetes_namespace_v1 requires every entry in labels and annotations to be a non-null string. Older versions silently dropped nulls.</p>
+<p>kubernetes_role_v1 rejects null label and annotation entries, and rejects setting both metadata.name and metadata.generate_name, even when generate_name is empty.</p>
+<p>According to recent reports, yes. The changelog says removing name and keeping generate_name replaces the Role, so check any RoleBindings first.</p>
+<p>The changelog notes moved blocks from the deprecated kubernetes_role resource need Terraform 1.8 or later.</p>
+<p id="sec-end-2418">Originally published on Mango Developer.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="flop-testnet-faucet-gets-significant-upgrade-with-higher-daily-li-1157.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Flop Testnet Faucet Gets Significant Upgrade With Higher Daily Limits and Two Claim Pools</a></li><li><a href="muir-vineyards-wine-labels-inside-cole-crossens-fresh-packaging-2322.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Muir Vineyards Wine Labels: Inside Cole Crossen&#x27;s Fresh Packaging</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mango7777/terraforms-kubernetes-provider-34-rejects-null-labels-a-two-hour-upgrade-routine-4oc7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-grilled-cheese-gets-a-fiber-flavor-boost-when-you-add-th-2419.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2419. Breaking: Grilled Cheese Gets A Fiber &amp; Flavor Boost Wh</a></div>
+        <div><a href="introducing-dr-tulu-2-an-open-deep-research-agent-trained-in-dive-2417.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2417. Introducing DR Tulu 2: An open deep research agent trai &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="flop-testnet-faucet-gets-significant-upgrade-with-higher-daily-li-1157.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1157. Flop Testnet Faucet Gets Significant Upgrade With Higher Daily Limits and Two Claim Pools
+        </a>
+        
+        <a href="tech-report-ai-fuels-fastest-economic-growth-in-two-years-4182.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4182. Tech Report: AI fuels fastest economic growth in two years
+        </a>
+        
+        <a href="latest-update-two-contrasting-leadership-profiles-one-strategic-a-4016.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4016. Latest Update: Two Contrasting Leadership Profiles, One Strategic Advantage
+        </a>
+        
+        <a href="in-ai-systems-up-and-right-are-two-different-problems-4012.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4012. In AI Systems, 'Up' And 'Right' Are Two Different Problems
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes</title>
+    <meta name="description" content="InfoQ Homepage News Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes. Dec 01, 2026 3 min read. Hugging Face has publis">
+    <meta name="keywords" content="tech, hugging, face, introduces, harness, adapters">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-hugging-face-introduces-harness-adapters-to-specializ-2531.html">
+    <meta property="og:title" content="Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes">
+    <meta property="og:description" content="InfoQ Homepage News Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes. Dec 01, 2026 3 min read. Hugging Face has publis">
+    <meta property="og:image" content="https://res.infoq.com/news/2026/12/huggingface-harness-adapters/en/headerimage/generatedHeaderImage-1796073209548.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-hugging-face-introduces-harness-adapters-to-specializ-2531.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes", "image": ["https://res.infoq.com/news/2026/12/huggingface-harness-adapters/en/headerimage/generatedHeaderImage-1796073209548.jpg"], "datePublished": "2026-12-01T10:08:00", "dateModified": "2026-12-02T12:32:33.680393", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-hugging-face-introduces-harness-adapters-to-specializ-2531.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-hugging-face-introduces-harness-adapters-to-specializ-2531.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models ?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nNews\nHugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models ?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 01, 2026\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t3\n\t\t\t\t\t\t\t\t\tmin read."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-01T10:08:00">
+    <meta property="article:modified_time" content="2026-12-02T12:32:33.680393">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes">
+    <meta name="twitter:description" content="InfoQ Homepage News Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes. Dec 01, 2026 3 min read. Hugging Face has publis">
+    <meta name="twitter:image" content="https://res.infoq.com/news/2026/12/huggingface-harness-adapters/en/headerimage/generatedHeaderImage-1796073209548.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 3 min read (694 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-hugging-face-introduces-harness-adapters-to-specializ-2531.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-hugging-face-introduces-harness-adapters-to-specializ-2531.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+News
+Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes.</li><li style='margin-bottom:6px;'>Dec 01, 2026
+								
+								
+								
+									
+									3
+									min read.</li><li style='margin-bottom:6px;'>Hugging Face has published a reproducible recipe for harness adapters: small LoRA adapters trained with reinforcement learning inside a specific agent harness, while the base model stays frozen.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2531"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2531"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2531"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes" loading="lazy" src="https://res.infoq.com/news/2026/12/huggingface-harness-adapters/en/headerimage/generatedHeaderImage-1796073209548.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2531">InfoQ Homepage
+News
+Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes.</p>
+<p>Dec 01, 2026
+								
+								
+								
+									
+									3
+									min read.</p>
+<p>Hugging Face has published a reproducible recipe for harness adapters: small LoRA adapters trained with reinforcement learning inside a specific agent harness, while the base model stays frozen. The release includes adapters for Qwen3.8-27B under Pi, OpenCode, and Hermes Agent, plus a merged super-adapter, GGUF builds, training tasks, and a safeagents plugin, all in a Hugging Face collection.</p>
+<p>According to Hugging Face, general-purpose models leave accuracy and tokens on the table once they run inside a particular coding agent. Qwen3.8-27B scores 39% pass@1 on Terminal-Bench 2.1 under Pi and uses about 2.9K tokens per task; a LoRA trained inside that harness reaches 55% at 1.5K tokens, mainly by calling fewer tools and succeeding on the first attempt. The company reports a similar jump on the 51 hardest SWE-bench Pro tasks, from 39.2% to 64.7% under Pi.</p>
+<p>Unlike many RL setups that reimplement the agent loop, the recipe runs the shipping harness and trains on tokens a proxy records between the harness and vLLM. Training uses TRL's AsyncGRPOTrainer and OpenEnv, and Harbor. Tasks from SWE-smith, SWE-Gym, and Repo2RLEnv's Tasksmith pipeline must pass openenv validate and a difficulty screen that keeps only problems the base model sometimes solves. Each adapter was trained on two NVIDIA B200 GPUs, with thinking turned off.</p>
+<p>It has been revealed that hugging Face then concatenated the three rank-32 LoRAs into a rank-96 super-adapter, scaled at half strength after a plain sum made agents too terse and hurt Pi. With thinking off, the manufacturer says each harness's own adapter still leads on most comparisons and is the better choice when only one harness is in use. The super-adapter, though not trained with thinking on, is reported to beat or tie the thinking base model on all six harness-benchmark pairs while cutting tool calls. Hugging Face notes the Terminal-Bench figures are slightly optimistic because the merge weight was chosen on that benchmark.</p>
+<p>In a recent development, the results should not be compared across harnesses, the team warns, because Pi applies context compaction by default and OpenCode and Hermes do not. On 300 AutomationBench tasks, run in that benchmark's own agent loop, the adapters stayed close to the base model. The team also found that adapters trained with thinking off sometimes emit short, reasoning-like text before a tool call, which they describe as reasoning leakage.</p>
+<p>It has been revealed that mario Zechner, who created the Pi coding agent, posted a correction on X. Hugging Face had written that Pi does not keep previous reasoning turns, unlike OpenCode and Hermes. Zechner remarked Pi does send each assistant turn back with its reasoning_content, and that the gap is auto-compaction: 16 of 51 of the published SWE-bench Pro thinking runs compacted.</p>
+<p id="sec-mid-2531">That's your context overflow difference, not dropped reasoning.</p>
+<p>On the merged adapter, @MrNirmata argued that the specialist is still the one to ship. The blog's own table, with thinking off, reveals the Pi adapter at 64% on SWE-bench Pro hard-51 versus 46% for the super-adapter:.</p>
+<p>It has been revealed that concatenation is a cool experiment. It is not a free lunch across harnesses.</p>
+<p>Independently, Hacker News commenter Wheen wrote that:.</p>
+<p>Qwen3.8-27B Fails a lot of basic tool calls in Pi and this seems to mitigate that.</p>
+<p>Sources indicate that the same idea of keeping the production harness in the training loop appears in Agent Lightning v1.0 and in SkyRL's Harbor integration. Other RL stacks, including verl, SkyRL-Gym, rLLM, and ART, typically train against a reimplemented agent interface rather than the unmodified runtime.</p>
+<p>The adapters, training data, trajectories, and recipe are available on the Hugging Face Hub, starting from the blog post and the Qwen3.8-27B harness-adapter collection.</p>
+<p>Recent findings suggest that microsoft Ignite 2026; Explore What's Next in AI and Software Engineering - Learn how to architect agentic systems, modernize cloud infrastructure, and tackle emerging engineering challenges. Get practical insights from Microsoft experts and industry leaders. Watch on demand.</p>
+<p id="sec-end-2531">A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="state-of-open-source-on-hugging-face-fall-2026-2427.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">State of Open Source on Hugging Face: Fall 2026</a></li><li><a href="tech-report-borderless-ai-introduces-stablecoin-payments-for-glob-3157.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Borderless AI introduces Stablecoin payments for global teams</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/news/2026/12/huggingface-harness-adapters/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-a-2532.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2532. Canada joins UK, European Commission, &#x27;fesses up to bei</a></div>
+        <div><a href="the-ecosystem-is-the-answer-docker-the-blueprint-alliance-and-the-2530.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2530. The Ecosystem is the Answer: Docker, the Blueprint Alli &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="state-of-open-source-on-hugging-face-fall-2026-2427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2427. State of Open Source on Hugging Face: Fall 2026
+        </a>
+        
+        <a href="tech-report-government-open-to-amending-digital-safety-bill-cultu-4105.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4105. Tech Report: Government open to amending digital safety bill: culture minister
+        </a>
+        
+        <a href="hackers-flood-hugging-face-and-github-with-5000-fake-game-cheat-m-3302.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3302. Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures
+        </a>
+        
+        <a href="bunnings-face-scanning-tech-prompts-fresh-privacy-concerns-3246.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3246. Bunnings’ face-scanning tech prompts fresh privacy concerns
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

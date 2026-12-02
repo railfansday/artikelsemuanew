@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Killed any mutants lately?</title>
+    <meta name="description" content="These days, nearly everyone has automated tests running in ci. It’s also popular to attempt to measure the effectiveness of the test suite, by seeing how w">
+    <meta name="keywords" content="tech, killed, mutants, lately">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-killed-any-mutants-lately-2457.html">
+    <meta property="og:title" content="Tech Report: Killed any mutants lately?">
+    <meta property="og:description" content="These days, nearly everyone has automated tests running in ci. It’s also popular to attempt to measure the effectiveness of the test suite, by seeing how w">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-killed-any-mutants-lately-2457.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Killed any mutants lately?", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-01T16:41:19", "dateModified": "2026-12-02T12:32:24.812379", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-killed-any-mutants-lately-2457.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Killed any mutants lately?", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-killed-any-mutants-lately-2457.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Killed any mutants lately??", "acceptedAnswer": {"@type": "Answer", "text": "These days, nearly everyone has automated tests running in ci. It’s also\npopular to attempt to measure the effectiveness of the test suite, by seeing how\nwell it covers the code under test. A low number for the measured test\ncoverage means there is business logic that isn’t exercised by tests."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Killed any mutants lately??", "acceptedAnswer": {"@type": "Answer", "text": "When people measure test coverage, they nearly always measure statement\ncoverage or the more exhaustive branch coverage. Would you be surprised if I\ntold you both are wrong? There is only one type of test coverage that tells us\nabout gaps in the test suite, and it’s called mutation coverage. It’s ra"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-01T16:41:19">
+    <meta property="article:modified_time" content="2026-12-02T12:32:24.812379">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Killed any mutants lately?">
+    <meta name="twitter:description" content="These days, nearly everyone has automated tests running in ci. It’s also popular to attempt to measure the effectiveness of the test suite, by seeing how w">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Killed any mutants lately?</h1>
+        <div class="meta-line">🌐 Source: <strong>Entropicthoughts</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 10 min read (1910 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Killed any mutants lately?%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-killed-any-mutants-lately-2457.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Killed any mutants lately?&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-killed-any-mutants-lately-2457.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>These days, nearly everyone has automated tests running in ci.</li><li style='margin-bottom:6px;'>When people measure test coverage, they nearly always measure statement
+coverage or the more exhaustive branch coverage.</li><li style='margin-bottom:6px;'>To compute the mutation coverage for a test suite, we generate large numbers of
+copies of the code under test.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Killed any mutants lately?" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2457">These days, nearly everyone has automated tests running in ci. It’s also
+popular to attempt to measure the effectiveness of the test suite, by seeing how
+well it covers the code under test. A low number for the measured test
+coverage means there is business logic that isn’t exercised by tests.</p>
+<p>When people measure test coverage, they nearly always measure statement
+coverage or the more exhaustive branch coverage. Would you be surprised if I
+told you both are wrong? There is only one type of test coverage that tells us
+about gaps in the test suite, and it’s called mutation coverage. It’s rarely used.</p>
+<p>To compute the mutation coverage for a test suite, we generate large numbers of
+copies of the code under test. In each copy, we deliberately inject a small bug
+in the program logic. Here are examples of bugs we can create11 This is a very
+small list of examples. Others have made longer lists, plus you can retrieve
+more bugs from your git logs. Find small commits that fix bugs, and then use the
+reverse of that commit as a bug-producing tweak.:.</p>
+<p>According to recent reports, these injected bugs are called mutations, and the copy of the code with a
+deliberately injected bug is called a mutant. Once we have produced a mutant,
+we run the full test suite for it, and if the tests still pass, the mutant is
+known to have survived. A surviving mutant points to a gap in the tests,
+because we know there was a bug in the code (we just inserted it), and the tests
+still all passed.22 There’s a small imprecision here, because a mutation isn’t
+guaranteed to introduce a bug. Some mutations preserve the behaviour of the
+program (e.g. because they add an operation that is idempotent with one that was
+already there), and those mutations aren’t bugs. This means it’s probably
+unrealistic to aim for 100 % mutation coverage, but every real codebase I’ve
+tried mutation testing on has had less than something like 40 % mutation
+coverage, so there’s plenty of room for improvement.</p>
+<p>Mutation coverage answers the question “how often does our test suite actually
+detect bugs?” I think it’s fairly obvious that mutation coverage is the
+criterion that matters for test coverage.</p>
+<p>According to recent reports, as a concrete example for this article, I want to use one of my favourite
+scripts of all time, written many years ago by Ward Cunningham. It takes a
+receipt of costs and expenses made by a group of friends, and works out who is
+owed how much, by whom, so that contributions are evened out. In less than 15
+lines of awk, it parses and produces a text file format that serves as both
+data storage and convenient user interface.33 This article could have used
+anything else as an example, but I really want to show off this script. It’s
+exactly what we should strive toward when we make software. This is what great
+product decign is: do only what is needed, in a way that lets you get away with
+as little code as posible.</p>
+<p>Industry observers note that we’ll pretend someone named Keith has made a copy of this script to handle
+expenses incurred during a conference he visited with some colleagues. Because
+he’s a conscientious person, he took the time to add a few automated tests to
+it. To ensure no gaps in the testing, he measured branch coverage, which is
+more exhaustive than the more commonly used statement coverage.</p>
+<p>Here are the test cases Keith came up with.</p>
+<p>Case 1: SUM adds preceding lines.</p>
+<p>Case 2: Multiplication and division works.</p>
+<p>Case 3: The CR and DB operations negate the amount.</p>
+<p>Case 4: Variables store sums and can be recalled.</p>
+<p>With these test cases, Keith gets 100 % branch coverage, which implies he also
+has 100 % statement coverage, and since all tests pass, he assumes he
+successfully copied the script.</p>
+<p>Recent findings suggest that unfortunately, once he tries using the script, he ends up with wildly incorrect
+numbers. That means his test suite has gaps and lets through invalid behaviour,
+despite the complete branch coverage. Mutation testing will reveal where the
+gaps are.</p>
+<p>Some languages have tools that support a high level of automation for mutation
+testing:.</p>
+<p>I can’t find any ready-made solution for mutation testing in awk, which fits
+into a more general pattern: good tooling for mutation testing is rare.</p>
+<p>In a recent development, we can, of course, generate mutations by hand. With the right interface, it
+wouldn’t even be that tedious.44 I’m picturing a hotkey in our editor that
+saves the current edit in a file as a mutant patch, and then restores the
+original file again so we can create the next mutant right away. We could easily
+create hundreds of mutants in a few minutes this way. Even with human-generated
+mutants, it’s possible the bottleneck is still running the test suite. I get
+tempted to create an Emacs minor mode that enqueues mutation patches in the
+background, and collects statistics that get refreshed into a grep buffer for
+surviving mutants … but that’s a project I can’t take the time for right now. But we could also have a language model generate the mutations for us. It might
+not do it as well as a human would, but the task is simple enough that even
+cheaper models are unlikely to mess it up too bad.</p>
+<p>Industry observers note that one of the benefits of creating mutants by hand – or generating them with
+language models – is that mutations can be made across languages in a single
+project. We can inject bugs into templates, browser frontend code, backend
+logic, model definitions, database queries, infrastructure configuration, etc. all through the same mechanism. We can cover the entire technology stack at
+once!</p>
+<p>When I do this with language models, I supply instructions that tell the
+language model to.</p>
+<p id="sec-mid-2457">According to recent reports, in the end we get a list of which mutants survived, i.e. which parts of the
+program logic were not covered by tests. Then we can get to work on adding test
+cases, or modifying existing test cases, to make sure those parts of the program
+logic are exercised too.66 A better-performing language model can also be used
+to help figure out why there are gaps, and propose changes to the test suite to
+close those gaps. This works reasonably well because the feedback and proofs are
+all mechanical; there is a specific command we can run to know whether we’ve
+closed all gaps. This works because mutant coverage is a metric that’s difficult
+to Goodhart. (No metric is immune, but the easiest way to fix mutant coverage
+problems is typically to do the right thing.).</p>
+<p>Keith learns about mutation testing, and decides to try it to find out where the
+bug in his copy of the script hides. He thinks of 21 mutants, of which seven
+survive. This means he measures a mutation coverage of 67 %. Despite the
+complete branch coverage of his test suite, the amount of program logic covered
+by tests is only around 2/3.</p>
+<p>Recent findings suggest that the following list highlights the mutants that survive, i.e. the bugs that make it
+through his test suite. Note that there’s some overlap between them; I
+intentionally chose low-quality mutations for this article to illustrate that
+mutation coverage works even when you don’t spend a lot of effort on generating
+mutants. It’s a very powerful technique.</p>
+<p>Keith looks at these bugs, a little surprised that his tests let them through
+despite the complete branch coverage, and adds a few more test cases.</p>
+<p>Case 5: definitions reset the running total.</p>
+<p>Case 6: blank lines reset the running total.</p>
+<p>Case 7: single-number lines do not reset the running total.</p>
+<p>Case 8: the SUM variable is computed freshly in each reference.</p>
+<p>Case 9: negative totals are formatted with two decimals.</p>
+<p>Case 10: values with currency suffixes are numbers.</p>
+<p>Case 11: variable names must be space delimited.</p>
+<p>In a recent development, when Keith runs the expanded test suite, it immediately detects the bug in his
+script. Test case 6 fails, because it prints the final sum as 8.00 instead of
+the expected 3.00. This is the information Keith needs to find and fix the
+typo in his copy of the script:.</p>
+<p>With this, his script is a correct copy and works.</p>
+<p>It is worth pointing out that this specific typo wasn’t one of the mutations he
+came up with. None of his mutations touched the buggy statement, but that’s also
+not necessary for mutation testing to work. Mutation testing reveals where
+bugs can still hide, regardless of what the specific bugs are. The test cases
+induced by mutation testing will reveal lots of different bugs that can hide in
+the same place as the surviving mutant.</p>
+<p>According to recent reports, I think most people agree this is such an obvious way to measure test coverage. We ask literally the one question that matters: how many bugs are detected by
+our test suite? This is the same idea as the red phase in the tdd mantra of
+red–green–refactor: if we haven’t seen the tests fail for an incorrect
+implementation, how can we have any faith in their discriminatory
+power?77 With the data we get out of the mutation test, we can also grade the
+effectiveness of individual test cases in our test suite. Maybe some of them
+aren’t pulling their weight in killing mutants, and we could remove them without
+losing any power. When that allows us to remove expensive and/or slow test
+cases, that’s really nice.</p>
+<p>Sources indicate that yet! I have never seen mutation testing used in the wild. Not once. I was
+introduced to it in university, and I, naïve at the time, assumed everyone used
+it. Then I got out into the workforce and realised people in the industry
+haven’t even heard of it.</p>
+<p>Industry observers note that at first I thought cost was the reason it’s unpopular. Both generating mutants
+(if done by a human), and running the test suite for each of them (if the tests
+are expensive and/or slow) can seem prohibitive. But on closer inspection, that
+can’t be the reason. With the right interface, it’s very cheap even for a human
+to generate a bunch of mutants. And while yes, running the full test suite is
+often expensive, mutation testing doesn’t require thousands of mutants to be
+useful.</p>
+<p>Even if we can only afford to test one mutant per day, that’s still giving us
+data we wouldn’t have otherwise. Remember, before we test our first mutant, we
+have no information on how well our test suite actually detects bugs. That
+first mutant is the first time we get any information on the quality of our
+test suite! In terms of value of information, it doesn’t get much better than that.</p>
+<p>And once we have tested one mutant, maybe we can upgrade to testing a upcoming mutant
+once a day. When we have done that for a while, we can measure the cost of
+testing a mutant, pretend there’s a standard cost of not detecting a bug in the
+code, and together with our current mutation coverage, we get a specific figure
+for how many mutants it is economically defensible to test per day.</p>
+<p id="sec-end-2457">There’s really no reason to wait. Start mutation testing today. See where it
+takes you.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="in-1919-a-deadly-wave-of-molasses-killed-21-people-1105.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">In 1919, a deadly wave of molasses killed 21 people</a></li><li><a href="breaking-audi-has-quietly-killed-off-the-q4-e-tron-in-the-united--1038.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Audi Has Quietly Killed Off the Q4 e-tron in the United States</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://entropicthoughts.com/killed-any-mutants-recently" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="capita-pensions-fiasco-leaves-nearly-100000-waiting-until-2029-fo-2458.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2458. Capita pensions fiasco leaves nearly 100,000 waiting un</a></div>
+        <div><a href="presentation-refreshing-stale-code-intelligence-2456.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2456. Presentation: Refreshing Stale Code Intelligence &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-the-forgotten-office-why-ai-will-fail-in-firms-that-c-4223.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4223. Tech Report: The forgotten office: why AI will fail in firms that can’t see their own people
+        </a>
+        
+        <a href="tech-report-news-of-the-day-dnd-concerned-newly-introduced-reserv-4203.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4203. Tech Report: News of the day: DND concerned newly introduced reserve force recruits will have second thoughts; Suspected AI cyber attacks compromise some government data; Carney's digital government agency gets new power
+        </a>
+        
+        <a href="four-from-montreal-charged-after-vehicle-theft-tech-seized-by-opp-4197.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4197. Four from Montreal charged after vehicle-theft tech seized by OPP
+        </a>
+        
+        <a href="white-house-postpones-tech-boss-meeting-after-ai-crash-4195.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4195. White House postpones tech boss meeting after AI crash
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

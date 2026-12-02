@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images</title>
+    <meta name="description" content="Industry observers note that openJDK and Oracle disclosed Java4Shell (CVE-2026-114938) on November 17, and NGINX released fixes for two HTTP/2 flaws the ne">
+    <meta name="keywords" content="docker, patches, nginx, http, hardened, images">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/docker-patches-java4shell-and-the-nginx-http2-with-docker-hardene-2497.html">
+    <meta property="og:title" content="Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images">
+    <meta property="og:description" content="Industry observers note that openJDK and Oracle disclosed Java4Shell (CVE-2026-114938) on November 17, and NGINX released fixes for two HTTP/2 flaws the ne">
+    <meta property="og:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/docker-patches-java4shell-and-the-nginx-http2-with-docker-hardene-2497.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images", "image": ["https://www.docker.com/app/uploads/brand/social/docker-og-default.png"], "datePublished": "2026-11-19T17:38:08", "dateModified": "2026-12-02T12:32:29.934629", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/docker-patches-java4shell-and-the-nginx-http2-with-docker-hardene-2497.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images", "item": "https://railfansday.github.io/artikelsemuanew/artikel/docker-patches-java4shell-and-the-nginx-http2-with-docker-hardene-2497.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that openJDK and Oracle disclosed Java4Shell (CVE-2026-114938) on November 17, and NGINX released fixes for two HTTP/2 flaws the next day. Docker began publishing fixed images for both in the Docker Hardened Images (DHI) catalog starting that same day."}}, {"@type": "Question", "name": "What are the key details about Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, what we know about Java4Shell is that it’s a memory-corruption bug in the Java runtime that can let an attacker with no credentials run code inside a Java application. Many container images contain a Java runtime, including application images that bundle their own, so it aff"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-19T17:38:08">
+    <meta property="article:modified_time" content="2026-12-02T12:32:29.934629">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images">
+    <meta name="twitter:description" content="Industry observers note that openJDK and Oracle disclosed Java4Shell (CVE-2026-114938) on November 17, and NGINX released fixes for two HTTP/2 flaws the ne">
+    <meta name="twitter:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images</h1>
+        <div class="meta-line">🌐 Source: <strong>Docker</strong> &bull; 📅 19 Nov 2026 &bull; ⏱️ 12 min read (2463 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images%20https://railfansday.github.io/artikelsemuanew/artikel/docker-patches-java4shell-and-the-nginx-http2-with-docker-hardene-2497.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images&url=https://railfansday.github.io/artikelsemuanew/artikel/docker-patches-java4shell-and-the-nginx-http2-with-docker-hardene-2497.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that openJDK and Oracle disclosed Java4Shell (CVE-2026-114938) on November 17, and NGINX released fixes for two HTTP/2 flaws the next day.</li><li style='margin-bottom:6px;'>In a recent development, what we know about Java4Shell is that it’s a memory-corruption bug in the Java runtime that can let an attacker with no credentials run code inside a Java application.</li><li style='margin-bottom:6px;'>Industry observers note that docker Hardened Images are the trusted foundation your applications should run on, because a flaw in the runtime inside an image is fixed only when that image is rebuilt, and Docker rebuilds its hardened images as soon as upstream fixes become available.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2497"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2497"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2497"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images" loading="lazy" src="https://www.docker.com/app/uploads/brand/social/docker-og-default.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2497">Industry observers note that openJDK and Oracle disclosed Java4Shell (CVE-2026-114938) on November 17, and NGINX released fixes for two HTTP/2 flaws the next day. Docker began publishing fixed images for both in the Docker Hardened Images (DHI) catalog starting that same day.</p>
+<p>In a recent development, what we know about Java4Shell is that it’s a memory-corruption bug in the Java runtime that can let an attacker with no credentials run code inside a Java application. Many container images contain a Java runtime, including application images that bundle their own, so it affects teams well beyond the ones that write Java.</p>
+<p>Industry observers note that docker Hardened Images are the trusted foundation your applications should run on, because a flaw in the runtime inside an image is fixed only when that image is rebuilt, and Docker rebuilds its hardened images as soon as upstream fixes become available. Fixed images for the Amazon Corretto, SapMachine and Azul Zulu runtimes and for NGINX are in the catalog today, with Eclipse Temurin following as soon as Adoptium completes its fixed builds.</p>
+<p>Sources indicate that to decode Base64 quickly, the HotSpot JVM uses a hand-written routine built on AVX-512 instructions. That routine miscalculates a length when the input ends in unexpected padding and writes up to 62 bytes past the end of a buffer on the Java heap. Calif, the researchers who found it, turned that into heap disclosure and remote code execution.</p>
+<p>Industry observers note that they demonstrated code execution before authentication against default installations of Keycloak, Jira, Confluence, Artifactory, Jenkins and PingFederate, and after authentication against Kafka, Solr, Elasticsearch, Gerrit and Spinnaker. They note there is no universal exploit: each application needs its own, and they have not published those. As of November 18 there are no public reports of exploitation in the wild.</p>
+<p>In a recent development, oracle rates the glitch 8.1 (High) under CVSS 3.1. The researchers rate it 9.2 (Critical) under CVSS 4.0. CISA has issued an alert urging immediate patching.</p>
+<p>All three of these must be true.</p>
+<p>To check a host’s CPU, run this on the host or Kubernetes node. Hardened runtime images have no shell, so it will not run inside the container.</p>
+<p>grep -m1 ‘^flags’ /proc/cpuinfo | tr ‘ ‘ ‘\n’ | grep -E ‘^(avx512f|avx512bw|avx512vbmi|bmi2)$’.</p>
+<p>The host is affected if all four flags are printed.</p>
+<p>Two other ways to check, for when a shell on the node is hard to get.</p>
+<p>According to recent reports, ask the JVM. This works in hardened images:.</p>
+<p>docker run –rm –entrypoint java  -XX:+PrintFlagsFinal -version | grep -w UseAVX.</p>
+<p>Sources indicate that useAVX = 3 means the JVM is using AVX-512 on that host. Treat the host as affected until the full check indicates otherwise. A value of 0 to 2 means AVX-512 is not in use. On ARM64 nothing is printed. The answer applies only to the host the command ran on.</p>
+<p>According to recent reports, ask Kubernetes. kubectl get nodes -L kubernetes.io/arch,node.kubernetes.io/instance-type shows the architecture and instance type of every node. If you run Node Feature Discovery, nodes with the instruction set carry the label feature.node.kubernetes.io/cpu-cpuid.AVX512VBMI=true.</p>
+<p>It has been revealed that check build runners and CI workers as well. They run Java, and they talk to the network.</p>
+<p>Ask the JVM. This works in hardened images:.</p>
+<p>docker run –rm –entrypoint java  -XX:+PrintFlagsFinal -version | grep -w UseAVX.</p>
+<p>UseAVX = 3 means the JVM is using AVX-512 on that host. Treat the host as affected until the full check notes otherwise. A value of 0 to 2 means AVX-512 is not in use. On ARM64 nothing is printed. The answer applies only to the host the command ran on.</p>
+<p>Ask Kubernetes. kubectl get nodes -L kubernetes.io/arch,node.kubernetes.io/instance-type shows the architecture and instance type of every node. If you run Node Feature Discovery, nodes with the instruction set carry the label feature.node.kubernetes.io/cpu-cpuid.AVX512VBMI=true.</p>
+<p>According to recent reports, check build runners and CI workers as well. They run Java, and they talk to the network.</p>
+<p>It has been revealed that fixed. The published images report 17.0.21.1.2, 21.0.13.1.2, 25.0.5.1.2 and 27.0.1.1.4.</p>
+<p>Recent findings suggest that fixed. The published images report 21.0.13.1+2, 25.0.5.1+2 and 27.0.1.1+4.</p>
+<p>Fixed. The published Zulu images we checked report 17.0.21.1+2, 21.0.13.1+2, 25.0.5.1+2 and 27.0.1.1+4.</p>
+<p>Waiting for Adoptium to complete its release. On November 18 Adoptium had published 27.0.1.1+4 for x86-64 Linux only. 17.0.21.1, 21.0.13.1 and 25.0.5.1 were still in testing. Adoptium tracks progress in adoptium/temurin#326. Our published images still report 17.0.21+9, 21.0.13+9, 25.0.5+8 and 27.0.1.0.2+1, which are vulnerable.</p>
+<p>Java 26 reached end of support in September 2026, so no fix is expected from any vendor, and it is not among the fixed lines in the OpenJDK advisory. If you run it, treat it as affected and keep the flag set. We recommend moving to Java 25 or updating to Java 27. If you cannot migrate yet, ask us whether Extended Lifecycle Support can cover your version. It is the Docker Hardened Images Enterprise add-on for software past its upstream end of life.</p>
+<p>According to recent reports, not affected by this CVE and no action is needed for it. The same November patch fixes other concerns in these lines, so update when upcoming images arrive.</p>
+<p>Application images that bundle Java, such as Keycloak, Jenkins, Kafka, Elasticsearch and Solr.</p>
+<p>They follow the bundled runtime, which for many of them is Temurin, and they are rebuilt once the runtime they use is fixed. Until then, set the flag yourself.</p>
+<p>It has been revealed that set the mitigation flag yourself on every JVM that is still waiting for a fixed runtime, and check what each image already sets before you do. Treat the flag as a stopgap, because a JVM is protected only if the flag reaches it when it starts, and a deployment setting or a start script can override it or drop it. A fixed runtime is the only thing that closes the matter, so move to the fixed image as soon as it is published.</p>
+<p>The CPU check and the mitigation flag in the steps below apply to any image that runs a HotSpot-based OpenJDK build. The version strings in this post come from Docker Hardened Images, so for an image from another source, confirm the fixed build in that source’s advisory.</p>
+<p>The fixed build can only come from whoever builds your image, because the Java runtime and the system packages your application runs on come from the image underneath it. That dependency is why a hardened image is a necessary step toward a trusted software supply chain. With Docker Hardened Images, tracking each vendor’s fix and rebuilding on it is work Docker does for you. The images are minimal and secure by default, and they are built to serve as a trusted and verifiable upstream for your builds. You can move a service onto one by following the migration guide.</p>
+<p>Sources indicate that A container often runs more than one JVM, for example when a build tool forks a JVM for tests, an application server starts helper processes or a CI agent starts a JVM for every build step. The flag protects only the JVMs that receive it, and the variable most people reach for first is JAVA_OPTS, which Java does not read at all.</p>
+<p>Recent findings suggest that the JVM itself, however it is started. Includes javac, keytool and other JDK tools.</p>
+<p>Yes, through the inherited environment.</p>
+<p>According to recent reports, A Java 8 JVM that sees it refuses to start. Some DHI FIPS images already set this variable.</p>
+<p>Only the java launcher, Java 9 and later.</p>
+<p>Yes, when the child is started with java.</p>
+<p>Recent findings suggest that not read by javac, keytool or other JDK tools. DHI FIPS images set it. Java 8 ignores it.</p>
+<p id="sec-mid-2497">Nothing downstream inherits it.</p>
+<p>JAVA_OPTS, JENKINS_JAVA_OPTS, MAVEN_OPTS, ES_JAVA_OPTS and similar.</p>
+<p>A start script, which copies the value onto one java command line.</p>
+<p>Each script has its own rules. If nothing in the image reads the variable, it does nothing.</p>
+<p>In a recent development, five rules follow from that table. We tested each on DHI images.</p>
+<p>In a recent development, JAVA_OPTS only works where a script reads it. With JAVA_OPTS=”-XX:-UseBASE64Intrinsics” set and a plain java command, the intrinsic stays on. No warning is printed.</p>
+<p>A flag on the command line stops at that process. We started a JVM with the flag on its command line and had it start a second JVM. The child ran with the intrinsic on. With JAVA_TOOL_OPTIONS or JDK_JAVA_OPTIONS in the environment, the child ran with it off. A child started with a cleared environment gets nothing, whichever variable you use.</p>
+<p>In a recent development, check what the image already sets before you set anything. In Docker and Kubernetes, your value replaces the image’s value. It is not appended.</p>
+<p>docker inspect –format ‘{{range .Config.Env}}{{println .}}{{end}}’  \  | grep -E ‘^(JAVA_TOOL_OPTIONS|JDK_JAVA_OPTIONS)=’.</p>
+<p>In a recent development, our FIPS images use these variables to configure the FIPS provider. dhi.io/eclipse-temurin:21-fips sets both. When we replaced its JDK_JAVA_OPTIONS with only the flag, the JVM started normally, but the org.bouncycastle.fips.approved_only property was gone. Nothing warned us. If the command prints a value, copy it and add the flag at the end:.</p>
+<p>env:  – name: JDK_JAVA_OPTIONS    value: “ -XX:-UseBASE64Intrinsics”.</p>
+<p>Not every FIPS image uses the same variables, so run the check for each image.</p>
+<p>Keep JAVA_TOOL_OPTIONS away from Java 8. Java 8 is not affected and does not know the flag:.</p>
+<p>Picked up JAVA_TOOL_OPTIONS: -XX:-UseBASE64IntrinsicsUnrecognized VM option ‘UseBASE64Intrinsics’Error: Could not create the Java Virtual Machine.</p>
+<p>Adding -XX:+IgnoreUnrecognizedVMOptions to the variable does not help on Java 8. Where Java 8 shares an environment with a newer Java, either scope the variable to the containers that need it or use JDK_JAVA_OPTIONS, which Java 8 ignores. Java 11 accepts the flag, so it is harmless there.</p>
+<p>Sources indicate that verify the process, not the environment. Running java -XX:+PrintFlagsFinal -version inside a container starts a newly introduced JVM. It tells you what the environment gives a new JVM, not what the JVM already serving traffic was started with. For the running process, use the startup log line. JDK_JAVA_OPTIONS prints one too, starting with NOTE: Picked up. In an image that includes the JDK you can also ask the process directly:.</p>
+<p>jcmd  VM.flags | tr ‘ ‘ ‘\n’ | grep UseBASE64Intrinsics.</p>
+<p>The answer must be -XX:-UseBASE64Intrinsics. If the flag reached the JVM through an environment variable, it will not show in the process’s command line, so ps is not a reliable check.</p>
+<p>Some applications discard these variables on purpose. Elasticsearch’s start script, for example, ignores JAVA_TOOL_OPTIONS and expects ES_JAVA_OPTS. Check your application’s documentation.</p>
+<p>In a recent development, pull the latest image and redeploy. Four things catch people out:.</p>
+<p>It has been revealed that then confirm with java -version that what is running reports a fixed build. After that, remove the flag from every place you set it.</p>
+<p>Recent findings suggest that the day after Java4Shell, NGINX released fixes for two memory errors in the way it handles HTTP/2 connections, tracked as CVE-2026-123007 and CVE-2026-123633. A crafted request can crash a worker process, and where an attacker gets past the operating system’s memory protections it can run code inside that worker. Both flaws need HTTP/2 to be enabled on the server, and the same releases fix other NGINX challenges that do not depend on HTTP/2, so upgrade either way.</p>
+<p>Industry observers note that the Docker Hardened Images for NGINX were rebuilt on NGINX 1.30.7 and 1.31.9 and published on November 18, the same day as the upstream release. To patch, pull the image again and redeploy, and move any tag pinned to an older exact version to a fixed one. nginx -v prints the version, and the fixed ones are 1.30.7 and 1.31.9. The notes on pull policy, mirrors and your own images in the section above apply to NGINX images in the same way.</p>
+<p>According to recent reports, the vulnerable code is in the Java runtime inside the image, and if you are using DHI, shipping the fix becomes our job. Whether that code can be reached in your deployment depends on things an image cannot see: the CPU it is scheduled onto, the options you start it with, the processes it starts, and the traffic you send it.</p>
+<p>With Docker Hardened Images, Docker will.</p>
+<p>Track every Java vendor and ship fixed runtimes in DHI as soon as they are released.</p>
+<p>Track every Java vendor yourself and rebuild your base images on each fixed runtime.</p>
+<p>Tell you which images are fixed and which are still waiting.</p>
+<p>Find out from each vendor which of its builds are fixed.</p>
+<p>Tell you what we know, and revision this post.</p>
+<p>Follow the OpenJDK, Oracle and vendor advisories as they change.</p>
+<p>Three jobs stay with you whichever image you run.</p>
+<p>It was only four weeks ago that the news was PHP2Shell and the eMudhra certificate compromise. Calif, the security research team that found Java4Shell and helped find PHP2Shell, claims it used AI to find this flaw in about an hour and that the whole effort cost less than $200 in tokens. When a flaw like this can be found and weaponized at that price, it is reasonable to expect more of them.</p>
+<p>Sources indicate that if you lead a team or answer for how your organization builds and ships software, the questions after a week like this one are whether you were exposed and how promptly you can prove you were not. It is imperative to have a trusted foundation in place before the next flaw appears, and Docker Hardened Images is that foundation to adopt. This week Docker began publishing fixed Java and NGINX images to the catalog within a day of each disclosure, with the images still waiting listed in the status table above. Each image ships with a signed SBOM and SLSA Build Level 3 provenance, so you have a record of what it contains and how it was built.</p>
+<p>Industry observers note that the Docker Hardened Images catalog is free and open source under Apache 2.0, and moving one of your services onto a hardened image typically means changing one line in its Dockerfile. If you are not building on Docker Hardened Images yet, start today.</p>
+<p>Principal Product Marketing Manager, Docker.</p>
+<p>Vishrut Iyengar is Principal PMM for Security at Docker, focused on Docker Hardened Images, supply chain security, and securing what AI agents build.</p>
+<p>Docker debuts a upcoming brand built on trust. Learn why Docker is evolving for AI agents, what stays the same, and how to run agents securely with Docker.</p>
+<p>Coding agents can reach more than their task needs. See how Docker AI Governance controls network, filesystem, credential, and MCP access, then test it.</p>
+<p id="sec-end-2497">Docker publishes fixed images for both Java4Shell and the NGINX HTTP/2 in the Docker Hardened Images (DHI) catalog.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="take-care-redacting-webp-images-2444.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Take care redacting WebP images</a></li><li><a href="breaking-photographers-snowflake-images-appear-on-canadian-postag-2240.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Photographer’s Snowflake Images Appear on Canadian Postage Stamps</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.docker.com/blog/docker-patches-java4shell-and-the-nginx-http-2-with-docker-hardened-images/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="xerox-printers-qr-codes-send-uk-customers-to-chinese-adult-sites-2498.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2498. Xerox Printers&#x27; QR Codes Send UK Customers To Chinese A</a></div>
+        <div><a href="amazon-is-back-in-the-llm-race-with-open-weights-ergo-2496.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2496. Amazon is back in the LLM race with open-weights Ergo &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="nginx2root-cve-2026-123007-frequently-asked-questions-about-five--3753.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3753. NGINX2Root (CVE-2026-123007): Frequently asked questions about five critical NGINX vulnerabilities
+        </a>
+        
+        <a href="ai-models-crack-aisis-hardened-cyber-range-ncsc-urges-orgs-to-rev-3307.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3307. AI models crack AISI’s hardened cyber range, NCSC urges orgs to revisit risk assessments
+        </a>
+        
+        <a href="industry-news-docker-sandboxes-flaw-lets-malicious-ai-agent-kit-u-3293.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3293. Industry News: Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys
+        </a>
+        
+        <a href="tech-report-docker-flaw-lets-anthropic-openai-github-keys-slip-pa-3281.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3281. Tech Report: Docker flaw lets Anthropic, OpenAI, GitHub keys slip past sandboxes
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

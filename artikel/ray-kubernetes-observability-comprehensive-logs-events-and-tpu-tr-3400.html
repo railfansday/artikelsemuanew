@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE</title>
+    <meta name="description" content="The front door to AI in the workplace. When a distributed Ray job fails, the first question is rarely &quot;what happened?&quot; It's &quot;which layer did it happen in?&quot;">
+    <meta name="keywords" content="kubernetes, observability, comprehensive, logs, events, traces">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/ray-kubernetes-observability-comprehensive-logs-events-and-tpu-tr-3400.html">
+    <meta property="og:title" content="Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE">
+    <meta property="og:description" content="The front door to AI in the workplace. When a distributed Ray job fails, the first question is rarely &quot;what happened?&quot; It's &quot;which layer did it happen in?&quot;">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/ray-kubernetes-observability-comprehensive-logs-events-and-tpu-tr-3400.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg"], "datePublished": "2026-11-30T08:00:00", "dateModified": "2026-12-02T12:43:19.166796", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/ray-kubernetes-observability-comprehensive-logs-events-and-tpu-tr-3400.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE", "item": "https://railfansday.github.io/artikelsemuanew/artikel/ray-kubernetes-observability-comprehensive-logs-events-and-tpu-tr-3400.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray?", "acceptedAnswer": {"@type": "Answer", "text": "When a distributed Ray job fails, the first question is rarely \"what happened?\" It's \"which layer did it happen in?\" A RayActorError in your training script might be a bug in your code, a worker Pod that Kubernetes evicted, or a failing GPU on the node underneath. Answering that question has traditi"}}, {"@type": "Question", "name": "What are the key details about Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray?", "acceptedAnswer": {"@type": "Answer", "text": "Over the past year, in collaboration with Anyscale and the open-source community, we've been working to close that gap for Ray on Google Kubernetes Engine (GKE), both upstream in the open-source Ray and KubeRay projects, as well as the managed Ray Operator add-on. Today, we're sharing four capabilit"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-30T08:00:00">
+    <meta property="article:modified_time" content="2026-12-02T12:43:19.166796">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE">
+    <meta name="twitter:description" content="The front door to AI in the workplace. When a distributed Ray job fails, the first question is rarely &quot;what happened?&quot; It's &quot;which layer did it happen in?&quot;">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 8 min read (1594 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE%20https://railfansday.github.io/artikelsemuanew/artikel/ray-kubernetes-observability-comprehensive-logs-events-and-tpu-tr-3400.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE&url=https://railfansday.github.io/artikelsemuanew/artikel/ray-kubernetes-observability-comprehensive-logs-events-and-tpu-tr-3400.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When a distributed Ray job fails, the first question is rarely "what happened?" It's "which layer did it happen in?" A RayActorError in your training script might be a bug in your code, a worker Pod that Kubernetes evicted, or a failing GPU on the node underneath.</li><li style='margin-bottom:6px;'>Over the past year, in collaboration with Anyscale and the open-source community, we've been working to close that gap for Ray on Google Kubernetes Engine (GKE), both upstream in the open-source Ray and KubeRay projects, as well as the managed Ray Operator add-on.</li><li style='margin-bottom:6px;'>Kubernetes platform events in the Ray Dashboard: View Pod scheduling, evictions, and OOM kills alongside your tasks and actors.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3400"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3400"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3400"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Ray-Kubernetes observability: Comprehensive logs, events, and TPU traces for Ray on GKE" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3400">The front door to AI in the workplace.</p>
+<p>When a distributed Ray job fails, the first question is rarely "what happened?" It's "which layer did it happen in?" A RayActorError in your training script might be a bug in your code, a worker Pod that Kubernetes evicted, or a failing GPU on the node underneath. Answering that question has traditionally meant context-switching between the Ray Dashboard, kubectl describe, Cloud Logging, and whatever node-level tooling your platform team set up.</p>
+<p>Over the past year, in collaboration with Anyscale and the open-source community, we've been working to close that gap for Ray on Google Kubernetes Engine (GKE), both upstream in the open-source Ray and KubeRay projects, as well as the managed Ray Operator add-on. Today, we're sharing four capabilities that bring the full stack into view:.</p>
+<p>Kubernetes platform events in the Ray Dashboard: View Pod scheduling, evictions, and OOM kills alongside your tasks and actors.</p>
+<p>Node and hardware fault forwarding: Automatically route node-level GPU and host faults to the specific Ray clusters they affect.</p>
+<p>On-demand JAX profiling on Cloud TPUs: Capture XLA traces from live Ray TPU workers through the Ray Dashboard and inspect them in managed XProf.</p>
+<p>Structured Ray logs by default: Query and aggregate Ray logs by job_id, actor_id, and task_id out of the box in Cloud Logging.</p>
+<p>Imagine a training job has been running for an hour when the Ray Dashboard marks a worker as dead with "missed heartbeats" and rolls the job back to its last checkpoint. Ray knows the worker process disappeared, but not why. Previously, finding out meant opening a terminal and running kubectl get events to see whether the kubelet terminated the Pod for exceeding its memory limit (OOMKilled), or whether a replacement Pod was stuck in FailedScheduling because the node pool ran out of capacity. If the Pod has already been garbage-collected, even that trail may be gone — and if you're a data scientist or ML engineer without kubectl access, you're filing a ticket and waiting. The Ray Dashboard is where Ray consumers already spend their time, so that's where this information belongs.</p>
+<p>Starting in Ray 2.56, a latest Platform Events tab brings that Kubernetes activity into the dashboard alongside your tasks and actors. Initial support covered RayCluster, RayJob, and RayService resources, and Ray 2.58 extended it to individual Pods. Events like CreatedWorkerPod, FailedScheduling, OOMKilled, and Evicted now appear on the same timeline as your workload.</p>
+<p>Sources indicate that under the hood, Ray records these as a new, platform-agnostic PlatformEvent type. Keeping the schema independent of Kubernetes means the same dashboard view can support Slurm or other schedulers in the future. Platform events also flow through Ray's standard event pipeline, so if you already export task and actor events to an external backend, platform events will also be exported as well. Enabling event ingestion takes a few lines of YAML and a small RBAC role. See the Ray documentation for complete RayCluster and RayJob examples.</p>
+<p>When the underlying hardware degrades, Pod-level events only tell part of the story. Suppose a multi-host training actor crashes with what looks like a communication timeout between workers. Ray restarts it on the same node, and it crashes again. At the Pod level, the events look clean: The container ran, failed, and restarted. The real cause is a GPU on that node that has been reporting XID errors, the NVIDIA driver's codes for hardware and driver faults. The only place that fact is recorded is a Kubernetes event on the Node object in the kube-system namespace, which most Ray owners can't read and wouldn't know to look for. Until someone correlates the two, the job keeps landing on the bad hardware.</p>
+<p>Industry observers note that on GKE, these host-level faults are already detected for you. The GPU device plugin reports critical XID errors as Kubernetes Warning events on the Node, and since GKE 1.36 the event identifies which specific GPU faulted. Node-problem-detector, the daemon GKE runs on every node to watch for host-level problems, reports kernel deadlocks and other host problems the same way. What was missing is the link from "node X has a bad GPU" to "your training actor just died.".</p>
+<p>According to recent reports, kubeRay 1.8 adds a node event forwarder that makes that connection. When a Node reports a fault, the operator finds the RayCluster resources with Pods on that node and re-emits the event on each of them, so it shows up in the Platform Events tab next to the actor failure it caused, naming the GPU that faulted. The forwarder is selective by design. You choose which sources, reasons, and event types to forward, recurrences of the same fault are deduplicated, and the operator's RBAC for reading Node events is scoped to the two namespaces (default and kube-system) where Kubernetes records them.</p>
+<p id="sec-mid-3400">Recent findings suggest that observability isn't only about catching failures, it's also about diagnosing silent performance regressions. Suppose a JAX training job on a TPU slice is healthy but slow; step time has crept up since a recent change and it isn't clear which operator is responsible. The answer is in a profiler trace, but capturing one from a Ray worker means adding profiler calls to your training loop, redeploying, kubectl exec-ing into the right Pod, and copying files out by hand — a slow workflow when you want to catch a step slowdown as it happens.</p>
+<p>Starting in Ray 2.57, you can capture that trace from Ray's dashboard API instead. A one-line call in your JAX task or actor registers an in-process profiler with Ray, and from then on a single request to the dashboard API can profile any TPU worker on demand, for whatever duration you choose, while the job keeps running — no redeploy or shell into the Pod required. The trace lands in the worker's Ray session logs, ready to open in TensorBoard's profile plugin, where you can see the XLA op timeline, compilation time, and TPU utilization for exactly the window you captured.</p>
+<p>Recent findings suggest that in practice this changes how you investigate slow steps. Instead of guessing, you grab a five-second profile of a slow worker and a healthy one, and the comparison usually tells you whether it's a recompilation, an input pipeline stall, a collective waiting on a straggler host, or an op that's not using the TPU well. The JAX profiler user guide walks through the setup, including a sample RayJob for TPUs.</p>
+<p>Sources indicate that on GKE, you can also bypass running a local TensorBoard instance. Because Ray starts a standard JAX profiler server, GKE ML Diagnostics on-demand capture can target the same Ray TPU workers once you enable it on the cluster. The trace opens in managed XProf in the Google Cloud console, with a shareable link and fast loading for large multi-host profiles, instead of a locally run TensorBoard.</p>
+<p>Industry observers note that distributed Ray workloads produce a high volume of logs, and until recently GKE shipped each line to Cloud Logging as an unparsed string in jsonPayload.log. Suppose a Ray job with hundreds of tasks failed overnight and you want the traceback from the one task that failed. In Cloud Logging, entries defaulted to INFO severity, multi-line tracebacks were split across separate records, and isolating that task required a regular expression over raw message text and some luck with timestamps. The information was there, but it wasn't easily queryable.</p>
+<p>According to recent reports, starting with GKE version 1.37.1-gke.1442000, Ray clusters with log collection enabled emit structured JSON logs by default, and the managed Ray Operator parses them on the way into Cloud Logging. Ray's own identifiers, the job_id, task_id, actor_id, worker_id, and node_id become first-class fields, severity reflects the actual log level, and multi-line messages stay grouped in a single entry. Because these are structured fields, you can also build logs-based metrics on them (for example, error rate per actor) or run SQL against them in Log Analytics.</p>
+<p>Recent findings suggest that if you already have parsers, sinks, or alerts built on the previous text format, your existing setup stays intact until you're ready. The operator respects logging settings you've configured yourself, and a single annotation opts a RayCluster or worker group back out to plain-text formatting without dropping log entries. The Ray logging guide for GKE covers the field names, example queries, and the opt-out annotation.</p>
+<p>Together, these updates connect the Ray application layer to the Kubernetes and hardware layers underneath it. When a workload slows down or fails, ML engineers can see Pod evictions and node-level GPU or kernel faults right inside the Ray Dashboard, filter Cloud Logging by job_id or actor_id to inspect the exact task that failed, and capture on-demand TPU profiles to check step time in managed XProf. Instead of stitching together clues across kubectl, node logs, and platform tickets, teams can swiftly pinpoint whether an problem started in Python code, Kubernetes scheduling, or physical hardware.</p>
+<p>Enable the Ray Operator add-on with log collection on a GKE cluster running 1.37.1-gke.1442000 or later to get structured logs with no manifest changes.</p>
+<p>Turn on platform events in your RayCluster and, if you run KubeRay 1.8, enable the RayNodeEventForwarder feature gate.</p>
+<p>Try the JAX profiler guide on a TPU RayJob, and enable ML Diagnostics on the cluster to view traces in managed XProf.</p>
+<p>Recent findings suggest that the Ray and KubeRay pieces of this work are open source. If you have feedback or ideas, open an glitch in the KubeRay or Ray repositories.</p>
+<p>By Alex Barrett • 35-minute read.</p>
+<p id="sec-end-3400">By Sisira Narayana • 9-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="chandra-uncovers-dust-shrouded-details-in-a-high-mass-x-ray-binar-1626.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Chandra Uncovers Dust-Shrouded Details in a High-Mass X-ray Binary</a></li><li><a href="rachael-ray-revisits-devastating-home-fire-after-seeing-billy-cry-1414.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Rachael Ray Revisits Devastating Home Fire After Seeing Billy Crystal’s Broadway Show</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/products/containers-kubernetes/ray-on-gke-observability-logs-events-and-tpu-traces/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="whats-upcoming-with-google-cloud-3401.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3401. What’s upcoming with Google Cloud</a></div>
+        <div><a href="tech-report-portlands-proposed-fair-share-tax-yields-astronomical-3399.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3399. Tech Report: Portland’s Proposed Fair Share Tax Yields  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="world-aquatics-indicates-canada-cant-host-2-events-due-to-russia--4209.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4209. World Aquatics indicates Canada can’t host 2 events due to Russia restrictions
+        </a>
+        
+        <a href="tech-report-year-in-review-a-look-at-events-in-november-2026-4167.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4167. Tech Report: Year in review: A look at events in November 2026
+        </a>
+        
+        <a href="tech-report-when-world-events-disrupt-an-agency-clients-business--4066.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4066. Tech Report: When World Events Disrupt An Agency Client’s Business: Expert Tips
+        </a>
+        
+        <a href="state-of-observability-2026-how-to-build-an-observability-strateg-3897.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3897. State of Observability 2026: How to build an observability strategy for reliable AI
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

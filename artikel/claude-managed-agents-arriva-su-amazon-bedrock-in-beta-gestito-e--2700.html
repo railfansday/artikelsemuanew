@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS</title>
+    <meta name="description" content="Anthropic ha portato Claude Managed Agents su Amazon Bedrock, in beta dal 1 dicembre. È il servizio con cui Anthropic ospita agenti che lavorano a lungo, c">
+    <meta name="keywords" content="claude, managed, agents, arriva, amazon, bedrock">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/claude-managed-agents-arriva-su-amazon-bedrock-in-beta-gestito-e--2700.html">
+    <meta property="og:title" content="Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS">
+    <meta property="og:description" content="Anthropic ha portato Claude Managed Agents su Amazon Bedrock, in beta dal 1 dicembre. È il servizio con cui Anthropic ospita agenti che lavorano a lungo, c">
+    <meta property="og:image" content="https://cdn.tomshw.it/storage/media/2026/12/127863/01-managed-agents-bedrock.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/claude-managed-agents-arriva-su-amazon-bedrock-in-beta-gestito-e--2700.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS", "image": ["https://cdn.tomshw.it/storage/media/2026/12/127863/01-managed-agents-bedrock.jpg"], "datePublished": "2026-12-02T12:32:47+01:00", "dateModified": "2026-12-02T12:34:25.118263", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/claude-managed-agents-arriva-su-amazon-bedrock-in-beta-gestito-e--2700.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS", "item": "https://railfansday.github.io/artikelsemuanew/artikel/claude-managed-agents-arriva-su-amazon-bedrock-in-beta-gestito-e--2700.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da A?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic ha portato Claude Managed Agents su Amazon Bedrock, in beta dal 1 dicembre. È il servizio con cui Anthropic ospita agenti che lavorano a lungo, con orchestrazione, stato delle sessioni e operazioni asincrone. Ma la differenza sta in chi lo gestisce: su Bedrock lo opera e lo fattura AWS, e "}}, {"@type": "Question", "name": "What are the key details about Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da A?", "acceptedAnswer": {"@type": "Answer", "text": "Le richieste vanno ad Amazon Bedrock e sono firmate con le credenziali AWS, mentre gli strumenti, dall'esecuzione di comandi alle modifiche ai file, girano nell'account AWS del cliente o su una sua macchina, in un container separato per sessione se si usa Bedrock AgentCore Runtime. È una terza strad"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-02T12:32:47+01:00">
+    <meta property="article:modified_time" content="2026-12-02T12:34:25.118263">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS">
+    <meta name="twitter:description" content="Anthropic ha portato Claude Managed Agents su Amazon Bedrock, in beta dal 1 dicembre. È il servizio con cui Anthropic ospita agenti che lavorano a lungo, c">
+    <meta name="twitter:image" content="https://cdn.tomshw.it/storage/media/2026/12/127863/01-managed-agents-bedrock.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS</h1>
+        <div class="meta-line">🌐 Source: <strong>Tomshw</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 4 min read (858 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS%20https://railfansday.github.io/artikelsemuanew/artikel/claude-managed-agents-arriva-su-amazon-bedrock-in-beta-gestito-e--2700.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS&url=https://railfansday.github.io/artikelsemuanew/artikel/claude-managed-agents-arriva-su-amazon-bedrock-in-beta-gestito-e--2700.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Anthropic ha portato Claude Managed Agents su Amazon Bedrock, in beta dal 1 dicembre.</li><li style='margin-bottom:6px;'>Le richieste vanno ad Amazon Bedrock e sono firmate con le credenziali AWS, mentre gli strumenti, dall'esecuzione di comandi alle modifiche ai file, girano nell'account AWS del cliente o su una sua macchina, in un container separato per sessione se si usa Bedrock AgentCore Runtime.</li><li style='margin-bottom:6px;'>Industry observers note that io credo che la notizia interessi soprattutto per l'indirizzo a cui rispondere quando qualcosa va storto.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2700"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2700"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2700"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Claude Managed Agents arriva su Amazon Bedrock in beta, gestito e fatturato da AWS" loading="lazy" src="https://cdn.tomshw.it/storage/media/2026/12/127863/01-managed-agents-bedrock.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2700">Anthropic ha portato Claude Managed Agents su Amazon Bedrock, in beta dal 1 dicembre. È il servizio con cui Anthropic ospita agenti che lavorano a lungo, con orchestrazione, stato delle sessioni e operazioni asincrone. Ma la differenza sta in chi lo gestisce: su Bedrock lo opera e lo fattura AWS, e l'accesso è controllato da AWS IAM.</p>
+<p>Le richieste vanno ad Amazon Bedrock e sono firmate con le credenziali AWS, mentre gli strumenti, dall'esecuzione di comandi alle modifiche ai file, girano nell'account AWS del cliente o su una sua macchina, in un container separato per sessione se si usa Bedrock AgentCore Runtime. È una terza strada accanto a Claude Platform on AWS, che Anthropic gestisce fuori dal perimetro AWS, e agli agenti gestiti di AWS basati sui modelli OpenAI.</p>
+<p>Industry observers note that io credo che la notizia interessi soprattutto per l'indirizzo a cui rispondere quando qualcosa va storto. Un'azienda con utenti, ruoli e regole di rete già su AWS si ritrova l'agente nello stesso perimetro, con un contratto e un sistema di permessi invece di due. Cambia il posto in cui si governa l'agente.</p>
+<p>It has been revealed that conviene guardare i dettagli che un amministratore AWS riconosce subito, perché su quelli si decide: gli strumenti esterni si collegano con il protocollo MCP tramite Bedrock AgentCore Gateway, che controlla l'accesso con i ruoli IAM definiti dall'utente, e con EventBridge gli agenti girano su pianificazione. Gli sviluppatori hanno un SDK dedicato, AnthropicBedrock, e la politica dei permessi si imposta su auto o always_ask, quest'ultima per non eseguire nulla senza approvazione.</p>
+<p>Insomma bisogna tenere separate tre offerte con nomi simili. Claude Platform on AWS, disponibile dal maggio 2026, è la piattaforma nativa di Anthropic raggiunta dall'account AWS, mentre i Managed Agents di AWS basati su OpenAI sono un prodotto diverso, in anteprima limitata da aprile. Quello di oggi unisce il modello di Anthropic a un operatore che è Amazon.</p>
+<p>Anthropic nelle note di rilascio scrive beta, mentre AWS, secondo la ricostruzione di Venture Atlas, parla di anteprima. In un servizio ancora in prova le condizioni possono cambiare, quindi i processi costruiti sopra devono restare spostabili senza troppa fatica. Io scriverei la parola "beta" accanto al nome del servizio, in ogni documento di progetto.</p>
+<p>Cambia il posto in cui si governa l'agente.</p>
+<p>La documentazione di Anthropic lascia però buchi che contano per un preventivo. Non elenca le regioni e rimanda a un'altra pagina, non indica tariffe né costi aggiuntivi e non dichiara lo stato del servizio. Bisogna dunque chiedere ad AWS prezzi e regioni prima di fare i conti.</p>
+<p id="sec-mid-2700">Gli strumenti di un server MCP aggiunto dopo possono girare senza approvazione.</p>
+<p>Sulla privacy il quadro è meno chiaro. NeoTeo riporta, attribuendolo ad Anthropic, che nella versione gestita mancano la Zero Data Retention e la copertura HIPAA BAA, ma la pagina di documentazione non menziona né l'una né l'altra. Se si trattano dati sensibili conviene dunque chiedere conferma al fornitore prima di spostare qualcosa.</p>
+<p>Industry observers note that poi c'è la parola "gestito", che promette più di quanto garantisca. Che AWS operi il servizio non decide il comportamento dell'agente, perché gli strumenti girano nell'account del cliente e i permessi concessi restano una scelta di chi configura, come abbiamo scritto sugli agenti sotto controllo e sulle cinque leve per limitarli in n8n.</p>
+<p>According to recent reports, il costo merita un'attenzione a parte, perché i prezzi non sono pubblicati. AWS fattura il servizio, ma gli strumenti girano nell'account del cliente, e il calcolo di quegli strumenti lo paga il cliente. Prima di un test serio conviene dunque fissare un tetto di spesa e controllarlo a fine giornata.</p>
+<p>Paga l'azienda che usa Bedrock, con una fattura AWS e il calcolo degli strumenti a carico del proprio account. La contabilità si semplifica, anzi, ma diventa più difficile vedere quanto costa l'agente rispetto al lavoro che sostituisce. Decide l'amministratore di IAM: se i ruoli sono scritti male l'agente li eredita, e con auto gli strumenti di un server MCP aggiunto dopo possono girare senza approvazione.</p>
+<p>Restano fuori le aziende senza una presenza seria su AWS, per le quali Claude Platform è la via più diretta, e quelle con obblighi di conformità, perché le garanzie sui dati che chiedono per ora non risultano.</p>
+<p>Io proverei il servizio su un compito circoscritto, con always_ask attivo, confrontando il costo con quello di una soluzione già in uso. Si può scegliere la riconciliazione di un export o la verifica di una lista di documenti, un lavoro dall'esito controllabile come quello dell'approvazione del codice da parte di un agente.</p>
+<p>It has been revealed that prima o poi la beta diventerà un servizio con condizioni stabili, e fino ad allora un test costa poco e un impegno costa molto. Insomma, se il confronto regge il vantaggio sarà organizzativo: un agente governato nello stesso posto dei carichi di lavoro che già esistono. Altrimenti si torna indietro senza aver spostato nulla, e misurare la resa degli agenti resta il passo che manca a molte aziende, visto che dodici modelli provati su email e ricevute completano al massimo sei compiti su dieci.</p>
+<p id="sec-end-2700">Aggiungi Tom's Hardware alle tue fonti preferite su Google.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-aws-debuts-latest-amazon-bedrock-tools-for-reducing-infe-1338.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: AWS debuts latest Amazon Bedrock tools for reducing inference costs</a></li><li><a href="aws-weekly-roundup-gpt-61-terra-on-bedrock-step-functions-as-agen-2557.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AWS Weekly Roundup: GPT-6.1 Terra on Bedrock, Step Functions as agent tools, and more (November 2, 2026)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.tomshw.it/business/claude-managed-agents-arriva-su-amazon-bedrock-in-beta-gestito-e-fatturato-da-aws" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="jorginho-positivo-allantidoping-quanto-rischia-di-perdere-tra-sti-2701.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2701. Jorginho positivo all’antidoping: quanto rischia di per</a></div>
+        <div><a href="tari-non-pagata-per-anni-la-cassazione-cambia-il-conto-per-rispar-2699.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2699. TARI non pagata per anni, la Cassazione cambia il conto &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-aws-debuts-latest-amazon-bedrock-tools-for-reducing-infe-1338.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1338. Breaking: AWS debuts latest Amazon Bedrock tools for reducing inference costs
+        </a>
+        
+        <a href="industry-news-crowdstrike-secures-ai-agents-and-the-aws-workloads-3739.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3739. Industry News: CrowdStrike Secures AI Agents and the AWS Workloads Behind Them
+        </a>
+        
+        <a href="aws-greenlight-uses-math-to-stop-ai-agents-from-breaking-tech-gia-3326.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3326. AWS Greenlight uses math to stop AI agents from breaking tech giant rules
+        </a>
+        
+        <a href="claude-arriva-su-apple-watch-come-funziona-e-quali-modelli-lo-sup-2750.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2750. Claude arriva su Apple Watch: come funziona e quali modelli lo supportano
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

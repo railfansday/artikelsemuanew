@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Introducing Laravel Rust</title>
+    <meta name="description" content="Today we are releasing the first beta of Laravel Rust, bringing the full-stack philosophy and feature set of Laravel to Rust, including routing, middleware">
+    <meta name="keywords" content="industry, introducing, laravel, rust">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-introducing-laravel-rust-2474.html">
+    <meta property="og:title" content="Industry News: Introducing Laravel Rust">
+    <meta property="og:description" content="Today we are releasing the first beta of Laravel Rust, bringing the full-stack philosophy and feature set of Laravel to Rust, including routing, middleware">
+    <meta property="og:image" content="https://fls-9f826fcc-b2ad-40d8-813f-9cf7dac049fa.laravel.cloud/cms/posts/og-images/laravel-blog-introducing-laravel-for-rust.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-introducing-laravel-rust-2474.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Introducing Laravel Rust", "image": ["https://fls-9f826fcc-b2ad-40d8-813f-9cf7dac049fa.laravel.cloud/cms/posts/og-images/laravel-blog-introducing-laravel-for-rust.jpg"], "datePublished": "2026-12-01T23:33:38", "dateModified": "2026-12-02T12:32:27.377776", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-introducing-laravel-rust-2474.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Introducing Laravel Rust", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-introducing-laravel-rust-2474.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Introducing Laravel Rust?", "acceptedAnswer": {"@type": "Answer", "text": "Today we are releasing the first beta of Laravel Rust, bringing the full-stack philosophy and feature set of Laravel to Rust, including routing, middleware, sessions, authentication, database models, queues, mail, workflows, and testing helpers."}}, {"@type": "Question", "name": "What are the key details about Industry News: Introducing Laravel Rust?", "acceptedAnswer": {"@type": "Answer", "text": "Laravel Rust is not a blind port of Laravel to Rust. It is Laravel reimagined in idiomatic Rust for a modern, high-performance stack, thoughtfully curated for a great developer experience when building with AI. Every fresh application ships with built-in agent skills that guide coding agents on how "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-01T23:33:38">
+    <meta property="article:modified_time" content="2026-12-02T12:32:27.377776">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Introducing Laravel Rust">
+    <meta name="twitter:description" content="Today we are releasing the first beta of Laravel Rust, bringing the full-stack philosophy and feature set of Laravel to Rust, including routing, middleware">
+    <meta name="twitter:image" content="https://fls-9f826fcc-b2ad-40d8-813f-9cf7dac049fa.laravel.cloud/cms/posts/og-images/laravel-blog-introducing-laravel-for-rust.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Introducing Laravel Rust</h1>
+        <div class="meta-line">🌐 Source: <strong>Laravel</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 9 min read (1707 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Introducing Laravel Rust%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-introducing-laravel-rust-2474.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Introducing Laravel Rust&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-introducing-laravel-rust-2474.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Today we are releasing the first beta of Laravel Rust, bringing the full-stack philosophy and feature set of Laravel to Rust, including routing, middleware, sessions, authentication, database models, queues, mail, workflows, and testing helpers.</li><li style='margin-bottom:6px;'>Laravel Rust is not a blind port of Laravel to Rust.</li><li style='margin-bottom:6px;'>According to recent reports, laravel Rust is built with the forward-looking perspective that humans will increasingly neither write nor manually read application code at scale.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2474"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2474"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2474"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Introducing Laravel Rust" loading="lazy" src="https://fls-9f826fcc-b2ad-40d8-813f-9cf7dac049fa.laravel.cloud/cms/posts/og-images/laravel-blog-introducing-laravel-for-rust.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2474">Today we are releasing the first beta of Laravel Rust, bringing the full-stack philosophy and feature set of Laravel to Rust, including routing, middleware, sessions, authentication, database models, queues, mail, workflows, and testing helpers.</p>
+<p>Laravel Rust is not a blind port of Laravel to Rust. It is Laravel reimagined in idiomatic Rust for a modern, high-performance stack, thoughtfully curated for a great developer experience when building with AI. Every fresh application ships with built-in agent skills that guide coding agents on how to write and test idiomatic Laravel Rust code.</p>
+<p>According to recent reports, laravel Rust is built with the forward-looking perspective that humans will increasingly neither write nor manually read application code at scale. In that world, strong guardrails, strict compilers, and batteries-included conventions matter more than ever.</p>
+<p>Laravel Rust brings the battle-tested conventions, philosophy, and productivity of Laravel to Rust as a high-performance full-stack framework built to thrive in the AI age, giving you a solid foundation to build the most ambitious, mission-critical web applications of the future.</p>
+<p>Today, Laravel Rust is near feature parity to Laravel PHP, and the small gaps that remain will be closed within the coming weeks.</p>
+<p>According to recent reports, there is far too much in this release to cover in a single blog post, so the sections below walk through only some of the highlights. To explore everything Laravel Rust includes, from authentication, encryption, and file storage to task scheduling, console commands, and package development, dig into the full Laravel Rust documentation.</p>
+<p>In our internal benchmarks on Laravel Cloud, Laravel Rust runs 18x faster than Laravel PHP while using significantly less CPU and memory, significantly decreasing infrastructure cost, tail latency, and increasing how much traffic a single instance can absorb during a spike.</p>
+<p>Laravel Rust is built end-to-end on Axum and Tokio, so the entire stack is asynchronous at its core: HTTP handlers, middleware, database queries, the HTTP client, Redis, queues, S3, SQS, and WebSockets are all non-blocking, and blocking work such as bcrypt password hashing and local disk I/O is offloaded onto Tokio's blocking thread pool. When one request waits on a slow database query, a third-party webhook, or a long-running AI API call, those same threads keep serving thousands of other requests, background tasks, and queue jobs without stalling.</p>
+<p>In a recent development, rust's type system unlocks huge improvements across the framework. Database column names, relationships, validated form inputs, authorization checks, and secret values are verified at compile time before your code reaches production.</p>
+<p>When someone visits a page or submits a form, Laravel matches the request against the routes you register in src/routes/web.rs and src/routes/api.rs. You can start with inline closures, use route model binding to load a record directly from a URI segment, and move larger endpoints into handler modules under src/http/handlers/:.</p>
+<p>According to recent reports, when a request hits /consumers/42, Laravel loads user 42 and passes it to the route, or responds with a 404 if no matching user exists. URLs to routes can be generated from their handler functions through macros such as route!(posts::show, &amp;post) and redirect!(posts::show, &amp;post), so renaming a path never leaves broken string URLs behind and is checked at compile time. To learn more, check out the routing guide.</p>
+<p>In Laravel Rust, you describe incoming form and JSON payloads as Rust structs annotated with #[laravel::input] and field-level #[validate(...)] rules. Adding fills = Post turns the struct into a fill struct for your Post model:.</p>
+<p>Several guarantees are built directly into the types:.</p>
+<p>To learn more, check out the validation guide.</p>
+<p>Models are Rust structs annotated with #[model], where each field maps to a database column and relationships are declared with attributes such as #[belongs_to] and #[has_many]:.</p>
+<p>Models support typed enum columns (db::Enum), typed JSON columns (db::Json), and multi-column embedded value objects (db::Embed). When you query a model, column names, operators, and value types are checked by the compiler, and you can combine conditions directly with &amp;, |, and ! instead of nesting where closures:.</p>
+<p>Laravel compiles that filter into properly parenthesized, parameterized SQL for your database driver, so nested AND and OR precedence always stays exact:.</p>
+<p>In a recent development, relationships are never silently lazy-loaded behind the scenes. You load what a page needs up front with with, preventing accidental N+1 queries by design. To learn more, check out the models and model relationships guides.</p>
+<p>Database migrations are Rust files in database/migrations/ that compile directly into your application binary, so a deployed server can run migrate without shipping your source files. Inside each migration, the fluent schema builder generates the right SQL for PostgreSQL, MySQL, MariaDB, or SQLite automatically:.</p>
+<p>Migrations run inside a transaction on PostgreSQL and SQLite, and framework tables such as queues, cache, feature flags, and workflows can be created with a single macro line (such as laravel::queue::tables!()). To learn more, check out the migrations guide.</p>
+<p>When you want to drop down to raw SQL for a complex report or database-specific feature, the db::query! macro lets you write SQL directly and capture Rust variables, fields, and collections right inside braces:.</p>
+<p>Even though {active} and {...roles} look like string interpolation, db::query! never concatenates values into your SQL string. At compile time, the macro turns every capture into a real bound query parameter for your database driver, expanding lists into one parameter per item and even expanding structs into bulk VALUES {...customers(name, email)} inserts while preventing SQL injection by construction. To learn more, check out the database guide.</p>
+<p>Industry observers note that when a handler needs several independent pieces of data, such as counts for a dashboard or responses from multiple services, running them sequentially wastes time. Built-in helpers in laravel::task let you run operations concurrently while propagating your application context and tracing span automatically:.</p>
+<p id="sec-mid-2474">In a recent development, alongside task::try_join!, the laravel::task module includes task::select! for racing competing calls, task::spawn_blocking for CPU-heavy work, and task::background for lightweight tasks that can run after your HTTP response returns.</p>
+<p>For state that lives inside each running process, such as buffered metrics or view counts, you may register repeating in-process ticks that run on an interval and execute one final time during graceful shutdown:.</p>
+<p>To learn more, check out the concurrency and tasks guide.</p>
+<p>For work that should run reliably outside the request lifecycle, define a struct deriving Queueable and implement handle inside a #[job] block. Laravel discovers jobs automatically, so there is nothing to register:.</p>
+<p>Dispatch the job from anywhere in your application:.</p>
+<p>Recent findings suggest that notice that ProcessPodcast stores the Podcast model directly. When dispatched, Laravel serializes only the model's primary key and reloads a fresh record before handle runs.</p>
+<p>Recent findings suggest that queues share one unified API across the database, Redis, Amazon SQS, and Laravel Cloud managed queue drivers, complete with service injection via Inject, retries, job middleware, chains, and batches. To learn more, check out the queues guide.</p>
+<p>Recent findings suggest that durable workflows are brand fresh in Laravel. Some application flows span days or weeks rather than milliseconds. Onboarding a new user might involve sending a welcome email, waiting three days, and sending getting-started tips if they have not created a project yet. Building that with queued jobs alone requires chaining delayed jobs, tracking progress in status columns, and writing sweep commands for stalled runs.</p>
+<p>Workflows let you write the entire multi-day flow as a single async function:.</p>
+<p>Workflows run on your existing queue workers with no separate orchestration service to deploy. Laravel executes each step once, saves its result, and suspends the run while sleeping or waiting on an external webhook or approval link. A workflow waiting for two weeks consumes no worker resources in the meantime, and resumes cleanly across deployments and worker restarts. To learn more, check out the workflows guide.</p>
+<p>Transactional email uses typed mailable structs deriving Mailable. Each field is passed directly to its template, and Laravel renders both the HTML email and a matching plain-text version automatically:.</p>
+<p>Send or queue a mailable in one line, or return it directly from a local development route to preview the rendered email in your browser:.</p>
+<p>According to recent reports, laravel ships with first-party Resend and Amazon SES transports, mailer failover, attachments, and a local log mailer for development. To learn more, check out the mail guide.</p>
+<p>When an order updates, a deployment finishes, or a teammate joins a page, your application can push those updates to browsers in real time instead of polling your server. Any event can broadcast over WebSockets by adding #[event(broadcast(..))]:.</p>
+<p>Dispatch the event as you normally would (OrderUpdated { .. }.dispatch().await?), and Laravel broadcasts its pub fields to private-orders.{order_id} while leaving pub(crate) and private fields off the wire. Authorize private and presence channels in src/routes/channels.rs using the same route model binding and extractors as your HTTP handlers:.</p>
+<p>A Reverb WebSocket server written in Rust is included directly with the framework. Enable the reverb feature and run laravel reverb:start to develop realtime features locally with Laravel Echo over the Pusher protocol, then switch your environment variables to managed Reverb on Laravel Cloud when you deploy to production. To learn more, check out the broadcasting and WebSockets guides.</p>
+<p>Laravel Rust includes full Inertia support for building modern React, Vue, and Svelte frontends without maintaining a separate JSON API. That includes deferred props, live props, prefetching, polling, flash data, history encryption, and server-side rendering.</p>
+<p>Live props pair Inertia directly with event broadcasting so a page refreshes automatically whenever a matching broadcast event fires, while deferred props keep expensive secondary data from delaying the initial render:.</p>
+<p>Of course, if your application prefers server-rendered HTML, Laravel Rust also includes built-in views and templates with layouts, components, and Vite asset integration.</p>
+<p>Alongside the core features above, Laravel Rust ships with the production tools modern web applications reach for right away:.</p>
+<p>Install the brand-new Laravel CLI and create your first Laravel Rust application:.</p>
+<p>If you already have an older laravel CLI or Laravel Herd installed, check the installation guide for PATH setup instructions.</p>
+<p>When you are ready to ship, you may deploy your compiled binary on your own servers or push straight to Laravel Cloud for managed Postgres and MySQL databases, Valkey caches, scale-to-zero compute, managed queues, WebSockets, object storage, and more.</p>
+<p id="sec-end-2474">To dive deeper, head over to the Laravel Rust documentation.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-introducing-harness-adapters-adapt-your-favorite-mo-2477.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</a></li><li><a href="breaking-introducing-new-relic-hybrid-telemetry-for-go-3861.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Introducing New Relic Hybrid Telemetry for Go</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://laravel.com/blog/introducing-laravel-for-rust" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="article-cost-and-latency-budgets-for-mobile-ai-features-what-runs-2475.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2475. Article: Cost and Latency Budgets for Mobile AI Feature</a></div>
+        <div><a href="dave-tht-given-the-jonathan-b-postel-service-award-2473.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2473. Dave Täht given the Jonathan B. Postel Service Award &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-introducing-harness-adapters-adapt-your-favorite-mo-2477.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2477. Industry News: Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost
+        </a>
+        
+        <a href="industry-news-teenagers-as-young-as-14-to-get-chance-at-work-expe-4236.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4236. Industry News: Teenagers as young as 14 to get chance at work experience with Britain’s banks
+        </a>
+        
+        <a href="industry-news-oil-prices-plunge-after-republicans-suffer-midterms-4225.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4225. Industry News: Oil prices plunge after Republicans suffer midterms defeat
+        </a>
+        
+        <a href="industry-news-bank-of-england-raises-interest-rates-for-first-tim-4214.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4214. Industry News: Bank of England raises interest rates for first time in three years
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

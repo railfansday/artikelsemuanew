@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention</title>
+    <meta name="description" content="I work on latency-sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check w">
+    <meta name="keywords" content="beyond, utilization, using, diagnose, kubernetes, resource">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/beyond-cpu-utilization-using-psi-to-diagnose-kubernetes-resource--3288.html">
+    <meta property="og:title" content="Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention">
+    <meta property="og:description" content="I work on latency-sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check w">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/beyond-cpu-utilization-using-psi-to-diagnose-kubernetes-resource--3288.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-01T10:00:00-08:00", "dateModified": "2026-12-02T12:43:04.656729", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/beyond-cpu-utilization-using-psi-to-diagnose-kubernetes-resource--3288.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "Hardware & Chips", "item": "https://railfansday.github.io/artikelsemuanew/category-hardware-chips.html"}, {"@type": "ListItem", "position": 3, "name": "Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention", "item": "https://railfansday.github.io/artikelsemuanew/artikel/beyond-cpu-utilization-using-psi-to-diagnose-kubernetes-resource--3288.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention?", "acceptedAnswer": {"@type": "Answer", "text": "I work on latency-sensitive AI inference services, where understanding why\nrequests slow down matters. CPU utilization is one of the first things I check\nwhen investigating performance issues. But it doesn't tell me whether workloads\nare waiting for CPU time."}}, {"@type": "Question", "name": "What are the key details about Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that that distinction made me interested in Linux Pressure Stall Information (PSI). A node can be fully utilized with two tasks running on two CPUs, or with six\ntasks competing for those same CPUs. CPU utilization looks similar in both\ncases, but the amount of waiting can be very di"}}]}</script>
+    <meta property="article:section" content="Hardware &amp; Chips">
+    <meta property="article:published_time" content="2026-12-01T10:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-02T12:43:04.656729">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention">
+    <meta name="twitter:description" content="I work on latency-sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check w">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-hardware-chips.html" class="cat-badge">Hardware & Chips</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 6 min read (1254 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention%20https://railfansday.github.io/artikelsemuanew/artikel/beyond-cpu-utilization-using-psi-to-diagnose-kubernetes-resource--3288.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention&url=https://railfansday.github.io/artikelsemuanew/artikel/beyond-cpu-utilization-using-psi-to-diagnose-kubernetes-resource--3288.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I work on latency-sensitive AI inference services, where understanding why
+requests slow down matters.</li><li style='margin-bottom:6px;'>Sources indicate that that distinction made me interested in Linux Pressure Stall Information (PSI).</li><li style='margin-bottom:6px;'>Kubernetes exposes PSI through the kubelet, and the
+metrics are
+stable from Kubernetes v1.36.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3288"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3288"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3288"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3288">I work on latency-sensitive AI inference services, where understanding why
+requests slow down matters. CPU utilization is one of the first things I check
+when investigating performance issues. But it doesn't tell me whether workloads
+are waiting for CPU time.</p>
+<p>Sources indicate that that distinction made me interested in Linux Pressure Stall Information (PSI). A node can be fully utilized with two tasks running on two CPUs, or with six
+tasks competing for those same CPUs. CPU utilization looks similar in both
+cases, but the amount of waiting can be very different.</p>
+<p>PSI measures that waiting. Kubernetes exposes PSI through the kubelet, and the
+metrics are
+stable from Kubernetes v1.36.</p>
+<p>I wanted to see the difference for myself, so I ran the same workload in two
+configurations on a Kubernetes node restricted to two CPUs. In both runs,
+kubectl top indicated the node using 2001m of CPU, meaning both CPUs were fully
+busy. But CPU pressure was 0.33% in the first run and 99.63% in the second.</p>
+<p>Sources indicate that CPU PSI measures how much of the time at least one task was ready to run but
+waiting for CPU. This is reported as some. An avg10 of 25% means that, over
+roughly the last 10 seconds, at least one task was waiting about a quarter of
+the time.</p>
+<p>The kernel reports some as averages over the last 10, 60, and 300 seconds
+(avg10, avg60, avg300). I use avg10, because it reacts promptly when the
+workload changes. PSI also reports full, the share of time when all tasks
+were waiting at once; I don't use it here.</p>
+<p>The kubelet Summary API reveals CPU usage and PSI together, for the node and for
+each pod and container:.</p>
+<p>Per-pod values are under .pods[].cpu.psi. If you use Prometheus, the
+kubelet's /metrics/cadvisor endpoint has the same signal per container, as
+container_pressure_cpu_waiting_seconds_total.</p>
+<p>Recent findings suggest that for the test, I used a kind cluster on a machine
+with four CPUs. I gave the worker node two of them and put the control plane on
+the other two, so the control plane didn't compete with the test workload. The
+workload is a small pod that runs busy loops. Each loop keeps one CPU fully
+busy whenever it gets one. The appendix has
+the full setup.</p>
+<p>Sources indicate that in each run, I waited 60 seconds for things to settle, then read the node's CPU
+pressure 12 times, 10 seconds apart. The numbers below are the average of those
+12 readings.</p>
+<p>Run A: one pod, two loops. Two loops on two CPUs, so each loop has a CPU to
+itself.</p>
+<p>Industry observers note that the worker is using 2001m, so both of its CPUs are fully busy. CPU pressure was
+0.33%. The loops almost never had to wait.</p>
+<p>In a recent development, run B: three pods, six loops. Six loops now compete for the same two CPUs. Only two can run at once, so the others have to wait.</p>
+<p>In a recent development, CPU usage is unchanged at 2001m. But CPU pressure was 99.63%: almost all
+the time, some loop was waiting for a CPU.</p>
+<p>Both runs show CPU(%) as 50% because Kubernetes counts all four of the
+machine's CPUs as the node's capacity; it doesn't know about the two-CPU
+restriction.</p>
+<p>Runs A and B use the same 2 cores on the worker node, but CPU pressure goes from under 1% to 99.6%. Run C uses a quarter of the node and still reveals 75.2% pressure.</p>
+<p>Looking at CPU usage for the individual pods showed another part of the
+problem:.</p>
+<p>In a recent development, in run A, the one pod used 1991m. In run B, each pod uses only 616m to 708m,
+even though each still runs two busy loops. The lower numbers don't mean the
+pods need less CPU. They're sharing two CPUs. Nothing in kubectl top shows the
+waiting, but pod-level PSI does: the three pods' CPU pressure was 69%, 99.73%,
+and 99.79% in the last reading.</p>
+<p id="sec-mid-3288">Industry observers note that I also tested what happens when a workload has a CPU limit and the node has
+spare capacity. For run C, I went back to one pod with two loops and set its
+CPU limit to 500m.</p>
+<p>According to recent reports, the worker used about 0.51 of its two CPUs, leaving three quarters idle;
+kubectl top reveals 12% because Kubernetes counts four CPUs of capacity. Even
+so, the node's some.avg10 averaged 75.23%. The 500m limit capped the pod's
+CPU usage even though the worker had spare capacity. The two loops used up
+their CPU quota and were throttled. The container's throttling counter shows
+it was throttled in 1905 CFS periods since it started:.</p>
+<p>The PSI documentation
+uses a CPU-limited pod as its example. Here, the throttling counter points to
+the pod's limit rather than competition with other workloads, so adding node
+capacity wouldn't reduce this pressure while the pod's CPU limit stays at 500m.</p>
+<p>The three runs show why I'd look at CPU pressure alongside utilization when
+investigating a performance problem:.</p>
+<p>According to recent reports, I wouldn't pick a universal PSI threshold. A level that's normal for a batch
+job could be a problem for a latency-sensitive API, so I'd compare pressure
+against the workload's own baseline and check whether it rose with latency or
+queue depth.</p>
+<p>For the inference services I work on, latency can increase for different
+reasons: more processing within the service, waiting for CPU, or a slow call to
+another service.</p>
+<p>Industry observers note that these experiments helped me understand what PSI adds. If I saw latency
+increasing without a clear explanation from CPU utilization, I'd check
+pod-level CPU pressure to see whether contention or throttling might be
+contributing. I'd compare that with application metrics and traces before
+drawing a conclusion.</p>
+<p>I ran this on kind v0.33.0 with Kubernetes v1.36.1, the release in which PSI
+metrics became stable.</p>
+<p>Industry observers note that requirements: a Linux host with cgroup v2, a kernel with PSI enabled,
+Docker, kind, kubectl, and jq, with at least 4 CPUs. Check cgroup v2 and PSI on
+the host:.</p>
+<p>On macOS, I used Colima, an open source
+tool that runs Docker Engine in a Linux VM (installable with Homebrew):
+colima start --profile psi-demo --runtime docker --cpu 4 --memory 8, then run
+the two checks inside the VM with colima ssh --profile psi-demo -- .</p>
+<p>Create a two-node cluster with this kind-config.yaml:.</p>
+<p>Pin the nodes to separate CPUs. Each kind node is a Docker container, so
+Docker can restrict which CPUs it runs on:.</p>
+<p>Industry observers note that because the kind worker is a container, its node-level PSI comes from that
+container's cgroup rather than from the host's /proc/pressure/cpu. That's why
+node-level CPU full can be nonzero here; the system-wide CPU full line in
+/proc/pressure/cpu is always zero.</p>
+<p>Sources indicate that install metrics-server for kubectl top. The --kubelet-insecure-tls
+flag is needed because kind's kubelet serving certificates are self-signed;
+don't use it outside a local test cluster.</p>
+<p>In a recent development, the workload, spinners.yaml. Each pod starts WORKERS busy loops on the
+worker node:.</p>
+<p>Industry observers note that run the three cases. After each change, wait for the rollout to finish,
+then about 60 seconds more, before reading kubectl top and the Summary API
+command from earlier, using psi-demo-worker as the node name.</p>
+<p>To get the averaged pressure for a run:.</p>
+<p>This prints the mean of 12 some.avg10 readings taken about 10 seconds apart,
+the method used for the results above.</p>
+<p id="sec-end-3288">For run C, read the throttling counters with:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Beyond your working years, make your wealth work for you</a></li><li><a href="industry-news-how-career-growth-is-evolving-beyond-the-corporate--4010.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: How Career Growth Is Evolving Beyond The Corporate Ladder</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-to-charm-your-cfo-on-cybersecurity-roi-3289.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3289. How to charm your CFO on cybersecurity ROI</a></div>
+        <div><a href="industry-news-easydns-data-breach-impacts-customer-information-3287.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3287. Industry News: easyDNS Data Breach Impacts Customer Inf &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4240. Beyond your working years, make your wealth work for you
+        </a>
+        
+        <a href="latest-update-air-canada-amazon-ticketmaster-and-walmart-all-say--4106.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4106. Latest Update: Air Canada, Amazon, Ticketmaster and Walmart all say they're not using surveillance pricing
+        </a>
+        
+        <a href="industry-news-how-career-growth-is-evolving-beyond-the-corporate--4010.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4010. Industry News: How Career Growth Is Evolving Beyond The Corporate Ladder
+        </a>
+        
+        <a href="kubernetes-cost-optimization-strategies-and-tools-to-cut-cloud-sp-3871.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3871. Kubernetes Cost Optimization: Strategies and Tools to Cut Cloud Spend
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

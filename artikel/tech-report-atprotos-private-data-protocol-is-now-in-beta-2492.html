@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: ATProto's private data protocol is now in beta</title>
+    <meta name="description" content="Industry observers note that AT Protocol was built to solve many of the problems introduced by the dominant social media platforms. The initial protocol an">
+    <meta name="keywords" content="tech, atproto, private, data, protocol, beta">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-atprotos-private-data-protocol-is-now-in-beta-2492.html">
+    <meta property="og:title" content="Tech Report: ATProto's private data protocol is now in beta">
+    <meta property="og:description" content="Industry observers note that AT Protocol was built to solve many of the problems introduced by the dominant social media platforms. The initial protocol an">
+    <meta property="og:image" content="https://atproto.com/-/blog/the-spaces-public-beta-is-now-live/opengraph-image.png?fb7dad7b61209b4b">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-atprotos-private-data-protocol-is-now-in-beta-2492.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: ATProto's private data protocol is now in beta", "image": ["https://atproto.com/-/blog/the-spaces-public-beta-is-now-live/opengraph-image.png?fb7dad7b61209b4b"], "datePublished": "2026-12-01T20:17:18", "dateModified": "2026-12-02T12:32:29.468318", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-atprotos-private-data-protocol-is-now-in-beta-2492.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: ATProto's private data protocol is now in beta", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-atprotos-private-data-protocol-is-now-in-beta-2492.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: ATProto's private data protocol is now in beta?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that AT Protocol was built to solve many of the problems introduced by the dominant social media platforms. The initial protocol and apps were created to build social networks that gave people control over their online experience at internet scale."}}, {"@type": "Question", "name": "What are the key details about Tech Report: ATProto's private data protocol is now in beta?", "acceptedAnswer": {"@type": "Answer", "text": "Most people’s lives on the internet happen outside of major, open, public spaces — we share photos with our families, organize in our local communities, get together with friends, keep personal collections, and share the things we love with groups of all shapes and sizes."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-01T20:17:18">
+    <meta property="article:modified_time" content="2026-12-02T12:32:29.468318">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: ATProto's private data protocol is now in beta">
+    <meta name="twitter:description" content="Industry observers note that AT Protocol was built to solve many of the problems introduced by the dominant social media platforms. The initial protocol an">
+    <meta name="twitter:image" content="https://atproto.com/-/blog/the-spaces-public-beta-is-now-live/opengraph-image.png?fb7dad7b61209b4b">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: ATProto's private data protocol is now in beta</h1>
+        <div class="meta-line">🌐 Source: <strong>Atproto</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 5 min read (919 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: ATProto's private data protocol is now in beta%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-atprotos-private-data-protocol-is-now-in-beta-2492.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: ATProto's private data protocol is now in beta&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-atprotos-private-data-protocol-is-now-in-beta-2492.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that AT Protocol was built to solve many of the problems introduced by the dominant social media platforms.</li><li style='margin-bottom:6px;'>Most people’s lives on the internet happen outside of major, open, public spaces — we share photos with our families, organize in our local communities, get together with friends, keep personal collections, and share the things we love with groups of all shapes and sizes.</li><li style='margin-bottom:6px;'>In a recent development, these experiences have been captured by the same major platforms, leaving our communities, relationships, shared histories, and online lives locked in the same handful of social apps.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2492"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2492"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2492"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: ATProto's private data protocol is now in beta" loading="lazy" src="https://atproto.com/-/blog/the-spaces-public-beta-is-now-live/opengraph-image.png?fb7dad7b61209b4b" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2492">Industry observers note that AT Protocol was built to solve many of the problems introduced by the dominant social media platforms. The initial protocol and apps were created to build social networks that gave people control over their online experience at internet scale.</p>
+<p>Most people’s lives on the internet happen outside of major, open, public spaces — we share photos with our families, organize in our local communities, get together with friends, keep personal collections, and share the things we love with groups of all shapes and sizes.</p>
+<p>In a recent development, these experiences have been captured by the same major platforms, leaving our communities, relationships, shared histories, and online lives locked in the same handful of social apps. Platforms that prioritize engagement over everything are constraining what’s possible online.</p>
+<p>Today, we’re launching the biggest expansion to atproto since its inception: atproto spaces. Spaces expands the open social internet by introducing a way to build applications that let anyone share data with any group of people, rather than the entire public internet. A space can be as personal as a journal or as large as a community of thousands or even millions of people.</p>
+<p>Spaces bring the same atproto ethos of choice and interoperability to this upcoming class of applications, prioritizing people, not platforms.</p>
+<p>The public beta of atproto spaces is now live, meaning developers can build, test, and release spaces apps knowing that millions of people across the Atmosphere can sign in with their existing accounts and start using them today. It is a brand fresh protocol and we’ll continue working with the ecosystem to find and fix any rough edges we encounter along the way.</p>
+<p>Industry observers note that spaces support is enabled across the atproto network, including Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky, and other critical infrastructure providers to help make sure spaces support is ready. Over 1,300 PDS hosts have spaces support enabled within 24 hours of the release!</p>
+<p>Whether you’ve been following along with every upgrade to the spec or are just getting started, we’ve created an atproto spaces guide, tutorials for working with spaces data including the latest sync mechanism, and updates to the official SDKs. The full suite of resources include:.</p>
+<p>The alpha shipped in August and the public beta that’s launching today looks much different thanks to the hard work from the many developers who’ve built on, pushed back, and asked hard questions.</p>
+<p id="sec-mid-2492">Today’s launch marks the end of the design and initial development phase for atproto spaces and the beginning of what comes next. Next comes the exciting work of building alongside the ecosystem to help build an infinitely rich suite of social apps.</p>
+<p>You can think of a space as a lightweight, low-overhead, miniature version of the global atproto network — data is still stored in an individual’s PDS, defined by lexicons, displayed by apps, and remixable across different modalities.</p>
+<p>Industry observers note that just like the global atproto, spaces are meant for building social apps. This could mean your personal data like bookmarks, family and friend-sized group chats, or applications that grow to the size of a metropolis. Spaces are built to scale.</p>
+<p>And where global atproto is meant for public access, with affordances for verification and rebroadcasting data, a space defines a social context and a boundary around that context that defines who has access. If a person or app is granted access to a space, it can access all of the data within that space.</p>
+<p>In the same way that Bluesky was built to demonstrate building a social app with  atproto, it helps to see these ideas in action. For spaces, ecosystem developers came together to create a fresh spec for defining open, social groups on the spaces protocol: Atmosphere Groups.</p>
+<p>A group showcases what makes atproto spaces amazing — they’re social by default, can include all types of data, interoperable across the network and between apps, and apps can define how the data in a group behaves.</p>
+<p>It has been revealed that this means online groups of people are no longer confined to a single application or platform. In the same way your account is portable across the Atmosphere, allowing you to sign into different services with the same account or migrate your account to entirely different infrastructure, groups will show up together in different apps across the Atmosphere.</p>
+<p>Industry observers note that the massive idea behind Atmosphere Groups is to bring the same promises and capabilities of atproto to upcoming classes of apps, dig into the spec to learn more. To see it in action, check out the Grain photo sharing app with Atmosphere Groups now built in.</p>
+<p>We’ve been working on atproto spaces for most of this year. We tried to conduct the design process as openly as possible. This was messy at times, but also allowed for an unprecedented involvement from the developer ecosystem. The final result would not have been possible without all of your feedback, questions, discussion, and contributions.</p>
+<p id="sec-end-2492">Industry observers note that the launch of the atproto spaces public beta is just a beginning. This is the starting gun, not the finish line, of a long race to build a stronger, more resilient, weirder, and ultimately more wonderful social internet. We have some ideas for the kinds of apps that can be built and are excited to work with everyone to make them real, but what’s even more thrilling is the kinds of apps that we can’t even imagine yet. Let’s build something amazing.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-even-the-homes-of-the-dead-uk-councils-can-now-comman-3947.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Even The Homes Of The Dead? UK Councils Can Now Commandeer Empty Houses For Migrants</a></li><li><a href="industry-news-turn-unstructured-data-into-structured-sql-insights-3369.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Turn unstructured data into structured SQL insights with BigQuery AI.AGG (now GA)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-did-the-user-ask-for-this-securing-ai-agents-agains-2493.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2493. Industry News: Did the user ask for this? Securing AI a</a></div>
+        <div><a href="prove-your-ai-agent-guardrails-work-2491.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2491. Prove your AI agent guardrails work &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-news-of-the-day-dnd-concerned-newly-introduced-reserv-4203.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4203. Tech Report: News of the day: DND concerned newly introduced reserve force recruits will have second thoughts; Suspected AI cyber attacks compromise some government data; Carney's digital government agency gets new power
+        </a>
+        
+        <a href="tech-report-ex-bc-minister-robinson-claims-she-warned-of-bad-priv-4163.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4163. Tech Report: Ex-B.C. minister Robinson claims she warned of bad private colleges three years ago
+        </a>
+        
+        <a href="tech-report-federal-audit-finds-key-data-collection-gaps-in-yukon-4152.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4152. Tech Report: Federal audit finds key data-collection gaps in Yukon's child care support
+        </a>
+        
+        <a href="tech-report-export-data-breach-affected-4600-people-organizations-4121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4121. Tech Report: Export data breach affected 4,600 people, organizations and 125,000 documents: Anand
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

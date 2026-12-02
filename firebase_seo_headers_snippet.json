@@ -1,0 +1,30 @@
+{
+  "hosting": {
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "index, follow, max-image-preview:large"
+          }
+        ]
+      },
+      {
+        "source": "**/{sitemap*.xml,feed.xml,robots.txt}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=900"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Build API Health Checks That Don't Lie</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. According to recent reports, weekly. Free. One click to leave. In a rec">
+    <meta name="keywords" content="build, health, checks">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-api-health-checks-that-dont-lie-2564.html">
+    <meta property="og:title" content="How to Build API Health Checks That Don't Lie">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. According to recent reports, weekly. Free. One click to leave. In a rec">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_health_featured_14a103033f.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-api-health-checks-that-dont-lie-2564.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Build API Health Checks That Don't Lie", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_health_featured_14a103033f.png"], "datePublished": "2026-11-30T10:27:40", "dateModified": "2026-12-02T12:32:37.862861", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-api-health-checks-that-dont-lie-2564.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to Build API Health Checks That Don't Lie", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-api-health-checks-that-dont-lie-2564.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to Build API Health Checks That Don't Lie?", "acceptedAnswer": {"@type": "Answer", "text": "Stay up to date with AI tools, model releases, and developer workflows that matter."}}, {"@type": "Question", "name": "What are the key details about How to Build API Health Checks That Don't Lie?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, weekly. Free. One click to leave."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-30T10:27:40">
+    <meta property="article:modified_time" content="2026-12-02T12:32:37.862861">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Build API Health Checks That Don't Lie">
+    <meta name="twitter:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. According to recent reports, weekly. Free. One click to leave. In a rec">
+    <meta name="twitter:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_health_featured_14a103033f.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Build API Health Checks That Don't Lie</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 5 min read (965 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to Build API Health Checks That Don't Lie%20https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-api-health-checks-that-dont-lie-2564.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to Build API Health Checks That Don't Lie&url=https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-api-health-checks-that-dont-lie-2564.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>According to recent reports, weekly.</li><li style='margin-bottom:6px;'>In a recent development, 7 Day Free Trial.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to Build API Health Checks That Don't Lie" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_health_featured_14a103033f.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2564">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>According to recent reports, weekly. Free. One click to leave.</p>
+<p>In a recent development, 7 Day Free Trial. Cancel Anytime.</p>
+<p>According to recent reports, most APIs have a health endpoint, and most of them lie. The classic version is a route that returns 200 OK with {"status":"ok"} no matter what. It proves that the Node.js process is running and that the router works. It says nothing about whether the API can actually serve a request, because the database, the cache and the third-party services the API depends on are never touched.</p>
+<p>That kind of endpoint is worse than having none. The load balancer keeps sending traffic to a broken instance, the orchestrator never restarts it, and the dashboard stays green while owners get errors. This guide reveals how to build health checks that report what is really happening, how to keep them cheap and safe, and how to watch them from outside your own infrastructure.</p>
+<p>According to recent reports, A single "health" route usually tries to answer three different questions at once. It works better to separate them.</p>
+<p>Kubernetes formalizes the first two as liveness and readiness probes, and its documentation gives the same warning about liveness checks that depend on other services. The distinction is just as useful behind a plain load balancer or on a single VPS.</p>
+<p>Industry observers note that the example below uses Express 5 and PostgreSQL through node-postgres, plus one HTTP dependency: a recommendations service the API can live without. Install the two packages in an ES module project:.</p>
+<p>Industry observers note that the pool.on("error") line is easy to forget and it matters here more than anywhere. When the database restarts, idle connections in the pool emit an error event. With no listener, Node.js treats it as unhandled and the process exits, so the outage your health check was supposed to report takes the API down with it. The node-postgres pool documentation calls this out for the same reason.</p>
+<p>In a recent development, without a timeout, a hung database connection makes the health endpoint hang too, and the caller sees a timeout instead of a clear answer. The clearTimeout() in finally matters on a route that gets called several times a second: without it, every successful check leaves a timer running in the background.</p>
+<p>For HTTP dependencies, fetch() can enforce its own limit with AbortSignal.timeout(), which also cancels the request instead of just ignoring its result.</p>
+<p>According to recent reports, SELECT 1 is the lightest possible round trip: it proves the connection works without touching any table. The critical flag decides what a failure means. The API can't serve requests without its database, but it can still serve most of them without recommendations. Error messages go to the log, not into the response.</p>
+<p id="sec-mid-2564">According to recent reports, the checks run in parallel with Promise.all, so the endpoint takes as long as the slowest dependency rather than the sum of all of them. Caching the promise, not the finished result, has a useful side effect: if ten load balancer probes arrive while a check is still running, all ten wait for the same check instead of starting ten more.</p>
+<p>The route can answer in three ways:.</p>
+<p>Here is what the route returned while the database was stopped and started again during testing:.</p>
+<p>Throughout the outage, /healthz kept answering 200, which is exactly what you want: nothing restarted, the instance just left the load balancer pool until the database came back.</p>
+<p>Sources indicate that A health endpoint is called constantly by load balancers, orchestrators and monitors, often several times a second across a fleet. That changes how you should write it.</p>
+<p>In a recent development, everything above runs inside your infrastructure. The load balancer calls the instance over a private network, and the orchestrator calls it on localhost. That means a whole class of failures stays invisible to them:.</p>
+<p>People see all of these as "the API is down", while every internal probe reports green. The only way to catch them is to call the endpoint the way a client does: over the public internet, through DNS, TLS and every proxy in between.</p>
+<p>Recent findings suggest that an external monitor should do more than check for a 200. Because the readiness route returns structured JSON, the monitor can assert on the value that matters instead of the status code alone. Most uptime tools that support API checks let you do this. With an API uptime monitor, for example, you can send the same headers a real client would, including an Authorization header if the route is protected, and require that the JSON path checks.database equals ok. If the value changes, or the body stops being valid JSON, the check fails even when the status code still looks fine.</p>
+<p>In a recent development, this is also where the degraded state pays off. An internal load balancer ignores it, because the instance still answers 200. An external monitor that asserts on checks.recommendations can still warn you that an optional service has been failing for an hour.</p>
+<p>A few settings are worth getting right whichever tool you use:.</p>
+<p>When you're debugging and just want a one-off answer, it also helps to check the URL from outside your own network before assuming the problem is in your code. If the public request fails while a request from inside the cluster succeeds, you can skip straight to DNS, TLS and the proxy layer.</p>
+<p>Recent findings suggest that A health endpoint is a promise to everything that calls it. Make it a promise you keep, and the next outage will announce itself in seconds instead of in a support ticket.</p>
+<p id="sec-end-2564">According to recent reports, 7 Day Free Trial. Cancel Anytime.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-5-operational-checks-before-scaling-a-food-business-672.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: 5 Operational Checks Before Scaling A Food Business</a></li><li><a href="tech-report-gemini-decisions-api-fast-calibrated-multimodal-decis-3795.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Gemini Decisions API: Fast, calibrated multimodal decisions</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/how-to-build-api-health-checks-that-don-t-lie/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-wyoming-council-backs-felony-sweepstakes-casino-ban-2565.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2565. Industry News: Wyoming council backs felony sweepstakes</a></div>
+        <div><a href="fresh-york-bill-would-tax-prediction-markets-at-10-as-court-lets--2563.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2563. Fresh York bill would tax prediction markets at 10% as  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-can-you-build-financial-freedom-together-4251.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4251. How can you build financial freedom together?
+        </a>
+        
+        <a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4250. Breaking: Why your health deserves as much investment and attention as your finances
+        </a>
+        
+        <a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step
+        </a>
+        
+        <a href="breaking-how-traditional-seal-hunts-are-helping-fight-the-mental--4089.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4089. Breaking: How traditional seal hunts are helping fight the mental health crisis in northern Quebec
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-4251.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4251. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-4250.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4250. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-4249.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4249. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-4248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4248. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-upcoming-mortgage-make-sure-you-dont-overlook-this-vi-4247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4247. Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-4246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4246. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-budget-2026-the-key-announcements-for-business--4245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4245. Latest Update: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-4244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4244. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-4243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4243. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-4242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4242. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="poundstretcher-put-up-for-sale-with-thousands-of-jobs-at-risk-4241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4241. Poundstretcher put up for sale with thousands of jobs at risk</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-4240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4240. Beyond your working years, make your wealth work for you</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

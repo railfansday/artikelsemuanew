@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC</title>
+    <meta name="description" content="Posted on December 3, 2026 by Anish Bista (CNCF Golden Kubestronaut), Yan Zhu and Zespre Chang (KubeVirtBMC Maintainers). It has been revealed that one of ">
+    <meta name="keywords" content="rebuilding, test, kubevirt, keeping, ipmi, provisioning">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/rebuilding-a-2500-vm-test-lab-on-kubevirt-keeping-ipmi-provisioni-6526.html">
+    <meta property="og:title" content="Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC">
+    <meta property="og:description" content="Posted on December 3, 2026 by Anish Bista (CNCF Golden Kubestronaut), Yan Zhu and Zespre Chang (KubeVirtBMC Maintainers). It has been revealed that one of ">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Rebuilding-a-2500-VM-test-lab-on-KubeVirt-w-KubeVirtBMC-1.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/rebuilding-a-2500-vm-test-lab-on-kubevirt-keeping-ipmi-provisioni-6526.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC", "image": ["https://www.cncf.io/wp-content/uploads/2026/12/Rebuilding-a-2500-VM-test-lab-on-KubeVirt-w-KubeVirtBMC-1.png"], "datePublished": "2026-12-03T12:30:00+00:00", "dateModified": "2026-12-03T19:49:01.278760", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/rebuilding-a-2500-vm-test-lab-on-kubevirt-keeping-ipmi-provisioni-6526.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC", "item": "https://railfansday.github.io/artikelsemuanew/artikel/rebuilding-a-2500-vm-test-lab-on-kubevirt-keeping-ipmi-provisioni-6526.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeV?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on December 3, 2026\n\t\tby Anish Bista (CNCF Golden Kubestronaut), Yan Zhu and Zespre Chang (KubeVirtBMC Maintainers)."}}, {"@type": "Question", "name": "What are the key details about Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeV?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that one of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and manage them over IPMI, with cert-manager and Helm handling certificates and installs. Two open source projects outs"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T12:30:00+00:00">
+    <meta property="article:modified_time" content="2026-12-03T19:49:01.278760">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC">
+    <meta name="twitter:description" content="Posted on December 3, 2026 by Anish Bista (CNCF Golden Kubestronaut), Yan Zhu and Zespre Chang (KubeVirtBMC Maintainers). It has been revealed that one of ">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Rebuilding-a-2500-VM-test-lab-on-KubeVirt-w-KubeVirtBMC-1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 7 min read (1440 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC%20https://railfansday.github.io/artikelsemuanew/artikel/rebuilding-a-2500-vm-test-lab-on-kubevirt-keeping-ipmi-provisioni-6526.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC&url=https://railfansday.github.io/artikelsemuanew/artikel/rebuilding-a-2500-vm-test-lab-on-kubevirt-keeping-ipmi-provisioni-6526.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on December 3, 2026
+		by Anish Bista (CNCF Golden Kubestronaut), Yan Zhu and Zespre Chang (KubeVirtBMC Maintainers).</li><li style='margin-bottom:6px;'>It has been revealed that one of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and manage them over IPMI, with cert-manager and Helm handling certificates and installs.</li><li style='margin-bottom:6px;'>In our previous CNCF Blog, Metal3 Meets KubeVirtBMC: Provisioning KubeVirt VMs Like Bare Metal, we showed how Metal3 can manage KubeVirt virtual machines through KubeVirtBMC exactly as if they were physical servers.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-6526"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-6526"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-6526"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Rebuilding a 2,500-VM test lab on KubeVirt: Keeping IPMI provisioning with KubeVirtBMC" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/12/Rebuilding-a-2500-VM-test-lab-on-KubeVirt-w-KubeVirtBMC-1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-6526">Posted on December 3, 2026
+		by Anish Bista (CNCF Golden Kubestronaut), Yan Zhu and Zespre Chang (KubeVirtBMC Maintainers).</p>
+<p>It has been revealed that one of KubeVirtBMC’s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and manage them over IPMI, with cert-manager and Helm handling certificates and installs. Two open source projects outside the CNCF completed the stack: KubeVirtBMC gave every VM a virtual BMC, Forklift migrated the VMs from the existing vSphere environment.</p>
+<p>In our previous CNCF Blog, Metal3 Meets KubeVirtBMC: Provisioning KubeVirt VMs Like Bare Metal, we showed how Metal3 can manage KubeVirt virtual machines through KubeVirtBMC exactly as if they were physical servers. Here we follow this adopter as it took that same pattern into production, migrating in-place and batch-by-batch.</p>
+<p>Sources indicate that A large engineering organization running about 10 team-owned vSphere clusters (about 300 hosts and about 2,500 test VMs) decided to consolidate its test lab onto Kubernetes, so test VMs and cloud native workloads run on one platform. Its deployment and end-to-end tests relied on vSphere plus VirtualBMC, so test VMs could be provisioned and managed over IPMI like physical servers. The goal was to move every VM to KubeVirt without changing how those tests talk to their machines.</p>
+<p>Note: The adopter asked to remain unnamed. All numbers in this post are from its real environment.</p>
+<p>This post covers the architecture, the in-place rollout proposal, deployment steps, the Forklift migration practice, guest OS troubleshooting, and how the team accepted each cutover.</p>
+<p>Moving compute, storage, and networking from vSphere to KubeVirt is the visible part of the job. The out-of-band management path is the part that is easy to overlook.</p>
+<p>In a recent development, in the original environment, VirtualBMC for vSphere translated IPMI commands into vCenter operations. Metal3 (Ironic) managed these VMs through BareMetalHost (BMH) resources, so it could power them on and off and set boot devices just as it would for physical servers.</p>
+<p>In a recent development, if a migration moves only VMs and disks, every existing BMH loses its working BMC endpoint. KubeVirtBMC fills that gap. It is a Kubernetes operator that exposes IPMI and Redfish endpoints for KubeVirt VMs and translates each request into KubeVirt API operations. This adopter used its IPMI lanplus support.</p>
+<p>A complete migration, therefore, has to answer two questions:.</p>
+<p>The team decoupled the two. Forklift migrates VMs and disks, while KubeVirtBMC recreates a virtual BMC for each VM at the destination. This allowed batch-by-batch cutover, and it brought BMC creation, auditing, and lifecycle management into the declarative Kubernetes resource model.</p>
+<p>The key idea is simple: VirtualBMC and KubeVirtBMC play the same role, exposing an IPMI BMC for each VM. The backend control plane changes, while the upstream management practice stays the same.</p>
+<p>Note: “Equivalent” here means the same external management model and core usage. It does not mean identical internals, complete IPMI command coverage, or feature parity. Validate the exact IPMI command set your tooling uses before go-live. The supported commands are listed in the KubeVirtBMC IPMI Guide.</p>
+<p>The target architecture has five core parts. Kubernetes provides the unified control plane, KubeVirt hosts the VMs, the CDI and CSI storage path handles disk data, Forklift performs the migration, and KubeVirtBMC exposes an IPMI lanplus endpoint for each target VM through a NodePort Service. Metal3 (Ironic) keeps managing the machines through the same BMHs; only what sits behind each BMC address changes.</p>
+<p>According to recent reports, figure 1. Before and after. Metal3 keeps the same BareMetalHost records; only the BMC layer behind each address changes, and Forklift moves the VMs and disks.</p>
+<p>Recent findings suggest that figure 2. Inside the destination cluster. The numbers show the order of events for one migrated VM.</p>
+<p>Webhook certificates for KubeVirtBMC are issued by cert-manager, and Helm installs both charts..</p>
+<p>The team did not do a one-time, significant-bang cutover. The migration ran in place, on the same physical servers: a first group of hosts was removed from vSphere to bootstrap Kubernetes, and each accepted batch then freed more hosts, moving capacity from the source environment to the Kubernetes cluster.</p>
+<p>Each migrated VM gets a credentials Secret and a VirtualMachineBMC resource in its own namespace.</p>
+<p>The controller creates a Deployment and a Service named testvm-virtbmc, listening on 623/UDP for IPMI and 80/TCP for Redfish. Verify it from any pod that has ipmitool:.</p>
+<p>In a recent development, finally, point the existing BMH at the latest endpoint. Nothing else in the BMH changes.</p>
+<p>Note: IPMI is disabled by default on a VirtualMachineBMC; set spec.ipmi.enabled: true. A one-shot boot override is applied when the VMI is recreated, so an in-guest reboot keeps the old boot order. Setting rebootPolicy: Terminate fixes this and requires KubeVirt 1.8.0 or later with the RebootPolicy feature gate. Details are in the IPMI Guide.</p>
+<p>It has been revealed that the BMC Service is ClusterIP by default, which works only when Ironic runs in the same cluster. This adopter exposed each BMC through a NodePort Service, so each BMH points at ipmi://:. Keep those ports reachable only from the provisioning network.</p>
+<p>Sources indicate that note: A BMC can power off or re-image a VM. Treat every BMC endpoint and credential with the same care as a physical server’s BMC network.</p>
+<p id="sec-mid-6526">In a recent development, forklift, an open source tool for migrating VMs to KubeVirt, moved the VMs and their disks. Everything is declared as Kubernetes resources, so each batch is reviewable and repeatable.</p>
+<p>According to recent reports, the team worked one team-owned vSphere cluster at a time. Each batch followed the same pattern:.</p>
+<p>Practices that kept batches predictable:.</p>
+<p>Sources indicate that note: Forklift migrates VMs and disks only. It does not create BMC endpoints, so the VirtualMachineBMC and BMH steps must be part of every batch runbook. See the Forklift documentation for provider and mapping options.</p>
+<p>At this scale, failed conversions usually come down to two things: the converter could not identify the guest OS, or the guest booted without the VirtIO drivers it needed. During cold migration, Forklift uses virt-v2v to inspect each guest, inject VirtIO drivers, and adjust the boot configuration.</p>
+<p>For stubborn Linux guests, preparing the source VM before migration avoided repeated attempts:.</p>
+<p>In a recent development, note: As a last resort, temporarily set the VM’s disk bus to sata in the KubeVirt VirtualMachine spec, boot it, install VirtIO drivers inside the guest, then switch back to virtio. This is slower and should not be the default path.</p>
+<p>A batch was accepted only when Metal3 could drive every migrated VM through KubeVirtBMC the same way it drove the vSphere VM before.</p>
+<p>Acceptance commands, run against each latest endpoint:.</p>
+<p>Then confirm at the Metal3 level:.</p>
+<p>Rollback stays simple because the two paths are decoupled. Keep the source VMs powered off in vSphere until the batch is accepted. To roll back, power the source VM back on and restore the BMH’s original VirtualBMC address and credentials.</p>
+<p>According to recent reports, note: During power transitions KubeVirtBMC may return a retryable Node Busy (0xC0) response instead of an immediate success. Ironic retries automatically; custom scripts should retry too.</p>
+<p>KubeVirt, CDI, cert-manager, and KubeVirtBMC pods are healthy.</p>
+<p>Every migrated VM has a VirtualMachineBMC with spec.ipmi.enabled: true.</p>
+<p>Every BMC Secret is unique per VM and access is limited by RBAC.</p>
+<p>Every BMC Service is reachable from Ironic on UDP 623 and from nowhere else.</p>
+<p>Power and boot-device commands used by your tests pass against each endpoint.</p>
+<p>Every BMH points to its KubeVirtBMC address and reports no BMC errors.</p>
+<p>End-to-end deployment tests pass on the migrated VMs.</p>
+<p>Source VMs stay powered off, not deleted, until the batch is signed off.</p>
+<p>The migration covered about 10 team-owned vSphere clusters, about 300 hosts, and about 2,500 test VMs, moved batch by batch onto KubeVirt.</p>
+<p>Other open source used: KubeVirtBMC (virtual BMCs for KubeVirt VMs), Forklift with virt-v2v (VM migration and conversion), and OpenStack Ironic and VirtualBMC.</p>
+<p>A hypervisor migration is easiest when the tools above do not notice. By pairing Forklift for workloads with KubeVirtBMC for out-of-band management, this adopter moved about 2,500 test VMs to KubeVirt while Metal3 and every IPMI-based test kept working unchanged. Along the way, BMCs became declarative, auditable Kubernetes resources instead of host-level processes.</p>
+<p>If your test lab or CI still depends on VirtualBMC, the same pattern applies: migrate in batches, recreate each BMC with a VirtualMachineBMC, repoint the BMH, and accept each batch before moving on.</p>
+<p id="sec-end-6526">It has been revealed that VMware and vSphere are trademarks of Broadcom Inc. This post describes one adopter’s lab migration using KubeVirt and KubeVirtBMC and is not a comparison of products.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="scotland-keeping-dangerous-scoreline-in-mind-ahead-of-sweden-test-439.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Scotland keeping ‘dangerous scoreline’ in mind ahead of Sweden test as injury upgrade offered on Rangers ace</a></li><li><a href="the-nieman-lab-news-about-news-quiz-november-20-2026-1843.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Nieman Lab News-About-News Quiz, November 20, 2026</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/12/03/rebuilding-2500-vm-test-lab-on-kubevirt/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="aikido-securitys-valuation-climbs-to-4b-with-370m-funding-round-6527.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6527. Aikido Security’s Valuation Climbs to $4B With $370M Fu</a></div>
+        <div><a href="securing-the-physical-flow-of-commerce-a-retail-leaders-resilienc-6525.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6525. Securing the physical flow of commerce: a retail leader &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="scotland-keeping-dangerous-scoreline-in-mind-ahead-of-sweden-test-439.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #439. Scotland keeping ‘dangerous scoreline’ in mind ahead of Sweden test as injury upgrade offered on Rangers ace
+        </a>
+        
+        <a href="breaking-before-you-buy-a-manufacturer-make-sure-you-test-the-ind-6947.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6947. Breaking: Before You Buy A Manufacturer, Make Sure You Test The Industry
+        </a>
+        
+        <a href="op-ed-a-test-and-a-trap-6839.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6839. Op-Ed: A test and a trap
+        </a>
+        
+        <a href="how-to-choose-an-ai-visibility-platform-with-a-pilot-test-6785.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6785. How to choose an AI visibility platform with a pilot test
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="10000-grants-announced-for-small-uk-businesses-heres-what-you-nee-7065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7065. £10,000 grants announced for small UK businesses - here’s what you need to know</a></li><li style="margin-bottom:5px;"><a href="thames-water-debt-rises-to-nearly-20bn-days-after-unveiling-rescu-7064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7064. Thames Water debt rises to nearly £20bn days after unveiling rescue proposal</a></li><li style="margin-bottom:5px;"><a href="moneysupermarket-owners-shares-lift-amid-strong-second-half-of-20-7063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7063. MoneySuperMarket owners’ shares lift amid strong second half of 2026</a></li><li style="margin-bottom:5px;"><a href="latest-update-labour-mps-could-be-forced-to-vote-on-future-of-ros-7062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7062. Latest Update: Labour MPs could be forced to vote on future of Rosebank</a></li><li style="margin-bottom:5px;"><a href="alberta-government-comes-out-against-quebecors-proposed-takeover--7061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7061. Alberta government comes out against Quebecor&#x27;s proposed takeover of Telus</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-7060.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7060. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="tories-seek-to-force-mp-vote-on-rosebank-amid-reports-decision-wi-7059.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7059. Tories seek to force MP vote on Rosebank amid reports decision will be next year</a></li><li style="margin-bottom:5px;"><a href="latest-update-federal-government-unveils-60-million-atlantic-salm-7058.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7058. Latest Update: Federal government unveils $60-million Atlantic salmon conservation fund</a></li><li style="margin-bottom:5px;"><a href="cibc-tops-profit-estimates-as-wealth-management-capital-markets-d-7057.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7057. CIBC tops profit estimates as wealth management, capital markets drive record full-year results</a></li><li style="margin-bottom:5px;"><a href="betfred-announces-further-job-cuts-after-gambling-tax-hikes-7056.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7056. Betfred announces further job cuts after gambling tax hikes</a></li><li style="margin-bottom:5px;"><a href="minister-backs-bill-restricting-sports-betting-ads-with-personal--7055.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7055. Minister backs bill restricting sports betting ads with personal story of &#x27;irreversible loss&#x27;</a></li><li style="margin-bottom:5px;"><a href="montreal-area-riding-flips-back-to-quebec-liberals-after-court-ch-7054.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7054. Montreal-area riding flips back to Quebec Liberals after court challenge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

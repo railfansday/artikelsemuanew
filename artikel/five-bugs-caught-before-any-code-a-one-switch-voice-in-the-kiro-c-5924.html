@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five bugs caught before any code: a one-switch voice in the Kiro CLI</title>
+    <meta name="description" content="Some people can't speak and can barely move. Many of them can still press one switch. Dot-Dash lets them type in Morse code with that one switch, and the b">
+    <meta name="keywords" content="five, bugs, caught, before, code, switch">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/five-bugs-caught-before-any-code-a-one-switch-voice-in-the-kiro-c-5924.html">
+    <meta property="og:title" content="Five bugs caught before any code: a one-switch voice in the Kiro CLI">
+    <meta property="og:description" content="Some people can't speak and can barely move. Many of them can still press one switch. Dot-Dash lets them type in Morse code with that one switch, and the b">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxraxpa64cwhn6sgllq2u.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/five-bugs-caught-before-any-code-a-one-switch-voice-in-the-kiro-c-5924.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Five bugs caught before any code: a one-switch voice in the Kiro CLI", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxraxpa64cwhn6sgllq2u.jpg"], "datePublished": "2026-12-03T19:26:52", "dateModified": "2026-12-03T19:32:36.958678", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/five-bugs-caught-before-any-code-a-one-switch-voice-in-the-kiro-c-5924.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Five bugs caught before any code: a one-switch voice in the Kiro CLI", "item": "https://railfansday.github.io/artikelsemuanew/artikel/five-bugs-caught-before-any-code-a-one-switch-voice-in-the-kiro-c-5924.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Five bugs caught before any code: a one-switch voice in the Kiro CLI?", "acceptedAnswer": {"@type": "Answer", "text": "Some people can't speak and can barely move. Many of them can still press one switch. Dot-Dash lets them type in Morse code with that one switch, and the browser speaks the message out loud."}}, {"@type": "Question", "name": "What are the key details about Five bugs caught before any code: a one-switch voice in the Kiro CLI?", "acceptedAnswer": {"@type": "Answer", "text": "I built it alone for Kiroween 2026 (Resurrection category): the telegraph key from 1844, brought back as a voice."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T19:26:52">
+    <meta property="article:modified_time" content="2026-12-03T19:32:36.958678">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Five bugs caught before any code: a one-switch voice in the Kiro CLI">
+    <meta name="twitter:description" content="Some people can't speak and can barely move. Many of them can still press one switch. Dot-Dash lets them type in Morse code with that one switch, and the b">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxraxpa64cwhn6sgllq2u.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Five bugs caught before any code: a one-switch voice in the Kiro CLI</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 7 min read (1320 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Five bugs caught before any code: a one-switch voice in the Kiro CLI%20https://railfansday.github.io/artikelsemuanew/artikel/five-bugs-caught-before-any-code-a-one-switch-voice-in-the-kiro-c-5924.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Five bugs caught before any code: a one-switch voice in the Kiro CLI&url=https://railfansday.github.io/artikelsemuanew/artikel/five-bugs-caught-before-any-code-a-one-switch-voice-in-the-kiro-c-5924.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Some people can't speak and can barely move.</li><li style='margin-bottom:6px;'>I built it alone for Kiroween 2026 (Resurrection category): the telegraph key from 1844, brought back as a voice.</li><li style='margin-bottom:6px;'>Recent findings suggest that turn your sound on and press the space bar: a quick tap is a dot, a press about three times longer is a dash.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5924"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5924"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5924"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Five bugs caught before any code: a one-switch voice in the Kiro CLI" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxraxpa64cwhn6sgllq2u.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5924">Some people can't speak and can barely move. Many of them can still press one switch. Dot-Dash lets them type in Morse code with that one switch, and the browser speaks the message out loud.</p>
+<p>I built it alone for Kiroween 2026 (Resurrection category): the telegraph key from 1844, brought back as a voice.</p>
+<p>Recent findings suggest that turn your sound on and press the space bar: a quick tap is a dot, a press about three times longer is a dash. Key .-- .- - . .-. (WATER), pausing between letters, then .-.-, and the browser states "I need water".</p>
+<p>This post is about building it with Kiro, and what I learned.</p>
+<p>The Kiro IDE doesn't start on my PC: Windows Smart App Control blocks one of its unsigned native modules. I kept that security feature on and built the whole project in the Kiro CLI, with the V3 engine (kiro-cli --v3).</p>
+<p>In a recent development, what I noticed first: every file write and every git command asked for my approval, so I always knew what reached GitHub. (Near the end I allowed reads, writes and npm commands, and kept git manual.) Two terminal lessons:.</p>
+<p>Who wrote what: Kiro wrote every file in the repo. I used Claude Code to help write prompts and as a second reviewer. It never wrote app code, and its findings went back to Kiro as fix prompts.</p>
+<p>In a recent development, A one-switch decoder sounds simple, but the timing is hard: a slow dot versus a quick dash, or a thinking pause versus a word break, for someone whose presses drift as they tire. So everything with subtle behaviour went through a spec before any code, and the rest were plain prompts.</p>
+<p>The decoder spec has 11 requirements, and every acceptance criterion is in EARS form: WHEN something happens, THE system SHALL do something. This one lets a user undo with the switch alone:.</p>
+<p>Kiro's first draft ended with seven open questions, and my answers became decisions: start at about 5 words a minute, learn dots and dashes as two weighted moving averages, and show □ for an unknown code.</p>
+<p>In a recent development, then Kiro wrote design.md: the formulas for the adaptive timing engine, the full Morse table, the undo rules and 12 properties for property-based tests. Before any code, I reviewed it with Claude Code as a second reviewer. The review found five bugs:.</p>
+<p>Kiro fixed all five in one run for 6.31 credits. The whole decoder spec, from requirements to tasks, cost about 17.6 credits. My first lesson: on logic that is easy to get subtly wrong, read the design closely before anyone writes code, an agent included.</p>
+<p>One quirk: Kiro saved this first spec to .kiro/spec/, but its own code reads .kiro/specs/. The folder was renamed outside Kiro, the only change in the repo that Kiro didn't make.</p>
+<p>In a recent development, the second spec, speak-screen, has 7 EARS requirements for speech, six quick phrases, the timing store and the screen. Kiro's own Spec agent wrote it, and it ran a format validator on its files until they passed.</p>
+<p>Recent findings suggest that steering tells Kiro what I want. Hooks check that it happened. I have two, and Kiro wrote both scripts.</p>
+<p>The Stop hook runs npm run build (tsc &amp;&amp; vite build) and then npm test at the end of every Kiro turn, and exits with an error if either fails. A broken task can't look finished.</p>
+<p id="sec-mid-5924">Recent findings suggest that the second hook protects a promise the app makes: no runtime network calls. This is the whole hook file, .kiro/hooks/block-network-calls.json:.</p>
+<p>For any write under src/, no-network-calls.mjs scans the new text. If it finds fetch(, XMLHttpRequest, WebSocket, EventSource, sendBeacon or a URL import, it exits with code 2 and the write is blocked. Both hooks fired in real runs: in one run the guard checked 37 file writes, and the Stop hook ran the build and tests when the turn ended.</p>
+<p>In a recent development, my second lesson: a steering rule is something I hope Kiro remembers. A hook makes it something Kiro can't skip.</p>
+<p>In a recent development, there are 7 steering files. Five use inclusion always, because every task needs them: product, tech, structure, accessibility and the hackathon rules. Accessibility, for example, asks for 44 × 44 px targets and undo one action away.</p>
+<p>Two use fileMatch. morse-timing.md loads only for src/morse/** and tests/**, and visual-design.md only for src/ui/** and tests/ui/**. The 1:3:3:7 timing ratios don't need to be in context while Kiro styles a button, and the palette doesn't while it tunes the decoder.</p>
+<p>The custom agent, .kiro/agents/dot-dash.json, loads all seven steering files and the README. Its prompt notes to work test-first and to finish one spec task, with passing tests and a clean build, before starting the next. Every December run used --agent dot-dash, except the deploy run and the Spec-mode run.</p>
+<p>design.md defines 12 properties. On my credit budget I kept the four that guard the most: a round trip from text to Morse timing and back (P1), decoding with a learned timing (P2), no crash on random, out-of-order or negative timestamps (P3), and a round trip of the saved timing profile (P12). All four pass. This is P12, in fast-check:.</p>
+<p>Sources indicate that kiro's first decoder tests used hand-worked timestamps, and five failed: one keyed B as three 240 ms presses, which is S. On Claude Haiku 4.5, Kiro kept changing the tests, and I cancelled the run after 24 minutes. Claude Code's review found the decoder right and the tests wrong. Kiro's fix was a keying helper that turns a Morse string such as .- -... into presses with ideal timing. The decoder tests and the properties use it.</p>
+<p>Industry observers note that in the browser, real key presses on a busy machine drifted by 50 to 70 ms and turned a dot into a dash ("WATTR"), so Claude Code's checks of the live app used Playwright's fake clock. The project ends with 181 Vitest tests.</p>
+<p>I worked on Kiro's Free initiative (50 credits a month), plus the hackathon's 4,000 credits from 3 Dec, when December's free credits ran out. The whole project used about 167 credits.</p>
+<p>kiro-cli chat --list-models highlights each model's credit multiplier, and --model picks one per run. I used Auto, Claude Haiku 4.5, Claude Sonnet 4.5 and MiniMax M2.5.</p>
+<p>According to recent reports, miniMax M2.5 runs at 0.25x, and it wrote my deploy workflow for 1.23 credits. Then I gave it a bigger task: four app modules. Five input-capture tests failed, because the input adapter called performance.now() directly and the tests couldn't control time. MiniMax went in circles for over 20 minutes, re-reading files and re-sending its growing context. It burned 21.5 credits and hit my monthly limit.</p>
+<p>Sources indicate that with the cause written into the prompt, Claude Sonnet 4.5 fixed the same problem for 5 credits. It added an optional clock to the input options and used a fake clock in the tests.</p>
+<p>My rules for a small budget now:.</p>
+<p>Industry observers note that I haven't tested Dot-Dash with people who use AAC (augmentative and alternative communication), or with real assistive switches. An assistive switch that sends a space-bar press or a click should work like the space bar, but I don't own one, so that is untested. Testing with real owners and real switches comes first. Next come the features I cut to fit 50 credits a month, starting with Urdu Morse and Urdu speech.</p>
+<p id="sec-end-5924">It has been revealed that dot-Dash is free, MIT-licensed and needs nothing but a browser. Try it at https://hussnain-butt.github.io/dot-dash/, and open the .kiro folder at https://github.com/Hussnain-Butt/dot-dash to see everything in this post. If you use AAC, or work with people who do, I would like to hear what breaks. I built Dot-Dash for Kiroween 2026: a technology from 1844, giving a voice back in 2026.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="schalke-and-bvb-flounder-before-return-of-revierderby-unbeaten-ba-4730.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Schalke and BVB flounder before return of Revierderby, Unbeaten Bayern host high-flying Paderborn: Five things to look out for on Bundesliga Matchday 12</a></li><li><a href="black-friday-nearly-one-in-five-uk-adults-have-used-ai-to-find-a--3162.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Black Friday: Nearly one in five UK adults have used AI to find a deal, but only 13% are likely to try letting it pay</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/muhammad_hussain/five-bugs-caught-before-any-code-a-one-switch-voice-in-the-kiro-cli-22gk" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-before-an-ai-accounting-agent-runs-write-down-the-o-5925.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5925. Latest Update: Before an AI Accounting Agent Runs, Writ</a></div>
+        <div><a href="eva-bench-goes-multilingual-what-english-scores-dont-tell-you-5923.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5923. EVA-Bench Goes Multilingual: What English Scores Don&#x27;t  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="schalke-and-bvb-flounder-before-return-of-revierderby-unbeaten-ba-4730.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4730. Schalke and BVB flounder before return of Revierderby, Unbeaten Bayern host high-flying Paderborn: Five things to look out for on Bundesliga Matchday 12
+        </a>
+        
+        <a href="industry-news-plant-a-bug-before-you-trust-an-ai-code-reviewer-3257.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3257. Industry News: Plant a bug before you trust an AI code reviewer
+        </a>
+        
+        <a href="black-friday-nearly-one-in-five-uk-adults-have-used-ai-to-find-a--3162.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3162. Black Friday: Nearly one in five UK adults have used AI to find a deal, but only 13% are likely to try letting it pay
+        </a>
+        
+        <a href="the-flood-cover-gap-no-one-fixed-before-the-wales-storms-arrived-2820.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2820. The flood cover gap no-one fixed before the Wales storms arrived
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="10000-grants-announced-for-small-uk-businesses-heres-what-you-nee-7065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7065. £10,000 grants announced for small UK businesses - here’s what you need to know</a></li><li style="margin-bottom:5px;"><a href="thames-water-debt-rises-to-nearly-20bn-days-after-unveiling-rescu-7064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7064. Thames Water debt rises to nearly £20bn days after unveiling rescue proposal</a></li><li style="margin-bottom:5px;"><a href="moneysupermarket-owners-shares-lift-amid-strong-second-half-of-20-7063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7063. MoneySuperMarket owners’ shares lift amid strong second half of 2026</a></li><li style="margin-bottom:5px;"><a href="latest-update-labour-mps-could-be-forced-to-vote-on-future-of-ros-7062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7062. Latest Update: Labour MPs could be forced to vote on future of Rosebank</a></li><li style="margin-bottom:5px;"><a href="alberta-government-comes-out-against-quebecors-proposed-takeover--7061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7061. Alberta government comes out against Quebecor&#x27;s proposed takeover of Telus</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-7060.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7060. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="tories-seek-to-force-mp-vote-on-rosebank-amid-reports-decision-wi-7059.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7059. Tories seek to force MP vote on Rosebank amid reports decision will be next year</a></li><li style="margin-bottom:5px;"><a href="latest-update-federal-government-unveils-60-million-atlantic-salm-7058.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7058. Latest Update: Federal government unveils $60-million Atlantic salmon conservation fund</a></li><li style="margin-bottom:5px;"><a href="cibc-tops-profit-estimates-as-wealth-management-capital-markets-d-7057.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7057. CIBC tops profit estimates as wealth management, capital markets drive record full-year results</a></li><li style="margin-bottom:5px;"><a href="betfred-announces-further-job-cuts-after-gambling-tax-hikes-7056.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7056. Betfred announces further job cuts after gambling tax hikes</a></li><li style="margin-bottom:5px;"><a href="minister-backs-bill-restricting-sports-betting-ads-with-personal--7055.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7055. Minister backs bill restricting sports betting ads with personal story of &#x27;irreversible loss&#x27;</a></li><li style="margin-bottom:5px;"><a href="montreal-area-riding-flips-back-to-quebec-liberals-after-court-ch-7054.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7054. Montreal-area riding flips back to Quebec Liberals after court challenge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

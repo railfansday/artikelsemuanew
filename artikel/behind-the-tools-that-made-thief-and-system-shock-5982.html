@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind the tools that made Thief and System Shock</title>
+    <meta name="description" content="Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines. In recent years, retrospectives of cla">
+    <meta name="keywords" content="behind, tools, made, thief, system, shock">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/behind-the-tools-that-made-thief-and-system-shock-5982.html">
+    <meta property="og:title" content="Behind the tools that made Thief and System Shock">
+    <meta property="og:description" content="Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines. In recent years, retrospectives of cla">
+    <meta property="og:image" content="https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt2428a430fe27834c/6b0ee086c32bfdf9c4f9caf3/marc_interview.png?disable=upscale&width=1200&height=630&fit=crop">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/behind-the-tools-that-made-thief-and-system-shock-5982.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Behind the tools that made Thief and System Shock", "image": ["https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt2428a430fe27834c/6b0ee086c32bfdf9c4f9caf3/marc_interview.png?disable=upscale&width=1200&height=630&fit=crop"], "datePublished": "2026-12-03T16:12:53", "dateModified": "2026-12-03T19:32:46.752655", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/behind-the-tools-that-made-thief-and-system-shock-5982.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Behind the tools that made Thief and System Shock", "item": "https://railfansday.github.io/artikelsemuanew/artikel/behind-the-tools-that-made-thief-and-system-shock-5982.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Behind the tools that made Thief and System Shock?", "acceptedAnswer": {"@type": "Answer", "text": "Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines."}}, {"@type": "Question", "name": "What are the key details about Behind the tools that made Thief and System Shock?", "acceptedAnswer": {"@type": "Answer", "text": "In recent years, retrospectives of classic games have been well received at GDC, but there have been very few stories about classic game tools. This series of articles will attempt to fill that gap, by interviewing key people who were instrumental in the history of game development tools."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T16:12:53">
+    <meta property="article:modified_time" content="2026-12-03T19:32:46.752655">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Behind the tools that made Thief and System Shock">
+    <meta name="twitter:description" content="Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines. In recent years, retrospectives of cla">
+    <meta name="twitter:image" content="https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt2428a430fe27834c/6b0ee086c32bfdf9c4f9caf3/marc_interview.png?disable=upscale&width=1200&height=630&fit=crop">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Behind the tools that made Thief and System Shock</h1>
+        <div class="meta-line">🌐 Source: <strong>Gamedeveloper</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 14 min read (2745 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Behind the tools that made Thief and System Shock%20https://railfansday.github.io/artikelsemuanew/artikel/behind-the-tools-that-made-thief-and-system-shock-5982.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Behind the tools that made Thief and System Shock&url=https://railfansday.github.io/artikelsemuanew/artikel/behind-the-tools-that-made-thief-and-system-shock-5982.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines.</li><li style='margin-bottom:6px;'>In recent years, retrospectives of classic games have been well received at GDC, but there have been very few stories about classic game tools.</li><li style='margin-bottom:6px;'>The first four articles in this series have featured John Romero (about the TEd Editor), Tim Sweeney (about the Unreal Editor), Chris Norden (on tools for the original Deus Ex), and the team behind the NetImmerse / Gamebryo engine.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5982"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5982"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5982"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Behind the tools that made Thief and System Shock" loading="lazy" src="https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt2428a430fe27834c/6b0ee086c32bfdf9c4f9caf3/marc_interview.png?disable=upscale&amp;width=1200&amp;height=630&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5982">Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines.</p>
+<p>In recent years, retrospectives of classic games have been well received at GDC, but there have been very few stories about classic game tools. This series of articles will attempt to fill that gap, by interviewing key people who were instrumental in the history of game development tools.</p>
+<p>The first four articles in this series have featured John Romero (about the TEd Editor), Tim Sweeney (about the Unreal Editor), Chris Norden (on tools for the original Deus Ex), and the team behind the NetImmerse / Gamebryo engine.</p>
+<p>This time, I have the great pleasure of speaking with Marc LeBlanc who played a key role in the technology behind both of the classic Looking Glass game series Thief and System Shock, as well as their editors DromEd and ShockEd.</p>
+<p>David: Thanks for taking the time to talk to me, Marc! Let’s start with how you got started making games and what led you to Looking Glass.</p>
+<p>Related:Epic Games no longer plans to include Blueprints or Actor Gameplay Framework in Unreal Engine 6.</p>
+<p>Marc: My first chance to make a game as an amateur was around 1980, on a school Apple II in sixth grade. 14 kids in the whole school were allowed to use it. One of my first questions was: "Can we make our own games?" I would stay after school typing BASIC code as fast as I could.</p>
+<p>One of my first questions was: "Can we make our own games?".</p>
+<p>According to recent reports, in high school I had my own PC and Commodore 64. I was a real admirer of Infocom... those guys were my heroes. I followed them to MIT, where I met the founding core of Looking Glass. I lived down the hall from Doug Church, James Fleming, and John Maira.</p>
+<p>According to recent reports, also on our hall was Paul Shawcross. Paul ran a D&amp;D game with some folks from the hall and some from his high school. One of those players had an uncle named Paul Neurath, that's how Paul met Doug Church, which led to the creation of Looking Glass. Paul would later go on to work at the White House in Science and Space Policy and under Obama was the one who officially responded to the petition to build a Death Star.</p>
+<p>Doug Church left MIT early to join forces with Paul Neurath and create Blue Sky Productions, founded in 1990. He hired his hall friends, James, John, and Dan Schmidt, and they made Ultima Underworld. In 1992, Blue Sky merged with Lerner Research and was rebranded as Looking Glass.</p>
+<p>According to recent reports, I had a personal connection to Ultima Underworld: I went in and asked them to give me a compiler because I wanted to fix the auto-map, because it didn't show differences in elevation. My fixes may have shipped in Underworld 2. I joined as programmer and level designer and did the ice caves in Ultima Underworld 2.</p>
+<p>Related:Devs can now utilize the high-end ambient occlusion technique seen in EVE: Frontier.</p>
+<p>I was an engineer at Looking Glass on System Shock. I started part-time on Underworld 2, and I was full-time on System Shock. Then, I took a break to finish my master's thesis. I also worked briefly on Flight Unlimited and Terra Nova. I was probably the only engineer on Thief: The Dark Project for a little while, then I helped carry it through to completion, with brief stints on System Shock 2 and Thief 2. Toward the end I was tech lead on what was going to be Thief 3 and a latest toolset, all native Windows, networking from the ground up. In a way, we were building our Unreal... but the manufacturer went under before we could do anything with it.</p>
+<p>Paul and Doug felt they had been burned by their ambition because Ultima Underworld had a year head start on Wolfenstein, but Wolfenstein had better reception due to being a simpler game. So for the next game they were looking to make something simpler that emphasized the 3D and didn’t have as many RPG mechanics like stats and conversations.</p>
+<p>David: So what led to Thief's concept?</p>
+<p>In a recent development, marc: It started as a pitch called Dark Camelot. It was a reverse Arthur and Round Table. It was a dystopian world where King Arthur is the bad guy, using the excuse of the Quest for the Holy Grail to keep the peasants under his thumb. The Round Table knights were all his lackeys, and they had corporate sponsors... they were like NASCAR drivers. You played as Mordred, fighting your way to the top. When we pitched it to marketing, they rejected it... but, they did keep the swords.</p>
+<p>Related:Anthropic orders AI tool Claude to stop remaking video games.</p>
+<p>(Author’s Note: You can watch the original Dark Camelot trailer here.).</p>
+<p>Dark Camelot became Dark Project. They made promo materials titled "the Dark Project is coming" before settling on Thief. In Europe, the game shipped as Dark Project. Many Europeans can't pronounce the English "th" sound, and in translation "Thief" loses its romantic Robin Hood connotations. The German title was "Dark Project: Der Meisterdieb" (Master Thief).</p>
+<p>As for the DromEd name, that traces back to how Dark Camelot was truncated to "dark camel," so the editor was named after the dromedary camel. cam.cfg is short for camel.cfg, the main game config file.</p>
+<p>In a recent development, we didn't want to make a massive sprawling RPG like Elder Scrolls. We were looking for the "blue corner" of the action RPG ocean, not just a shooter. Paul said "Hey, why don't we make a game where you're a thief?". There was still some sword fighting… but the thief framing stuck.</p>
+<p>Paul said "Hey, why don't we make a game where you're a thief?".</p>
+<p>The Dark Engine tech is roughly contemporary with Quake. Sean Barrett built the renderer. Quake's renderer was built on a precomputed PVS: convex polyhedral cells each with a list of all other cells that could be seen from it, optimizing culling. Our tool was similar to the CSG constructive solid geometry model in Quake—additive/subtractive—but our approach was unique: It was based on media rather than addition and subtraction.</p>
+<p>Unreal had a similar subtractive CSG model. Thief's tool is contemporary with it. Actually, Tim Sweeney and the Unreal guys visited Looking Glass and suggested using Unreal's engine, but Looking Glass declined.</p>
+<p>According to recent reports, the game needed really well-defined shadows for stealth gameplay: pre-baking lighting was required because of the era's tech constraints. Sean originally wanted deformable terrain as the engine's defining feature, then shifted to light-and-shadow focus for Thief, requiring pre-baked lighting. Just to put this all into context, remember that the minimum spec for Thief was lower than an iPhone 1.</p>
+<p>Just to put this all into context, remember that the minimum spec for Thief was lower than an iPhone 1.</p>
+<p>David: Tell me a bit more about the DromEd interface and how it works.</p>
+<p>According to recent reports, marc: The fundamental interface has four views, rendered view, top, right, front. The camera is shown as a small purple icon. The layout could also be changed.</p>
+<p>It has been revealed that there are four brush types: terrain, area, room, and flow. Area brushes are a grouping/organizational mechanism, you could highlight/toggle them on-off. Room brushes are game-semantic: they marked a volume as a named room, used for AI, auto-mapping, scripting. Flow brushes set areas for water flow direction.</p>
+<p>Industry observers note that we transitioned to Windows 95 before finishing the tool. All Windows-specific dialogs were in a DLL so the game build could discard them and run in DOS with a "padded cell.".</p>
+<p>In the DOS version there were no menus at the top, just a command line where you had to know arcane command sequences like typing "portalize." Typing "help" highlighted a list of all commands.</p>
+<p>Portalize is the thing that rebuilds the actual rendering geometry from the brushes. On a substantial level it was a real step; designers built brushes, then portalized, then looked around... a much slower iteration loop.</p>
+<p>Sources indicate that we had 8-bit palettized textures and possibly an 8-bit back buffer and limited ability to do lights. Colored lights didn't come until Thief 2 and System Shock 2.</p>
+<p>David: Tell me about the object system.</p>
+<p>According to recent reports, marc: Our object system was the great granddaddy of ECS which is what Unity is moving towards and what games like Overwatch use. I gave a talk on this at Riot; I want to give it externally.</p>
+<p>(Author's note: The talk is now on YouTube.).</p>
+<p id="sec-mid-5982">Recent findings suggest that an object is just an ID with no mandatory properties. There's an inheritance tree from top down; "object" at top, then "physical" etc. Crates were under "barrel" in the hierarchy; the creature hierarchy has "undead" as a major category with properties.</p>
+<p>We used SourceSafe but couldn't merge… we had a physical hardware version control system where each level had a physical object, an action figure with a name tag, like "Bafford's Manor." To edit a level you had to find the person who had that physical object.</p>
+<p>In a recent development, the object hierarchy file's token was a Nerf football shaped like a brain. Whenever you wanted to change this database of stuff, you had to get the brain.</p>
+<p>It has been revealed that the object hierarchy file's token was a Nerf football shaped like a brain. Whenever you wanted to change this database of stuff, you had to get the brain.</p>
+<p>Textures had a separate hierarchy: individual texture files had archetypes in the object hierarchy so inheritance could be used to specify gameplay properties of textures, like a metal grid texture: what things can attach to it, what sound it makes.</p>
+<p>David: What about the Act/React system?</p>
+<p>It has been revealed that marc: That was a system originally conceived by Ken Levine, you can sort of see later versions of it in his games. Objects could be sources of stimuli like fire stimulus. The entire combat system was done through Act/React where each phenomenon was a stimulus with different propagation models.</p>
+<p>Act/React was a system originally conceived by Ken Levine, you can sort of see later versions of it in his games.</p>
+<p>Recent findings suggest that hitting someone with a weapon produced bash stim, slash stim, or poke stim. A water arrow in Thief was a contact source of water stimulus. Stimuli had life cycles: pulse interval, intensity growth/decay over time, number of firings.</p>
+<p>Industry observers note that objects had a list of sources and stimuli called "receptrons". For example: when hit by fire with no minimum/maximum, response was "damage object", damage me, source equals whatever caused the fire stim. You could multiply stimulus intensity, add to it, or you could add meta properties like "stunned".</p>
+<p>Sources indicate that the weakness of this was that the system didn't contemplate rendering at all. It wasn’t like I'd create a stimulus and a particle system would automatically appear to show a radius with a falloff. It was totally invisible when you made it, and you had to find some other way to show it.</p>
+<p>It has been revealed that doom wouldn't do any of that. You would have to hand-code a barrel that blows up after it was hit by a certain amount of damage.</p>
+<p>David: What's the difference between DromEd and ShockEd?</p>
+<p>Marc: There originally was no difference between DromEd and ShockEd. Game logic ran in a DLL. On Thief we were constantly compiling the System Shock code and with a config file change we could be playing Shock instead of Thief. We had a multi-game engine that could runtime switch games.</p>
+<p>According to recent reports, system Shock 2 wanted more native 3D hardware rendering support. We added 16-bit texturing and colored lights, dropping software rendering. The Shock engine was capable of things the Thief engine was never going to be capable of.</p>
+<p>The [System Shock 2] engine was capable of things the Thief engine was never going to be capable of.</p>
+<p>According to recent reports, shockEd was basically the version of DromEd that was built to the updated version of the engine, which Thief 2 ended up using. So the Thief 2 DromEd is essentially ShockEd. Changing cam.cfg from "game dark" to "game shock" would give you System Shock.</p>
+<p>David: Tell me about the German version of System Shock.</p>
+<p>According to recent reports, marc: Menschenverachtung, disdain for human life, was a guideline from the German government for System Shock. Instead of making a new version, we wrote a script on level load that deleted all severed limbs and turned red blood to green blood, or deleted blood that couldn't be turned green. But if you went into the config file and changed menchveracht=0 to menchveracht=1 it would turn back to the US version.</p>
+<p>David: What was the debugging workflow like?</p>
+<p>According to recent reports, marc: To debug, devs ran the game full screen and had the debugger on a monochrome monitor, everyone at Looking Glass working on Thief had a monochrome monitor. The iteration cycle was about 5 minutes. The workflow was: decide code to write, run game, gather data using editor, write code, test. We used aggressive logging with multiple log channels, with the ability to enable/capture specific log channels at runtime.</p>
+<p>David: Were there any funny or unexpected AI behaviors?</p>
+<p>In a recent development, marc: There was a murder shout bug: an AI would see its own dead body and shout "There's been a murder! Everybody come!" People were like "why is he saying that instead of his normal death line?" That was what we were into at Looking Glass: making a realistic simulation/toolbox. In our hearts, we always wanted to make as a rich simulation as possible.</p>
+<p>In a recent development, there was a murder shout bug: an AI would see its own dead body and shout "There's been a murder! Everybody come!".</p>
+<p>David: I understand that the mod community for Looking Glass games is really active?</p>
+<p>It has been revealed that marc: "Through the Looking Glass" is the Looking Glass fan site. DromEd Discord is accessible via TTLG. Someone reverse-engineered the binary level file format for Thief, wrote a Perl library to generate levels via scripts for procedural generation. Someone else wrote a de-compiler turning binary levels back into Perl, distributed communities used this as version control, decompile, then textual merge.</p>
+<p>There is still an active community on Discord. 20 years later, like something out of a Neal Stephenson novel. There are better tools to make games with, but these enthusiasts are the modern equivalent of model train enthusiasts.</p>
+<p>David: What advice do you have for tools programmers?</p>
+<p>Marc: Personally, I'm a big fan of using other people's tools. The last thing you want to do is write "undo". Mod existing tools or make exporters. I've used Photoshop as a level editor for 2D/top-down game prototypes. I've used Excel for grid-based levels. I like Google Sheets plugins too.</p>
+<p>Sources indicate that look at the old tools and see what has come before. You will improve upon it almost certainly but it’s good to understand why people were doing what they were doing. Also, you have to embrace the UI paradigms of today: You're going to need dockable windows… you're going to need to have all of that industry standard stuff.</p>
+<p>Also, you have to embrace the UI paradigms of today: You're going to need dockable windows… you're going to need to have all of that industry standard stuff.</p>
+<p>It has been revealed that don't be afraid to let people write code. Give people command line interfaces and let them write scripts. Err on the side of giving people power. Make the thing that makes people stretch a little bit. If you have to rein it in later, that's fine.</p>
+<p>David: This has been really great. Thank you so much!</p>
+<p>Is Control Resonant's protagonist a 'sad wet man?' ft. Mikael Kasurinen.</p>
+<p>In a recent development, development secrets of Dressmaker, ft. Ruan Rothmann &amp; Sara Laubscher.</p>
+<p>Recent findings suggest that A second 2026 State of the Game Industry survey? It can happen! ft. Beth Elderkin &amp; Imran Khan.</p>
+<p>GDC Side Quest - An anti-cheat primer with Lucia Suarez.</p>
+<p id="sec-end-5982">Busting myths in game writing ft. Bruno Dias, Aysha Farah, &amp; Andrea Saravia Perez.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="thief-the-dark-project-remastered-is-an-elaborate-stealth-revival-5004.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Thief: The Dark Project Remastered is an elaborate stealth revival, but what makes it essential is the latest Tarnished Mirror campaign</a></li><li><a href="tech-report-blog-weve-made-getting-a-mortgage-easier-so-why-is-bu-6658.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Blog: We’ve made getting a mortgage easier. So why is buying a house still so difficult?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.gamedeveloper.com/programming/behind-dromed-and-shocked-the-tools-that-made-thief-and-system-shock" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-heres-how-much-more-your-next-android-phone-will-co-5983.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5983. Industry News: Here’s how much more your next Android p</a></div>
+        <div><a href="it-guy-emailed-passwords-to-his-wife-who-promptly-lost-them-in-a--5981.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5981. IT guy emailed passwords to his wife, who promptly lost &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="yes-send-help-muslim-convert-asks-female-students-behind-blackout-6893.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6893. "Yes, Send Help!": Muslim Convert Asks Female Students Behind Blackout Screen If They Were Forced
+        </a>
+        
+        <a href="tech-report-blog-weve-made-getting-a-mortgage-easier-so-why-is-bu-6658.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6658. Tech Report: Blog: We’ve made getting a mortgage easier. So why is buying a house still so difficult?
+        </a>
+        
+        <a href="industry-news-canadas-ai-adoption-the-cost-of-falling-behind-6643.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6643. Industry News: Canada's AI adoption: the cost of falling behind
+        </a>
+        
+        <a href="noon-energy-deploys-commercial-scale-100-plus-hour-energy-storage-6596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6596. Noon Energy Deploys Commercial-Scale, 100-Plus-Hour Energy Storage System
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="10000-grants-announced-for-small-uk-businesses-heres-what-you-nee-7065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7065. £10,000 grants announced for small UK businesses - here’s what you need to know</a></li><li style="margin-bottom:5px;"><a href="thames-water-debt-rises-to-nearly-20bn-days-after-unveiling-rescu-7064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7064. Thames Water debt rises to nearly £20bn days after unveiling rescue proposal</a></li><li style="margin-bottom:5px;"><a href="moneysupermarket-owners-shares-lift-amid-strong-second-half-of-20-7063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7063. MoneySuperMarket owners’ shares lift amid strong second half of 2026</a></li><li style="margin-bottom:5px;"><a href="latest-update-labour-mps-could-be-forced-to-vote-on-future-of-ros-7062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7062. Latest Update: Labour MPs could be forced to vote on future of Rosebank</a></li><li style="margin-bottom:5px;"><a href="alberta-government-comes-out-against-quebecors-proposed-takeover--7061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7061. Alberta government comes out against Quebecor&#x27;s proposed takeover of Telus</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-7060.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7060. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="tories-seek-to-force-mp-vote-on-rosebank-amid-reports-decision-wi-7059.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7059. Tories seek to force MP vote on Rosebank amid reports decision will be next year</a></li><li style="margin-bottom:5px;"><a href="latest-update-federal-government-unveils-60-million-atlantic-salm-7058.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7058. Latest Update: Federal government unveils $60-million Atlantic salmon conservation fund</a></li><li style="margin-bottom:5px;"><a href="cibc-tops-profit-estimates-as-wealth-management-capital-markets-d-7057.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7057. CIBC tops profit estimates as wealth management, capital markets drive record full-year results</a></li><li style="margin-bottom:5px;"><a href="betfred-announces-further-job-cuts-after-gambling-tax-hikes-7056.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7056. Betfred announces further job cuts after gambling tax hikes</a></li><li style="margin-bottom:5px;"><a href="minister-backs-bill-restricting-sports-betting-ads-with-personal--7055.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7055. Minister backs bill restricting sports betting ads with personal story of &#x27;irreversible loss&#x27;</a></li><li style="margin-bottom:5px;"><a href="montreal-area-riding-flips-back-to-quebec-liberals-after-court-ch-7054.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7054. Montreal-area riding flips back to Quebec Liberals after court challenge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

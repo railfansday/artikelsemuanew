@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incremental rewind with Spark Declarative Pipelines</title>
+    <meta name="description" content="Sources indicate that in data engineering, as in life, mistakes are inevitable. They can come from a variety of different causes: sometimes a source system">
+    <meta name="keywords" content="incremental, rewind, spark, declarative, pipelines">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/incremental-rewind-with-spark-declarative-pipelines-6856.html">
+    <meta property="og:title" content="Incremental rewind with Spark Declarative Pipelines">
+    <meta property="og:description" content="Sources indicate that in data engineering, as in life, mistakes are inevitable. They can come from a variety of different causes: sometimes a source system">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/2026-12-Blog-Incremental-rewind-with-Spark-Declarative-Pipelines-OG-1200x628-2x.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/incremental-rewind-with-spark-declarative-pipelines-6856.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Incremental rewind with Spark Declarative Pipelines", "image": ["https://www.databricks.com/sites/default/files/2026-12/2026-12-Blog-Incremental-rewind-with-Spark-Declarative-Pipelines-OG-1200x628-2x.png"], "datePublished": "Wed, 12/02/2026 - 21:40", "dateModified": "2026-12-03T19:52:59.298829", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/incremental-rewind-with-spark-declarative-pipelines-6856.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Incremental rewind with Spark Declarative Pipelines", "item": "https://railfansday.github.io/artikelsemuanew/artikel/incremental-rewind-with-spark-declarative-pipelines-6856.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Incremental rewind with Spark Declarative Pipelines?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that in data engineering, as in life, mistakes are inevitable. They can come from a variety of different causes: sometimes a source system will generate a bit of bad data, or a new change to a transformation will introduce a subtle bug, or changes to upstream data will land before t"}}, {"@type": "Question", "name": "What are the key details about Incremental rewind with Spark Declarative Pipelines?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, today, this strategy generally ends up involving ad hoc corrections after the fact. Open table formats like Delta Lake support a powerful category of operations called time travel, which help with this; we can peek into the past on a table-by-table basis to understand (1"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Wed, 12/02/2026 - 21:40">
+    <meta property="article:modified_time" content="2026-12-03T19:52:59.298829">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Incremental rewind with Spark Declarative Pipelines">
+    <meta name="twitter:description" content="Sources indicate that in data engineering, as in life, mistakes are inevitable. They can come from a variety of different causes: sometimes a source system">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/2026-12-Blog-Incremental-rewind-with-Spark-Declarative-Pipelines-OG-1200x628-2x.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Incremental rewind with Spark Declarative Pipelines</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Wed, 12/02 &bull; ⏱️ 9 min read (1860 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Incremental rewind with Spark Declarative Pipelines%20https://railfansday.github.io/artikelsemuanew/artikel/incremental-rewind-with-spark-declarative-pipelines-6856.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Incremental rewind with Spark Declarative Pipelines&url=https://railfansday.github.io/artikelsemuanew/artikel/incremental-rewind-with-spark-declarative-pipelines-6856.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that in data engineering, as in life, mistakes are inevitable.</li><li style='margin-bottom:6px;'>According to recent reports, today, this strategy generally ends up involving ad hoc corrections after the fact.</li><li style='margin-bottom:6px;'>But corrections are often required far beyond the scope of a single table.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-6856"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-6856"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-6856"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Incremental rewind with Spark Declarative Pipelines" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/2026-12-Blog-Incremental-rewind-with-Spark-Declarative-Pipelines-OG-1200x628-2x.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-6856">Sources indicate that in data engineering, as in life, mistakes are inevitable. They can come from a variety of different causes: sometimes a source system will generate a bit of bad data, or a new change to a transformation will introduce a subtle bug, or changes to upstream data will land before the aggregate processing has been properly updated to handle them. But the consequence is the same: our data pipeline has generated some bad results, and we need to find a strategy to fix them.</p>
+<p>According to recent reports, today, this strategy generally ends up involving ad hoc corrections after the fact. Open table formats like Delta Lake support a powerful category of operations called time travel, which help with this; we can peek into the past on a table-by-table basis to understand (1) when the matter started, and (2) what data needs to be removed or corrected.</p>
+<p>But corrections are often required far beyond the scope of a single table. A pipeline might manage data for dozens, hundreds, or even thousands of tables, all of which might have received a bad row from the first table or bad data derived from that row. Even when all tables are corrected, the bad data might have propagated into the pipeline’s operational state, improperly advancing a watermark or flowing into an intermediate aggregate buffer. And for challenges that require backfill, the set of data to be backfilled is quite hard to compute, requiring complex reasoning about the original offsets in the source streaming system and how those offsets propagated through the pipeline.</p>
+<p>We sat down to think the problem through from first principles, and we realized that there was a common thread across many of the trickiest recoveries we’d seen. What if you could rewind the entire data pipeline - table data and operational state alike, encompassing the entire dataflow graph - back to some point in the past? Then you could apply the easy fix, and resume processing as though nothing ever went wrong.</p>
+<p>According to recent reports, so we built a upcoming feature, powered by Spark Declarative Pipelines (SDP), to do precisely that! The new rewind functionality enables scrolling back into the past, inspecting what the data used to look like, and replaying a streaming pipeline from that point onwards with any fixes or corrections required. As the graph executes, we periodically generate what we call “rewind points”:.</p>
+<p>These rewind points are consistent metadata snapshots, containing a set of info for each flow and dataset in the pipeline. Then, when something goes wrong, we simply have to pick one of those snapshots:.</p>
+<p>And execute the rewind to bring the pipeline’s state back in time.</p>
+<p>Once the rewind is complete, the pipeline is ready for execution once again, with no need for backfills or ad hoc coordination. After any required fixes have been applied to the incoming data or transformation logic, the pipeline can resume, and will simply continue onwards as though nothing was ever wrong.</p>
+<p>Recent findings suggest that the harder question, of course, is how this all works under the hood? In the remainder of this post we’ll explore the underlying technologies and processes that power the rewind, the steps we had to take to get it working, and our future goals for how to make it better.</p>
+<p>Delta lake has a multi-level storage system. The core of the table is the Delta log, a sequence of transaction entries according to the Delta Lake protocol. Each entry in the transaction log represents a change to the table, such as:.</p>
+<p>Within these transaction log entries, each file points to a particular blob storage path, and that path is where the underlying table data is actually located.</p>
+<p>In a recent development, this additional layer of indirection does increase the system complexity, but in doing so it enables many advantages in practical workloads. Many new features, such as deletion vectors or liquid clustering, deliver large benefits in performance and maintainability by leveraging the transactional log structure. Another major advantage is the ability to leverage the transaction log as a historical view.</p>
+<p>In a transactional storage system, the table history becomes more than an abstraction: it’s just another dataset living in blob storage which can be queried. Any user can look through a table in the Delta Lake format to understand what operations happened, when they happened, who performed them, and so on. They can time travel, seeing what the contents of the table used to be at a specific point in the past. They can even RESTORE the table to bring its contents back to that previous state.</p>
+<p>According to recent reports, however, while RESTORE rolls back the results of a write to the table, the processes which performed that write are unaffected. As far as they’re concerned, the data has already been processed. So recovering from a RESTORE will usually involve performing ad hoc backfills to correct the table state. Depending on the size of a data processing pipeline, this can range from annoying to outright infeasible.</p>
+<p>In our declarative pipelines framework, this is particularly unfortunate, because this kind of imperative execution management is precisely what we aim to avoid. But the pipeline framework also provides us flows, directly representing the data ingestion processes along with the datasets they’re written into. If we could do something like a RESTORE to the flows as well, the problem would be solved; rather than having to find the source data that was cleared from the datasets and re-ingest it through a separate process, we would simply undo the entire ingestion process and then redo it just as though it was happening for the first time. This then poses two additional requirements.</p>
+<p id="sec-mid-6856">To perform the pipeline-level rewind, we have to identify which version to rewind to for each dataset and each flow. For triggered execution processes, this is relatively straightforward, as we can simply take snapshots between updates. For continuous execution processes, though, flows and datasets with dependencies on each other may execute in a parallel and non-aligned manner.</p>
+<p>In a recent development, we solved this problem with a two-step process. When computing a rewind point, we maintain a complex set of graph invariants, with the effect of ensuring that a naive reprocessing will produce a superset of the data which was rewound from the flow’s destination. In order to avoid data duplication, we add extra streaming logic on replay, instructing the flow to skip the range of data which was already consumed when replaying its source data. But that then leads into the second requirement: how do we implement such a rewind operation on the Structured Streaming process represented by a flow?</p>
+<p>The Spark structured streaming protocol also has a log structure. This was originally motivated by failure recovery: storing the offsets, stateful operation data, et cetera in a metadata log with incrementing versions allows the Apache Spark system to ensure idempotency and achieve repeatable batches in scenarios where a microbatch query fails before committing its results. But the metadata log ended up being broadly similar in structure to the Delta Lake metadata log, and recent work has added a read_state_metadata lookup analogous to DESCRIBE HISTORY in Delta Lake.</p>
+<p>We extended the Structured Streaming checkpoint layer to introduce two pieces of latest functionality to help rewind workloads:.</p>
+<p>Auto Loader is an illustrative example of the problem described above. In the standard setup, it consumes from transient file notifications in a cloud provider’s system, processing files as they arrive into the source bucket. Rewinding the stream thus cannot produce the original source state; the file notifications are already consumed and cannot be restored.</p>
+<p>To tackle this efficiently without unacceptable increases in storage costs, we needed to introduce a bit of incrementalism into the Auto Loader streaming source. We added a latest component called the rewind log, containing metadata for archived checkpoint files to enable fast lookup of checkpoint files containing relevant replay information. This rewind log is also used to enable on-demand loading of Auto Loader’s checkpoint during non-replay execution to address disk usage concerns with increased retention. The combination of these two functionalities let us efficiently integrate Auto Loader rewind with the Structured Streaming pinning mechanism, efficiently performing rewinds without hurting the performance of normal execution.</p>
+<p>Our beta launch is far from the end of the story, and we have a number of ongoing efforts to improve and expand on pipeline rewinding.</p>
+<p>In addition to rewinding the pipeline’s execution state, we intend to also support rewinding the pipeline’s definition. This will allow one-step resolution for problems such as code changes that produced invalid data. However, the abstract concept of the definition of the pipeline includes a number of components:.</p>
+<p>Our efforts continue to investigate each of these components and how to best represent them within a rewind process.</p>
+<p>The results of a pipeline are themselves consumed by other automated processes, which today cannot easily distinguish between a rewind and other kinds of updates. We hope to establish a protocol that will allow platform-wide consumers to understand that a rewind has been performed and react accordingly.</p>
+<p>Delta Lake time travel and RESTORE work on a single table, while SDP rewind rolls back every table and flow in a pipeline together. RESTORE reverts a table's contents, but the processes that wrote the data still treat it as processed, so recovery usually requires ad hoc backfills. Rewind resets those processes too, so the pipeline reprocesses the affected data as though for the first time.</p>
+<p>Not necessarily. In the next upgrade after a rewind finishes, the pipeline will replay the rewound data. So any issues that come from problems with the transformation logic can be handled by simply correcting the transformation logic before the replay. If some data requires an out of band correction, the transformation can be adjusted to filter out the bad data and ingest the rest while the bad data awaits its backfill.</p>
+<p>Industry observers note that yes, SDP rewind works with both triggered and continuous pipelines. In triggered pipelines, rewind points are taken between updates, but in continuous pipelines, flows that depend on each other can run in parallel and out of step. SDP handles this by choosing rewind points that guarantee replay covers all of the rolled-back data. On replay, a fresh type of streaming batch called a control batch skips the data each flow already consumed, so nothing gets duplicated.</p>
+<p>Recent findings suggest that yes, SDP rewind works with Auto Loader. The file notifications which it uses to detect new files, of course, are gone once consumed and can't be directly restored. To handle this, Auto Loader keeps a rewind log with metadata about what was ingested at each of the rewind points, so it can quickly find what it needs to replay.</p>
+<p>Recent findings suggest that choose a rewind point from before the problem started. You can explore the historical state of each dataset in the pipeline using the data preview within the rewind interface, or with the Delta LAke time travel functionality.</p>
+<p id="sec-end-6856">Industry observers note that if you want to learn more, try out the beta! See our feature introduction or review the beta documentation.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="2026-ride-rewind-look-back-on-your-year-with-waymo-5378.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">2026 Ride Rewind: Look Back on Your Year with Waymo</a></li><li><a href="breaking-dynatrace-bindplane-named-a-leader-in-the-2026-gartner-m-3849.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Dynatrace (Bindplane) named a Leader in the 2026 Gartner® Magic Quadrant™ for Observability Pipelines</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/incremental-rewind-spark-declarative-pipelines" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="russia-urges-foreign-diplomats-to-leave-kyiv-after-strikes-damage-6857.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6857. Russia urges foreign diplomats to leave Kyiv after stri</a></div>
+        <div><a href="a-data-driven-approach-to-ai-governance-6855.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6855. A data-driven approach to AI governance &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="2026-ride-rewind-look-back-on-your-year-with-waymo-5378.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5378. 2026 Ride Rewind: Look Back on Your Year with Waymo
+        </a>
+        
+        <a href="leeds-united-boss-daniel-farkes-spark-admission-following-manches-4605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4605. Leeds United boss Daniel Farke's 'spark' admission following Manchester City loss
+        </a>
+        
+        <a href="breaking-bradley-barcolas-95th-minute-winner-for-liverpool-in-vic-4495.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4495. Breaking: Bradley Barcola's 95th-minute winner for Liverpool in victory over Sunderland was worth its weight in gold and should be the moment to spark his Anfield career into life after £123m move, writes LEWIS STEELE
+        </a>
+        
+        <a href="breaking-dynatrace-bindplane-named-a-leader-in-the-2026-gartner-m-3849.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3849. Breaking: Dynatrace (Bindplane) named a Leader in the 2026 Gartner® Magic Quadrant™ for Observability Pipelines
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="10000-grants-announced-for-small-uk-businesses-heres-what-you-nee-7065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7065. £10,000 grants announced for small UK businesses - here’s what you need to know</a></li><li style="margin-bottom:5px;"><a href="thames-water-debt-rises-to-nearly-20bn-days-after-unveiling-rescu-7064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7064. Thames Water debt rises to nearly £20bn days after unveiling rescue proposal</a></li><li style="margin-bottom:5px;"><a href="moneysupermarket-owners-shares-lift-amid-strong-second-half-of-20-7063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7063. MoneySuperMarket owners’ shares lift amid strong second half of 2026</a></li><li style="margin-bottom:5px;"><a href="latest-update-labour-mps-could-be-forced-to-vote-on-future-of-ros-7062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7062. Latest Update: Labour MPs could be forced to vote on future of Rosebank</a></li><li style="margin-bottom:5px;"><a href="alberta-government-comes-out-against-quebecors-proposed-takeover--7061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7061. Alberta government comes out against Quebecor&#x27;s proposed takeover of Telus</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-7060.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7060. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="tories-seek-to-force-mp-vote-on-rosebank-amid-reports-decision-wi-7059.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7059. Tories seek to force MP vote on Rosebank amid reports decision will be next year</a></li><li style="margin-bottom:5px;"><a href="latest-update-federal-government-unveils-60-million-atlantic-salm-7058.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7058. Latest Update: Federal government unveils $60-million Atlantic salmon conservation fund</a></li><li style="margin-bottom:5px;"><a href="cibc-tops-profit-estimates-as-wealth-management-capital-markets-d-7057.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7057. CIBC tops profit estimates as wealth management, capital markets drive record full-year results</a></li><li style="margin-bottom:5px;"><a href="betfred-announces-further-job-cuts-after-gambling-tax-hikes-7056.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7056. Betfred announces further job cuts after gambling tax hikes</a></li><li style="margin-bottom:5px;"><a href="minister-backs-bill-restricting-sports-betting-ads-with-personal--7055.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7055. Minister backs bill restricting sports betting ads with personal story of &#x27;irreversible loss&#x27;</a></li><li style="margin-bottom:5px;"><a href="montreal-area-riding-flips-back-to-quebec-liberals-after-court-ch-7054.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7054. Montreal-area riding flips back to Quebec Liberals after court challenge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

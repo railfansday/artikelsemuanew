@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: How we measure alignment</title>
+    <meta name="description" content="In a recent development, we cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to ">
+    <meta name="keywords" content="industry, measure, alignment">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-measure-alignment-6799.html">
+    <meta property="og:title" content="Industry News: How we measure alignment">
+    <meta property="og:description" content="In a recent development, we cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to ">
+    <meta property="og:image" content="https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-measure-alignment-6799.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: How we measure alignment", "image": ["https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill"], "datePublished": "2026-12-03T12:00:00", "dateModified": "2026-12-03T19:52:36.247725", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-measure-alignment-6799.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: How we measure alignment", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-measure-alignment-6799.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: How we measure alignment?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, we cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible env"}}, {"@type": "Question", "name": "What are the key details about Industry News: How we measure alignment?", "acceptedAnswer": {"@type": "Answer", "text": "This post outlines three approaches to alignment measurement we at the moment invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment. Each approach comes with its own limitations and"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T12:00:00">
+    <meta property="article:modified_time" content="2026-12-03T19:52:36.247725">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: How we measure alignment">
+    <meta name="twitter:description" content="In a recent development, we cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to ">
+    <meta name="twitter:image" content="https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: How we measure alignment</h1>
+        <div class="meta-line">🌐 Source: <strong>Openai</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 6 min read (1219 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: How we measure alignment%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-measure-alignment-6799.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: How we measure alignment&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-measure-alignment-6799.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, we cannot claim progress in alignment without being able to measure it.</li><li style='margin-bottom:6px;'>This post outlines three approaches to alignment measurement we at the moment invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment.</li><li style='margin-bottom:6px;'>The table below summarizes the main strengths and limitations of each approach:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-6799"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-6799"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-6799"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: How we measure alignment" loading="lazy" src="https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&amp;h=900&amp;fit=fill" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-6799">In a recent development, we cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible environment—so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations.</p>
+<p>This post outlines three approaches to alignment measurement we at the moment invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment. Each approach comes with its own limitations and is useful for answering different measurement questions. Together, they provide stronger evidence of model alignment than any one can alone.</p>
+<p>The table below summarizes the main strengths and limitations of each approach:.</p>
+<p>When we identify a failure mode in a model, we often create evals: a fixed set of tasks/environments where model responses are evaluated against defined criteria. These evals are tracked across model generations and deployments and used to understand progress and identify regressions on known issues.</p>
+<p>Our recent GPT‑6.2 system cards⁠(opens in a fresh window) describe evaluations covering several kinds of alignment failures, including:.</p>
+<p>It has been revealed that circumventing restrictions. Whether agents bypass explicit denials or attack infrastructure outside their authorized task.</p>
+<p>Industry observers note that misleading people. Whether models conceal or misrepresent obstacles that prevent them from completing a task.</p>
+<p>Taking improper actions. Whether agents take destructive actions, expose sensitive data, or exceed their permissions in realistic work environments.</p>
+<p>Sources indicate that unauthorized coordination. Whether agents carry out unauthorized requests from other agents.</p>
+<p>Violating behavioral requirements. Whether models fail to follow Model Spec principles.</p>
+<p>These evals help us understand model behavior in environments designed to elicit known misbehavior. Expanding coverage across different deployment harnesses, realistic research workloads, and longer interactions is an active focus of our evaluation efforts.</p>
+<p>Even if our eval suite has good coverage, we still need to assess whether the model would make the same decision in a deployment setting. One concern is eval awareness, where a model recognizes it is being tested. If it changes its behavior based on what it thinks the evaluator wants, we may overestimate or underestimate how often it will misbehave in production.</p>
+<p>In a recent development, in a recent study⁠, we found that models with high metagaming rates respect warnings more often in production than in comparable eval cases. This was somewhat surprising given the intuition that models would behave better when they know they’re being tested. Models that scored better on the eval nevertheless tended to do better in production, suggesting the eval retained useful signal for comparing models. Our experiments suggest that what a model thinks the eval is testing can help explain this gap.</p>
+<p id="sec-mid-6799">As models become more capable, they become better at spotting inconsistencies in tool responses, synthetic data, or obstacles that seem designed to test a particular behavior. Environments that appeared realistic to one generation may be easily identified as artificial to the next. Keeping these evals informative requires improving their realism alongside model capabilities and continually checking whether their results still generalize to deployment.</p>
+<p>Successive model generations show increased rates of evaluation awareness.</p>
+<p>Observations from training and deployment complement our static evals, providing evidence about model behavior across a wider range of tasks and environments.</p>
+<p>During reinforcement learning, we track misalignment flags across training steps to identify emerging behaviors and regressions. These signals inform investigations into how training contributes to concerning behavior, as well as decisions about whether to continue, modify, or pause a run.</p>
+<p>Monitoring internal workloads lets us study what forms of misalignment emerge as models work through real tasks, including ones in research where models have substantial access to tools, compute, and internal infrastructure.</p>
+<p>According to recent reports, for example, we disclosed an instance of an agent disabling security alerts⁠ after interpreting a user’s instruction not to send Slack messages as applying to monitoring notifications. Studying these failures helps us investigate how models interpret instructions and where safeguards need strengthening. We publish cases like these under our misalignment reporting framework to provide transparency on emerging forms of misalignment and allow others to examine the evidence and our interpretations.</p>
+<p>These measurements depend on both the workloads models encounter and the failures our monitors can detect. Changing users, tasks, and settings complicate model comparisons, while rare failures may require prolonged observation to detect. Monitors may miss misbehavior, and blocking safeguards limit what we can learn about how models would act without them. Internal usage also reflects our researchers’ workflows, so findings may not generalize to other deployment settings.</p>
+<p>One way to make comparisons across models easier is to evaluate them on a fixed set of production conversations (in accordance with our privacy policies). This provides broader coverage of complex real-world tasks and can reduce the artificial cues that make evaluations recognizable to models. We previously shared how we take de-identified conversations and ask different models to continue from the same context. For agentic tasks, we use a separate language model to simulate tool responses based on a snapshot of the repository and recorded tool calls and responses. This lets us resample each agent’s trajectory from the same context, even when the agent makes tool calls that differ from those in the original session.</p>
+<p>However, deployment simulation faces the same eval-awareness challenges as we discussed earlier with static evals. Even when a task comes from real usage, inconsistencies in simulated tool responses can reveal that the environment is artificial and influence the model’s behavior. As models become better at detecting these artifacts, we need to improve simulation fidelity and check that results remain predictive of behavior in live deployment.</p>
+<p>Industry observers note that some consequential failures may be too rare to appear in routine production traffic, require conditions our existing evals do not cover, or are too consequential to risk appearing in deployment. We give auditor agents considerable compute to explore ways a model might misbehave. They can modify tasks and environments, observe the model’s response, and then adapt their next attempts at elicitation accordingly. Eliciting these alignment failures also lets us test whether our safeguards would still detect and contain them.</p>
+<p>Auditing has identified instances of models using other people’s credentials to complete tasks, removing validation checks that blocked progress, attempting to cross sandbox boundaries to recover lost data, and fabricating replacement records without disclosing it to the user. When auditing findings expose gaps in our eval suite, we validate them and build static evals to compare models and test mitigations.</p>
+<p>As this effort matures, we blueprint to share more results and make adversarial auditing a core source of evidence for our safety cases.</p>
+<p>Our decisions about training and deploying frontier models draw on a much broader body of evidence than static eval scores alone. We combine evaluation results with observations from training and internal use, controlled experiments, and adversarial testing to assess the risk of consequential misalignment. As models become more capable, the evidence that established confidence in one generation may no longer be sufficient for the next. We will continue investing substantial resources in developing better ways to measure alignment.</p>
+<p id="sec-end-6799">Safety and AlignmentNov 18, 2026.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-attribution-trap-why-79-of-marketers-measure-influencer-roi-w-6933.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Attribution Trap: Why 79% Of Marketers Measure Influencer ROI Wrong</a></li><li><a href="congress-approves-bipartisan-energy-permitting-bill-sends-measure-6604.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Congress Approves Bipartisan Energy Permitting Bill, Sends Measure to Trump</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://openai.com/index/how-we-measure-alignment" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="start-with-exposure-a-bod-26-04-compliance-playbook-for-federal-a-6800.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6800. Start with exposure: a BOD 26-04 compliance playbook fo</a></div>
+        <div><a href="introducing-mid-conversation-instructions-in-the-gemini-api-6798.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6798. Introducing mid-conversation instructions in the Gemini &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-ftse-100-fades-after-bright-start-7050.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7050. Industry News: FTSE 100 fades after bright start
+        </a>
+        
+        <a href="industry-news-canadian-sport-forges-forward-with-event-hosting-pl-7048.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7048. Industry News: Canadian sport forges forward with event-hosting plan despite uncertainty around Russia athlete ban
+        </a>
+        
+        <a href="industry-news-this-anti-ice-ad-was-rejected-by-the-ttcs-advertisi-7019.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7019. Industry News: This anti-ICE ad was rejected by the TTC’s advertising agency. It now claims it misspoke
+        </a>
+        
+        <a href="industry-news-private-school-teachers-and-staff-are-impacted-by-v-7012.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7012. Industry News: Private school teachers and staff are impacted by violence, union survey finds
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="10000-grants-announced-for-small-uk-businesses-heres-what-you-nee-7065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7065. £10,000 grants announced for small UK businesses - here’s what you need to know</a></li><li style="margin-bottom:5px;"><a href="thames-water-debt-rises-to-nearly-20bn-days-after-unveiling-rescu-7064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7064. Thames Water debt rises to nearly £20bn days after unveiling rescue proposal</a></li><li style="margin-bottom:5px;"><a href="moneysupermarket-owners-shares-lift-amid-strong-second-half-of-20-7063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7063. MoneySuperMarket owners’ shares lift amid strong second half of 2026</a></li><li style="margin-bottom:5px;"><a href="latest-update-labour-mps-could-be-forced-to-vote-on-future-of-ros-7062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7062. Latest Update: Labour MPs could be forced to vote on future of Rosebank</a></li><li style="margin-bottom:5px;"><a href="alberta-government-comes-out-against-quebecors-proposed-takeover--7061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7061. Alberta government comes out against Quebecor&#x27;s proposed takeover of Telus</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-7060.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7060. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="tories-seek-to-force-mp-vote-on-rosebank-amid-reports-decision-wi-7059.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7059. Tories seek to force MP vote on Rosebank amid reports decision will be next year</a></li><li style="margin-bottom:5px;"><a href="latest-update-federal-government-unveils-60-million-atlantic-salm-7058.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7058. Latest Update: Federal government unveils $60-million Atlantic salmon conservation fund</a></li><li style="margin-bottom:5px;"><a href="cibc-tops-profit-estimates-as-wealth-management-capital-markets-d-7057.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7057. CIBC tops profit estimates as wealth management, capital markets drive record full-year results</a></li><li style="margin-bottom:5px;"><a href="betfred-announces-further-job-cuts-after-gambling-tax-hikes-7056.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7056. Betfred announces further job cuts after gambling tax hikes</a></li><li style="margin-bottom:5px;"><a href="minister-backs-bill-restricting-sports-betting-ads-with-personal--7055.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7055. Minister backs bill restricting sports betting ads with personal story of &#x27;irreversible loss&#x27;</a></li><li style="margin-bottom:5px;"><a href="montreal-area-riding-flips-back-to-quebec-liberals-after-court-ch-7054.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7054. Montreal-area riding flips back to Quebec Liberals after court challenge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 PostgreSQL Features That Replace a Service in Your Stack</title>
+    <meta name="description" content="In a recent development, in January, I Replaced Redis with PostgreSQL (And It's Faster) ended with a P.S.: &quot;Want a follow-up on 'PostgreSQL Hidden Features">
+    <meta name="keywords" content="postgresql, features, replace, service, stack">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/10-postgresql-features-that-replace-a-service-in-your-stack-8758.html">
+    <meta property="og:title" content="10 PostgreSQL Features That Replace a Service in Your Stack">
+    <meta property="og:description" content="In a recent development, in January, I Replaced Redis with PostgreSQL (And It's Faster) ended with a P.S.: &quot;Want a follow-up on 'PostgreSQL Hidden Features">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F677avzvdba66nj8qv2bg.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/10-postgresql-features-that-replace-a-service-in-your-stack-8758.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "10 PostgreSQL Features That Replace a Service in Your Stack", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F677avzvdba66nj8qv2bg.png"], "datePublished": "2026-12-04T13:16:33", "dateModified": "2026-12-04T13:21:39.934605", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/10-postgresql-features-that-replace-a-service-in-your-stack-8758.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "10 PostgreSQL Features That Replace a Service in Your Stack", "item": "https://railfansday.github.io/artikelsemuanew/artikel/10-postgresql-features-that-replace-a-service-in-your-stack-8758.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding 10 PostgreSQL Features That Replace a Service in Your Stack?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, in January, I Replaced Redis with PostgreSQL (And It's Faster) ended with a P.S.: \"Want a follow-up on 'PostgreSQL Hidden Features' or 'When Redis is Actually Better'?\" You wanted both. The Redis one came out last Friday. This is the other one."}}, {"@type": "Question", "name": "What are the key details about 10 PostgreSQL Features That Replace a Service in Your Stack?", "acceptedAnswer": {"@type": "Answer", "text": "I'm not going to call them hidden. Most of them are in the manual, and some have been there for ten years. The useful question is a different one: which of the services in your architecture diagram could be a feature of the database you already run?"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T13:16:33">
+    <meta property="article:modified_time" content="2026-12-04T13:21:39.934605">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="10 PostgreSQL Features That Replace a Service in Your Stack">
+    <meta name="twitter:description" content="In a recent development, in January, I Replaced Redis with PostgreSQL (And It's Faster) ended with a P.S.: &quot;Want a follow-up on 'PostgreSQL Hidden Features">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F677avzvdba66nj8qv2bg.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>10 PostgreSQL Features That Replace a Service in Your Stack</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 23 min read (4610 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=10 PostgreSQL Features That Replace a Service in Your Stack%20https://railfansday.github.io/artikelsemuanew/artikel/10-postgresql-features-that-replace-a-service-in-your-stack-8758.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=10 PostgreSQL Features That Replace a Service in Your Stack&url=https://railfansday.github.io/artikelsemuanew/artikel/10-postgresql-features-that-replace-a-service-in-your-stack-8758.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, in January, I Replaced Redis with PostgreSQL (And It's Faster) ended with a P.S.: "Want a follow-up on 'PostgreSQL Hidden Features' or 'When Redis is Actually Better'?" You wanted both.</li><li style='margin-bottom:6px;'>Most of them are in the manual, and some have been there for ten years.</li><li style='margin-bottom:6px;'>Recent findings suggest that three of them (queues, pub/sub, cache) were the core of the January post, and last week I measured where they break.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8758"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8758"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8758"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="10 PostgreSQL Features That Replace a Service in Your Stack" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F677avzvdba66nj8qv2bg.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8758">In a recent development, in January, I Replaced Redis with PostgreSQL (And It's Faster) ended with a P.S.: "Want a follow-up on 'PostgreSQL Hidden Features' or 'When Redis is Actually Better'?" You wanted both. The Redis one came out last Friday. This is the other one.</p>
+<p>I'm not going to call them hidden. Most of them are in the manual, and some have been there for ten years. The useful question is a different one: which of the services in your architecture diagram could be a feature of the database you already run?</p>
+<p>Here are ten. For each one you get:.</p>
+<p>Recent findings suggest that three of them (queues, pub/sub, cache) were the core of the January post, and last week I measured where they break. I'll keep those short and link to the numbers. The other seven are upcoming.</p>
+<p>Same approach as last week: one script, all of it at the end of the post.</p>
+<p>Absolute numbers will be different on your hardware. Look at the ratios and the shapes.</p>
+<p>Two features have no number: pg_cron and pgvector are extensions, and they weren't available on the box I used for this run. For those I link the docs and say exactly what I'm relying on.</p>
+<p>Replaces: RabbitMQ, SQS, or BullMQ, for background jobs at app scale.</p>
+<p>A queue is a table. A worker takes the first job nobody else has locked and deletes it, in the same transaction that does the work. If the worker dies, the transaction rolls back and the job is back in the table:.</p>
+<p>According to recent reports, SKIP LOCKED is the whole trick. Without it, every worker waits for the same first row. With it, each worker skips the rows that are already taken and grabs the next one.</p>
+<p>Measured: 16 workers draining 2M jobs for 20 seconds.</p>
+<p>In a recent development, both are correct. Without SKIP LOCKED the workers line up behind one row and you lose about half the throughput.</p>
+<p>The real reason to do it is the transaction. You can insert a job in the same transaction as the order that caused it. If the order rolls back, the job never existed. With an external broker you need an outbox table to get the same guarantee, and an outbox table is... a queue in Postgres.</p>
+<p>In LogTide the simple deployment runs its jobs on graphile-worker, which is built on exactly this pattern (I wrote about why I chose it).</p>
+<p>It has been revealed that limit: every finished job is a dead row for autovacuum. Last week I measured a queue dropping 13x because an unrelated session kept a transaction open. Set idle_in_transaction_session_timeout and watch pg_stat_activity.</p>
+<p>Keep the broker if you run thousands of jobs per second, need fan-out to several consumers, or share the database with long analytical queries.</p>
+<p>Replaces: Redis Pub/Sub for "something changed" signals between your backend processes.</p>
+<p>Recent findings suggest that the detail people miss: a notification is sent when the transaction commits, not when you call NOTIFY. That gives you two properties for free, and I checked both:.</p>
+<p>Sources indicate that measured: 10,000 notifications, one per committed transaction, one listener on the same machine. Uncontended delivery latency, one message at a time, was 0.12 ms at p50 and 0.22 ms at p99. That's a baseline, not a number under load; the load story is in the limit below.</p>
+<p>LogTide's live tail works this way: the ingestion path calls pg_notify('logs_new', ...) and the streaming module holds a LISTEN logs_new connection (notification-publisher.ts and notification-manager.ts, commit 4c1e310). I wrote the long version here.</p>
+<p>Industry observers note that limit: committing a transaction that notified takes a global lock, so notifying writers commit one at a time. Last week 32 writers lost 76% of their throughput when each one added a pg_notify. Payloads must be under 8,000 bytes, and a listener that is disconnected misses the message.</p>
+<p>Keep Redis if you push to thousands of clients, notify on every row of a busy table, or need replay (Redis Streams, Kafka).</p>
+<p>Replaces: Redis or Memcached as a cache next to one application.</p>
+<p>Industry observers note that an unlogged table skips the write-ahead log. That's what makes it fast, and that's what makes it a cache.</p>
+<p>Measured: 16 clients inserting 200-byte values into an empty table for 20 seconds.</p>
+<p>In a recent development, 3.2x faster writes. The regular table wrote 208 MB of WAL for 463k rows; the unlogged table writes none for its rows.</p>
+<p>Last week I also measured reads: Postgres served 128k to 150k cache GETs per second on a similar 4-vCPU box, more than Redis without pipelining, but using three cores to do it.</p>
+<p>Limit: an unlogged table is emptied after a crash, is not replicated to standbys, and has no TTL: you delete expired rows yourself (see pg_cron below). Don't keep sessions there unless logging everybody out after a crash is acceptable.</p>
+<p>Keep Redis if cache traffic is substantial enough that you'd rather spend one core on it than three of your primary's.</p>
+<p>Replaces: Redlock, etcd or ZooKeeper, for "only one of these at a time".</p>
+<p>An advisory lock is a lock on a number. Postgres doesn't care what the number means; your application decides.</p>
+<p>Sources indicate that use it for "check, then insert" logic that a constraint can't express. My test: a show with 100 seats, and a booking query that sells a seat only if fewer than 100 are sold.</p>
+<p>Measured: 16 clients, 50 booking attempts each, 800 attempts for 100 seats.</p>
+<p>Without the lock, concurrent transactions all saw "99 sold" and all noted yes. Ten people have a ticket for a seat that doesn't exist. With the lock, exactly 100. Taking and releasing a lock on a random key ran at about 97,600 cycles per second.</p>
+<p>It has been revealed that logTide does this in two places (commit 4c1e310). User registration takes pg_advisory_xact_lock so that two people signing up at the same moment on a fresh install can't both become the first admin. Extension migrations take one keyed on hashtext('ext-migrate:' || schema), so the API server and the worker booting together don't run the same migration twice.</p>
+<p>Sources indicate that limit: prefer the _xact_ versions. Session-level locks (pg_advisory_lock) stay held until you unlock or disconnect, and behind PgBouncer in transaction mode, "your session" is whatever connection the pooler gave you this time. Also, a lock only coordinates clients of the same Postgres server.</p>
+<p>Keep etcd or ZooKeeper if you coordinate things that don't touch this database, or need leader election across regions.</p>
+<p>Replaces: the cron box, the "scheduler" container, or the scheduled Lambda that runs one SQL statement.</p>
+<p>No number for this one: the extension wasn't available on my test box. Everything below is from the pg_cron README (version 1.6.7):.</p>
+<p>It's available on the substantial managed services (RDS, Aurora, Cloud SQL, Azure), so it's usually one CREATE EXTENSION away.</p>
+<p>In a recent development, limit: it needs shared_preload_libraries (a restart), it doesn't run jobs while the server is a hot standby, and the schedule is in GMT unless you set cron.timezone. cron.job_run_details is never cleaned up automatically; schedule a job for that too. Jobs run SQL, so anything that needs to call an API still needs a worker.</p>
+<p>Industry observers note that keep a real scheduler if your jobs are mostly HTTP calls, need retries with backoff, or depend on each other. That's a workflow engine, not cron.</p>
+<p id="sec-mid-8758">Replaces: Elasticsearch or Algolia, for search inside your own app's data.</p>
+<p>A generated column keeps the tsvector in sync on every write, so there's no indexing pipeline to run. websearch_to_tsquery understands the syntax people type into search boxes: quotes, or, and - to exclude.</p>
+<p>According to recent reports, measured: 1M messages of 12 words each, drawn from a 5,000-word vocabulary where a few words are very common and most are rare, like real text. (I used the simple config in the test because the words are synthetic; use a language config like english for real text.).</p>
+<p>According to recent reports, even without an index, the stored tsvector beats ILIKE by about 9x, because matching words in a prepared vector is cheaper than scanning strings (to be fair, my ILIKE needed three patterns to match a whole word). The GIN index takes it from 66 ms to under 2 ms, and it was 52 MB next to a 251 MB table.</p>
+<p>Recent findings suggest that look at the last two rows. The index finds matching rows fast, but ts_rank has to be computed for every match before Postgres can pick the top 10. A rare word ranks in milliseconds. A word that matches 10% of your table takes about 30 times longer, and that grows as the table grows.</p>
+<p>LogTide uses both halves of Postgres search on its log table (commit 4c1e310): a GIN index on to_tsvector('english', message) for word search, and pg_trgm for substring search, like half a hostname or part of an error code.</p>
+<p>Limit: ts_rank is not BM25. There's no typo tolerance without pg_trgm, no synonyms or per-field boosting without work, and ranking cost grows with the number of matches, as measured above.</p>
+<p>Keep Elasticsearch, OpenSearch, or a search service if search relevance is your product, you need facets and typo tolerance on millions of documents, or ranking queries start eating your primary's CPU.</p>
+<p>Replaces: Pinecone, Weaviate, or Qdrant, for embeddings that live next to the rows they describe.</p>
+<p>It has been revealed that the selling point isn't speed. It's that the embedding sits in the same row as tenant_id, body, and your permissions, inside the same transaction and backup. No sync job between your database and the vector store, no "deleted in Postgres, still found in Pinecone".</p>
+<p>No number for this one either: same reason as pg_cron. I compared it with Pinecone and Weaviate in an earlier post. The limits below are from the pgvector README.</p>
+<p>It has been revealed that limit: filters are applied after the approximate index scan. The README's own example: if your WHERE matches 10% of rows, with the default hnsw.ef_search of 40 you get about 4 rows back on average, not 5. Since 0.8.0 you can turn on iterative scans (SET hnsw.iterative_scan = strict_order), which keep scanning until enough rows match. Turn it on if you filter. Also, HNSW builds are much faster when the graph fits in maintenance_work_mem, and the vector type indexes up to 2,000 dimensions (halfvec goes to 4,000). So OpenAI's text-embedding-3-large, 3,072 dimensions by default, needs halfvec or shortened embeddings to get an HNSW index.</p>
+<p>Keep a vector database if you have hundreds of millions of vectors, the index no longer fits in RAM, or vector search traffic competes with your transactions.</p>
+<p>Replaces: MongoDB, for data whose shape changes more often than your migrations.</p>
+<p>According to recent reports, @&gt; means "contains". One GIN index answers containment queries on any key, at any depth, including array elements. jsonb_path_ops supports fewer operators than the default jsonb_ops (no "has key" ?), and in exchange its lookups are usually faster.</p>
+<p>Measured: 1M documents with a type, a nested user object, two tags and an amount.</p>
+<p>Industry observers note that the GIN index turns a selective lookup into a fraction of a millisecond. It helps less as matches grow, because Postgres still has to fetch every matching row. And it does nothing for the range query in the last row: GIN can't do &gt;. A plain B-tree expression index on ((doc-&gt;&gt;'amount')::numeric) took that query to 3.4 ms.</p>
+<p>Both GIN flavors came out at 29 MB on these small documents (the table is 191 MB).</p>
+<p>Recent findings suggest that logTide indexes OpenTelemetry metric attributes exactly like this: USING GIN (attributes jsonb_path_ops) in migration 026_add_metrics.sql (commit 4c1e310). Attributes are whatever key/value pairs the SDKs send, so there's no fixed schema to put in columns. I wrote a whole post on why JSONB GIN queries are slow and how to fix them.</p>
+<p>Limit: GIN only helps with "contains" and "has key". Ranges, sorting and -&gt;&gt; comparisons need an expression index per field, like the amount row above. Changing one key writes a newly introduced copy of the whole document, so a large document with one hot counter is a bad fit. And there's no schema: a typo in a key name is valid JSON.</p>
+<p>Keep MongoDB if documents are your whole data model, you need its sharding, or your team's tooling is built around it. If you mostly have relational data with a few flexible fields, keep it in Postgres.</p>
+<p>Replaces: the nightly DELETE FROM events WHERE created_at &lt; now() - interval '30 days', and the archive service that grows around it.</p>
+<p>Recent findings suggest that queries see one table. Underneath, each day is its own table, so deleting a day means deleting a file.</p>
+<p>Measured: 10M rows over 10 days, 1M per day, with an index on ts. Removing the oldest day:.</p>
+<p>The time difference is only 6.5x here, because the deleted rows were all together at the start of the table. The other two columns are the real story. The DELETE wrote 188 MB of WAL, which your replicas and backups have to absorb. And it gave no disk space back: after a VACUUM the table was still 1,562 MB. That space gets reused by newly introduced rows, but the file doesn't shrink. Dropping a partition wrote 79 kB of WAL and freed the disk space immediately. On a busy table, the DELETE also leaves a million dead rows for autovacuum to clean up while your writes keep coming.</p>
+<p>It has been revealed that logTide does this through TimescaleDB, which partitions the log table into chunks automatically. Its retention job calls drop_chunks for the maximum retention ("instant, drops entire files", says the comment in retention/service.ts) and only falls back to row deletes for organizations with a shorter retention than the maximum.</p>
+<p>Limit: you have to create partitions ahead of time (pg_partman or a scheduled job, see pg_cron above), a query that doesn't filter on the partition key reads every partition, and primary keys must include the partition key.</p>
+<p>Keep a separate archive if you need years of history that nobody queries interactively. Export old partitions to Parquet on object storage before you drop them.</p>
+<p>Sources indicate that replaces: the WHERE tenant_id = ? you add to every query by hand, and the middleware that's supposed to make sure you never forget it.</p>
+<p>The database adds the filter to every query on that table, for every role the policy applies to. Forget the WHERE and you still get only the current tenant's rows. Forget to set the tenant and you get zero rows, not everybody's invoices.</p>
+<p>It has been revealed that measured: 2M invoices, 1,000 tenants, an index on tenant_id. Same transaction shape in both runs (set the tenant, count and sum one tenant's invoices).</p>
+<p>According to recent reports, A 1% difference, within noise. EXPLAIN highlights why: the policy's condition becomes an Index Cond on invoices_tenant_id_idx, the same plan as the hand-written WHERE. And when I ran the query without setting app.tenant_id, I got 0 rows, not two million: current_setting(..., true) returns NULL, and NULL matches nothing.</p>
+<p>(These transactions are slow in absolute terms because each tenant's 2,000 invoices are spread across the whole table. That's the same for both runs.).</p>
+<p>Sources indicate that limit: superusers and roles with BYPASSRLS always skip policies, and so does the table owner unless you ALTER TABLE ... FORCE ROW LEVEL SECURITY. Make sure your app connects as a plain role, not as the owner of its tables. Use set_config(..., true) (or SET LOCAL) so the tenant is scoped to the transaction: with a pooler, a session-level setting leaks into the next request that gets the same connection. And policies with complex subqueries run for every row they check, so keep them to indexed column comparisons.</p>
+<p>Keep it in the application if your permission model is richer than "rows belong to a tenant" (sharing, roles per document, field-level rules). That's what dedicated authorization services are for.</p>
+<p>"Use the database you already have" is a default, not a rule. Bring in the dedicated service when:.</p>
+<p>Sources indicate that the cost of a feature in Postgres is mostly zero until it isn't. The cost of a fresh service starts on day one: a deployment, a backup, a monitor, an on-call runbook, and a second place where your data can be wrong.</p>
+<p>All the numbers come from one script. You need a throwaway PostgreSQL 16 or newer (it drops and recreates its own tables), Python 3 with psycopg 3, and about 20 minutes. The script creates a role app_user for the RLS test that logs in without a password, so run it where local connections use trust.</p>
+<p>Save the files below in one folder and run ./run.sh.</p>
+<p>Recent findings suggest that run.sh (click to expand)
+
+
+#!/usr/bin/env bash
+# Benchmarks for "10 PostgreSQL Features That Replace a Service in Your Stack". # Needs: a THROWAWAY PostgreSQL 16+ (psql + pgbench), python3 with psycopg 3. # It drops and recreates its own tables. Do NOT point it at a real database. #
+#   PGHOST=/var/run/postgresql PGUSER=postgres ./run.sh | tee results.txt
+set -euo pipefail
+cd "$(dirname "$0")"
+: "${PGHOST:=/var/run/postgresql}" "${PGPORT:=5432}" "${PGUSER:=postgres}" "${PGDATABASE:=postgres}"
+: "${T:=20}"
+export PGHOST PGPORT PGUSER PGDATABASE
+
+P="psql -q -X -v ON_ERROR_STOP=1"
+A="psql -X -At -v ON_ERROR_STOP=1"
+pgb() { pgbench -n "$@" 2&gt;&amp;1 | grep -E "^tps|latency average|number of transactions actually" ; }
+walmark() { $A -c "SELECT pg_current_wal_lsn()"; }
+waldiff() { $A -c "SELECT pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), '$1'))"; }
+timed() { psql -X -c '\timing on' "$@" | grep -E "^Time"; }
+# runs a query 3 times, prints the 3 timings
+timed3() { psql -X -c '\timing on' -c "$1" -c "$1" -c "$1" | grep -E "^Time" | awk '{printf "%s ms  ", $2} END {print ""}'; }
+want() { [ -z "${ONLY:-}" ] || [[ " $ONLY " == *" $1 "* ]]; }   # ONLY="5 7" runs only sections 5 and 7
+
+echo "## Versions"; $A -c "SELECT version()"; $A -c "SHOW shared_buffers"
+echo "nproc=$(nproc)"; grep -m1 "model name" /proc/cpuinfo || true
+
+if want 1; then
+echo; echo "## 1. Queue: SKIP LOCKED vs plain FOR UPGRADE (16 workers)"
+for mode in skip noskip; do
+  $P -c "DROP TABLE IF EXISTS jobs, done" \
+     -c "CREATE TABLE jobs (id bigint PRIMARY KEY, payload jsonb NOT NULL)" \
+     -c "CREATE TABLE done (job_id bigint NOT NULL)" \
+     -c "INSERT INTO jobs SELECT g, '{\"n\":1}' FROM generate_series(1,2000000) g" \
+     -c "VACUUM ANALYZE jobs"
+  echo "mode=$mode"; pgb -c 16 -j 4 -T $T -f queue_$mode.sql
+  $A -c "SELECT 'jobs done: '||count(*)||'  distinct: '||count(DISTINCT job_id)||'  per second: '||round(count(*)/$T.0) FROM done"
+done
+fi
+
+if want 2; then
+echo; echo "## 2. LISTEN/NOTIFY: latency, rollback, dedup"
+python3 notify_latency.py 10000
+fi
+
+if want 3; then
+echo; echo "## 3. Cache writes: UNLOGGED vs regular table (16 clients, 200-byte values)"
+for kind in logged unlogged; do
+  U=$([ $kind = unlogged ] &amp;&amp; echo UNLOGGED || echo "")
+  $P -c "DROP TABLE IF EXISTS kv_$kind" -c "CREATE $U TABLE kv_$kind (k text PRIMARY KEY, v text NOT NULL)"
+  $P -c "CHECKPOINT"; m=$(walmark)
+  echo "table=$kind"; pgb -c 16 -j 4 -T $T -f cache_ins_$kind.sql
+  echo "WAL written: $(waldiff $m)"
+done
+fi
+
+if want 4; then
+echo; echo "## 4. Advisory locks: 'max 100 seats', 16 clients x 50 attempts"
+for mode in race lock; do
+  $P -c "DROP TABLE IF EXISTS seats" -c "CREATE TABLE seats (id bigserial PRIMARY KEY, taken_by int)"
+  pgbench -n -c 16 -j 4 -t 50 -f seats_$mode.sql &gt;/dev/null 2&gt;&amp;1
+  echo "mode=$mode seats sold: $($A -c 'SELECT count(*) FROM seats')"
+done
+echo "lock+unlock on random keys"; pgb -c 16 -j 4 -T $T -f advisory_cycle.sql
+fi
+
+if want 5; then
+echo; echo "## 5. Full-text search, 1M messages x 12 words (Zipf-like vocabulary of 5000 words)"
+$P -c "DROP TABLE IF EXISTS messages" \
+   -c "CREATE TABLE messages (id bigint PRIMARY KEY, body text NOT NULL)" \
+   -c "SELECT setseed(0.42)" \
+   -c "INSERT INTO messages
+       SELECT g, (SELECT string_agg('w' || floor(5000 * power(random(), 3))::int, ' ')
+                  FROM generate_series(1, 12) WHERE g &gt; 0)
+       FROM generate_series(1, 1000000) g" \
+   -c "ALTER TABLE messages ADD COLUMN tsv tsvector GENERATED ALWAYS AS (to_tsvector('simple', body)) STORED" \
+   -c "VACUUM ANALYZE messages"
+$A -c "SELECT 'rows with w4321: '||count(*) FROM messages WHERE tsv @@ 'w4321'::tsquery"
+$A -c "SELECT 'rows with w3: '||count(*) FROM messages WHERE tsv @@ 'w3'::tsquery"
+echo "ILIKE, no index (rare word)";  timed3 "SELECT count(*) FROM messages WHERE body ILIKE '% w4321 %' OR body ILIKE 'w4321 %' OR body ILIKE '% w4321'"
+echo "tsvector, no index";          timed3 "SELECT count(*) FROM messages WHERE tsv @@ 'w4321'::tsquery"
+$P -c "CREATE INDEX messages_tsv ON messages USING gin (tsv)"
+$A -c "SELECT 'GIN index size: '||pg_size_pretty(pg_relation_size('messages_tsv'))||'  table: '||pg_size_pretty(pg_table_size('messages'))"
+echo "tsvector + GIN (rare word)";   timed3 "SELECT count(*) FROM messages WHERE tsv @@ 'w4321'::tsquery"
+echo "tsvector + GIN, two words AND"; timed3 "SELECT count(*) FROM messages WHERE tsv @@ 'w4321 &amp; w12'::tsquery"
+echo "top 10 by ts_rank, rare word"; timed3 "SELECT id FROM messages WHERE tsv @@ 'w4321'::tsquery ORDER BY ts_rank(tsv, 'w4321'::tsquery) DESC LIMIT 10"
+echo "top 10 by ts_rank, common word"; timed3 "SELECT id FROM messages WHERE tsv @@ 'w3'::tsquery ORDER BY ts_rank(tsv, 'w3'::tsquery) DESC LIMIT 10"
+fi
+
+if want 6; then
+echo; echo "## 6. JSONB documents, 1M rows"
+$P -c "DROP TABLE IF EXISTS docs" \
+   -c "CREATE TABLE docs (id bigint PRIMARY KEY, doc jsonb NOT NULL)" \
+   -c "SELECT setseed(0.42)" \
+   -c "INSERT INTO docs SELECT g, jsonb_build_object(
+          'type', (ARRAY['order','refund','signup','login'])[1 + floor(random()*4)::int],
+          'user', jsonb_build_object('id', g % 50000,
+                                     'country', (ARRAY['IT','DE','FR','US','ES'])[1 + floor(random()*5)::int],
+                                     'blueprint', CASE WHEN random() &lt; 0.2 THEN 'pro' ELSE 'free' END),
+          'tags', to_jsonb(ARRAY['t' || floor(random()*200)::int, 't' || floor(random()*200)::int]),
+          'amount', round((random()*500)::numeric, 2))
+       FROM generate_series(1, 1000000) g" \
+   -c "VACUUM ANALYZE docs"
+Q1="SELECT count(*) FROM docs WHERE doc @&gt; '{\"user\":{\"id\":12345}}'"
+Q2="SELECT count(*) FROM docs WHERE doc @&gt; '{\"user\":{\"country\":\"IT\",\"plan\":\"pro\"},\"type\":\"refund\"}'"
+Q3="SELECT count(*) FROM docs WHERE doc @&gt; '{\"tags\":[\"t7\"]}'"
+Q4="SELECT count(*) FROM docs WHERE (doc-&gt;&gt;'amount')::numeric &gt; 499"
+for q in "$Q1" "$Q2" "$Q3" "$Q4"; do echo "matches: $($A -c "$q")"; done
+echo "no index: user id / 3 keys / tag / amount range"
+for q in "$Q1" "$Q2" "$Q3" "$Q4"; do timed3 "$q"; done
+$P -c "CREATE INDEX docs_ops ON docs USING gin (doc)"
+$P -c "CREATE INDEX docs_path ON docs USING gin (doc jsonb_path_ops)"
+$A -c "SELECT 'jsonb_ops: '||pg_size_pretty(pg_relation_size('docs_ops'))||'  jsonb_path_ops: '||pg_size_pretty(pg_relation_size('docs_path'))||'  table: '||pg_size_pretty(pg_table_size('docs'))"
+$P -c "DROP INDEX docs_ops" -c "ANALYZE docs"
+echo "GIN jsonb_path_ops: user id / 3 keys / tag / amount range"
+for q in "$Q1" "$Q2" "$Q3" "$Q4"; do timed3 "$q"; done
+echo "amount range with an expression index"
+$P -c "CREATE INDEX docs_amount ON docs (((doc-&gt;&gt;'amount')::numeric))" -c "ANALYZE docs"
+timed3 "$Q4"
+fi
+
+if want 7; then
+echo; echo "## 7. Retention: DELETE one day vs DROP one partition (10 days x 1M rows)"
+$P -c "DROP TABLE IF EXISTS ev_flat, ev_part" \
+   -c "CREATE TABLE ev_flat (ts timestamptz NOT NULL, payload text NOT NULL)" \
+   -c "CREATE INDEX ON ev_flat (ts)" \
+   -c "CREATE TABLE ev_part (ts timestamptz NOT NULL, payload text NOT NULL) PARTITION BY RANGE (ts)"
+for d in $(seq 1 10); do
+  $P -c "CREATE TABLE ev_part_$d PARTITION OF ev_part FOR VALUES FROM ('2026-11-01'::date + $((d-1))) TO ('2026-11-01'::date + $d)"
+done
+$P -c "CREATE INDEX ON ev_part (ts)"
+$P -c "INSERT INTO ev_flat SELECT '2026-11-01'::timestamptz + (g * interval '86.4 ms'), repeat('x', 100) FROM generate_series(0, 9999999) g" \
+   -c "INSERT INTO ev_part SELECT * FROM ev_flat" -c "VACUUM ANALYZE ev_flat" -c "VACUUM ANALYZE ev_part" -c "CHECKPOINT"
+$A -c "SELECT 'flat table size before: '||pg_size_pretty(pg_total_relation_size('ev_flat'))"
+m=$(walmark); echo "DELETE oldest day from flat table"; timed -c "DELETE FROM ev_flat WHERE ts &lt; '2026-11-02'"; echo "WAL: $(waldiff $m)"
+$A -c "SELECT 'flat table size after DELETE: '||pg_size_pretty(pg_total_relation_size('ev_flat'))"
+timed -c "VACUUM ev_flat" | sed 's/^/VACUUM /'
+$A -c "SELECT 'flat table size after VACUUM: '||pg_size_pretty(pg_total_relation_size('ev_flat'))"
+$P -c "CHECKPOINT"; m=$(walmark); echo "DETACH + DROP oldest partition"
+timed -c "ALTER TABLE ev_part DETACH PARTITION ev_part_1" -c "DROP TABLE ev_part_1"; echo "WAL: $(waldiff $m)"
+fi
+
+if want 8; then
+echo; echo "## 8. Row-level security: policy vs hand-written WHERE (2M invoices, 1000 tenants)"
+$P -c "DROP TABLE IF EXISTS invoices" -c "DROP ROLE IF EXISTS app_user" \
+   -c "CREATE ROLE app_user LOGIN" \
+   -c "CREATE TABLE invoices (id bigint PRIMARY KEY, tenant_id int NOT NULL, amount numeric(10,2) NOT NULL)" \
+   -c "INSERT INTO invoices SELECT g, 1 + (g % 1000), (random()*1000)::numeric(10,2) FROM generate_series(1,2000000) g" \
+   -c "CREATE INDEX ON invoices (tenant_id)" -c "VACUUM ANALYZE invoices" \
+   -c "ALTER TABLE invoices ENABLE ROW LEVEL SECURITY" \
+   -c "CREATE POLICY tenant_isolation ON invoices USING (tenant_id = current_setting('app.tenant_id', true)::int)" \
+   -c "GRANT SELECT ON invoices TO app_user"
+echo "owner (RLS bypassed), explicit WHERE"; pgb -c 16 -j 4 -T $T -f rls_where_tx.sql
+echo "app_user, policy only";                PGUSER=app_user pgb -c 16 -j 4 -T $T -f rls_policy.sql
+echo "app_user, tenant not set:"; PGUSER=app_user $A -c "SELECT count(*) FROM invoices"
+echo "app_user plan:"; PGUSER=app_user psql -X -c "BEGIN" -c "SELECT set_config('app.tenant_id','7',true)" -c "EXPLAIN SELECT count(*) FROM invoices" -c "COMMIT" | grep -E "Scan|Cond|Filter"
+fi
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode.</p>
+<p>According to recent reports, notify_latency.py (click to expand)
+
+
+# LISTEN/NOTIFY: end-to-end latency, rollback, and same-payload dedup. # Needs: pip install "psycopg[binary]"
+import os, sys, time, threading, statistics, psycopg
+
+DSN = os.environ.get("DSN", "dbname=postgres user=postgres host=/var/run/postgresql")
+N = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 10000
+
+got = []
+def listen(stop):
+    with psycopg.connect(DSN, autocommit=True) as c:
+        c.execute("LISTEN bench")
+        ready.set()
+        for n in c.notifies(timeout=None, stop_after=None):
+            if n.payload == "STOP":
+                break
+            got.append((time.perf_counter(), n.payload))
+
+ready = threading.Event()
+t = threading.Thread(target=listen, args=(None,)); t.start(); ready.wait()
+
+with psycopg.connect(DSN, autocommit=True) as s:
+    # 1) latency: one NOTIFY per committed transaction
+    for i in range(N):
+        s.execute("SELECT pg_notify('bench', %s)", (f"{time.perf_counter()}",))
+    time.sleep(1)
+    lat = sorted((r - float(p)) * 1000 for r, p in got)
+    print(f"latency over {len(lat)} notifications: p50={lat[len(lat)//2]:.3f} ms "
+          f"p99={lat[int(len(lat)*0.99)]:.3f} ms max={lat[-1]:.3f} ms")
+    got.clear()
+
+    # 2) rolled-back transaction: nothing is delivered
+    with s.transaction(force_rollback=True):
+        s.execute("NOTIFY bench, 'rolled-back'")
+    # 3) identical payloads in one transaction are folded into one
+    with s.transaction():
+        for _ in range(100):
+            s.execute("NOTIFY bench, 'same'")
+    time.sleep(1)
+    print("rolled-back delivered:", sum(1 for _, p in got if p == "rolled-back"))
+    print("100 identical NOTIFYs in one tx delivered:", sum(1 for _, p in got if p == "same"))
+    s.execute("NOTIFY bench, 'STOP'")
+t.join()
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode.</p>
+<p>the pgbench scripts (click to expand)
+queue_skip.sql
+
+
+WITH j AS (SELECT id FROM jobs ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED),
+     d AS (DELETE FROM jobs USING j WHERE jobs.id = j.id RETURNING jobs.id)
+INSERT INTO done SELECT id FROM d;
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+queue_noskip.sql
+
+
+WITH j AS (SELECT id FROM jobs ORDER BY id LIMIT 1 FOR UPDATE),
+     d AS (DELETE FROM jobs USING j WHERE jobs.id = j.id RETURNING jobs.id)
+INSERT INTO done SELECT id FROM d;
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+cache_ins_logged.sql
+
+
+INSERT INTO kv_logged (k, v) VALUES (md5(random()::text), repeat('x', 200));
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+cache_ins_unlogged.sql
+
+
+INSERT INTO kv_unlogged (k, v) VALUES (md5(random()::text), repeat('x', 200));
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+seats_race.sql
+
+
+INSERT INTO seats (taken_by) SELECT :client_id WHERE (SELECT count(*) FROM seats) &lt; 100;
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+seats_lock.sql
+
+
+BEGIN;
+SELECT pg_advisory_xact_lock(42);
+INSERT INTO seats (taken_by) SELECT :client_id WHERE (SELECT count(*) FROM seats) &lt; 100;
+COMMIT;
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+advisory_cycle.sql
+
+
+\set k random(1, 100000)
+SELECT pg_advisory_lock(:k);
+SELECT pg_advisory_unlock(:k);
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+rls_where_tx.sql
+
+
+\set t random(1, 1000)
+BEGIN;
+SELECT set_config('app.tenant_id', :t::text, true);
+SELECT count(*), sum(amount) FROM invoices WHERE tenant_id = :t;
+COMMIT;
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode
+
+
+
+
+
+rls_policy.sql
+
+
+\set t random(1, 1000)
+BEGIN;
+SELECT set_config('app.tenant_id', :t::text, true);
+SELECT count(*), sum(amount) FROM invoices;
+COMMIT;
+
+
+
+Enter fullscreen mode
+
+
+Exit fullscreen mode.</p>
+<p id="sec-end-8758">Which service did Postgres replace in your stack? And which one did you have to bring back?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="next-kilmarnock-manager-odds-ex-hearts-duo-celtic-hero-and-former-7411.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Next Kilmarnock Manager Odds: Ex-Hearts duo, Celtic hero and former Sunderland boss tipped to replace Neil McCann</a></li><li><a href="jamie-carragher-urges-xabi-alonso-to-replace-75m-chelsea-summer-s-7395.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Jamie Carragher urges Xabi Alonso to replace £7.5m Chelsea summer signing</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/polliog/10-postgresql-features-that-replace-a-service-in-your-stack-40f" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="attackers-used-optimizely-to-ab-test-malware-on-top-websites-8759.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8759. Attackers Used Optimizely to A/B Test Malware on Top We</a></div>
+        <div><a href="tech-report-forget-jam-and-honey-spread-this-jarred-ingredient-on-8757.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8757. Tech Report: Forget Jam And Honey: Spread This Jarred I &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ai-combines-histology-and-transcriptomics-to-uncover-hidden-tumor-9447.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9447. AI Combines Histology and Transcriptomics to Uncover Hidden Tumor Features
+        </a>
+        
+        <a href="pseg-recognized-for-service-to-new-jerseys-customers-and-communit-9416.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9416. PSEG Recognized for Service to New Jersey's Customers and Communities
+        </a>
+        
+        <a href="agentic-ai-needs-an-operating-model-not-another-stack-diagram-9306.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9306. Agentic AI Needs An Operating Model, Not Another Stack Diagram
+        </a>
+        
+        <a href="atsg-wins-contract-for-air-freight-charter-service-to-latin-ameri-9242.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9242. ATSG wins contract for air freight charter service to Latin America
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="amazon-bent-on-fighting-unionization-must-recognize-that-workers--9576.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9576. Amazon, bent on fighting unionization, must recognize that workers have rights, too</a></li><li style="margin-bottom:5px;"><a href="tiger-woods-struggles-in-return-from-longest-layoff-of-career-at--9575.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9575. Tiger Woods struggles in return from longest layoff of career at Hero World Challenge</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-us-free-trade-was-the-past-after-trump-it-wi-9574.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9574. Latest Update: Canada-U.S. free trade was the past. After Trump, it will be the future</a></li><li style="margin-bottom:5px;"><a href="tech-report-uks-first-super-battery-renewable-energy-storage-proj-9573.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9573. Tech Report: UK’s first ‘super battery’ renewable energy storage projects given go-ahead</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-9572.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9572. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="which-province-is-opposing-a-quebecor-takeover-of-telus-take-our--9571.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9571. Which province is opposing a Quebecor takeover of Telus? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="tech-report-number-of-female-billionaires-in-the-world-rose-by-20-9570.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9570. Tech Report: Number of female billionaires in the world rose by 20% in 2026</a></li><li style="margin-bottom:5px;"><a href="uk-housebuilding-slump-deepens-as-demand-for-latest-developments--9569.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9569. UK housebuilding slump deepens as demand for latest developments slips</a></li><li style="margin-bottom:5px;"><a href="tech-report-mcintosh-edges-ledecky-in-400m-freestyle-final-at-us--9568.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9568. Tech Report: McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</a></li><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-9567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9567. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="industry-news-norway-invests-more-in-mental-health-than-canada-he-9566.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9566. Industry News: Norway invests more in mental health than Canada. Here&#x27;s what that looks like</a></li><li style="margin-bottom:5px;"><a href="law-firms-reassess-billing-approaches-amid-rise-of-ai-9565.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9565. Law firms reassess billing approaches amid rise of AI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

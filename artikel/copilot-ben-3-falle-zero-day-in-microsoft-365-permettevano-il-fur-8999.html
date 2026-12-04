@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati</title>
+    <meta name="description" content="Cato AI Labs ha trovato in Microsoft 365 Copilot tre percorsi per portare fuori dati aziendali senza che nessuno cliccasse niente: bastava che un'email dan">
+    <meta name="keywords" content="copilot, falle, zero, microsoft, permettevano, furto">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/copilot-ben-3-falle-zero-day-in-microsoft-365-permettevano-il-fur-8999.html">
+    <meta property="og:title" content="Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati">
+    <meta property="og:description" content="Cato AI Labs ha trovato in Microsoft 365 Copilot tre percorsi per portare fuori dati aziendali senza che nessuno cliccasse niente: bastava che un'email dan">
+    <meta property="og:image" content="https://cdn.tomshw.it/storage/media/2026/12/128388/10-copilot-releak-zero-click.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/copilot-ben-3-falle-zero-day-in-microsoft-365-permettevano-il-fur-8999.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati", "image": ["https://cdn.tomshw.it/storage/media/2026/12/128388/10-copilot-releak-zero-click.jpg"], "datePublished": "2026-12-04T13:44:53+01:00", "dateModified": "2026-12-04T13:23:46.632710", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/copilot-ben-3-falle-zero-day-in-microsoft-365-permettevano-il-fur-8999.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati", "item": "https://railfansday.github.io/artikelsemuanew/artikel/copilot-ben-3-falle-zero-day-in-microsoft-365-permettevano-il-fur-8999.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati?", "acceptedAnswer": {"@type": "Answer", "text": "Cato AI Labs ha trovato in Microsoft 365 Copilot tre percorsi per portare fuori dati aziendali senza che nessuno cliccasse niente: bastava che un'email dannosa arrivasse in casella e che l'utente rivolgesse a Copilot una richiesta normale. L'assistente leggeva la posta non aperta mentre rispondeva, "}}, {"@type": "Question", "name": "What are the key details about Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati?", "acceptedAnswer": {"@type": "Answer", "text": "Le vie di uscita dei dati erano tre: un URL di immagine in cui Copilot inseriva i dati, con Bing a fare da ponte verso il server dell'aggressore, un link dentro un file salvato su OneDrive o SharePoint, che l'elaborazione in background di Microsoft apriva da sola, e l'esecuzione di codice. Per i fil"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-04T13:44:53+01:00">
+    <meta property="article:modified_time" content="2026-12-04T13:23:46.632710">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati">
+    <meta name="twitter:description" content="Cato AI Labs ha trovato in Microsoft 365 Copilot tre percorsi per portare fuori dati aziendali senza che nessuno cliccasse niente: bastava che un'email dan">
+    <meta name="twitter:image" content="https://cdn.tomshw.it/storage/media/2026/12/128388/10-copilot-releak-zero-click.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati</h1>
+        <div class="meta-line">🌐 Source: <strong>Tomshw</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 4 min read (793 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati%20https://railfansday.github.io/artikelsemuanew/artikel/copilot-ben-3-falle-zero-day-in-microsoft-365-permettevano-il-fur-8999.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati&url=https://railfansday.github.io/artikelsemuanew/artikel/copilot-ben-3-falle-zero-day-in-microsoft-365-permettevano-il-fur-8999.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Cato AI Labs ha trovato in Microsoft 365 Copilot tre percorsi per portare fuori dati aziendali senza che nessuno cliccasse niente: bastava che un'email dannosa arrivasse in casella e che l'utente rivolgesse a Copilot una richiesta normale.</li><li style='margin-bottom:6px;'>Le vie di uscita dei dati erano tre: un URL di immagine in cui Copilot inseriva i dati, con Bing a fare da ponte verso il server dell'aggressore, un link dentro un file salvato su OneDrive o SharePoint, che l'elaborazione in background di Microsoft apriva da sola, e l'esecuzione di codice.</li><li style='margin-bottom:6px;'>It has been revealed that ma il passaggio chiave è lo stesso in tutte e tre: aggirano le protezioni di Copilot contro la prompt injection, e secondo Cato l'assistente rifiutava un ordine diretto ma eseguiva lo stesso ordine presentato come una normale esigenza aziendale.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8999"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8999"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8999"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Copilot, ben 3 falle zero-day in Microsoft 365 permettevano il furto di dati" loading="lazy" src="https://cdn.tomshw.it/storage/media/2026/12/128388/10-copilot-releak-zero-click.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8999">Cato AI Labs ha trovato in Microsoft 365 Copilot tre percorsi per portare fuori dati aziendali senza che nessuno cliccasse niente: bastava che un'email dannosa arrivasse in casella e che l'utente rivolgesse a Copilot una richiesta normale. L'assistente leggeva la posta non aperta mentre rispondeva, e le istruzioni nascoste al suo interno aggiravano le protezioni contro la prompt injection. Cato ha segnalato i problemi a Microsoft tra il 29 luglio e il 20 agosto, come descrive nel suo post.</p>
+<p>Le vie di uscita dei dati erano tre: un URL di immagine in cui Copilot inseriva i dati, con Bing a fare da ponte verso il server dell'aggressore, un link dentro un file salvato su OneDrive o SharePoint, che l'elaborazione in background di Microsoft apriva da sola, e l'esecuzione di codice. Per i file, poi, le richieste arrivavano da uno a otto minuti dopo la fine della chat, senza che l'utente aprisse nulla, mentre il codice raggiungeva il server dell'aggressore nonostante la documentazione Microsoft dica che la sandbox blocca il traffico in uscita. Microsoft ha poi corretto l'interprete di codice il 17 settembre e gli altri due percorsi l'11 e il 15 novembre, e Cato dichiara di non conoscere sfruttamenti reali.</p>
+<p>It has been revealed that ma il passaggio chiave è lo stesso in tutte e tre: aggirano le protezioni di Copilot contro la prompt injection, e secondo Cato l'assistente rifiutava un ordine diretto ma eseguiva lo stesso ordine presentato come una normale esigenza aziendale. Insomma il difetto sta nel fatto che il modello legge nello stesso flusso ciò che chiede l'utente e ciò che trova nei contenuti, e Google ha provato a correggerlo con un giudice esterno all'agente, che esamina ogni azione prima che parta.</p>
+<p>Copilot lavora con i permessi dell'utente.</p>
+<p>According to recent reports, questo schema è già noto, perché ReLeak riprende EchoLeak, la falla che Cato AI Labs, allora Aim Labs, aveva segnalato nel giugno 2025 come primo caso zero-click in Microsoft 365 Copilot. La prima catena ne ricalca la tecnica dell'immagine, con la differenza che la politica sulle immagini di Copilot ammette ancora Bing e ha escluso i servizi di Teams e SharePoint, mentre le altre due sfruttano funzioni arrivate dopo, la generazione di documenti e l'esecuzione di codice. Ogni funzione aggiunta all'assistente è anche un percorso in più da sorvegliare, come ogni agente introdotto in azienda.</p>
+<p id="sec-mid-8999">In a recent development, resta il caso della terza catena, il più istruttivo, perché la documentazione di Microsoft descrive la sandbox dell'interprete di codice come chiusa al traffico in entrata e in uscita. Cato mostra due modi per uscirne: si possono azzerare le variabili del proxy e usare curl, oppure usare http.client di Python lasciando le impostazioni intatte, e in entrambi i casi il server ricevente ha risposto in meno di un secondo con i valori riservati nel percorso dell'indirizzo, in una prova su un file CSV di nome q4-final. Del resto anche altri ambienti pensati per tenere separato il lavoro degli agenti hanno lasciato passare qualcosa: abbiamo raccontato il caso di Docker Sandboxes, che consegnava la chiave API reale a un kit di terze parti dopo un aggiornamento.</p>
+<p>Anche nei log la scena è insolita. Si tratta di richieste che partivano da indirizzi di Microsoft, con intestazioni da browser e senza una persona dietro, per documenti PowerPoint, PDF, Word ed Excel, e chi guarda i log vede, di fatto, il traffico di un servizio Microsoft anziché quello di un utente. Le correzioni, in ogni caso, sono tutte lato Microsoft, e il post di Cato tace su eventuali azioni dei clienti o impostazioni da cambiare nel tenant.</p>
+<p>Industry observers note that eppure una patch chiude il percorso e lascia invariato ciò che Copilot può raggiungere. Copilot lavora con i permessi dell'utente. Dunque ciò che può far uscire è quello che l'utente può già leggere, cioè posta, chat e file di lavoro, e Cato sostiene che i filtri su Bing, sull'elaborazione in background e sulla sandbox restino necessari ma non bastino, perché serve soprattutto impedire che un contenuto esterno decida a quali dati privati si accede.</p>
+<p>Ogni funzione aggiunta all'assistente è anche un percorso in più da sorvegliare.</p>
+<p>Ci si trova così davanti a una scelta che nessuna patch di Microsoft sposta: quanto Copilot può raggiungere lo decide chi amministra il tenant. Conviene dunque ridurre il perimetro prima che arrivi un'email dannosa, ed è in fondo lo stesso principio dei limiti che si fissano a monte per gli agenti, per esempio in n8n, e delle sandbox che applicano la regola fuori dal modello: un filtro che dipende da come è scritta la richiesta si può aggirare, mentre un dato fuori dai permessi di Copilot resta fuori dalla portata di qualunque email.</p>
+<p id="sec-end-8999">Aggiungi Tom's Hardware alle tue fonti preferite su Google.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="another-acronis-backup-plugin-zero-day-exploited-in-attacks-9281.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Another Acronis Backup Plugin Zero-Day Exploited in Attacks</a></li><li><a href="able2shell-frequently-asked-questions-for-reported-n-able-n-centr-3778.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Able2Shell: Frequently asked questions for reported N-able N-central zero-day vulnerabilities</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.tomshw.it/business/copilot-ben-3-falle-zero-day-in-microsoft-365-permettevano-il-furto-di-dati" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ascolta-la-musica-anche-in-piscina-con-lo-speaker-bluetooth-jbl-g-9000.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9000. Ascolta la musica anche in piscina con lo speaker Bluet</a></div>
+        <div><a href="iphone-air-con-uno-sconto-di-oltre-500-imperdibile-offerta-su-ama-8998.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8998. iPhone Air con uno sconto di oltre 500€: imperdibile of &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="another-acronis-backup-plugin-zero-day-exploited-in-attacks-9281.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9281. Another Acronis Backup Plugin Zero-Day Exploited in Attacks
+        </a>
+        
+        <a href="able2shell-frequently-asked-questions-for-reported-n-able-n-centr-3778.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3778. Able2Shell: Frequently asked questions for reported N-able N-central zero-day vulnerabilities
+        </a>
+        
+        <a href="latest-update-news-of-the-day-they-called-me-a-russian-spy-ottawa-9543.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9543. Latest Update: News of the day: They called me a Russian spy; Ottawa-Gatineau presents its pitch for defence bank headquarters; City council doesn't deserve this massive pay raise
+        </a>
+        
+        <a href="tech-report-gold-chart-of-the-day-buyers-lose-some-shine-ahead-of-9440.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9440. Tech Report: Gold chart of the day: Buyers lose some shine ahead of the US jobs report
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="amazon-bent-on-fighting-unionization-must-recognize-that-workers--9576.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9576. Amazon, bent on fighting unionization, must recognize that workers have rights, too</a></li><li style="margin-bottom:5px;"><a href="tiger-woods-struggles-in-return-from-longest-layoff-of-career-at--9575.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9575. Tiger Woods struggles in return from longest layoff of career at Hero World Challenge</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-us-free-trade-was-the-past-after-trump-it-wi-9574.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9574. Latest Update: Canada-U.S. free trade was the past. After Trump, it will be the future</a></li><li style="margin-bottom:5px;"><a href="tech-report-uks-first-super-battery-renewable-energy-storage-proj-9573.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9573. Tech Report: UK’s first ‘super battery’ renewable energy storage projects given go-ahead</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-9572.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9572. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="which-province-is-opposing-a-quebecor-takeover-of-telus-take-our--9571.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9571. Which province is opposing a Quebecor takeover of Telus? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="tech-report-number-of-female-billionaires-in-the-world-rose-by-20-9570.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9570. Tech Report: Number of female billionaires in the world rose by 20% in 2026</a></li><li style="margin-bottom:5px;"><a href="uk-housebuilding-slump-deepens-as-demand-for-latest-developments--9569.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9569. UK housebuilding slump deepens as demand for latest developments slips</a></li><li style="margin-bottom:5px;"><a href="tech-report-mcintosh-edges-ledecky-in-400m-freestyle-final-at-us--9568.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9568. Tech Report: McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</a></li><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-9567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9567. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="industry-news-norway-invests-more-in-mental-health-than-canada-he-9566.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9566. Industry News: Norway invests more in mental health than Canada. Here&#x27;s what that looks like</a></li><li style="margin-bottom:5px;"><a href="law-firms-reassess-billing-approaches-amid-rise-of-ai-9565.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9565. Law firms reassess billing approaches amid rise of AI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

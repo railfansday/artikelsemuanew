@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing</title>
+    <meta name="description" content="InfoQ Homepage News Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing. Dec 02, 2026 2 min read. Depop migrated approximately 10,000 un">
+    <meta name="keywords" content="lessons, learned, migrating, unit, tests, xctest">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/breaking-lessons-learned-from-migrating-unit-tests-from-xctest-to-8809.html">
+    <meta property="og:title" content="Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing">
+    <meta property="og:description" content="InfoQ Homepage News Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing. Dec 02, 2026 2 min read. Depop migrated approximately 10,000 un">
+    <meta property="og:image" content="https://res.infoq.com/news/2026/12/xctest-swift-testing-migration/en/headerimage/jetbrains-junie-agent-1796206686447.jpeg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/breaking-lessons-learned-from-migrating-unit-tests-from-xctest-to-8809.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing", "image": ["https://res.infoq.com/news/2026/12/xctest-swift-testing-migration/en/headerimage/jetbrains-junie-agent-1796206686447.jpeg"], "datePublished": "2026-12-02T11:00:00", "dateModified": "2026-12-04T13:21:46.620198", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-lessons-learned-from-migrating-unit-tests-from-xctest-to-8809.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing", "item": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-lessons-learned-from-migrating-unit-tests-from-xctest-to-8809.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nNews\nLessons Learned from Migrating Unit Tests from XCTest to Swift Testing."}}, {"@type": "Question", "name": "What are the key details about Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 02, 2026\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t2\n\t\t\t\t\t\t\t\t\tmin read."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-02T11:00:00">
+    <meta property="article:modified_time" content="2026-12-04T13:21:46.620198">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing">
+    <meta name="twitter:description" content="InfoQ Homepage News Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing. Dec 02, 2026 2 min read. Depop migrated approximately 10,000 un">
+    <meta name="twitter:image" content="https://res.infoq.com/news/2026/12/xctest-swift-testing-migration/en/headerimage/jetbrains-junie-agent-1796206686447.jpeg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 3 min read (612 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing%20https://railfansday.github.io/artikelsemuanew/artikel/breaking-lessons-learned-from-migrating-unit-tests-from-xctest-to-8809.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing&url=https://railfansday.github.io/artikelsemuanew/artikel/breaking-lessons-learned-from-migrating-unit-tests-from-xctest-to-8809.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+News
+Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing.</li><li style='margin-bottom:6px;'>Dec 02, 2026
+								
+								
+								
+									
+									2
+									min read.</li><li style='margin-bottom:6px;'>Depop migrated approximately 10,000 unit tests from XCTest to Swift Testing with partial assistance of coding agents, modernizing its testing infrastructure and substantially reducing CI runtime.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8809"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8809"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8809"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing" loading="lazy" src="https://res.infoq.com/news/2026/12/xctest-swift-testing-migration/en/headerimage/jetbrains-junie-agent-1796206686447.jpeg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8809">InfoQ Homepage
+News
+Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing.</p>
+<p>Dec 02, 2026
+								
+								
+								
+									
+									2
+									min read.</p>
+<p>Depop migrated approximately 10,000 unit tests from XCTest to Swift Testing with partial assistance of coding agents, modernizing its testing infrastructure and substantially reducing CI runtime.</p>
+<p>According to Depop engineer Anastasia Petrova, the team decided to migrate for several reasons, including the recognition that "Swift Testing is where Apple Development is going", better support for parallel execution, first-class integration with Swift Concurrency, and advanced features like parameterized tests, nested suites, and test traits. Another objective was to standardize the use of Swift Testing across the codebase, as existing tests did not follow any agreed-upon convention.</p>
+<p>A key benefit of the migration was test parallelization, which brought a significant reduction in execution time on the CI runner:.</p>
+<p>Swift Testing runs tests in-process on Swift Concurrency’s cooperative thread pool, so when one test suspends on await, another test uses that thread. That is a much better fit for a small VM, and our early benchmarks showed roughly an 80% runtime improvement between XCTest with no parallelization and Swift Testing with it.</p>
+<p id="sec-mid-8809">As mentioned, AI agents played only a supporting role in the migration. The team preferred a manual, syntax-based approach based on swift-testing-revolutionary, an open-source SwiftSyntax-based converter enforcing Apple's migration guidance. There were several reasons why the team chose not to rely entirely on AI for the migration:.</p>
+<p>Industry observers note that even with strict instructions, AI tended to subtly modify tests beyond the mechanical mapping. In some cases, the conversion looked less as a syntactic transformation, and more as a "rewrite" or a slight refactoring of tests. While this approach would still work fine in general, and maybe even produces slightly better tests, it would dramatically complicate the review process.</p>
+<p>However, an agent orchestrated the whole process, from running the conversion script and executing the tests to opening a PR. When test execution across 100 repetitions revealed no errors or flakiness, and the PR did not include any changes to the codebase, the PR was auto-approved. When test execution failed, the agent was instructed to fix the test and the PR flagged for human review.</p>
+<p>Petrova explains that a few unexpected challenges arose during the migrations process, including data races, testing passing locally and failing on CI, limitations of the converter, and the overhead of PR review. Most data races where resolved giving each test its own instance or using @Suite(.serialized) to temporarily force serialization. CI-only failures were primarily related to UI-related tests executing on secondary threads, which was addressed by forcing all UI-related tests to be @MainActor-isolated. Finally, automatic conversion did not automatically leverage advanced Swift Testing features like parameterized tests, nested suites, and test traits, which required a separate manual refactoring effort.</p>
+<p>It has been revealed that while Depop used AI primarily as an orchestrator for its migration, other companies have experimented with a greater degree of AI involvement. For example, Sixt engineer Ibrahim Oktay described how they rewrote 7,000 unit tests using AI, completing the work in a single afternoon at an AI cost of just $106. According to Oktay, the key to this approach was develooping a custom conversion agent equipped with ~1200 migration rules specific to their app's architecture.</p>
+<p>Sources indicate that explore how Azul helps Java teams reduce JVM vulnerability risk, strengthen application security, and prepare their Java environments for agentic AI. Discover practical strategies for securing Java workloads while maintaining performance and reliability. Learn more.</p>
+<p id="sec-end-8809">In a recent development, A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="key-lessons-learned-from-embarking-on-a-quantum-computing-journey-9513.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">​Key Lessons Learned From Embarking On A Quantum Computing Journey</a></li><li><a href="inside-the-agents-of-chaos-challenge-winners-insights-and-lessons-3742.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Inside the Agents of Chaos Challenge: Winners, Insights, and Lessons Learned</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/news/2026/12/xctest-swift-testing-migration/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-calm-the-fud-down-and-use-post-quantum-cryptography-says-8810.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8810. Breaking: Calm the FUD down and use post-quantum crypto</a></div>
+        <div><a href="aws-lambda-now-supports-gpu-instances-for-event-functions-on-lamb-8808.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8808. AWS Lambda now supports GPU instances for Event Functio &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="key-lessons-learned-from-embarking-on-a-quantum-computing-journey-9513.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9513. ​Key Lessons Learned From Embarking On A Quantum Computing Journey
+        </a>
+        
+        <a href="inside-the-agents-of-chaos-challenge-winners-insights-and-lessons-3742.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3742. Inside the Agents of Chaos Challenge: Winners, Insights, and Lessons Learned
+        </a>
+        
+        <a href="latest-update-the-3-best-lessons-i-learned-from-warren-buffett-3561.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3561. Latest Update: The 3 best lessons I learned from Warren Buffett
+        </a>
+        
+        <a href="industry-news-8-lessons-from-measuring-ai-agent-usage-costs-and-s-9500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9500. Industry News: ​8 Lessons From Measuring AI Agent Usage, Costs And Security
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="amazon-bent-on-fighting-unionization-must-recognize-that-workers--9576.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9576. Amazon, bent on fighting unionization, must recognize that workers have rights, too</a></li><li style="margin-bottom:5px;"><a href="tiger-woods-struggles-in-return-from-longest-layoff-of-career-at--9575.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9575. Tiger Woods struggles in return from longest layoff of career at Hero World Challenge</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-us-free-trade-was-the-past-after-trump-it-wi-9574.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9574. Latest Update: Canada-U.S. free trade was the past. After Trump, it will be the future</a></li><li style="margin-bottom:5px;"><a href="tech-report-uks-first-super-battery-renewable-energy-storage-proj-9573.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9573. Tech Report: UK’s first ‘super battery’ renewable energy storage projects given go-ahead</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-9572.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9572. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="which-province-is-opposing-a-quebecor-takeover-of-telus-take-our--9571.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9571. Which province is opposing a Quebecor takeover of Telus? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="tech-report-number-of-female-billionaires-in-the-world-rose-by-20-9570.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9570. Tech Report: Number of female billionaires in the world rose by 20% in 2026</a></li><li style="margin-bottom:5px;"><a href="uk-housebuilding-slump-deepens-as-demand-for-latest-developments--9569.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9569. UK housebuilding slump deepens as demand for latest developments slips</a></li><li style="margin-bottom:5px;"><a href="tech-report-mcintosh-edges-ledecky-in-400m-freestyle-final-at-us--9568.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9568. Tech Report: McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</a></li><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-9567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9567. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="industry-news-norway-invests-more-in-mental-health-than-canada-he-9566.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9566. Industry News: Norway invests more in mental health than Canada. Here&#x27;s what that looks like</a></li><li style="margin-bottom:5px;"><a href="law-firms-reassess-billing-approaches-amid-rise-of-ai-9565.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9565. Law firms reassess billing approaches amid rise of AI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

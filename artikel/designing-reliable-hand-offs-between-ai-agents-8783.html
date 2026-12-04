@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing Reliable Hand-Offs Between AI Agents</title>
+    <meta name="description" content="In one sentence: A reliable hand-off between agents is a small contract with five guarantees (delivered, once only, complete, clearly owned and recoverable">
+    <meta name="keywords" content="designing, reliable, hand, offs, between, agents">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/designing-reliable-hand-offs-between-ai-agents-8783.html">
+    <meta property="og:title" content="Designing Reliable Hand-Offs Between AI Agents">
+    <meta property="og:description" content="In one sentence: A reliable hand-off between agents is a small contract with five guarantees (delivered, once only, complete, clearly owned and recoverable">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fho24xf1c48wd4cncqa3i.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/designing-reliable-hand-offs-between-ai-agents-8783.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Designing Reliable Hand-Offs Between AI Agents", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fho24xf1c48wd4cncqa3i.png"], "datePublished": "2026-12-04T13:12:58", "dateModified": "2026-12-04T13:21:43.338367", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/designing-reliable-hand-offs-between-ai-agents-8783.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Designing Reliable Hand-Offs Between AI Agents", "item": "https://railfansday.github.io/artikelsemuanew/artikel/designing-reliable-hand-offs-between-ai-agents-8783.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Designing Reliable Hand-Offs Between AI Agents?", "acceptedAnswer": {"@type": "Answer", "text": "In one sentence: A reliable hand-off between agents is a small contract with five guarantees (delivered, once only, complete, clearly owned and recoverable), and most multi-agent failures happen at the seams, not inside the agents."}}, {"@type": "Question", "name": "What are the key details about Designing Reliable Hand-Offs Between AI Agents?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that teams spend weeks tuning individual agents, and then lose cases in the gaps between them. A case that vanishes, a refund issued twice, an instruction that quietly changes meaning as it moves along: these are hand-off failures, and they are among the most common and most "}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-04T13:12:58">
+    <meta property="article:modified_time" content="2026-12-04T13:21:43.338367">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Designing Reliable Hand-Offs Between AI Agents">
+    <meta name="twitter:description" content="In one sentence: A reliable hand-off between agents is a small contract with five guarantees (delivered, once only, complete, clearly owned and recoverable">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fho24xf1c48wd4cncqa3i.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Designing Reliable Hand-Offs Between AI Agents</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 10 min read (1948 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Designing Reliable Hand-Offs Between AI Agents%20https://railfansday.github.io/artikelsemuanew/artikel/designing-reliable-hand-offs-between-ai-agents-8783.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Designing Reliable Hand-Offs Between AI Agents&url=https://railfansday.github.io/artikelsemuanew/artikel/designing-reliable-hand-offs-between-ai-agents-8783.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In one sentence: A reliable hand-off between agents is a small contract with five guarantees (delivered, once only, complete, clearly owned and recoverable), and most multi-agent failures happen at the seams, not inside the agents.</li><li style='margin-bottom:6px;'>Industry observers note that teams spend weeks tuning individual agents, and then lose cases in the gaps between them.</li><li style='margin-bottom:6px;'>Recent findings suggest that consider an online retailer we’ll call Evermore Retail.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8783"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8783"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8783"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Designing Reliable Hand-Offs Between AI Agents" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fho24xf1c48wd4cncqa3i.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8783">In one sentence: A reliable hand-off between agents is a small contract with five guarantees (delivered, once only, complete, clearly owned and recoverable), and most multi-agent failures happen at the seams, not inside the agents.</p>
+<p>Industry observers note that teams spend weeks tuning individual agents, and then lose cases in the gaps between them. A case that vanishes, a refund issued twice, an instruction that quietly changes meaning as it moves along: these are hand-off failures, and they are among the most common and most costly problems in multi-agent systems. This post is about designing the seams. We use the STAR format (Situation, Task, Action, Result) to show how hand-offs fail, what a reliable one guarantees and how to build it.</p>
+<p>Recent findings suggest that consider an online retailer we’ll call Evermore Retail. As in our earlier posts, this is a composite scenario, not a customer case, but each incident below is of a kind that real teams encounter.</p>
+<p>Industry observers note that evermore handles returns with a chain of specialist agents. An intake agent understands the request, a fraud-screening agent checks for suspicious patterns, a refund agent complications money or store credit and a communications agent writes to the customer. Each agent performs well in testing. In production, the chain begins to leak.</p>
+<p>One morning, the fraud-screening agent’s external service is slow. The intake agent passes a case along and hears nothing back. Nobody has defined how long to wait, so the case sits, silently, for three days until the customer writes in to ask where their refund is. On another day, a network hiccup causes the same hand-off message to be delivered twice, and the refund agent, seeing two requests, dutifully concerns two refunds.</p>
+<p>It has been revealed that A subtler problem emerges in the middle of the chain. A customer asks for an exchange and says, clearly, that they do not want money back. The intake agent summarizes the case for the next agent in one friendly sentence, “customer wants to return a jacket,” and the constraint disappears. The refund agent issues a refund. The customer is annoyed, and the company has paid out and lost a sale. Elsewhere, when a case is escalated to a person, the human receives only the customer’s original email and must ask the customer to repeat everything the agents had already learned.</p>
+<p>Each of these problems is a different kind of failure at the same place: the hand-off. Figure 1 sets them out.</p>
+<p>Sources indicate that figure 1. Five ways a hand-off fails.</p>
+<p>These failures are dangerous because they are quiet. No error is raised. Each agent did what it was asked. The loss indicates up later as a complaint, a financial leak or a regulatory question. And because the agents look healthy in isolation, teams often look in the wrong place, adjusting prompts that were never the problem.</p>
+<p>Pause and check: Think of any hand-off in your automation, between two agents or between an agent and a person. If the receiver silently failed, how long before anyone noticed?</p>
+<p>Recent findings suggest that your task is to treat every hand-off as a designed interface, not an informal message. The test is whether it provides five guarantees.</p>
+<p>Recent findings suggest that none of these guarantees requires advanced AI. They are the same ideas that engineers use in messaging systems, payment networks and postal services. What is new is applying them deliberately to agents, where a hand-off often travels as natural language and failure is easy to miss. For Evermore, the task becomes concrete: define a standard hand-off between every pair of agents, make acknowledgement and deadlines mandatory, protect against duplicates and lost constraints, and give people a complete case file whenever a case is escalated.</p>
+<p>Recent findings suggest that the life of a hand-off
+A reliable hand-off is a short conversation with defined steps. Figure 2 demonstrates its life, including what happens when the receiver does not answer. Figure 2. The life of a hand-off
+  SENDER                                 RECEIVER
+    |  1. prepare packet (validated)        |
+    |  2. record: state = PENDING           |
+    |-------- 3. offer(packet, key) -------&gt;|
+    |                                        |  4. duplicate? -&gt; return old reply
+    |                                        |  5. in scope? -&gt; accept or reject
+    |&lt;------- 6. ACCEPTED / REJECTED --------|
+    |  7. record: owner = receiver           |
+    |                                        |  8. do the work
+    |&lt;------- 9. COMPLETED + result ---------|
+    |
+    |  no reply by deadline? -&gt; retry (same key) -&gt; still none? |                          -&gt; EXPIRED -&gt; escalate to a person.</p>
+<p>Notice that the sender records the hand-off before it sends. That record is what lets the system notice a case that has been pending too long, and what answers the question, “who owns this right now?”.</p>
+<p>In a recent development, the packet is the heart of the hand-off. The distortion at Evermore happened because the packet was a single friendly sentence. A better packet is structured, with separate fields for the things that must not be lost. Figure 3 lists them.</p>
+<p>Figure 3. Anatomy of a hand-off packet.</p>
+<p>The constraints field earns its place by itself. Free-text summaries tend to keep the main topic and drop the qualifiers, which are often the most important part. Making constraints a separate, mandatory field means they travel intact, and a receiver can refuse a packet that lacks them.</p>
+<p>Now the technical part. The snippets below are simplified, illustrative Python rather than a production framework, and the retry count and deadline are placeholders for your own. The first defines the packet and refuses to send one that is incomplete.</p>
+<p>Sources indicate that figure 4a. A structured hand-off packet with validation
+`from dataclasses import dataclass.</p>
+<p id="sec-mid-8783">@dataclass(frozen=True)
+class HandOff:
+    case_id: str
+    from_agent: str
+    to_agent: str
+    intent: str                  # what the customer actually wants
+    constraints: tuple           # rules that must survive the hand-off
+    facts: dict                  # each fact with its source
+    work_done: tuple             # steps already taken, with results
+    open_questions: tuple
+    expected_output: str
+    deadline_seconds: int
+    idempotency_key: str         # identical on every retry
+    escalation_path: str = "human_queue".</p>
+<p>def validate(h: HandOff):
+    missing = [f for f in ("intent", "constraints", "expected_output")
+               if not getattr(h, f)]
+    if missing:
+        raise ValueError(f"Incomplete hand-off, missing: {missing}")`.</p>
+<p>Recent findings suggest that the second snippet is the sender. It records the hand-off, waits for an acknowledgement within the deadline, retries with the same key and finally escalates if nothing happens, so that no case can disappear silently. Figure 4b. Sending with acknowledgement, retry and escalation
+`def hand_off(h: HandOff, receiver, max_attempts=3):
+    validate(h)
+    ledger.record(h, state="pending")                  # recorded BEFORE sending.</p>
+<p>In a recent development, the third snippet is the receiver. It recognizes repeated deliveries by their key and returns the same answer without doing the work again, and it rejects, with a reason, anything outside its remit. Figure 4c. Receiving idempotently, and rejecting honestly
+`seen = {}                                   # idempotency key -&gt; reply.</p>
+<p>def offer(h: HandOff):
+    if h.idempotency_key in seen:
+        return seen[h.idempotency_key]       # duplicate: same answer, no fresh work.</p>
+<p>In a recent development, three habits stand out. The packet is validated at the boundary, so incomplete hand-offs fail early and visibly. Every hand-off has a deadline and a fallback, so silence becomes a detectable event. And repeated delivery is harmless by design, which matters because retries are routine in real systems. In Evermore’s case, the stalled fraud check would trigger a retry and then an escalation within minutes, and the duplicate refund request would simply return the first answer.</p>
+<p>Hand-offs also need their own tests, and the best tests inject faults on purpose. Delay a receiver beyond its deadline and check that the sender retries and then escalates. Deliver the same packet twice and confirm that only one action occurs. Send a packet with the constraints removed and verify that it is rejected. Restart a receiver halfway through the work and see whether the case is picked up or lost. These tests are cheap to write, and they find the problems that only appear on a bad day in production.</p>
+<p>Recent findings suggest that the ledger in the sender’s code does more than support retries. It answers the question that orphaned cases leave hanging. Figure 5 shows the states a hand-off can be in, and who owns the case in each.</p>
+<p>It has been revealed that figure 5. Hand-off states and ownership.</p>
+<p>It has been revealed that this simple table removes a great deal of confusion. At any moment, there is one answer to “who has it?” and a rule for what happens next. A dashboard that counts cases by state gives operations a live view of the seams, including the number of cases that are pending too long.</p>
+<p>Sources indicate that hand-offs to people deserve the same care. A person who receives a case should not have to reconstruct it. Give them the same packet, rendered for reading: what the customer wants, the constraints, what was checked and found, what was done, what remains uncertain and the agent’s recommendation. Ask for a clear decision and record it, so the case can return to the workflow with the person’s answer attached.</p>
+<p>Sources indicate that as in our previous posts, we will not promise a particular improvement. Results depend on your workflows, volumes and systems, so establish a baseline and add verified figures before presenting a business case.</p>
+<p>What does change is that failures become visible and contained. For Evermore, a slow fraud service produces a timeout, a retry and, if needed, an escalation to the returns supervisor, with the case file attached. A duplicated message returns the first answer instead of triggering a second refund. The exchange request arrives at the refund agent with its constraint intact, and the agent either honors it or rejects the packet with a reason. When a person takes over a case, they see everything that was learned, and the customer is not asked to repeat themselves.</p>
+<p>It has been revealed that operations gains a new capability, too. Because every hand-off is recorded, the team can ask questions that were previously unanswerable. Which hand-offs expire most often? Which receivers reject packets, and why? How long do cases wait in each state? The answers point to weak spots in the design, such as a specialist that is too slow or a packet that omits a field a receiver keeps asking for.</p>
+<p>According to recent reports, figure 6. A scorecard for hand-off reliability.</p>
+<p>Three pitfalls to avoid
+• Passing summaries instead of packets. A friendly sentence loses the qualifiers. Use structured fields, and make constraints mandatory. • Waiting forever. Without a deadline, a slow receiver is indistinguishable from a healthy one. Set one, and decide what happens when it passes. • Retrying without a key. A retry that carries no identity can repeat the action. Attach the same key to every attempt, and make receivers honor it.</p>
+<p>Recent findings suggest that choose the hand-off with the highest consequences, probably the one just before a customer-facing action or a change to a record. Write down its packet fields, and add a mandatory constraints field. Add an idempotency key, an acknowledgement deadline and a fallback for silence. Then test it deliberately: delay the receiver, deliver the message twice and send a packet with a missing constraint. If each test ends in a safe, visible outcome, you have a reliable seam. Repeat for the next one.</p>
+<p>Recent findings suggest that multi-agent systems are only as strong as their weakest seam. The good news is that seams are small, well understood and cheap to improve. A few fields, a deadline and a key can turn a leaky chain into a dependable one, and make every agent in it look better than before.</p>
+<p id="sec-end-8783">Recent findings suggest that ready to go deeper? Explore how agents are built on the IntelliBooks. www.intellibooks.io.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents</a></li><li><a href="mint-security-raises-35m-as-ai-agents-go-off-script-9417.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Mint Security raises $35m as AI agents go off script</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/intellibooksai/designing-reliable-hand-offs-between-ai-agents-24j0" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="nasa-contractors-2000-lunar-rover-wheel-deal-could-buy-him-ten-ye-8784.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8784. NASA contractor&#x27;s $2,000 lunar rover wheel deal could b</a></div>
+        <div><a href="iroh-the-nsa-and-pqc-8782.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8782. iroh, the NSA and PQC &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents-3384.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3384. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
+        </a>
+        
+        <a href="mint-security-raises-35m-as-ai-agents-go-off-script-9417.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9417. Mint Security raises $35m as AI agents go off script
+        </a>
+        
+        <a href="aiprise-and-taskus-pair-ai-agents-with-human-compliance-9388.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9388. AiPrise and TaskUs pair AI agents with human compliance
+        </a>
+        
+        <a href="breaking-ed-mead-hits-back-at-bestagent-agents-dont-need-to-be-to-9336.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9336. Breaking: Ed Mead hits back at BestAgent: ‘Agents don’t need to be told how by you’
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="amazon-bent-on-fighting-unionization-must-recognize-that-workers--9576.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9576. Amazon, bent on fighting unionization, must recognize that workers have rights, too</a></li><li style="margin-bottom:5px;"><a href="tiger-woods-struggles-in-return-from-longest-layoff-of-career-at--9575.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9575. Tiger Woods struggles in return from longest layoff of career at Hero World Challenge</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-us-free-trade-was-the-past-after-trump-it-wi-9574.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9574. Latest Update: Canada-U.S. free trade was the past. After Trump, it will be the future</a></li><li style="margin-bottom:5px;"><a href="tech-report-uks-first-super-battery-renewable-energy-storage-proj-9573.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9573. Tech Report: UK’s first ‘super battery’ renewable energy storage projects given go-ahead</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-9572.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9572. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="which-province-is-opposing-a-quebecor-takeover-of-telus-take-our--9571.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9571. Which province is opposing a Quebecor takeover of Telus? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="tech-report-number-of-female-billionaires-in-the-world-rose-by-20-9570.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9570. Tech Report: Number of female billionaires in the world rose by 20% in 2026</a></li><li style="margin-bottom:5px;"><a href="uk-housebuilding-slump-deepens-as-demand-for-latest-developments--9569.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9569. UK housebuilding slump deepens as demand for latest developments slips</a></li><li style="margin-bottom:5px;"><a href="tech-report-mcintosh-edges-ledecky-in-400m-freestyle-final-at-us--9568.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9568. Tech Report: McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</a></li><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-9567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9567. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="industry-news-norway-invests-more-in-mental-health-than-canada-he-9566.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9566. Industry News: Norway invests more in mental health than Canada. Here&#x27;s what that looks like</a></li><li style="margin-bottom:5px;"><a href="law-firms-reassess-billing-approaches-amid-rise-of-ai-9565.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9565. Law firms reassess billing approaches amid rise of AI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

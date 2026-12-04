@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security</title>
+    <meta name="description" content="A practical guide to building specialty-focused Electronic Health Record software with secure APIs, interoperable clinical data, and scalable architecture.">
+    <meta name="keywords" content="build, custom, architecture, fhir, integration, hipaa">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-a-custom-ehr-architecture-fhir-integration-and-hipaa-8760.html">
+    <meta property="og:title" content="How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security">
+    <meta property="og:description" content="A practical guide to building specialty-focused Electronic Health Record software with secure APIs, interoperable clinical data, and scalable architecture.">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw2swdtudfmf48xloqw7x.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-a-custom-ehr-architecture-fhir-integration-and-hipaa-8760.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw2swdtudfmf48xloqw7x.png"], "datePublished": "2026-12-04T13:15:48", "dateModified": "2026-12-04T13:21:40.355150", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-a-custom-ehr-architecture-fhir-integration-and-hipaa-8760.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-a-custom-ehr-architecture-fhir-integration-and-hipaa-8760.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security?", "acceptedAnswer": {"@type": "Answer", "text": "A practical guide to building specialty-focused Electronic Health Record software with secure APIs, interoperable clinical data, and scalable architecture."}}, {"@type": "Question", "name": "What are the key details about How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security?", "acceptedAnswer": {"@type": "Answer", "text": "Building an Electronic Health Record (EHR) system isn't just another CRUD application."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T13:15:48">
+    <meta property="article:modified_time" content="2026-12-04T13:21:40.355150">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security">
+    <meta name="twitter:description" content="A practical guide to building specialty-focused Electronic Health Record software with secure APIs, interoperable clinical data, and scalable architecture.">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw2swdtudfmf48xloqw7x.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 3 min read (653 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security%20https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-a-custom-ehr-architecture-fhir-integration-and-hipaa-8760.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security&url=https://railfansday.github.io/artikelsemuanew/artikel/how-to-build-a-custom-ehr-architecture-fhir-integration-and-hipaa-8760.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A practical guide to building specialty-focused Electronic Health Record software with secure APIs, interoperable clinical data, and scalable architecture.</li><li style='margin-bottom:6px;'>Building an Electronic Health Record (EHR) system isn't just another CRUD application.</li><li style='margin-bottom:6px;'>A typical SaaS platform manages users, subscriptions, and transactions.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8760"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8760"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8760"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to Build a Custom EHR: Architecture, FHIR Integration, and HIPAA Security" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw2swdtudfmf48xloqw7x.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8760">A practical guide to building specialty-focused Electronic Health Record software with secure APIs, interoperable clinical data, and scalable architecture.</p>
+<p>Building an Electronic Health Record (EHR) system isn't just another CRUD application.</p>
+<p>A typical SaaS platform manages users, subscriptions, and transactions. An EHR manages patient histories, clinical encounters, prescriptions, laboratory results, and sensitive medical information.</p>
+<p>Every operation introduces requirements around data integrity, security, interoperability, and clinical workflows.</p>
+<p>The biggest mistake healthtech startups make is trying to recreate enterprise platforms like Epic or Oracle Health from day one.</p>
+<p>A better approach is to build around one specialty, reuse existing healthcare standards, and expand only after validating real clinical workflows.</p>
+<p>Let's explore how to approach custom EHR development.</p>
+<p>Before developing an EHR, determine whether your requirements justify building one.</p>
+<p>If a clinic only needs better reporting or specialized patient intake, extending its existing EHR may be sufficient.</p>
+<p>SMART on FHIR supports authorized applications that integrate with compatible healthcare systems.</p>
+<p>A custom EHR becomes more reasonable when the care model requires substantially different workflows, such as specialty telehealth, dermatology, or behavioral health.</p>
+<p>A custom EHR should separate clinical operations from integrations and infrastructure.</p>
+<p>Each module has a specific responsibility.</p>
+<p>Start with a modular monolith if independent microservices aren't necessary.</p>
+<p>This reduces deployment complexity while maintaining clean boundaries.</p>
+<p>Healthcare systems must exchange information with other providers and applications.</p>
+<p>FHIR (Fast Healthcare Interoperability Resources) provides standardized healthcare resources.</p>
+<p>Common FHIR R4 resources include:.</p>
+<p>For example, an encounter can be represented as:.</p>
+<p>This is an illustrative FHIR R4 resource.</p>
+<p>However, using FHIR doesn't mean your internal database must store everything as raw FHIR JSON.</p>
+<p>A practical design may use relational tables internally and expose validated FHIR resources through an interoperability layer.</p>
+<p>For U.S. implementations, review applicable US Core profiles and certification requirements.</p>
+<p>An EHR processes electronic protected health information (ePHI), making security foundational.</p>
+<p>Vital controls include authentication, authorization, encryption, audit logging, and documented risk management.</p>
+<p id="sec-mid-8760">Consider patient-record access.</p>
+<p>Industry observers note that this is a simplified authorization example. Production systems also need record-level permissions, tenant isolation, secure audit handling, and appropriate exception workflows.</p>
+<p>For HIPAA-regulated deployments, verify required Business Associate Agreements (BAAs) with vendors handling PHI.</p>
+<p>The HIPAA Security Rule also requires risk analysis and appropriate administrative, physical, and technical safeguards.</p>
+<p>Reference: HHS HIPAA Security Rule.</p>
+<p>Not every custom EHR must obtain ONC certification.</p>
+<p>Requirements depend on customers, federal programs, and the software's intended role.</p>
+<p>ONC's HTI-1 rule established USCDI v3 as the certification baseline beginning January 1, 2026.</p>
+<p>The newer HTI-5 final rule streamlines certification requirements and supports a more FHIR-oriented direction.</p>
+<p>Developers should evaluate which criteria actually apply rather than assuming every custom application needs full certification.</p>
+<p>Controlled-substance prescribing introduces separate DEA requirements.</p>
+<p>Building an Electronic Prescribing for Controlled Substances (EPCS) application can involve identity proofing, two-factor authentication, and third-party audits or approved certification.</p>
+<p>For a focused MVP, integrating an appropriate established prescribing service may be more practical.</p>
+<p>Reference: DEA EPCS Requirements.</p>
+<p>A focused development roadmap could look like this:.</p>
+<p>This is an illustrative timeline for a tightly scoped MVP, not a guaranteed schedule for a production-ready or certified EHR.</p>
+<p>The development process should prioritize six activities:.</p>
+<p>For critical clinical information, migration validation should include practitioner review and reconciliation.</p>
+<p>Traditional API tests aren't sufficient for healthcare applications.</p>
+<p>Use record versioning, transaction controls, and explicit workflow states to reduce data inconsistency.</p>
+<p>Monitor API latency, failed writes, audit completeness, and clinical task completion.</p>
+<p>Building a custom EHR isn't about reproducing every feature of an enterprise hospital system.</p>
+<p>It's about creating reliable software for a clearly defined clinical workflow.</p>
+<p>At EnactOn, our approach to custom healthcare software emphasizes specialty-focused UX, secure data architecture, interoperability, and practical integrations.</p>
+<p>The strongest foundation combines modular backend services, FHIR-compatible interfaces, HIPAA security controls, and continuous clinician feedback.</p>
+<p id="sec-end-8760">Sources indicate that don't start by building a bigger EHR. Start by building a better workflow for the clinicians who will actually use it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="a-hrefhttpswwwfiercehealthcarecomai-and-machine-learningopenevide-8074.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">&lt;a href=&quot;https://www.fiercehealthcare.com/ai-and-machine-learning/openevidence-expands-ehr-integrated-ai-platform-health-systems-practices&quot; hreflang=&quot;en&quot;&gt;OpenEvidence makes enterprise AI free to integrate for health syst</a></li><li><a href="build-end-to-end-ml-workflows-with-genie-code-9465.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Build end-to-end ML workflows with Genie Code</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/vrunda_chauhan_a52cc23b11/how-to-build-a-custom-ehr-architecture-fhir-integration-and-hipaa-security-447" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-who-runs-the-ransomware-group-qilin-8761.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8761. Breaking: Who Runs the Ransomware Group Qilin?</a></div>
+        <div><a href="attackers-used-optimizely-to-ab-test-malware-on-top-websites-8759.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8759. Attackers Used Optimizely to A/B Test Malware on Top We &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="from-fragmentation-to-precision-adopting-vertical-integration-in--9502.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9502. From Fragmentation To Precision: Adopting Vertical Integration In Construction​
+        </a>
+        
+        <a href="industry-news-8-lessons-from-measuring-ai-agent-usage-costs-and-s-9500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9500. Industry News: ​8 Lessons From Measuring AI Agent Usage, Costs And Security
+        </a>
+        
+        <a href="breaking-jensen-huang-testimony-reveals-national-security-commitm-9469.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9469. Breaking: Jensen Huang testimony reveals national security commitment, Nvidia notes
+        </a>
+        
+        <a href="build-end-to-end-ml-workflows-with-genie-code-9465.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9465. Build end-to-end ML workflows with Genie Code
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="amazon-bent-on-fighting-unionization-must-recognize-that-workers--9576.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9576. Amazon, bent on fighting unionization, must recognize that workers have rights, too</a></li><li style="margin-bottom:5px;"><a href="tiger-woods-struggles-in-return-from-longest-layoff-of-career-at--9575.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9575. Tiger Woods struggles in return from longest layoff of career at Hero World Challenge</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-us-free-trade-was-the-past-after-trump-it-wi-9574.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9574. Latest Update: Canada-U.S. free trade was the past. After Trump, it will be the future</a></li><li style="margin-bottom:5px;"><a href="tech-report-uks-first-super-battery-renewable-energy-storage-proj-9573.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9573. Tech Report: UK’s first ‘super battery’ renewable energy storage projects given go-ahead</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-9572.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9572. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="which-province-is-opposing-a-quebecor-takeover-of-telus-take-our--9571.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9571. Which province is opposing a Quebecor takeover of Telus? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="tech-report-number-of-female-billionaires-in-the-world-rose-by-20-9570.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9570. Tech Report: Number of female billionaires in the world rose by 20% in 2026</a></li><li style="margin-bottom:5px;"><a href="uk-housebuilding-slump-deepens-as-demand-for-latest-developments--9569.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9569. UK housebuilding slump deepens as demand for latest developments slips</a></li><li style="margin-bottom:5px;"><a href="tech-report-mcintosh-edges-ledecky-in-400m-freestyle-final-at-us--9568.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9568. Tech Report: McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</a></li><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-9567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9567. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="industry-news-norway-invests-more-in-mental-health-than-canada-he-9566.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9566. Industry News: Norway invests more in mental health than Canada. Here&#x27;s what that looks like</a></li><li style="margin-bottom:5px;"><a href="law-firms-reassess-billing-approaches-amid-rise-of-ai-9565.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9565. Law firms reassess billing approaches amid rise of AI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

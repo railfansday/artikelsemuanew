@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation: The Hidden Power of Boring Problems</title>
+    <meta name="description" content="InfoQ Homepage Presentations The Hidden Power of Boring Problems. Sources indicate that yinka Omole discusses why predictions of programming's demise miss ">
+    <meta name="keywords" content="presentation, hidden, power, boring, problems">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/presentation-the-hidden-power-of-boring-problems-8796.html">
+    <meta property="og:title" content="Presentation: The Hidden Power of Boring Problems">
+    <meta property="og:description" content="InfoQ Homepage Presentations The Hidden Power of Boring Problems. Sources indicate that yinka Omole discusses why predictions of programming's demise miss ">
+    <meta property="og:image" content="https://res.infoq.com/presentations/engineering-career-compounding-fundamentals/en/card_header_image/yinka-omole-twitter-card-1793800767217.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/presentation-the-hidden-power-of-boring-problems-8796.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Presentation: The Hidden Power of Boring Problems", "image": ["https://res.infoq.com/presentations/engineering-career-compounding-fundamentals/en/card_header_image/yinka-omole-twitter-card-1793800767217.jpg"], "datePublished": "2026-12-04T08:20:00", "dateModified": "2026-12-04T13:21:44.700421", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/presentation-the-hidden-power-of-boring-problems-8796.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Presentation: The Hidden Power of Boring Problems", "item": "https://railfansday.github.io/artikelsemuanew/artikel/presentation-the-hidden-power-of-boring-problems-8796.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Presentation: The Hidden Power of Boring Problems?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nPresentations\nThe Hidden Power of Boring Problems."}}, {"@type": "Question", "name": "What are the key details about Presentation: The Hidden Power of Boring Problems?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that yinka Omole discusses why predictions of programming's demise miss the mark. Drawing lessons from Postgres, WhatsApp, and Netscape, he explains how senior engineers and architects can leverage innovation tokens, resist hype-driven rewrites, and invest in durable problem layers "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T08:20:00">
+    <meta property="article:modified_time" content="2026-12-04T13:21:44.700421">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Presentation: The Hidden Power of Boring Problems">
+    <meta name="twitter:description" content="InfoQ Homepage Presentations The Hidden Power of Boring Problems. Sources indicate that yinka Omole discusses why predictions of programming's demise miss ">
+    <meta name="twitter:image" content="https://res.infoq.com/presentations/engineering-career-compounding-fundamentals/en/card_header_image/yinka-omole-twitter-card-1793800767217.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Presentation: The Hidden Power of Boring Problems</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 32 min read (6350 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Presentation: The Hidden Power of Boring Problems%20https://railfansday.github.io/artikelsemuanew/artikel/presentation-the-hidden-power-of-boring-problems-8796.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Presentation: The Hidden Power of Boring Problems&url=https://railfansday.github.io/artikelsemuanew/artikel/presentation-the-hidden-power-of-boring-problems-8796.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+Presentations
+The Hidden Power of Boring Problems.</li><li style='margin-bottom:6px;'>Sources indicate that yinka Omole discusses why predictions of programming's demise miss the mark.</li><li style='margin-bottom:6px;'>Recent findings suggest that yinka Omole is a Lead Software Engineer at Personio, where he builds Payroll and Compensation systems.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8796"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8796"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8796"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Presentation: The Hidden Power of Boring Problems" loading="lazy" src="https://res.infoq.com/presentations/engineering-career-compounding-fundamentals/en/card_header_image/yinka-omole-twitter-card-1793800767217.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8796">InfoQ Homepage
+Presentations
+The Hidden Power of Boring Problems.</p>
+<p>Sources indicate that yinka Omole discusses why predictions of programming's demise miss the mark. Drawing lessons from Postgres, WhatsApp, and Netscape, he explains how senior engineers and architects can leverage innovation tokens, resist hype-driven rewrites, and invest in durable problem layers - like state machines and idempotency - that compound career leverage and technical resilience across shifting paradigms.</p>
+<p>Recent findings suggest that yinka Omole is a Lead Software Engineer at Personio, where he builds Payroll and Compensation systems. Previously as Vice President at Goldman Sachs, he led development of digital onboarding platforms in Transaction Banking. His engineering journey spans from African startups to European enterprise software.</p>
+<p>It has been revealed that software is changing the world. QCon London empowers software development by facilitating the spread of knowledge and innovation in the developer community. A practitioner-driven conference, QCon is designed for technical team leads, architects, engineering directors, and project managers who influence innovation in their teams.</p>
+<p>Presented by: Kiran Gangadharappa - Engineering Advisor at Harness, and Scott Davis - Senior Engineering Manager at Harness.</p>
+<p>Yinka Omole: I'm Yinka. Today I'll talk about the hidden power of our own problems. How many of us have spent time learning something, maybe over the weekend, over a few weeks, because the internet told us that it was the future, and then you just never used it again? Yes, I know I have. Like, lots of JavaScript frameworks. I wrote a book on a JavaScript framework that I haven't used in years. That feeling, the pressure that you're falling behind if you don't jump on the next thing, it's something many of us feel. It's something that is real. If you felt it, you're not alone. Here's someone that agrees with it. This is a strong statement, "Programming will be obsolete. The idea of writing a program is headed for extinction." Can you just, in your mind, guess when this was written? Any ideas? It was written 2023, just a few years ago.</p>
+<p>It's by Matt Welsh in the Communications of the ACM. This sounds like something I hear on a weekly basis now. If you're just scrolling through Twitter, opening LinkedIn, if you partake in such, everyone is saying something similar to this. It's not the first or the last time that this has been said. Not even close. There have been 66 years of predicting the end of programming. In 1959, COBOL was designed with English-like syntax so business professionals could write code themselves. Does that sound familiar? That was 66 years ago, and COBOL is still running with billions of lines of code in mission critical systems today, in daily commerce, in banking, ATMs, and it's being maintained by the very programmers it was meant to replace. In 1965, Nobel laureate, Herbert Simon, he predicted the machines would do any work a man could do within 20 years. This was in 1965, so just 61 years off, just a little bit.</p>
+<p>Then in the '90s, we had CASE tools, the promise to generate complete working software from diagrams, you just draw a box and you're done. A U.S. GAO accountability office report concluded that there was little evidence that it could improve software quality or productivity. Many of the tools were abandoned, dropped, not used. It turns out that drawing a box to represent a database operation doesn't remove the complexities around it, doesn't remove what happens when you have concurrent users, so on. When the generated code hits edge cases, it needed experts, human beings, to go in and take a look at it and fix the problems. Again, does that sound familiar? Generated code hits edge cases that humans have to go in and take a look at. Then just zoom into last year, around this time, in March 2025, Dario Amodei, the CEO of Anthropic, he noted AI will be writing essentially all the code in 12 months.</p>
+<p>Sources indicate that these predictions keep coming. They've been coming for years. They've been coming for 66 years. They always feel just as urgent. Every generation has tried to abstract away the role of the engineer, the role of the programmer, but each wave hasn't. What it has done, it's changed the profession, it's evolved the profession, but it hasn't eliminated the need to understand problems. It's always turned out that typing the code hasn't been the hardest part. There's always something deeper.</p>
+<p>Again, with all these predictions, number of programmers have actually risen. According to JetBrains, in 2019, there were roughly 14 million programmers, and that number grew to 21 million in 2025. The profession has kept exploding, especially at moments where it could have gone extinct. There has been 50% growth in the last 6 years. That points us to something deeper. That has meant the industry has kept growing. Every time these predictions are made, we all feel the same thing, the same urgency, the same anxiety. If you feel that, again, just saying it, you're not alone, there is no shame in it. Actually, 90% of workers have felt that AI replacement was at least somewhat likely for their role, 90%. That is a lot. This was from a Pluralsight survey just in 2024. With all these predictions, with the anxiety, changes are happening across decades, across different themes, why have we seen the number of programmers grow?</p>
+<p>Industry observers note that it isn't because the change isn't real. It's not because shifts aren't happening. It's because the class of problems keep recurring. The class of problems that need programmers, that need software engineers, that need experts, it keeps happening over and over again. The engineers that invest in these problems, they don't restart when the technology changes. I think they actually compound. This is a quote from Kelsey Hightower. It indicates, "Technology doesn't move that fast. The fundamentals are roughly the same." I believe he was talking about Kubernetes here. I've seen this myself across my career, across literally moving countries to different jobs, different industries, from working in small startups to working in an investment bank, to working in HR tech, PHP, Python, Kotlin, MySQL, Postgres, all the words. From working in monoliths to microservices to macroservices, and now everyone's going back to building monoliths. The fundamentals have stayed the same.</p>
+<p>Just like many of you, if you reflect on your career and think about all the changes you've been through, the implementation layer may have changed, but a lot of things stayed the same. Another good quote I really like is from Will Larson, he said, "Good strategy is usually boring. You make progress in a deliberate and stepwise fashion, not in giant leaps." He was talking about technical strategy here. I reflected on this from a career and from a personal point of view, and I found it to be the same. In my career, reflecting on it, many of the changes were deliberate and stepwise. I think I remember someone saying once that there is no such thing as an "overnight success." Changes happen in deliberate and stepwise fashion.</p>
+<p>Where are we going today? I'll start out with the evidence showing that boring technology wins, or showing that investment in the foundational layer wins. Talk about a framework for recognizing where to invest. A couple of questions you can ask yourself to help you out there. I'll show what compounding looks like and how patterns stack across different roles and industries. Then two takeaways for you. To be clear and to be super upfront, this isn't a talk about avoiding fresh technologies. It's about knowing what layer you should invest in. Should you be investing in the implementation layer? Should you be investing in the problem layer? That's what we're going to be digging into today.</p>
+<p>In a recent development, I'll start out with some evidence of fundamentals clearly winning. Talking about one case where we've seen this clearly, or where I've seen this clearly, is Postgres. Many years ago, MySQL was the go-to database for latest projects, was part of the LAMP stack, if you remember clearly, which was really popular. Something interesting happened in 2023. Postgres actually overtook it. We can see the progression very slowly catching up and then overtaking it for a few years. Why did that happen? I think it's interesting. It's for a few reasons, and the summary is Postgres compounded. They invested in lots of the fundamentals very young. They prioritized correctness over adoption speed at the very beginning, and that really allowed them to grow slowly but surely and accelerate. There was transaction isolation from 1999, crash recovery from 2001. They did the hard foundational stuff first. MySQL took a different approach, not necessarily wrong, just different.</p>
+<p>According to recent reports, there was no transactional support in MySQL for the first couple of years. It wasn't default until 2010. Postgres invested in all these things really early. It invested in extensibility really early, which meant that when shifts happened, it was able to adapt. When we needed to do full text search, it was easy to incorporate that. With JSON support needed and document databases, it was easy to absorb that. With the rise of vector databases and the need for them with AI tools, it was also able to easily accommodate that. This is what compounding looks like in practice. Again, it wasn't like a single moment of breakthrough. It was deliberate changes over many years. Postgres proves this on the data layer. Let's look at what it looks like on the product layer. This is from 2014 when Facebook acquired WhatsApp. Now, WhatsApp had 32 engineers and 450 million active users, processing 50 billion messages a day.</p>
+<p>Fifty billion, that is so impressive to me. The technology powering them wasn't upcoming. It was a language called Erlang, developed by Ericsson in the '80s for telecom switches that needed five nines of availability. The WhatsApp founders saw their problem, what they were trying to do, and they realized it was fundamentally similar to what Erlang was developed for. They adopted the language and they were able to get so much leverage from it. Erlang was built for systems that should never go down. The philosophy was if you have an glitch in a process or something going wrong, isolate it, let it crash, and let it recover. Super simple. They were able to take such simple approach, again, looking at their core problem, apply it to their problem space properly, and focus on the product. Again, 32 engineers serving 450 million customers. That is really impressive. They didn't get there by chasing maybe the most exciting thing, or whatever was in the hype cycle at that period. No, they decided to choose the best technology from the '80s for their problem shape.</p>
+<p>We've seen two stories where technology compounds. Let's push back on it a little, because technical debt is real. Codebases can become convoluted. You can't pile latest technology on top. What do you do then? Let's explore. This is an example of a case where new, this thinking we have many times of, the codebase is so bad, it's so terrible, we need to rewrite everything. We've all told ourselves these stories before. Like, a fresh start is just what we need. It's what's going to accelerate us. Netscape said the same thing. They decided to rewrite from scratch. I know it sounds very exciting. Maybe not so exciting for some people that have been in terrible rewrite projects, but sounds exciting. You build it from scratch. Everything is brand new. Everything is shiny. It's in the language you want. They decided to do the exact same thing, and for three years, they were trying to reach feature parity.</p>
+<p>Jamie Zawinski, who was a founding engineer on the team, noted this is one of the biggest software disasters there has ever been. Really strong words. To be clear, the rewrite alone isn't what led to their demise. There were a lot of contributing factors. They were in browser wars with Internet Explorer, lots of competition. What it meant was at a really crucial time in their business, they couldn't adapt. They couldn't fight back because they were stuck in a rewrite that meant that they were simply trying to reach parity. As many of us may have experienced, when you throw away a messy codebase, you're not just throwing away the bad code or the bad systems or the bad architecture. You're throwing away years of embedded hardware knowledge about edge cases, ugly conditionals that were there for a reason, and you're throwing that all away as well. The lesson here isn't that rewrites are bad, necessarily. It's that the exciting choice, the clean slate rebuild, it paralyzed Netscape for three years. That if you decide to do that, you need to go into it with your eyes open, ask the right questions, make sure you're doing it for the right reasons and at the right time.</p>
+<p>In a recent development, it's easy to look at the '90s and say, yes, this was a long time ago. Surely modern organizations would have figured it out, would have gotten it right. Here's an example just from a few years ago. In 2023, Amazon's Prime Video team, they released a case study, which was brilliant, about a video quality analysis tool. They built it in Step Functions and Lambdas, all the exciting things, event-driven, removing states from one serverless function to the other, persistent things in S3, going in the direction that the industry has really gone over the past few years. It turns out they hit a scaling limit at 5% of the expected load. Not 50%, not 15%, 5%. It was basically unusable for them. They went back to the drawing board because they were spending all the compute time. The compute time analyzing the video wasn't actually that bad. A lot of the time was spent on latency of just moving states around, again, moving it from one function to the other, to S3 and so on.</p>
+<p>Sources indicate that they decided to consolidate everything into ECS, effectively a monolith, kind of dirty word that is used sometimes, a monolith. In-memory data transfer instead of network hops and S3 round trips. They got a 90% cost reduction, and they were able to handle the load that they needed to. In the case study, they actually wrote that the distributed approach, the event-driven, the really complex approach, wasn't bringing a lot of benefits for their specific use case. I really love that, because they went back to the drawing board, they tried something. Went back to the drawing board and said, what is the problem we're actually trying to solve? Does this solve it? If it doesn't, let's scale it down and do something simple. That worked. These aren't just stories about companies making architectural decisions. Every week something is trying to get your attention. Every week it feels like, there's this newly introduced thing, there's this thing I need to pay attention to.</p>
+<p>It feels visceral, it feels really real. Sometimes it's subtle, but sometimes it can also be overwhelming. I felt this trying to do so many things and it feels like, I'm starting again. Like, next month something new, I'm starting again. That's what the graph on the left looks like. Actually, I want to point you in a different direction. When you focus on building from where you are, building from the fundamentals that many of us already have, you accelerate and you grow your leverage one step at a time. Maybe some people are thinking, how do I tell the difference? How do I go from the left to the right? That's what we're going into.</p>
+<p>In a recent development, how do you tell the difference between something that compounds and something that depreciates? I think about this on two levels. One, the decisions you make for your organization and for your teams, especially as staff-plus engineers, and also decisions we make for ourselves and our careers. For your organization, I really like this concept of innovation tokens. This was a concept introduced by Dan McKinley. The idea is really simple. Every organization gets roughly three tokens to spend on non-standard technology, and the supply is fixed. Again, I really love this because it clearly shows that you should innovate. It's not like, don't innovate, don't use non-standard technology, don't adopt newly introduced things. He's saying, use new things, innovate, but do so in a thoughtful manner. As he puts it, your job is keeping the firm in business. Your job isn't to use the newest thing just for its sake.</p>
+<p>Your job isn't to adopt every single latest thing. It's to keep the company in business. The more you focus on that, the more you can get the right tools for the right job. Again, most of us intuitively, we know this. I remember a conversation many years ago when I worked at a financial organization. Someone on the team, a really senior engineer, was proposing event streams to handle a workload that we had. He was saying you can have various events triggered for different things, and then you can replay the events, rebuild the entire composition. You can have it in this really fancy, nice architecture. During the conversation, I remember asking, this looks really cool, but what does this actually solve for us? It was like, it's really cool, but it doesn't actually solve anything for us. We didn't end up going with it because while it would have been really interesting, personally, it was something I wanted to explore, but it didn't solve anything for us.</p>
+<p>That's an example of showing how costly or how you can think about a token to spend. These are some questions you should ask. Again, from the example I just gave, what problem is this actually solving? Is this complexity earning its keep? Is it worth it for us to do this? Are we choosing this because the problem demands it or because it's current? This one is very topical. Are we choosing this because we can actually solve some bottleneck or some problem that we're facing, or because it's just what everyone is doing? Intuitively, a lot of us know this. I feel like as I'm saying this, a lot of people are looking at me like, yes, obviously. Like don't choose something just because it's new, but because it should solve a problem for you. I just want to remind you, and sometimes in practice, the pressure again is really loud.</p>
+<p id="sec-mid-8796">Recent findings suggest that I think a good framework to push against that is this concept of innovation tokens because then you can say, I can decide to spend my token on this thing, but then what's the opportunity cost? What else am I not spending it on? You can think about it that way. This is a quote from Charity Majors. Again, just reinforcing this. "Doing well at business is what gives you more innovation tokens to invest." From the examples we looked at earlier, Postgres, WhatsApp, they chose the right tools. WhatsApp chose Erlang to solve their problems, and then that's what gives you the right to invest more, to spend more tokens.</p>
+<p>Sources indicate that going from the organization level to the personal level, how do you invest your own learning time? I'll share a personal story or an example from something I've noticed in different industries, teams that I've worked on. Early in my career, I worked in payment systems where I built multi-step workflows. Again, just as an example, payments can go from initiated to processing to completed. Depending on what happens, it can go to filled and then it can even go back to reversed. Then, I worked in banking, I worked in onboarding engineering, working on a team where our job was to onboard clients into the firm. An application can go from being submitted, being reviewed by the operational experts, being approved, rejected or escalated to someone else. At the moment I work in payroll, where payroll can be in draft state, it can be in calculating state, it can be reviewed, approved, and so on.</p>
+<p>Some of you might be looking at this like, ok, this looks really familiar. You're right, it is really familiar. I promise I haven't just been working on the same thing throughout my career, but it all looks really familiar. Essentially, it's multi-step workflows or state machines. It's just moving from one state. You have an entity, it's in a state. Some event happens, it goes to another state, more or less. There are certain rules, there are gates, transition gates, about when an event happens, can it proceed to this next state or should it go to the other state? Again, essentially, it's a multi-step workflow. Moving across industries, moving across different tech stacks, this was a really common theme. When you see something like this, that's a signal. That's a signal that you have a durable problem or a problem that's worth investing in. It's worth getting really good at.</p>
+<p>I'll challenge you to think about that as well. What have you seen across your career, across different teams? What are the patterns that you've seen? What are the things that would be worth you going deeper on and really investing in? Because, again, history repeats itself. If you've seen it in a few places, the odds are you're going to see it again and again. It doesn't matter what the implementation layer is or what the technology you're using is. At some point, I used a workflow orchestration tool called Camunda for this. I changed teams, and then the team was mentioning Temporal. Again, the concept seemed really familiar to me. I wasn't at all familiar with the technology, but the fundamentals were basically the same. Then it accelerates you when you do make those moves.</p>
+<p>Industry observers note that three questions on reflection that I use. One, have I seen this problem in a different context? If yes, again, it's probably durable. What I stated, history repeats itself. Is it tied to a specific tool or is it tied to a class of problems? Is it AngularJS versus React versus some other UI framework? Or are you focusing on building really good UI applications? As I mentioned before, is it Camunda, is it Temporal, or is it actually workflow orchestration? If it's too specific, it's probably going to depreciate at some point. If it's tied to a class of problems, it's most likely going to compound. Then the last one, would this still matter if the technology changed completely? Would it matter if you use a specific ORM versus the other, or does it really matter that you understand how it works? Applied to AI. Now, going back to the concept of innovation tokens, the answer about should I invest in AI coding tools and so on, it's probably yes.</p>
+<p>For many of us, it can accelerate our workflows maybe. Try it out. It seems like a good place to spend a token. For me, what's interesting about these is the personal question. What do I invest and learn in? That's where it gets really interesting. Think about some AI skills that have emerged over the past few years. We were in a really lovely talk in the keynote, where we talked about a lot of the change that has happened over the past one, two years, even months. I remember a few months ago, where people were adding this thing step-by-step in their prompts. Like chain-of-thought prompting. All that has completely gone away. I don't remember the last time I used that, just in a couple of months. Specific prompt engineering techniques that were so popular, managing the context windows for specific versions of AI models, that's all changed and it seems like on a weekly basis.</p>
+<p>Like o1 came out, it was a massive shift. Opus 4.5, 4.6 came out with larger context windows, and it seems like everything is changing so quickly. Again, investing in walkarounds for model limitation is probably going to depreciate. We've seen that happen. It's probably going to happen again. Then the things that will last is, can you decompose a problem? How do you evaluate correctness? These are engineering problems, not specifically AI problems. They are things that have been around for years before the big shift in our industry now. They're probably going to be around for a lot of years in the future. Ask yourself, are you investing in the tool layer or are you going a bit deeper? Ethan Mollick, who's been studying this, has said AI may outperform you in one or two things, but if your job requires five or six of them, it's a lot harder to replace.</p>
+<p>That's something I've seen myself as well. The engineers that were great engineers before the substantial shift and the big wave, they continue to be great engineers. They continue to be the people that are leading teams, the people that other people are looking up to. Again, this is because they were very strong on the problems that last, or on the class of problems that last. Ethan Mollick, in his research, has said that the people that are making the most gains out of AI, they're the ones with the deepest domain expertise. They're the ones that know what a good answer looks like. They can evaluate what a model gives them. I think we've also seen this, again, even with hiring trends, the people that are making the most gains are the people that have invested deeply.</p>
+<p>What I want to talk about next is what compounding does look like. What does it look like to actually not just grow maybe in a linear fashion, but to accelerate and to actually build one step, build one on the other? I've talked about recognizing individual patterns, but there's a real power in problem stacking. Again, I spoke about my experience in workflow orchestration and having an entity move from one state to the other. That's the base layer, like state machines. What I also noticed is when an entity moves from one state to the other, and you have transitions, then you want to leave an audit trail, especially in regulated spaces where I've been. You want to know, when did this event happen? How did the entity move? Those are audit trails or explainability. I think I saw in the slides around AI explainability. Again, something that is durable.</p>
+<p>Recent findings suggest that then when you have that, and you also want to see, ok, did the entities move in the manner that I expected them to? That's where reconciliation comes in. Are there gaps? Or if I need to replay things, am I making sure that I'm doing them in the right manner? Then what happens if an entity receives the same event multiple times? That's where we talk about idempotency. If I receive an approved multiple times, is my system able to handle that? Am I crashing out, or are things going as I expected? Again, these build on each other. They don't show up alone. They are really patterns that stack. I think of it like building the grammar of a language versus just memorizing a phrase or memorizing a specific tool. They all move together. It's like when you learn a language, you don't just learn specific words. You may start out that way, but by the time you combine everything, then you really understand the grammar, and you can apply it to specific situations.</p>
+<p>Sources indicate that one challenge I will throw to you is think about the last three roles, or think about projects that you've worked on. What problems kept showing up? Because you already have this as well. You have your own stack. Really think about it. What's the stack that you've really put together that you're carrying across teams, across projects? It might be on the data layer. It might be around platform engineering, developer experience, CI/CD, IaC, whatever it is. Just spend some time to really reflect on it, and you will start to see the patterns emerge. That accumulation is the difference between someone that can operate across shifts, across various hype cycles, across teams, across projects, across industries, if you want to do that. This is a quote from Morgan Housel. It notes, "Permanent skills compound over time, which gives them quiet importance." Quiet importance, let's really reflect on that.</p>
+<p>In a recent development, it's a really great way to describe it. It's not about being loud. It's not the flashiest thing. It's not something that gets all the plaudits, but over time, it's like compound interest. You don't really notice it. Over a stretch of time, that's where it really reveals up in your career. It's the thing that makes you effective across decades, and not just across sprints.</p>
+<p>According to recent reports, with everything mentioned so far, it might sound like never learn anything upcoming. No, I want to emphasize again, that is not the point, absolutely not. Boring does not mean static. There are some examples here where I would analyze it as each company confusing the implementation with a fundamental problem. They were deeply invested, again, in the implementation. Kodak, for example, was deeply invested in chemical film. The engineer that invented digital camera actually worked at Kodak, but again, they couldn't cannibalize themselves. They couldn't move on to the next thing because they were, again, deeply invested in film, not the actual problem, which is capturing memories. The same with Nokia, with Blockbuster. Where for Nokia, it wasn't about keyboards. It's about mobile communication, and giving that to your users. For Blockbuster, it's about entertainment. We've seen, again, from the examples previously, that when you invest in the problem layer, it really gives you that platform to change and evolve and grow, not just as companies, but also as individuals.</p>
+<p>When you invest in the implementation layer for things that change, then you're playing catch-up, because things will change. The only constant is change. Things inevitably are going to evolve. Then, if you change focus even slightly and focus on the problem layer, then you can invest in things that are really durable. Problem decomposition, this is one I love so much because it's really topical, where, as you're, for example, with AI or with coding tools, thinking about, what problem am I trying to solve? How am I decomposing it, giving it to the right "agents," or giving it to the right people, or giving it to the right teams? Really understanding that can help you with your work going forward.</p>
+<p>I want to leave you with two things that you can do this week, one for yourself and one for your organization. The first one is I would really challenge you to audit your learning time. What have you been learning, consciously? Just think about it. What have I picked up over the past few months? What have I picked up over the past weeks? Maybe even over the past year? See how you spent your learning time and ask yourself, is this something that I've seen across different contexts? Am I building on a foundation? Am I really building leverage, or am I focusing a lot on things that are changing? Am I spending so much energy? Am I getting exhausted, just trying to look at the things that are changing week to week, month to month? I would encourage you to do this as a really conscious reflection.</p>
+<p>Because even a small shift in that ratio, again, talk about compound interest, we talk about increasing leverage, even a small shift in that could accumulate over many years. Then one for your organization. The next time a upcoming technological choice comes up or maybe next time in some architecture review, just have at the back of your mind the innovation tokens concepts that we spoke about. Am I using a token? These costly tokens, am I using them in the right place? What is the problem actually solving? Are we spending a token on something that differentiates us or are we spending it just because? What are we buying with this complexity? Really challenge yourself, challenge your team, challenge your leaders even with this question. You don't have to be the person that's saying no to everything, absolutely. No, don't be that person. Who you can be is the person that asks what problem this solves, and then expecting a really good answer. Because again, it proves to yourself and to your team that you're really conscious about innovation. It's not something in the background, it's at the forefront of your mind, and you're trying to keep the firm in business.</p>
+<p>Here's what we've covered. The first one is we saw examples of boring or foundational technology compounding. We saw it with Postgres, WhatsApp. We saw fundamentals beating the hype over decades, over a long stretch of time. We talked about how innovation tokens are finite, and crucially how they exist to be spent. You should innovate but make sure you're doing it on the right things. Thirdly, we talked about three questions that you can ask yourself. Have you seen this problem before? Is it tied to a specific tool or to a class of problems? Would it survive a tech change? We went through those questions that you can ask yourself. Then we saw patterns emerge and how your stack can really travel with you across various tools and various teams and various paradigms. The predictions about the death of programming, they will keep coming. They've been coming for 66 years, as we saw.</p>
+<p>The evidence is constant. The number of engineers keep increasing. The strong engineers keep getting stronger. The engineers that go deep on fundamentals, they don't restart when shifts happen. Think about your careers and the work you're doing. You're not restarting. You're accelerating, you're growing, you're compounding, if you really focus on the fundamentals. This isn't something you do just once. It's not, I audit my time once and I'm done for the next 15 years now. It's something you have to keep in mind constantly. It's a lens that you keep applying. In the midst of all the anxiety and all the pressure to always be changing, to always feel like you're starting over, I want to assure you it's not always like that. You're not always starting over. Over a career, over a long stretch of time, this is what makes a difference. For the past decade of my career, I've seen this myself. That's what I want to show you. That's what I'm telling you, which is, boring problems, they compound into durable careers. Over time, the fundamentals, they keep you accelerating. They give you leverage, not just for yourself, which is important, but for your teams, for your organizations.</p>
+<p>Participant 1: How do you make the fundamentals sexy? AI is like super interesting for everybody, but people are rushing off and just getting totally bamboozled by this exciting tech. I think all our concerns is the next generation, if they miss out on learning the fundamentals, because we all have to do it manually. How do you bring it to the next generation and make it interesting when you've got all these things that are distracting them?</p>
+<p>According to recent reports, yinka Omole: It felt like for myself, when you're asking, how do I make healthy food sexy, or how do I make exercise sexy? A way that I've seen, in my experience, is pointing them towards the benefits. I think people want to do things that last. People want to have a long career. I think the problem is just sometimes it's hard to visualize, sometimes it's hard to see. Again, which is why I really try to show it, which is, if you look over a long stretch of time, you really see the benefits. I think sometimes it's not that people don't want to do the fundamentals or the healthy things. Sometimes it's really hard to see over the hype. I think as staff-plus engineers, sometimes that's our job to say, ok, you can really see the shiny thing, but also zoom out, look at this over a long stretch of time, look at 5 years, 10 years, or even look at the past 2 years, look at how much change has happened. The only way to keep up with that change is to not just chase after the sexy thing, counterintuitively, yes.</p>
+<p>Martell: When we think about how we bring this to our organizations, I definitely have worked in some places where it was like, you don't want to use the fresh, shiny thing that doesn't solve any problems because the leader thinks that it will be good for them that we adopted whatever thing they read about on Reddit last night. How do you counter that when it's maybe leadership is the one that's pushing us in a place that we can't exactly see how it solves our problems?</p>
+<p>Yinka Omole: I think a framework to use here is innovation tokens. To say, it's not that we're not doing anything, but really be aware, is this where we want to spend it? Is this really where we want to spend our limited set of bets that we can take? Like if we can take three, are you confident that this is one we should spend? If we do this, then we're focusing on that. Then maybe we can do two others. We can't implement a newly introduced, shiny thing every new week.</p>
+<p>See more presentations with transcripts.</p>
+<p id="sec-end-8796">Run container-based applications with lower TCO, stronger security, and assured SLAs using VMware Cloud Foundation.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-extreme-heat-is-exposing-hidden-weak-spots-in-europ-8228.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Extreme heat is exposing hidden weak spots in Europe’s power grids</a></li><li><a href="greenhouses-need-the-sun-this-one-harnesses-it-for-power-9540.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Greenhouses need the sun. This one harnesses it for power</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/presentations/engineering-career-compounding-fundamentals/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-aws-is-making-a-higher-standard-of-security-possible-8797.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8797. Tech Report: AWS is making a higher standard of securit</a></div>
+        <div><a href="microsoft-techie-recreates-365-companion-apps-destined-for-the-re-8795.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8795. Microsoft techie recreates 365 companion apps destined  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-extreme-heat-is-exposing-hidden-weak-spots-in-europ-8228.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8228. Industry News: Extreme heat is exposing hidden weak spots in Europe’s power grids
+        </a>
+        
+        <a href="greenhouses-need-the-sun-this-one-harnesses-it-for-power-9540.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9540. Greenhouses need the sun. This one harnesses it for power
+        </a>
+        
+        <a href="the-rings-of-power-has-a-big-budget-and-beloved-ip-so-why-are-cri-9536.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9536. The Rings of Power has a big budget and beloved IP. So why are critics calling it 'dull' and 'a disaster'?
+        </a>
+        
+        <a href="ai-combines-histology-and-transcriptomics-to-uncover-hidden-tumor-9447.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9447. AI Combines Histology and Transcriptomics to Uncover Hidden Tumor Features
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="amazon-bent-on-fighting-unionization-must-recognize-that-workers--9576.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9576. Amazon, bent on fighting unionization, must recognize that workers have rights, too</a></li><li style="margin-bottom:5px;"><a href="tiger-woods-struggles-in-return-from-longest-layoff-of-career-at--9575.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9575. Tiger Woods struggles in return from longest layoff of career at Hero World Challenge</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-us-free-trade-was-the-past-after-trump-it-wi-9574.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9574. Latest Update: Canada-U.S. free trade was the past. After Trump, it will be the future</a></li><li style="margin-bottom:5px;"><a href="tech-report-uks-first-super-battery-renewable-energy-storage-proj-9573.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9573. Tech Report: UK’s first ‘super battery’ renewable energy storage projects given go-ahead</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-9572.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9572. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="which-province-is-opposing-a-quebecor-takeover-of-telus-take-our--9571.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9571. Which province is opposing a Quebecor takeover of Telus? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="tech-report-number-of-female-billionaires-in-the-world-rose-by-20-9570.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9570. Tech Report: Number of female billionaires in the world rose by 20% in 2026</a></li><li style="margin-bottom:5px;"><a href="uk-housebuilding-slump-deepens-as-demand-for-latest-developments--9569.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9569. UK housebuilding slump deepens as demand for latest developments slips</a></li><li style="margin-bottom:5px;"><a href="tech-report-mcintosh-edges-ledecky-in-400m-freestyle-final-at-us--9568.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9568. Tech Report: McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</a></li><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-9567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9567. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="industry-news-norway-invests-more-in-mental-health-than-canada-he-9566.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9566. Industry News: Norway invests more in mental health than Canada. Here&#x27;s what that looks like</a></li><li style="margin-bottom:5px;"><a href="law-firms-reassess-billing-approaches-amid-rise-of-ai-9565.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9565. Law firms reassess billing approaches amid rise of AI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

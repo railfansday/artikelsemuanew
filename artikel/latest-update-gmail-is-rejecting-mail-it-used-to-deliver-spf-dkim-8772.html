@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap</title>
+    <meta name="description" content="Recent findings suggest that the worst email failure is the one nobody reports. An invoice or a password reset goes out, and the customer simply never sees">
+    <meta name="keywords" content="gmail, rejecting, mail, used, deliver, dkim">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-gmail-is-rejecting-mail-it-used-to-deliver-spf-dkim-8772.html">
+    <meta property="og:title" content="Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap">
+    <meta property="og:description" content="Recent findings suggest that the worst email failure is the one nobody reports. An invoice or a password reset goes out, and the customer simply never sees">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhrrrcza54lk4gi1pa3jk.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-gmail-is-rejecting-mail-it-used-to-deliver-spf-dkim-8772.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhrrrcza54lk4gi1pa3jk.png"], "datePublished": "2026-12-04T13:14:50", "dateModified": "2026-12-04T13:21:42.013890", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-gmail-is-rejecting-mail-it-used-to-deliver-spf-dkim-8772.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-gmail-is-rejecting-mail-it-used-to-deliver-spf-dkim-8772.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and ?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that the worst email failure is the one nobody reports. An invoice or a password reset goes out, and the customer simply never sees it. Nobody on your side gets an error message. Sales assumes the lead went cold, and support assumes the customer is ignoring them."}}, {"@type": "Question", "name": "What are the key details about Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and ?", "acceptedAnswer": {"@type": "Answer", "text": "For most of the last decade a sloppy email setup cost you some spam-folder placement. Since 2024 the significant mailbox providers have been turning that into hard rules with rejections attached, and I think a lot of companies are still configured for the old world without knowing it."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T13:14:50">
+    <meta property="article:modified_time" content="2026-12-04T13:21:42.013890">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap">
+    <meta name="twitter:description" content="Recent findings suggest that the worst email failure is the one nobody reports. An invoice or a password reset goes out, and the customer simply never sees">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhrrrcza54lk4gi1pa3jk.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 7 min read (1301 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-gmail-is-rejecting-mail-it-used-to-deliver-spf-dkim-8772.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-gmail-is-rejecting-mail-it-used-to-deliver-spf-dkim-8772.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that the worst email failure is the one nobody reports.</li><li style='margin-bottom:6px;'>For most of the last decade a sloppy email setup cost you some spam-folder placement.</li><li style='margin-bottom:6px;'>It has been revealed that microsoft followed on 5 May 2025 for Outlook.com, Hotmail and Live.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8772"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8772"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8772"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Gmail Is Rejecting Mail It Used to Deliver: SPF, DKIM, DMARC and the 10-Lookup Trap" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhrrrcza54lk4gi1pa3jk.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8772">Recent findings suggest that the worst email failure is the one nobody reports. An invoice or a password reset goes out, and the customer simply never sees it. Nobody on your side gets an error message. Sales assumes the lead went cold, and support assumes the customer is ignoring them.</p>
+<p>For most of the last decade a sloppy email setup cost you some spam-folder placement. Since 2024 the significant mailbox providers have been turning that into hard rules with rejections attached, and I think a lot of companies are still configured for the old world without knowing it.</p>
+<p>It has been revealed that microsoft followed on 5 May 2025 for Outlook.com, Hotmail and Live. A domain sending 5,000 or more messages to those services has to pass SPF and DKIM and publish an aligned DMARC record, and mail that fails can bounce with 550 5.7.515 Access denied, sending domain does not meet the required authentication level (Microsoft Support).</p>
+<p>Then the tone changed. In November 2025 Google added a line to its FAQ saying Gmail "is ramping up its enforcement on non-compliant traffic" and that failing messages "will experience disruptions, including temporary and permanent rejections" (Gmail FAQ; Spam Resource). Al Iverson of Spam Resource read it as the end of piecemeal enforcement, and that matches the wording.</p>
+<p>According to recent reports, plenty of companies read "5,000 a day" and decide this is a newsletter problem. Two details in Google's FAQ make that risky.</p>
+<p>First, Google counts every message sent from the same primary domain, subdomains included. Your newsletter, invoicing tool, help desk, CRM sequences and app notifications all add up to one number if they share your domain. Second, Google notes senders who cross the threshold even once "are permanently considered bulk senders" (Gmail FAQ). One product launch or one end-of-year reminder blast is enough.</p>
+<p>So the question isn't whether your marketing team sends a lot. It's whether every system that sends as your domain is set up correctly, because they share the consequences.</p>
+<p>Recent findings suggest that SPF lets your domain publish which servers may send for it, checked against the hidden envelope address. DKIM puts a cryptographic signature on each message, tied to a domain. DMARC asks one more question: does the domain that passed SPF or DKIM match the domain in the From line the reader sees?</p>
+<p>It has been revealed that that last check is where SaaS tools trip people up. A help desk can send mail that passes SPF and DKIM perfectly well, for its own domain. Your customer sees your name in the From line, the authentication belongs to someone else, and DMARC fails. The fix is nearly always in the vendor's settings under a heading like "authenticate your domain", where they give you DNS records to publish so their signatures carry your domain.</p>
+<p>Industry observers note that SPF has a hard limit that most people learn about by breaking it. Evaluating a record may take no more than 10 DNS lookups, counting every include, a, mx, exists and redirect, including the ones nested inside a vendor's own record. Go over and the result is a permanent error, so SPF fails for every message (RFC 7208, section 4.6.4).</p>
+<p>Sources indicate that every newly introduced tool asks you to add one more include. Nobody removes the old ones.</p>
+<p>To see how close real companies run, I wrote a small checker and pointed it at a few large domains. GitHub's SPF record on 4 December 2026 has eight includes, and two of those vendors' records do a further lookup each. The total is exactly 10:.</p>
+<p>I'm not saying GitHub has a problem. Ten is allowed, a team that size presumably watches it, and an aligned DKIM signature can carry DMARC on its own, though Microsoft's rules ask for SPF and DKIM to both pass. The point is how little headroom a well-run tech giant has. One more marketing tool, or a vendor adding a nested include to its own record without telling anyone, and SPF fails. My guess is that plenty of smaller companies with nobody watching are already at 11 or 12.</p>
+<p id="sec-mid-8772">In a recent development, start by removing includes for tools you no longer use. If that isn't enough, move marketing mail to its own subdomain, such as mail.yourdomain.com, with a separate SPF record. It still counts toward Google's 5,000, but it gets its own lookup budget. Either way, make sure every vendor signs with DKIM for your domain so you aren't relying on SPF alone.</p>
+<p>It has been revealed that all three providers accept a DMARC policy of p=none. That record asks receivers to report failures and do nothing else, so anyone can still send mail claiming to be from your exact domain.</p>
+<p>According to recent reports, that matters because invoice and payment fraud often arrives by email. The FBI's 2025 Internet Crime Report lists $3,046,598,558 in reported business email compromise losses for the year (FBI IC3). DMARC at quarantine or reject stops exact-domain spoofing. It does nothing about lookalike domains or a genuinely compromised mailbox, so treat it as one control among several.</p>
+<p>In a recent development, the way up is the reports. Add rua=mailto: to your record and receivers send you daily aggregate reports listing every server that sent as your domain and whether it passed. Read them for a few weeks, find each legitimate sender, fix its alignment, then move to p=quarantine and later p=reject.</p>
+<p>In a recent development, the DMARC standard itself was updated this year. In May 2026 the IETF published RFC 9989, 9990 and 9991, which replace the old specification, deprecate the pct= tag and add an np= tag for subdomains that don't exist (dmarc.org). Existing records still work. If you're editing yours anyway, pct= is a tag you can drop.</p>
+<p>Sources indicate that the checker is about forty lines of Python with no dependencies. It looks up your SPF record over Google's public DNS-over-HTTPS service and counts lookups recursively, reads your DMARC policy and whether reports are on, and tries common DKIM selector names. Run it as python3 mailauth.py yourdomain.com. If your provider uses an unusual DKIM selector, pass it as an extra argument, because a "not found" there often means only that the guess was wrong.</p>
+<p>Without the script, two DNS queries show most of it:.</p>
+<p>Count the include, a, mx, exists and redirect terms in the first result, then repeat for each included domain, and you have your lookup total.</p>
+<p>You can also check a real message. In Gmail, open a message you sent to yourself at a personal Gmail address, choose "Show original", and look for SPF: PASS, DKIM: PASS and DMARC: PASS. Do it once for every system that sends as your domain, not only your own mailbox.</p>
+<p>An invented case with a realistic shape. A 30-person B2B firm sends a monthly newsletter of 12,000 emails in one morning, about half to Gmail addresses, so it crossed Google's threshold the first time and is now a permanent bulk sender there. Its SPF record has eleven lookups after someone added a webinar tool in the spring. Its help desk sends with the vendor's own DKIM signature. DMARC is p=none with no reporting address, so nobody has seen any of this.</p>
+<p>The fix takes about a week of calendar time and a few hours of work. They remove two includes for tools cancelled last year, which brings SPF to eight lookups. They publish the help desk's DKIM records, add rua= and read two weeks of reports, which turn up one forgotten survey tool sending as the domain. Once every legitimate sender passes, they move to p=quarantine.</p>
+<p>If you'd like help reading the DMARC reports or untangling an SPF record that has grown for years, I'm happy to look.</p>
+<p id="sec-end-8772">Michael, ArkNet Digital (https://www.arknet.digital).</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tenant-notice-cutovers-reconcile-spf-dkim-and-dmarc-txt-records-b-5918.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tenant Notice Cutovers: Reconcile SPF, DKIM, and DMARC TXT Records Before Switching</a></li><li><a href="how-the-headless-toolkit-and-agentexchange-continue-to-deliver-tr-6791.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How the Headless Toolkit and AgentExchange Continue to Deliver Trusted Actions Everywhere</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/arknetdigital/gmail-is-rejecting-mail-it-used-to-deliver-spf-dkim-dmarc-and-the-10-lookup-trap-7dn" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-give-store-bought-cake-an-easy-upgrade-with-an-ingr-8773.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8773. Industry News: Give Store-Bought Cake An Easy Upgrade W</a></div>
+        <div><a href="breaking-an-interactive-reading-of-the-leaked-windows-xp-source-c-8771.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8771. Breaking: An interactive reading of the leaked Windows  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tenant-notice-cutovers-reconcile-spf-dkim-and-dmarc-txt-records-b-5918.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5918. Tenant Notice Cutovers: Reconcile SPF, DKIM, and DMARC TXT Records Before Switching
+        </a>
+        
+        <a href="chinese-satellite-firm-used-16-nvidia-a800-gpus-to-train-military-8873.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8873. Chinese satellite firm used 16 Nvidia A800 GPUs to train military-spotting AI before selling a satellite to Iran
+        </a>
+        
+        <a href="eurocops-crack-cash-cleaning-platform-used-by-conti-trickbot-arre-8787.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8787. Eurocops crack cash-cleaning platform used by Conti, Trickbot, arrest 4
+        </a>
+        
+        <a href="attackers-used-optimizely-to-ab-test-malware-on-top-websites-8759.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8759. Attackers Used Optimizely to A/B Test Malware on Top Websites
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="amazon-bent-on-fighting-unionization-must-recognize-that-workers--9576.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9576. Amazon, bent on fighting unionization, must recognize that workers have rights, too</a></li><li style="margin-bottom:5px;"><a href="tiger-woods-struggles-in-return-from-longest-layoff-of-career-at--9575.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9575. Tiger Woods struggles in return from longest layoff of career at Hero World Challenge</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-us-free-trade-was-the-past-after-trump-it-wi-9574.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9574. Latest Update: Canada-U.S. free trade was the past. After Trump, it will be the future</a></li><li style="margin-bottom:5px;"><a href="tech-report-uks-first-super-battery-renewable-energy-storage-proj-9573.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9573. Tech Report: UK’s first ‘super battery’ renewable energy storage projects given go-ahead</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-9572.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9572. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="which-province-is-opposing-a-quebecor-takeover-of-telus-take-our--9571.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9571. Which province is opposing a Quebecor takeover of Telus? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="tech-report-number-of-female-billionaires-in-the-world-rose-by-20-9570.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9570. Tech Report: Number of female billionaires in the world rose by 20% in 2026</a></li><li style="margin-bottom:5px;"><a href="uk-housebuilding-slump-deepens-as-demand-for-latest-developments--9569.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9569. UK housebuilding slump deepens as demand for latest developments slips</a></li><li style="margin-bottom:5px;"><a href="tech-report-mcintosh-edges-ledecky-in-400m-freestyle-final-at-us--9568.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9568. Tech Report: McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</a></li><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-9567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9567. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="industry-news-norway-invests-more-in-mental-health-than-canada-he-9566.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9566. Industry News: Norway invests more in mental health than Canada. Here&#x27;s what that looks like</a></li><li style="margin-bottom:5px;"><a href="law-firms-reassess-billing-approaches-amid-rise-of-ai-9565.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9565. Law firms reassess billing approaches amid rise of AI</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

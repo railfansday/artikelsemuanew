@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Scheduling the removal of the kube-proxy IPVS backend</title>
+    <meta name="description" content="Sources indicate that the ipvs backend for kube-proxy was an experiment in providing a service proxy implementation with better performance than the iptabl">
+    <meta name="keywords" content="scheduling, removal, kube, proxy, ipvs, backend">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/breaking-scheduling-the-removal-of-the-kube-proxy-ipvs-backend-11273.html">
+    <meta property="og:title" content="Breaking: Scheduling the removal of the kube-proxy IPVS backend">
+    <meta property="og:description" content="Sources indicate that the ipvs backend for kube-proxy was an experiment in providing a service proxy implementation with better performance than the iptabl">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/breaking-scheduling-the-removal-of-the-kube-proxy-ipvs-backend-11273.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Scheduling the removal of the kube-proxy IPVS backend", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-16T10:35:00-08:00", "dateModified": "2026-12-05T00:55:51.222080", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-scheduling-the-removal-of-the-kube-proxy-ipvs-backend-11273.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Scheduling the removal of the kube-proxy IPVS backend", "item": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-scheduling-the-removal-of-the-kube-proxy-ipvs-backend-11273.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Scheduling the removal of the kube-proxy IPVS backend?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the ipvs backend for kube-proxy was an experiment in providing a\nservice proxy implementation with better performance than the\niptables backend. While it succeeded in that goal, the kernel IPVS\nAPI has turned out to be a bad match for the Kubernetes Services API,\nand the ipvs b"}}, {"@type": "Question", "name": "What are the key details about Breaking: Scheduling the removal of the kube-proxy IPVS backend?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, in Kubernetes 1.29, the project introduced the nftables backend for\nkube-proxy, which became GA in 1.33. Part of the plan behind adding\nthe nftables backend was the idea that it would eventually replace\nboth the iptables and ipvs backends. Because the ipvs backend in\npar"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-16T10:35:00-08:00">
+    <meta property="article:modified_time" content="2026-12-05T00:55:51.222080">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Scheduling the removal of the kube-proxy IPVS backend">
+    <meta name="twitter:description" content="Sources indicate that the ipvs backend for kube-proxy was an experiment in providing a service proxy implementation with better performance than the iptabl">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Scheduling the removal of the kube-proxy IPVS backend</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 16 Nov 2026 &bull; ⏱️ 7 min read (1485 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Scheduling the removal of the kube-proxy IPVS backend%20https://railfansday.github.io/artikelsemuanew/artikel/breaking-scheduling-the-removal-of-the-kube-proxy-ipvs-backend-11273.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Scheduling the removal of the kube-proxy IPVS backend&url=https://railfansday.github.io/artikelsemuanew/artikel/breaking-scheduling-the-removal-of-the-kube-proxy-ipvs-backend-11273.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that the ipvs backend for kube-proxy was an experiment in providing a
+service proxy implementation with better performance than the
+iptables backend.</li><li style='margin-bottom:6px;'>According to recent reports, in Kubernetes 1.29, the project introduced the nftables backend for
+kube-proxy, which became GA in 1.33.</li><li style='margin-bottom:6px;'>The ipvs backend was originally designed to fix two different kinds
+of performance problems in the iptables backend:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11273"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11273"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11273"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Scheduling the removal of the kube-proxy IPVS backend" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11273">Sources indicate that the ipvs backend for kube-proxy was an experiment in providing a
+service proxy implementation with better performance than the
+iptables backend. While it succeeded in that goal, the kernel IPVS
+API has turned out to be a bad match for the Kubernetes Services API,
+and the ipvs backend was never able to implement all of the edge
+cases of Kubernetes Service functionality correctly.</p>
+<p>According to recent reports, in Kubernetes 1.29, the project introduced the nftables backend for
+kube-proxy, which became GA in 1.33. Part of the plan behind adding
+the nftables backend was the idea that it would eventually replace
+both the iptables and ipvs backends. Because the ipvs backend in
+particular is complex, not 100% feature complete, and architecturally
+quite different from the other two backends (and thus more work to
+maintain), Kubernetes SIG Network decided to officially deprecate it
+as of Kubernetes 1.35. Although it currently remains available in
+kube-proxy (with a warning about its deprecation), we (Kubernetes SIG
+Network) now plan to remove it in Kubernetes 1.40. All ipvs users
+should therefore be planning to migrate to either the nftables or
+iptables backends.</p>
+<p>The ipvs backend was originally designed to fix two different kinds
+of performance problems in the iptables backend:.</p>
+<p>First, iptables had problems with data plane latency (the speed
+at which clients could establish new connections to services),
+because kube-proxy would write a separate iptables rule to match
+each service IP, so every new connection would need to be matched
+against a long series of rules that was O(n) in the number of
+services in the cluster.</p>
+<p>Second, it had an even larger problem with control plane latency
+(the speed at which kube-proxy could process changes to services and
+endpoints and enhancement the data plane rules), because kube-proxy would
+rewrite the entire iptables ruleset every time any service or
+endpoint changed. While the list of rules itself was only O(n)
+in the total number of endpoints, the amount of time, RAM, and CPU
+that it took to process the updated ruleset grew faster than that. In very large clusters, kube-proxy would use 100% of one CPU all the
+time just to process iptables updates. (In fact, the control plane
+scaling problem was bad enough that for most customers it was not even
+possible to grow the cluster to the size where the data plane
+scaling problem became noticeable.).</p>
+<p>It has been revealed that the ipvs backend solved both of these scaling problems. The data
+plane problem was solved mostly automatically, because the kernel IPVS
+subsystem uses hash tables rather than linear lookup. The
+control-plane problem was solved by not rewriting the entire
+ruleset on every revision. (The kernel IPVS API doesn’t have a way of
+doing batch updates anyway, so this was essentially forced.).</p>
+<p>Almost from the start, the ipvs backend also had problems.</p>
+<p>It has been revealed that the first version didn’t have 100% compatibility with the iptables
+backend, but it was assumed that this would be fixed over time. Unfortunately, the original authors moved on to other things outside
+the Kubernetes ecosystem (as inevitably sometimes happens in open
+source), and it took a while to find new people interested in
+maintaining the code.</p>
+<p>In a recent development, meanwhile, as people began using the ipvs backend in larger and
+larger clusters, its own scaling problems started to emerge. In
+particular, the lack of batch update operations in the IPVS API meant
+that while the ipvs backend was faster than iptables when making a
+few small changes, it was potentially slower when making a large
+number of changes at once. And because the IPVS API is fairly limited
+in what it can do, kube-proxy's ipvs backend needed to fall back to
+using iptables to implement various features of Kubernetes Services
+beyond basic "load balancing", making it run into some of the same
+scaling problems the iptables backend has. While the ipvs backend
+tried to mitigate this by using ipset for some of its rules, this
+again ran into the problem of not having a batch update API. Additionally, the fact that the ipvs backend uses iptables means
+that it has the same long-term support problem as the iptables
+backend: Red Hat's blueprint to remove the iptables API entirely from Red
+Hat Enterprise Linux means the ipvs kube-proxy backend will also no
+longer be available to Kubernetes owners on RHEL.</p>
+<p>Beyond performance, the other reason some people were excited about the
+ipvs backend was the ability to pick from among various IPVS
+"schedulers" for distributing traffic to endpoints, rather than
+relying on the simple random selection used by iptables (and
+nftables).</p>
+<p>Unfortunately, the way IPVS is used by kube-proxy prevents it from
+being able to use most of the IPVS schedulers in a useful way. The
+problem is that kube-proxy is a distributed service that runs on all
+nodes in the cluster, but the kube-proxy processes on different nodes
+do not share their IPVS scheduler state, so each node picks endpoints
+without knowing what is happening with clients on any other node. Even
+the schedulers that are designed to work in a distributed way
+generally don't work better than random selection in the context of
+kube-proxy. For example, the mh scheduler uses Maglev Hashing to
+select endpoints, which theoretically allows for extremely efficient
+distributed load balancing. But that efficiency is only in the context
+of a specific sort of two-layer load-balancer design, and kube-proxy
+does not have the right architecture to be able to act as either of
+the two layers in that design.</p>
+<p>If you are running Kubernetes 1.36 or later, and your nodes are
+running a Linux distribution with kernel 5.13 or later, and you use
+the ipvs proxy mode, then Kubernetes recommends switching to the
+nftables mode of kube-proxy. (Although the nftables backend is GA
+—and fully usable—as of Kubernetes 1.33, there have been some
+performance- and scaling-related fixes since then that that weren't
+backported to releases earlier than 1.36.).</p>
+<p id="sec-mid-11273">The nftables backend is fully supported, feature-complete, and even
+has very slightly better performance than ipvs:.</p>
+<p>(Taller bars represent longer latency. The "p50" group is the average
+connection establishment latency. Note that even the largest numbers
+in this graph are quite tiny; the point is not to claim that
+nftables is (noticeably) faster than ipvs, just to show that,
+unlike iptables, it's not slower.).</p>
+<p>It has been revealed that switching is as easy as changing the kube-proxy configuration and
+restarting kube-proxy. For example, in clusters deployed via kubeadm,
+change mode: ipvs to mode: nftables in the kube-proxy ConfigMap
+and then restart the kube-proxy pods, as described in the
+documentation on reconfiguring a kubeadm cluster. (If you are
+overriding other ipvs-specific kube-proxy configuration, you will
+also need to change those options to the corresponding nftables
+ones.).</p>
+<p>If you can't switch to nftables, either because you are on an older
+version of Kubernetes, or because your cluster runs on an older Linux
+distribution that isn't new enough to support the nftables backend,
+you may be able to just switch to the iptables backend, which has
+improved greatly since the original creation of the ipvs backend in
+2017:.</p>
+<p>The generated ruleset has been optimized to remove redundant and
+irrelevant rules (#57461, #60306, #96959, #108251), reducing
+data plane latency.</p>
+<p>The code that generates the ruleset has been optimized to do fewer
+allocations, and to avoid unnecessarily recomputing the same
+information multiple times (#65755, #65902, #67948, #85617,
+#90103, #97238), reducing CPU and memory usage when resyncing.</p>
+<p>Recent findings suggest that rather than doing “check the current state of the rules, then update
+them to the newly introduced state”, iptables kube-proxy now does “assume the
+current state is correct, update to the new state based on that
+assumption, and only explicitly check the current state if that
+update fails”. This greatly improves the resyncing speed, because it
+turns out that even reading the iptables ruleset is extremely slow
+in large clusters (#81517, #110334, #114181).</p>
+<p>To the extent possible within the constraints of the iptables APIs,
+kube-proxy’s iptables backend now only updates iptables rules for
+services/endpoints that have changed since the last sync, rather
+than rewriting the entire ruleset every time (#110268 /
+KEP-3453).</p>
+<p>The net result of this is that the iptables backend of 2026, while
+still not as good as the ipvs backend, is at least much better
+than the iptables backend of 2017 was, and many people who found
+iptables unusable in the past would not have problems with it now.</p>
+<p>As with switching to nftables, switching to iptables is mostly
+just a matter of updating your kube-proxy configuration, although for
+technical reasons, in this case we recommend that you reboot each node
+after changing the kube-proxy configuration, rather than merely
+restarting kube-proxy.</p>
+<p>KEP-5495 gives the full timeline and proposal for kube-proxy IPVS
+deprecation.</p>
+<p id="sec-end-11273">The blog post "NFTables mode for kube-proxy" has more information
+about nftables mode and its performance relative to ipvs and
+iptables.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-senior-backend-engineer-core-engagement-at-raya-8314.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Senior Backend Engineer, Core Engagement at Raya</a></li><li><a href="industry-news-supabase-rebuilds-its-backend-for-agent-native-gove-5311.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Supabase rebuilds its backend for agent-native governance</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/11/16/ipvs-removal/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-ku-11274.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11274. From runtime alert to merge request: An AI agent that m</a></div>
+        <div><a href="munichs-olivaw-raises-b2venture-led-seed-round-to-unify-robot-fle-11272.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11272. Munich’s Olivaw raises b2venture-led seed round to unif &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-senior-backend-engineer-core-engagement-at-raya-8314.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8314. Breaking: Senior Backend Engineer, Core Engagement at Raya
+        </a>
+        
+        <a href="industry-news-supabase-rebuilds-its-backend-for-agent-native-gove-5311.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5311. Industry News: Supabase rebuilds its backend for agent-native governance
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-11804.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11804. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-11803.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11803. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-11802.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11802. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-11801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11801. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-11800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11800. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="rebranding-hockey-night-in-canadas-new-logo-was-deeply-personal-t-11799.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11799. Rebranding Hockey Night in Canada’s new logo was deeply personal to designer</a></li><li style="margin-bottom:5px;"><a href="kings-brian-dumoulin-fined-5000-us-for-cross-checking-senators-jo-11798.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11798. Kings&#x27; Brian Dumoulin fined $5,000 US for cross-checking Senators&#x27; Jordan Spence</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-11797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11797. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="industry-news-time-to-make-your-pension-allowance-work-harder-for-11796.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11796. Industry News: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="industry-news-financial-independence-v-retirement-whats-the-diffe-11795.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11795. Industry News: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-11794.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11794. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-fresh-mortgage-make-sure-you-dont-overlook-this-vital-11793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11793. Taken out a fresh mortgage? Make sure you don’t overlook this vital step</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

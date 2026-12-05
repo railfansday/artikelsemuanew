@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop</title>
+    <meta name="description" content="Although the environment is latest, some of the components have been in the works for years. If you want to try Tyde, a fresh Linux desktop built entirely ">
+    <meta name="keywords" content="fyshos, first, glimpse, tyde, desktop">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop-10886.html">
+    <meta property="og:title" content="FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop">
+    <meta property="og:description" content="Although the environment is latest, some of the components have been in the works for years. If you want to try Tyde, a fresh Linux desktop built entirely ">
+    <meta property="og:image" content="https://image.theregister.com/5314755.jpg?imageId=5314755&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop-10886.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop", "image": ["https://image.theregister.com/5314755.jpg?imageId=5314755&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683"], "datePublished": "2026-12-04T18:33:00.000Z", "dateModified": "2026-12-05T00:52:51.560783", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop-10886.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop", "item": "https://railfansday.github.io/artikelsemuanew/artikel/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop-10886.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop?", "acceptedAnswer": {"@type": "Answer", "text": "Although the environment is latest, some of the components have been in the works for years."}}, {"@type": "Question", "name": "What are the key details about FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop?", "acceptedAnswer": {"@type": "Answer", "text": "If you want to try Tyde, a fresh Linux desktop built entirely in Go – and not based on Wayland — FyshOS is for you."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T18:33:00.000Z">
+    <meta property="article:modified_time" content="2026-12-05T00:52:51.560783">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop">
+    <meta name="twitter:description" content="Although the environment is latest, some of the components have been in the works for years. If you want to try Tyde, a fresh Linux desktop built entirely ">
+    <meta name="twitter:image" content="https://image.theregister.com/5314755.jpg?imageId=5314755&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop</h1>
+        <div class="meta-line">🌐 Source: <strong>Theregister</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 3 min read (517 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop%20https://railfansday.github.io/artikelsemuanew/artikel/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop-10886.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop&url=https://railfansday.github.io/artikelsemuanew/artikel/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop-10886.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Although the environment is latest, some of the components have been in the works for years.</li><li style='margin-bottom:6px;'>If you want to try Tyde, a fresh Linux desktop built entirely in Go – and not based on Wayland — FyshOS is for you.</li><li style='margin-bottom:6px;'>FyshOS 0.1 is the first shipping version of a desktop whose development this vulture has been watching for several years.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10886"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10886"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10886"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop" loading="lazy" src="https://image.theregister.com/5314755.jpg?imageId=5314755&amp;x=0&amp;y=0&amp;cropw=100&amp;croph=100&amp;panox=0&amp;panoy=0&amp;panow=100&amp;panoh=100&amp;width=1200&amp;height=683" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10886">Although the environment is latest, some of the components have been in the works for years.</p>
+<p>If you want to try Tyde, a fresh Linux desktop built entirely in Go – and not based on Wayland — FyshOS is for you.</p>
+<p>FyshOS 0.1 is the first shipping version of a desktop whose development this vulture has been watching for several years. It's an all-upcoming desktop environment that runs on good old X.org, and unlike any other Linux desktop environment that we’ve seen so far, it's built in the Go programming language.</p>
+<p>Industry observers note that specifically, the environment is built using a Go GUI toolkit called Fyne. As the Fyne GitHub repository demonstrates, its development has commits going back seven years, and it reached version 2.8 in July. Appropriately enough, the desktop environment built on Fyne used to be called FyneDesk, but last month it reached version 0.5 and was renamed Tyde.</p>
+<p id="sec-mid-10886">In a recent development, we’re going into the version numbers for two reasons. Firstly, because while the distro is only at its initial 0.1 release, some of the components underneath are rather more mature, and work has been underway for at least six years – indeed it got to the stage of a demo LiveCD back in 2021. Secondly, it long predates ChatGPT and the rise of LLM coding assistants. FyshOS does include support for an AI assistant called Fathom, which defaults to using Claude as its provider, but while the developers may use LLM assistance, this isn’t another project that’s been prompted into existence.</p>
+<p>Recent findings suggest that indeed, the release announcement itself indicates that there's one main thing in this release that is not in Go or part of the project: The installation program. It uses the ordinary Debian installer. We couldn't get installation to complete in VirtualBox – it consistently froze with a black screen at the stage of installing the GRUB bootloader – but it ran fine, if rather slowly, in the QEMU-based UTM hypervisor.</p>
+<p>In a recent development, right now, Tyde and FyshOS are still quite rough and feel rather unfinished. It is quite functionally complete – more so, for example, than the Lumina Desktop which is nearly twice as old. Tyde has its own text editor, file manager, login screen, screensaver, settings app, terminal emulator, and so on. It even has a web browser, called Surfy, and an app store. It also includes a standalone presentation app, Slydes, by the main author Andrew Williams. His blog mentions that he was recently in a severe road accident, and as the veteran of a couple of those, we can report that they do tend to focus your mind very effectively. Perhaps it felt like a good time to release something, even it is not yet all the way there.</p>
+<p id="sec-end-10886">Industry observers note that it's relatively rare to see completely new independent desktops appear, and rarer still that they're in relatively new languages – but we found the rapid development of System76's new COSMIC, built in Rust in about four years, rather inspiring. Tyde joins good company. ®.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="bmw-just-gave-us-the-first-glimpse-at-the-latest-2028-x7-in-a-sur-5089.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">BMW Just Gave Us the First Glimpse at the Latest 2028 X7 in a Surprising Way</a></li><li><a href="latest-update-olivia-munn-shares-a-sweet-glimpse-inside-her-famil-8064.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Olivia Munn Shares a Sweet Glimpse Inside Her Family Home as She and John Mulaney Kick Off Christmas Celebrations With Their Children</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.theregister.com/os-platforms/2026/12/04/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop/5314728" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="cyberattacks-on-ghanaian-banks-spark-fears-of-ai-swarms-10887.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #10887. Cyberattacks on Ghanaian Banks Spark Fears of &#x27;AI Swarm</a></div>
+        <div><a href="what-we-missed-1password-breached-via-github-account-10885.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10885. What We Missed: 1Password Breached Via GitHub Account &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="bmw-just-gave-us-the-first-glimpse-at-the-latest-2028-x7-in-a-sur-5089.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5089. BMW Just Gave Us the First Glimpse at the Latest 2028 X7 in a Surprising Way
+        </a>
+        
+        <a href="breaking-uk-areas-where-first-time-buyers-snapped-up-million-poun-11708.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11708. Breaking: UK areas where first-time buyers snapped up million pound homes in 2025
+        </a>
+        
+        <a href="latest-update-mapped-uk-areas-where-first-time-buyers-bought-home-11701.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11701. Latest Update: Mapped: UK areas where first-time buyers bought homes for more than £1 million last year
+        </a>
+        
+        <a href="latest-update-genocide-by-preventing-births-a-legal-first-in-the--11510.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11510. Latest Update: Genocide by Preventing Births: A Legal First in the ICJ’s Myanmar Judgment
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-11804.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11804. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-11803.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11803. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-11802.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11802. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-11801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11801. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-11800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11800. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="rebranding-hockey-night-in-canadas-new-logo-was-deeply-personal-t-11799.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11799. Rebranding Hockey Night in Canada’s new logo was deeply personal to designer</a></li><li style="margin-bottom:5px;"><a href="kings-brian-dumoulin-fined-5000-us-for-cross-checking-senators-jo-11798.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11798. Kings&#x27; Brian Dumoulin fined $5,000 US for cross-checking Senators&#x27; Jordan Spence</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-11797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11797. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="industry-news-time-to-make-your-pension-allowance-work-harder-for-11796.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11796. Industry News: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="industry-news-financial-independence-v-retirement-whats-the-diffe-11795.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11795. Industry News: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-11794.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11794. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-fresh-mortgage-make-sure-you-dont-overlook-this-vital-11793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11793. Taken out a fresh mortgage? Make sure you don’t overlook this vital step</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

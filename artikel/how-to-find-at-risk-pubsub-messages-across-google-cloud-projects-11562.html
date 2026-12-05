@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to find at-risk Pub/Sub messages across Google Cloud projects</title>
+    <meta name="description" content="Sources indicate that google Cloud observability is now generally available for Dynatrace Clouds. With this release, Dynatrace extends its Cloud Observabil">
+    <meta name="keywords" content="find, risk, messages, across, google, cloud">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-to-find-at-risk-pubsub-messages-across-google-cloud-projects-11562.html">
+    <meta property="og:title" content="How to find at-risk Pub/Sub messages across Google Cloud projects">
+    <meta property="og:description" content="Sources indicate that google Cloud observability is now generally available for Dynatrace Clouds. With this release, Dynatrace extends its Cloud Observabil">
+    <meta property="og:image" content="https://news.cdn.dm.dynatrace.com/wp-content/uploads/2023/04/Google-Cloud-dark.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-to-find-at-risk-pubsub-messages-across-google-cloud-projects-11562.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to find at-risk Pub/Sub messages across Google Cloud projects", "image": ["https://news.cdn.dm.dynatrace.com/wp-content/uploads/2023/04/Google-Cloud-dark.jpg"], "datePublished": "2026-11-19T16:31:04", "dateModified": "2026-12-05T00:59:34.734937", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-find-at-risk-pubsub-messages-across-google-cloud-projects-11562.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "How to find at-risk Pub/Sub messages across Google Cloud projects", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-find-at-risk-pubsub-messages-across-google-cloud-projects-11562.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to find at-risk Pub/Sub messages across Google Cloud projects?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that google Cloud observability is now generally available for Dynatrace Clouds. With this release, Dynatrace extends its Cloud Observability experience to Google Cloud, bringing resource configuration, metrics, and logs into the same investigation context. You can analyze that cont"}}, {"@type": "Question", "name": "What are the key details about How to find at-risk Pub/Sub messages across Google Cloud projects?", "acceptedAnswer": {"@type": "Answer", "text": "Consider the following hypothetical scenario: An online fashion retailer runs a settlement job every Friday morning that approves all inspected returns in one batch. Last Friday’s batch, the first returns from the end-of-season sale, was three times the usual size, and for half an hour the service t"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-11-19T16:31:04">
+    <meta property="article:modified_time" content="2026-12-05T00:59:34.734937">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to find at-risk Pub/Sub messages across Google Cloud projects">
+    <meta name="twitter:description" content="Sources indicate that google Cloud observability is now generally available for Dynatrace Clouds. With this release, Dynatrace extends its Cloud Observabil">
+    <meta name="twitter:image" content="https://news.cdn.dm.dynatrace.com/wp-content/uploads/2023/04/Google-Cloud-dark.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚠️ Warning</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to find at-risk Pub/Sub messages across Google Cloud projects</h1>
+        <div class="meta-line">🌐 Source: <strong>Dynatrace</strong> &bull; 📅 19 Nov 2026 &bull; ⏱️ 9 min read (1859 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to find at-risk Pub/Sub messages across Google Cloud projects%20https://railfansday.github.io/artikelsemuanew/artikel/how-to-find-at-risk-pubsub-messages-across-google-cloud-projects-11562.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to find at-risk Pub/Sub messages across Google Cloud projects&url=https://railfansday.github.io/artikelsemuanew/artikel/how-to-find-at-risk-pubsub-messages-across-google-cloud-projects-11562.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that google Cloud observability is now generally available for Dynatrace Clouds.</li><li style='margin-bottom:6px;'>Consider the following hypothetical scenario: An online fashion retailer runs a settlement job every Friday morning that approves all inspected returns in one batch.</li><li style='margin-bottom:6px;'>The incident review on Tuesday closed with three words, no data loss, and a ticket.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11562"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11562"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11562"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to find at-risk Pub/Sub messages across Google Cloud projects" loading="lazy" src="https://news.cdn.dm.dynatrace.com/wp-content/uploads/2023/04/Google-Cloud-dark.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11562">Sources indicate that google Cloud observability is now generally available for Dynatrace Clouds. With this release, Dynatrace extends its Cloud Observability experience to Google Cloud, bringing resource configuration, metrics, and logs into the same investigation context. You can analyze that context with Dynatrace Query Language (DQL) and use existing cloud labels to route alerts to resource owners. To show what that looks like in practice, the rest of this blog follows a representative example incident in which failed Pub/Sub messages quietly approach their retention deadline. Along the way, you will learn how to combine configuration and metrics in a single DQL query, follow a relationship from one resource to another, and turn the result into an alert that covers every connected project.</p>
+<p>Consider the following hypothetical scenario: An online fashion retailer runs a settlement job every Friday morning that approves all inspected returns in one batch. Last Friday’s batch, the first returns from the end-of-season sale, was three times the usual size, and for half an hour the service that pays refunds turned work away.</p>
+<p>The incident review on Tuesday closed with three words, no data loss, and a ticket. Pub/Sub had moved every undelivered message to a separate dead-letter subscription, where the messages would remain available for seven days. Because the team could retry them later, it scheduled that work for the next sprint.</p>
+<p>Recent findings suggest that the dead-letter queue prevented immediate data loss while the consumer recovered but shifted the risk to retention. The messages could expire before the planned replay, making message age relative to the configured retention window the critical signal to watch. The rest of this post demonstrates how to see that deadline before it arrives, starting with why dead-letter messages are so easy to overlook.</p>
+<p>Follow the incident below for the full investigation. For the query pattern, start with “How to compare Pub/Sub message age with retention configuration using DQL.” To check other projects, go to “Find other at-risk Pub/Sub subscriptions across connected projects.” For replay and alerting, jump to “What to do before the retention deadline.”.</p>
+<p>The settlement job publishes each approved refund to a Pub/Sub topic (refund-events). A push subscription (refunds-push) delivers it to refund-worker, a Cloud Run service that pays it out through the payment provider. A year ago, someone careful gave refunds-push a dead-letter policy: after five failed delivery attempts, a message moves to the topic refund-events-dlq, and from there into the subscription refund-events-dlq-sub.</p>
+<p>The pattern starts here: The protective mechanism takes the failure out of the number you’re watching.</p>
+<p>At 10:21 on Friday the settlement job published its batch, and within seconds refund-worker was at its ceiling of 20 instances and answering 429. Dynatrace opened a problem dated from 10:26: Cloud Run revision at max instances, on refund-worker.</p>
+<p>This team had built an alert specifically for this in Dynatrace. The request metric can’t show the rejections, so the alert watches the other side: one DQL query joins the revision’s instance-time metric with the instance ceiling from its configuration in Smartscape, Dynatrace’s real-time topology model. Because Google Cloud metrics arrive every few minutes, it targets sustained saturation, not single spikes, and opened five minutes after the first 429 in this scenario. Asked to explain the problem, Dynatrace Intelligence reads the same topology, metrics and logs from Grail, Dynatrace’s data lakehouse.</p>
+<p>In a recent development, as the explanation in the screenshot above suggests, the Cloud Run warning logs provide further insights and confirm that requests were aborted due to instance unavailability. As Google Cloud logs are linked to the revision at ingest, Dynatrace can analyze them directly in the context of the Cloud Run revision (e.g. in Clouds app):.</p>
+<p>The fix was quick and correct. The ceiling went from 20 to 60 at 10:43, and the last 429 was at 10:54. That left the question every incident with a queue in it ends on: Did we lose anything?</p>
+<p>According to recent reports, once the backlog was identified, the important question was how much time remained before the messages became eligible for deletion. Compare each subscription’s oldest unacknowledged message age with its retention, as Google’s guidance suggests.</p>
+<p>According to recent reports, with Cloud Platform Monitoring for Google Cloud in Dynatrace, subscription configuration is available alongside its monitoring data in Smartscape. Retention isn’t a metric, but DQL can combine the configured retention period with the oldest unacknowledged message age to calculate how much of that window has already been consumed:.</p>
+<p>Because the metric is linked to the subscription, one DQL query can divide the oldest message’s age by that subscription’s retention:.</p>
+<p>Recent findings suggest that on refunds-push, the ratio peaked at 0.0016, about sixteen minutes against seven days. The backlog never aged, because messages that couldn’t be delivered were retried and then forwarded to refund-events-dlq. Pub/Sub’s dead_letter_message_count indicated close to 2,000 messages forwarded between 10:30 and 10:55.</p>
+<p>On Tuesday the review wrote it up: No data loss. 1,932 refunds caught by the dead-letter queue, retained for seven days. Replay ticketed for next sprint, P3. It was a reasonable call. Seven days felt like plenty, and nothing was on fire.</p>
+<p>Recent findings suggest that the review’s conclusion, no data loss, was the right reading of correct evidence. The forwarding is why the backlog never aged: “After forwarding an undeliverable message, the Pub/Sub service removes the message from the subscription.”.</p>
+<p>Sources indicate that the dead-letter policy caught the failures, but it took them out of the only subscription anyone was watching. The source backlog no longer counted the forwarded messages, just as request_count didn’t count the requests Cloud Run rejected: the failure had been removed from the number.</p>
+<p>So where did they go? A dead-letter topic’s messages live in whatever subscription is attached to it. Pick a dead-letter topic with none, and the console offers to create one. That’s how refund-events-dlq-sub came to exist, with every property at its default: seven days of retention, no consumer and no alert.</p>
+<p id="sec-mid-11562">In a recent development, an alert on its depth wouldn’t have changed Tuesday. num_undelivered_messages &gt; 0 would have said what the review already knew. Depth claims something is waiting, not until when, and until when was the only thing the review got wrong. It needed a date, and that date needs a metric and a configuration field side by side. In Dynatrace, they sit on the same entity, stored together in Grail.</p>
+<p>Sources indicate that calculating the deadline requires three configuration fields and two metrics, starting from a field nobody planned to monitor. The source subscription’s deadLetterPolicy is queryable because the connection keeps the full Asset Inventory payload, not a curated subset:.</p>
+<p>According to recent reports, the first of those messages becomes eligible for deletion on Friday morning, a week to the minute after it was forwarded. The replay ticket’s sprint starts the Monday after. That’s the condition Google’s guide files under Permanent data loss. Nobody outside the team will flag it first, refund confirmations stated to allow five to ten business days, so the first “where’s my money?” will occur about when Pub/Sub may discard the record.</p>
+<p>The dead-letter policy worked as documented and the review read the evidence correctly, but in three days the oldest messages would become eligible for deletion. And this ending can still be changed: replay refund-events-dlq-sub into refund-worker before Friday, then give it the alert it never had.</p>
+<p>In a recent development, nothing in the age query is specific to refunds-push. Drop the filter and rank by ratio, and it becomes an estate sweep:.</p>
+<p>Alternatively, ask Dynatrace Intelligence, “Which Pub/Sub subscriptions are closest to their message retention?” Then ask, “Which of those are dead-letter subscriptions?” Dynatrace Intelligence can analyze the same supported Pub/Sub metrics, configuration, and resource relationships used by the DQL query.</p>
+<p>Dead-letter subscriptions show up in that list without extra setup. refund-events-dlq-sub didn’t require individual onboarding. The inventory model makes the subscription available for investigation alongside other supported resources in connected projects.</p>
+<p>In a recent development, the same configuration answers a second question, with no metrics: which dead-letter topics have no subscription attached? Google’s API reference is explicit: “messages published to a topic with no subscriptions are lost” (Pub/Sub API reference, DeadLetterPolicy). Unless topic retention is enabled, there’s no window to recover them.</p>
+<p>One join finds them: every unattached safety net, listed before anyone needs it.</p>
+<p>Before the deadline: replay. Replay refund-events-dlq-sub into refund-worker, but for money, first check that the worker is idempotent on the refund ID. Here it’s safe: every failed attempt in this scenario was a 429 returned before reaching a container, with no partial processing indicated. Then rerun the deadline query until the dead-letter backlog reads zero. If the replay can’t happen in time, buy time: raising retention, up to 31 days, is non-destructive, but past 24 hours it costs extra. That cost is the point: holding a dead letter backlog should be a deliberate decision.</p>
+<p>After recovery: create one rule for every dead-letter subscription. Alert on the share of retention used, not on depth. A fixed age threshold in Cloud Monitoring works while every subscription shares one retention; with mixed retentions it needs one threshold per value, kept in step by hand. In Dynatrace, the rule reads each subscription’s retention from its configuration: it’s the deadline query saved as an alert, scoped to every subscription a dead-letter policy points at, so it also covers the ones nobody remembered. An owner label on each subscription routes the problem to the team that owns it. Set at half the retention, it would have opened a problem on Monday evening, the night before the review.</p>
+<p>What won’t prevent the retention risk?</p>
+<p>The investigation is possible because Cloud Platform Monitoring for Google Cloud brings configuration and telemetry into the same Dynatrace context.</p>
+<p>Configuration on the entity supplied the investigation’s three links: deadLetterPolicy identified the destination, a join exposed dead-letter topics without an attached subscription, and retention supplied both the age ratio’s divisor and the deletion deadline. Google recommends comparing a subscription’s oldest message with its retention. Here, that comparison runs as one query across every connected project, so no subscription has to be set up or remembered first.</p>
+<p>Industry observers note that query configuration and metrics with DQL. With configuration and metrics together in Grail, DQL provides one query language to follow the dead-letter relationship, compare message age with retention, and calculate the deletion deadline.</p>
+<p>Recent findings suggest that one rule, routed to the right owner. The deadline query can become a single alert across dead-letter subscriptions, while existing Google Cloud owner labels route each problem to the appropriate team.</p>
+<p>Keyless, and agentless where it counts. Service-account impersonation means there are no key files to store or rotate. Metrics and topology are collected through Google Cloud APIs, without deploying Dynatrace components in your projects. Logs are the exception: they use a Log Router sink into Pub/Sub with a Dataflow job, enriched by OpenPipeline at ingest.</p>
+<p>In a recent development, cloud Platform Monitoring for Google Cloud is now generally available. Connect a Google Cloud organization, open the Clouds app, and begin exploring connected resources, configuration, metrics, logs, and topology across your Google Cloud environment.</p>
+<p id="sec-end-11562">Newly introduced to Dynatrace? Start a free trial.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="google-achieves-approval-for-nato-restricted-workloads-across-clo-6573.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google achieves approval for NATO restricted workloads across cloud and AI services</a></li><li><a href="trending-keywords-in-answerthepublic-find-whats-rising-on-google--11466.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Trending Keywords in AnswerThePublic: Find What’s Rising on Google and YouTube</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.dynatrace.com/news/blog/how-to-find-at-risk-pub-sub-messages-across-google-cloud-projects/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="data-center-construction-costs-soar-13-in-2026-11563.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11563. Data center construction costs soar 13% in 2026</a></div>
+        <div><a href="beyond-the-queue-rethinking-operational-excellence-in-the-age-of--11561.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11561. Beyond the Queue: Rethinking operational excellence in  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="google-achieves-approval-for-nato-restricted-workloads-across-clo-6573.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6573. Google achieves approval for NATO restricted workloads across cloud and AI services
+        </a>
+        
+        <a href="latest-update-dynatrace-expands-collaboration-with-google-cloud-t-11548.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11548. Latest Update: Dynatrace expands collaboration with Google Cloud to bring AI observability into Gemini Enterprise agent workflows
+        </a>
+        
+        <a href="trending-keywords-in-answerthepublic-find-whats-rising-on-google--11466.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11466. Trending Keywords in AnswerThePublic: Find What’s Rising on Google and YouTube
+        </a>
+        
+        <a href="whats-new-with-google-data-cloud-11298.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11298. What’s new with Google Data Cloud
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-11804.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11804. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-11803.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11803. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-11802.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11802. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-11801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11801. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-11800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11800. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="rebranding-hockey-night-in-canadas-new-logo-was-deeply-personal-t-11799.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11799. Rebranding Hockey Night in Canada’s new logo was deeply personal to designer</a></li><li style="margin-bottom:5px;"><a href="kings-brian-dumoulin-fined-5000-us-for-cross-checking-senators-jo-11798.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11798. Kings&#x27; Brian Dumoulin fined $5,000 US for cross-checking Senators&#x27; Jordan Spence</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-11797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11797. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="industry-news-time-to-make-your-pension-allowance-work-harder-for-11796.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11796. Industry News: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="industry-news-financial-independence-v-retirement-whats-the-diffe-11795.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11795. Industry News: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-11794.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11794. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-fresh-mortgage-make-sure-you-dont-overlook-this-vital-11793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11793. Taken out a fresh mortgage? Make sure you don’t overlook this vital step</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

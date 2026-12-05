@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>When a sync window closes: How Argo CD self-heal skipped the migration hook</title>
+    <meta name="description" content="Posted on November 20, 2026 by Afzal Ansari (CNCF Ambassador). CNCF projects highlighted in this post. A few days ago, a customer asked me a question that ">
+    <meta name="keywords" content="sync, window, closes, argo, self, heal">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migra-11277.html">
+    <meta property="og:title" content="When a sync window closes: How Argo CD self-heal skipped the migration hook">
+    <meta property="og:description" content="Posted on November 20, 2026 by Afzal Ansari (CNCF Ambassador). CNCF projects highlighted in this post. A few days ago, a customer asked me a question that ">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/11/How-Argo-CD-self-heal-skipped-the-migration-hook.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migra-11277.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "When a sync window closes: How Argo CD self-heal skipped the migration hook", "image": ["https://www.cncf.io/wp-content/uploads/2026/11/How-Argo-CD-self-heal-skipped-the-migration-hook.png"], "datePublished": "2026-11-20T12:30:00+00:00", "dateModified": "2026-12-05T00:55:51.826581", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migra-11277.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "When a sync window closes: How Argo CD self-heal skipped the migration hook", "item": "https://railfansday.github.io/artikelsemuanew/artikel/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migra-11277.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding When a sync window closes: How Argo CD self-heal skipped the migration hook?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on November 20, 2026\n\t\tby Afzal Ansari (CNCF Ambassador)."}}, {"@type": "Question", "name": "What are the key details about When a sync window closes: How Argo CD self-heal skipped the migration hook?", "acceptedAnswer": {"@type": "Answer", "text": "A few days ago, a customer asked me a question that sounded simple: “Argo CD mentioned the sync succeeded, so why didn’t our migration run?” They had pushed a release while a deny sync window was active. When the window opened, five regional Applications rolled out the same commit. Three of them ran"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-20T12:30:00+00:00">
+    <meta property="article:modified_time" content="2026-12-05T00:55:51.826581">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="When a sync window closes: How Argo CD self-heal skipped the migration hook">
+    <meta name="twitter:description" content="Posted on November 20, 2026 by Afzal Ansari (CNCF Ambassador). CNCF projects highlighted in this post. A few days ago, a customer asked me a question that ">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/11/How-Argo-CD-self-heal-skipped-the-migration-hook.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>When a sync window closes: How Argo CD self-heal skipped the migration hook</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 20 Nov 2026 &bull; ⏱️ 7 min read (1387 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=When a sync window closes: How Argo CD self-heal skipped the migration hook%20https://railfansday.github.io/artikelsemuanew/artikel/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migra-11277.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=When a sync window closes: How Argo CD self-heal skipped the migration hook&url=https://railfansday.github.io/artikelsemuanew/artikel/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migra-11277.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on November 20, 2026
+		by Afzal Ansari (CNCF Ambassador).</li><li style='margin-bottom:6px;'>A few days ago, a customer asked me a question that sounded simple: “Argo CD mentioned the sync succeeded, so why didn’t our migration run?” They had pushed a release while a deny sync window was active.</li><li style='margin-bottom:6px;'>My first instinct was to blame something specific to their setup.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11277"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11277"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11277"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="When a sync window closes: How Argo CD self-heal skipped the migration hook" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/11/How-Argo-CD-self-heal-skipped-the-migration-hook.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11277">Posted on November 20, 2026
+		by Afzal Ansari (CNCF Ambassador).</p>
+<p>CNCF projects highlighted in this post.</p>
+<p>A few days ago, a customer asked me a question that sounded simple: “Argo CD mentioned the sync succeeded, so why didn’t our migration run?” They had pushed a release while a deny sync window was active. When the window opened, five regional Applications rolled out the same commit. Three of them ran the database migration. Two did not, and the newly introduced code spent the next 36 to 44 minutes talking to a schema it did not understand.</p>
+<p>My first instinct was to blame something specific to their setup. I was wrong. It took me two days, a throwaway lab, and a careful read of the Argo CD source to see that this is not bad luck. It is a race, and with the right timing, anyone can lose it.</p>
+<p>Industry observers note that what bothered me most was how normal everything looked. The two broken Applications were Synced and Healthy on the newly introduced commit. Their last operation said “successfully synced (all tasks run)”. If you only looked at the UI, you would have signed off on the release.</p>
+<p>According to recent reports, the setup itself was ordinary. One service, five regions, one Application per region, automated sync with prune and self-heal turned on. Production sat behind a deny window outside business hours, and the migration ran as a Sync hook Job, which is exactly how many of us were taught to do it.</p>
+<p>The only clue was buried in the controller log. The two bad operations listed thirteen specific resources and carried a self-heal attempt count of one. In other words, Argo CD had not deployed a release. It had healed drift, and healing drift never runs hooks.</p>
+<p>I don’t trust an explanation until I can make the failure happen on demand, so I built the smallest setup I could.</p>
+<p>Recent findings suggest that the app was as plain as I could make it. One Application with automated sync, prune, and self-heal. A ConfigMap and a Deployment that carry a release string, so every release makes the app OutOfSync. And a migration that runs as a Sync hook, labelled with its release so I could see at a glance which one last ran:.</p>
+<p>The last piece was a deny window on the project, four minutes long and starting at the current minute, so I knew to the second when it would close.</p>
+<p>My first attempt did not reproduce anything, and that turned out to be the most useful run of the day. The app’s periodic refresh landed in the same second as my trigger, won the race, and did a perfectly correct full sync. So I changed the script. I pushed release v11 while the window was active, and refreshed the app fifteen seconds before the close to push its next periodic refresh a couple of minutes out.</p>
+<p>The app synced v11 in one second, and the UI looked spotless.</p>
+<p>Then I opened the migration Job. It still noted release: v10.</p>
+<p id="sec-mid-11277">In a recent development, I reproduced it five times out of six. The failure was not rare. It only needed the wrong event to arrive first.</p>
+<p>Industry observers note that with debug logging on, the story was right there. Argo CD refreshes an Application for two very different reasons. A level-2 refresh comes from the reconciliation timer, roughly every two to three minutes, and compares the app against Git. A level-1 refresh comes from a change to a managed object and reuses what the controller already knows. When a window closes, nothing announces it. The next refresh of either kind simply finds that syncing is allowed again, and whichever kind arrives first decides what happens next.</p>
+<p>Sources indicate that during the window, the timer-driven refreshes keep comparing the new commit and record it in status.sync.revision, while the last real sync stays on the old commit. A level-1 refresh then uses that same recorded revision as the one to compare, checks it against itself in evaluateRevisionChanges, and concludes there are no changes. With no changes, alreadyAttemptedSync only compares the Application’s source, which has not changed either, so the controller decides it already synced this revision. With self-heal on, that means healing drift: a sync of only the out-of-sync resources, which is a partial sync, which skips hooks and writes no history.</p>
+<p>A timer-driven refresh compares against targetRevision instead, notices that the last synced revision is older, and runs a normal full sync with hooks. The bug fits in one sentence. On the level-1 path, the last compared revision is mistaken for the last synced one.</p>
+<p>According to recent reports, it is tempting to reach for a quick fix inside the hook model. Make the migration a PreSync hook instead of a Sync hook. Turn on the newer RunHooksOnPartialSync option. Shorten the window. From what I read in the code, none of these change the outcome. A partial sync skips every hook type, the upcoming option is ignored for automated syncs, and self-heal is automated by definition. The race happens at every window close, whatever its length. I didn’t test these three, but the code leaves little room for doubt.</p>
+<p>Recent findings suggest that the real lesson is broader than this bug. A hook runs when a particular kind of operation runs. If the release can reach the cluster through any other kind of operation, the hook is a hope, not a guarantee.</p>
+<p>The fix I now recommend is to stop treating the migration as a side effect of syncing and make it part of what gets synced. Remove the hook annotations, give the Job a sync wave that runs before the app, and give it a name that changes every release.</p>
+<p>Now the migration is an ordinary managed resource. A upcoming release brings a Job that does not exist yet, so any sync, partial or full, sees it as missing and applies it, and Argo CD waits for that wave to be healthy before it touches the next one. In my lab, the wave version went through the exact broken self-heal path, and the migration still finished, one second before the new ConfigMap and Deployment were applied. The previous release’s Job was pruned on the way.</p>
+<p>There are a few details worth getting right. Use a unique name per release, such as the image tag in a Helm template, because a Job’s pod template is immutable. Keep prune on so old Jobs are cleaned up. Don’t set ttlSecondsAfterFinished, or Kubernetes will delete the Job, self-heal will see a missing resource, and your migration will run again. Keep migrations idempotent anyway. And try a deliberately failing migration in staging before you rely on this, because that is the one case I did not test.</p>
+<p>Sources indicate that if changing every chart is not an option this week, there is a blunter tool. Turn off self-heal on the apps that run migrations.</p>
+<p>I ran two apps through the same window to compare. Both made the same faulty “no changes” decision. The one with self-heal on deployed v11 without its migration. The one with self-heal off logged “Skipping auto-sync: most recent sync already to […]” and simply waited. About two minutes later, its timer-driven refresh compared against the real last sync and ran a full sync with the hook, and the v11 migration finished.</p>
+<p>No manual sync, and no window of mismatched code and schema, because the app stayed entirely on the old release while it waited. The price is drift correction. Anyone who edits a resource by hand now leaves it OutOfSync until the next commit.</p>
+<p>Industry observers note that sync windows, self-heal, and hooks are each reasonable on their own. Together they leave a gap that opens at every window close, and whether you fall into it depends on which event reaches the controller first. I don’t think you should have to win a race to get a correct release.</p>
+<p id="sec-end-11277">In a recent development, so I stopped letting a hook be the only thing that runs a migration. If the schema change is part of the desired state, every path that syncs the release also syncs the migration. We do not need to trust the timing. We need to trust what we put in Git.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="no-central-air-no-sweat-these-tested-window-air-conditioners-cool-10603.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">No Central Air? No Sweat. These Tested Window Air Conditioners Cool Down Spaces Fast</a></li><li><a href="catching-dendrites-in-the-act-epr-on-a-chip-opens-a-newly-introdu-10496.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Catching Dendrites in the Act: EPR-on-a-Chip Opens a Newly introduced Window into Batteries</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/11/20/when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migration-hook/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="a-guide-to-improve-your-brand-safety-11278.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11278. A guide to improve your brand safety</a></div>
+        <div><a href="the-story-behind-drone-2-my-kubecon-cloudnativecon-north-america--11276.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11276. 🚀 The story behind “Drone 2”: My KubeCon + CloudNativeC &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-how-to-tell-when-self-improving-ai-agents-are-worth-the--11664.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11664. Breaking: How To Tell When Self-Improving AI Agents Are Worth The Cost
+        </a>
+        
+        <a href="breaking-nato-member-estonia-closes-road-border-with-russia-claim-11560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11560. Breaking: NATO member Estonia closes road border with Russia, claims other countries may follow
+        </a>
+        
+        <a href="africas-loftyinc-capital-closes-60m-fund-to-back-early-stage-star-11415.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11415. Africa’s LoftyInc Capital closes $60M fund to back early-stage startups
+        </a>
+        
+        <a href="galaxy-research-reveals-bitcoins-post-quantum-migration-timeline-11378.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11378. Galaxy Research Reveals Bitcoin’s Post-Quantum Migration Timeline
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-11804.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11804. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-11803.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11803. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-11802.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11802. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-11801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11801. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-11800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11800. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="rebranding-hockey-night-in-canadas-new-logo-was-deeply-personal-t-11799.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11799. Rebranding Hockey Night in Canada’s new logo was deeply personal to designer</a></li><li style="margin-bottom:5px;"><a href="kings-brian-dumoulin-fined-5000-us-for-cross-checking-senators-jo-11798.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11798. Kings&#x27; Brian Dumoulin fined $5,000 US for cross-checking Senators&#x27; Jordan Spence</a></li><li style="margin-bottom:5px;"><a href="breaking-why-your-health-deserves-as-much-investment-and-attentio-11797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11797. Breaking: Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="industry-news-time-to-make-your-pension-allowance-work-harder-for-11796.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11796. Industry News: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="industry-news-financial-independence-v-retirement-whats-the-diffe-11795.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11795. Industry News: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-11794.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11794. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-fresh-mortgage-make-sure-you-dont-overlook-this-vital-11793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11793. Taken out a fresh mortgage? Make sure you don’t overlook this vital step</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

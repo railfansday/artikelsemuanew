@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.</title>
+    <meta name="description" content="A design system component passes its accessibility audit in isolation. Put two s on the same settings page — say, &quot;Email&quot; and &quot;Backup email&quot; — and the audi">
+    <meta name="keywords" content="formfield, useid, stops, them, colliding">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-two-formfields-one-id-useid-stops-them-from-collidi-12976.html">
+    <meta property="og:title" content="Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.">
+    <meta property="og:description" content="A design system component passes its accessibility audit in isolation. Put two s on the same settings page — say, &quot;Email&quot; and &quot;Backup email&quot; — and the audi">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Freact-useid-duplicate-ids.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-two-formfields-one-id-useid-stops-them-from-collidi-12976.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Freact-useid-duplicate-ids.png"], "datePublished": "2026-12-05T15:24:37", "dateModified": "2026-12-05T15:29:43.662800", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-two-formfields-one-id-useid-stops-them-from-collidi-12976.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-two-formfields-one-id-useid-stops-them-from-collidi-12976.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.?", "acceptedAnswer": {"@type": "Answer", "text": "A design system component passes its accessibility audit in isolation. Put two s on the same settings page — say, \"Email\" and \"Backup email\" — and the audit tool flags the second one: label not associated with its control. Click the first label and the first input focuses, exactly like it should. Cl"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, open the DOM and the bug is sitting right there: both inputs have id=\"field-input\". Both labels have for=\"field-input\". The browser can only point a for attribute at one element with that id, so it picks the first one it finds — every other instance of the component on the p"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T15:24:37">
+    <meta property="article:modified_time" content="2026-12-05T15:29:43.662800">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.">
+    <meta name="twitter:description" content="A design system component passes its accessibility audit in isolation. Put two s on the same settings page — say, &quot;Email&quot; and &quot;Backup email&quot; — and the audi">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Freact-useid-duplicate-ids.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 5 min read (1072 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-two-formfields-one-id-useid-stops-them-from-collidi-12976.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Two `<FormField>`s, One `id`. `useId` Stops Them From Colliding.&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-two-formfields-one-id-useid-stops-them-from-collidi-12976.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A design system component passes its accessibility audit in isolation.</li><li style='margin-bottom:6px;'>In a recent development, open the DOM and the bug is sitting right there: both inputs have id="field-input".</li><li style='margin-bottom:6px;'>Here's the component, written the way a first draft usually looks:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12976"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12976"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12976"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Two `&lt;FormField&gt;`s, One `id`. `useId` Stops Them From Colliding." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Freact-useid-duplicate-ids.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12976">A design system component passes its accessibility audit in isolation. Put two s on the same settings page — say, "Email" and "Backup email" — and the audit tool flags the second one: label not associated with its control. Click the first label and the first input focuses, exactly like it should. Click the second label and nothing happens.</p>
+<p>In a recent development, open the DOM and the bug is sitting right there: both inputs have id="field-input". Both labels have for="field-input". The browser can only point a for attribute at one element with that id, so it picks the first one it finds — every other instance of the component on the page is invisible to its own label.</p>
+<p>Here's the component, written the way a first draft usually looks:.</p>
+<p>Sources indicate that it works the moment you render it once. It breaks the moment you render it twice on the same page, because id has to be unique across the entire document, not just inside one component — and nothing here knows another instance exists.</p>
+<p>The next fix people reach for is a counter that increments on every call:.</p>
+<p>In a recent development, this fixes the browser demo. It does not fix the app, for a reason that only indicates up once you render on the server: nextId lives at module scope, so it's shared by every request your Node process handles concurrently. Server-render two different customers' pages in an overlapping window and their counters interleave — the ids your server sent down for user A's page can come out one request later than user B's, so the numbers each page ends up with don't match what that same component tree would produce on the client. React's hydration step compares server-rendered output to what the client renders on its first pass, and a mismatched id attribute fails that comparison — you get a hydration warning, and in the cases it's actually tied to accessibility wiring (not just the id itself), the labels it renders can briefly point at the wrong field before React patches them up.</p>
+<p>Sources indicate that swap the counter for Math.random() or a uuid import and the module-scope race goes away, but you've traded it for a worse version of the same problem: the value is different every time something renders, including the first client render after hydration. Server sends field-0.48213, client generates field-0.91027 for that same component on mount, and now every single page with this component logs a hydration mismatch — not an occasional one under load, every one.</p>
+<p>Before you reach for a fourth id-generation scheme: what does React already know about this component that none of these approaches are using?</p>
+<p>Recent findings suggest that react can see exactly where each component sits in the tree it's rendering — same position on the server as on the client, as long as the tree itself matches. useId reads that position instead of counting calls or rolling dice:.</p>
+<p>Recent findings suggest that render two s now and each gets its own id — something like «r0» and «r1» — because each one occupies a different position in the tree. Render the same tree on the server and hydrate it on the client, and each instance gets the same id both times, because the id comes from tree position, which hydration guarantees matches, not from a counter or a random seed that has no reason to agree between two separate processes.</p>
+<p id="sec-mid-12976">The exact shape of that generated id isn't something to build on, and React has changed it before for a very concrete reason: through React 19.1, useId produced ids containing a colon, like :r0: — valid in an HTML id attribute, but not valid in a CSS selector without escaping. Code that ran document.querySelector('#' + id) on one of these broke. React 19.2 reformatted the id specifically to stop that. The lesson survives the format change either way: this value is for linking a label to its control via React's own props, not for you to hang a stylesheet rule or a DOM query off it. If you've ever been tempted to select an element by its generated id from outside React, that's the signal telling you to reach for a ref or a class instead.</p>
+<p>It has been revealed that useId solves exactly one problem — a stable, unique string for accessibility attributes like htmlFor/id, aria-describedby, and aria-labelledby. It is explicitly not for list keys: a key has to track an item of data across reorders, insertions, and deletions, and useId only tracks where a hook call sits in the render tree — reorder the list and the ids reshuffle with the tree, not with the data they're attached to. Keys still come from your data, the same as they always did.</p>
+<p>Industry observers note that and if your page mounts more than one independent React root — a widget embedded by a third party, a micro-frontend, two separate createRoot calls sharing one HTML document — two roots can each generate their own _r_0_, and now you're back to a collision, just between apps instead of between components. createRoot and hydrateRoot both take an identifierPrefix option for exactly this case, so each root's ids carry a distinguishing prefix instead of starting from the same counter.</p>
+<p>According to recent reports, next time an accessibility audit flags a label that works everywhere except the one page where its component indicates up twice, check the id before you check the aria attributes. The label was probably never broken — it just had company it didn't know about.</p>
+<p>▶️ Open the interactive playground →.</p>
+<p>Runs right in your browser — poke at it and watch the concept react live.</p>
+<p>According to recent reports, A hardcoded id survives exactly one instance. A counter survives one server process. useId is the only one of the three that was actually designed around the fact that your component will render more than once, on more than one machine, and still needs to agree with itself.</p>
+<p>How many copies of your own design-system components are already sitting on the same page right now — and which one of their ids would collide if you looked?</p>
+<p>Think it clicked? Take the 8-question quiz →.</p>
+<p>Instant feedback, a hint on every question, and an explanation for each answer — right or wrong.</p>
+<p id="sec-end-12976">It has been revealed that thanks for reading! Let's stay connected:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="holiday-tips-run-up-to-one-visits-or-one-weeks-pay-budget-them-fi-12887.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Holiday Tips Run Up to One Visit’s or One Week’s Pay – Budget Them First</a></li><li><a href="industry-news-amazon-and-best-buy-are-running-buy-two-get-one-fre-8866.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Amazon and Best Buy are running ‘buy two get one free’ video game sales</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/parsajiravand/two-s-one-id-useid-stops-them-from-colliding-182b" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="google-open-sources-abfs-to-accelerate-development-in-large-git-r-12977.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12977. Google Open-Sources ABFS to Accelerate Development in L</a></div>
+        <div><a href="eva-bench-goes-multilingual-what-english-scores-dont-tell-you-12975.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #12975. EVA-Bench Goes Multilingual: What English Scores Don&#x27;t  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="holiday-tips-run-up-to-one-visits-or-one-weeks-pay-budget-them-fi-12887.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12887. Holiday Tips Run Up to One Visit’s or One Week’s Pay – Budget Them First
+        </a>
+        
+        <a href="industry-news-amazon-and-best-buy-are-running-buy-two-get-one-fre-8866.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8866. Industry News: Amazon and Best Buy are running ‘buy two get one free’ video game sales
+        </a>
+        
+        <a href="aeroplan-stopovers-two-cities-for-the-price-of-one-8600.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8600. Aeroplan Stopovers — Two Cities for the Price of One
+        </a>
+        
+        <a href="ai-fuels-fastest-economic-growth-in-two-years-13641.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13641. AI fuels fastest economic growth in two years
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-13645.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13645. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-13644.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13644. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-13643.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13643. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-13642.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13642. Breaking: White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-13641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13641. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-13640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13640. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="apollo-cppib-to-take-capital-power-private-in-14-billion-deal-13639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13639. Apollo, CPPIB to take Capital Power private in $14-billion deal</a></li><li style="margin-bottom:5px;"><a href="industry-news-government-workers-in-yukon-vote-against-tentative--13638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13638. Industry News: Government workers in Yukon vote against tentative collective agreement</a></li><li style="margin-bottom:5px;"><a href="ai-generated-deepfakes-a-growing-threat-to-female-athletes-13637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13637. AI-generated deepfakes a growing threat to female athletes</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-13636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13636. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-13635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13635. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="bc-government-freezing-car-insurance-rates-until-march-2028-13634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13634. B.C. government freezing car insurance rates until March 2028</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

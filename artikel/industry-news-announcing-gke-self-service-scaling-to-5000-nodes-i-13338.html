@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less</title>
+    <meta name="description" content="The front door to AI in the workplace. In a recent development, do you have a workload that needs a lot of nodes, stat? Good news! You can now scale a Goog">
+    <meta name="keywords" content="industry, announcing, self, service, scaling, nodes">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-announcing-gke-self-service-scaling-to-5000-nodes-i-13338.html">
+    <meta property="og:title" content="Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less">
+    <meta property="og:description" content="The front door to AI in the workplace. In a recent development, do you have a workload that needs a lot of nodes, stat? Good news! You can now scale a Goog">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-announcing-gke-self-service-scaling-to-5000-nodes-i-13338.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg"], "datePublished": "2026-12-03T17:00:00", "dateModified": "2026-12-05T15:32:51.996928", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-announcing-gke-self-service-scaling-to-5000-nodes-i-13338.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-announcing-gke-self-service-scaling-to-5000-nodes-i-13338.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minut?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, do you have a workload that needs a lot of nodes, stat? Good news! You can now scale a Google Kubernetes Engine (GKE) cluster to 5,000 nodes without putting in a support ticket, and scale to that level in under five minutes."}}, {"@type": "Question", "name": "What are the key details about Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minut?", "acceptedAnswer": {"@type": "Answer", "text": "Historically, achieving this kind of elite scale has been hard: You need to open support tickets, engage with GKE engineering teams, and wait for them to override default configurations and adjust hidden flags. When managing dozens of clusters across an enterprise, this can slow down innovation."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T17:00:00">
+    <meta property="article:modified_time" content="2026-12-05T15:32:51.996928">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less">
+    <meta name="twitter:description" content="The front door to AI in the workplace. In a recent development, do you have a workload that needs a lot of nodes, stat? Good news! You can now scale a Goog">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 4 min read (832 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-announcing-gke-self-service-scaling-to-5000-nodes-i-13338.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-announcing-gke-self-service-scaling-to-5000-nodes-i-13338.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, do you have a workload that needs a lot of nodes, stat?</li><li style='margin-bottom:6px;'>Historically, achieving this kind of elite scale has been hard: You need to open support tickets, engage with GKE engineering teams, and wait for them to override default configurations and adjust hidden flags.</li><li style='margin-bottom:6px;'>Once you obtain that capacity, you want to scale it up fast.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-13338"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-13338"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-13338"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/containers__kubernetes.max-2500x2500.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-13338">The front door to AI in the workplace.</p>
+<p>In a recent development, do you have a workload that needs a lot of nodes, stat? Good news! You can now scale a Google Kubernetes Engine (GKE) cluster to 5,000 nodes without putting in a support ticket, and scale to that level in under five minutes.</p>
+<p>Historically, achieving this kind of elite scale has been hard: You need to open support tickets, engage with GKE engineering teams, and wait for them to override default configurations and adjust hidden flags. When managing dozens of clusters across an enterprise, this can slow down innovation.</p>
+<p>Once you obtain that capacity, you want to scale it up fast. This is particularly notable for high-performance computing (HPC) and massive batch-processing workloads. In the morning, data engineers often need to scale a cluster from a minimal baseline all the way up to 5,000 nodes as fast as possible, ingest and process mountains of data throughout the day, and then tear it down again at night — all fast enough to deliver business insights by the next morning.</p>
+<p>Here’s a look under the hood at the platform improvements making this possible.</p>
+<p>At scale, Kubernetes clusters live and die by the health of their control plane. GKE automatically resizes the Kubernetes Control Plane (KCP) by dynamically adjusting the underlying virtual machines powering the control plane based on the active scale of your nodes and workloads.</p>
+<p>However, aggressive batch workloads present a challenge: A cluster might sit at 100 nodes over the weekend, explode to 5,000 nodes for a Monday morning data run, and shrink back down by evening. In the past, scaling up rapidly meant the cluster had to wait for the KCP to detect the load and step up its VM sizes sequentially, causing a performance bottleneck during the initial scale-up phase.</p>
+<p>To minimize this lag, GKE's KCP sizing logic now considers a rolling eight-day historical scale window.</p>
+<p>The enhancement: If you run daily or weekly spiky workloads, GKE will not downsize your control plane VMs to provide instant burst readiness.</p>
+<p>The impact: Weekly batch applications and daily cyclical workloads can scale up instantly. The control plane remains pre-sized and ready to handle massive API and scheduling churn without requiring manual warm-up requests or support tickets.</p>
+<p>Sources indicate that when orchestrating thousands of nodes running tens of thousands of pods simultaneously, the scheduling queue can quickly become a system bottleneck. Pod creation, volume mounting, and IP allocation all require immense throughput.</p>
+<p id="sec-mid-13338">Behind the scenes, that’s controlled by the GKE team by enabling a higher pod throughput limit. Previously, though, unlocking that higher limit was a high-touch process: You had to submit a support ticket, then wait for the GKE engineering team to review the architectural requirements and manually toggle backend flags like API server QPS limits in kube-scheduler and kube-controller-manager.</p>
+<p>Enabled by default: A high pod throughput configuration now gets automatically enabled for any GKE cluster that crosses the 1,000-node threshold.</p>
+<p>The impact: You can scale your workloads instantly without scheduling delays or API server throttling. GKE handles extreme bursts in concurrent scheduling, eliminating any manual scaling gates.</p>
+<p>Recent findings suggest that for HPC and massive batch architectures, scale without speed is a missed business opportunity. When workloads need to burst from a bare-minimum footprint straight to 5,000 nodes, every second spent waiting for compute blocks data ingestion and delays downstream analytics. To go beyond previous provisioning limits, our engineering teams re-examined and optimized multiple layers of the GKE stack:.</p>
+<p>Optimized Cluster Autoscaler responsiveness: We’ve accelerated autoscaling during major scale-up scenarios by expanding the maximum nodes per scale up, increasing the largest managed instance group (MIG) size, introducing fastpath bin packing, and implementing key code-level enhancements.</p>
+<p>Recent findings suggest that accelerated node provisioning and readiness: We’ve substantially reduced the time required for nodes to provision and transition to a ready state. This was achieved by raising API server QPS limits and expanding worker counts within cloud-controller-manager and gcp-controller-manager KCP components to eliminate bottlenecks.</p>
+<p>Please be aware that configuring inter-pod anti-affinity in pod specs, e.g. to prevent co-locating multiple pods on a single node, can substantially degrade scheduler and cluster autoscaler performance in large clusters. If you need to ensure that a maximum of one workload pod runs per node, consider alternative methods to enforce this constraint. For instance, you can adjust pod resource requests to fit a specific node capacity, or assign a hostPort to the container.</p>
+<p>Recent findings suggest that by combining predictive control plane memory with automated high pod throughput, we’ve removed the gatekeeping around massive scale for your GKE clusters. Whether you’re running daily financial risk simulations, running inference with large-scale machine learning models, or processing massive genomic sequencing datasets, you can now spin up 5,000 nodes in an entirely self-service process, watch it complete in under five minutes, and hit your morning deadlines with ease.</p>
+<p>By Nishtha Jain • 7-minute read.</p>
+<p>By Alex Barrett • 35-minute read.</p>
+<p id="sec-end-13338">By Sisira Narayana • 9-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-magnus-strm-unveils-pre-designed-aims-for-simpler-q-12940.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Magnus Ström unveils pre-designed aims for “simpler, quicker and less expensive” architect-designed homes</a></li><li><a href="industry-news-ieepa-tariffs-had-less-impact-on-imports-and-produc-11282.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: IEEPA Tariffs Had Less Impact on Imports and Producer Prices than Trump’s Other Tariffs, Study Finds</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-ai-development-life-cycle-how-to-move-from-pilots-to-rea-13339.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #13339. Breaking: AI development life cycle: how to move from p</a></div>
+        <div><a href="breaking-enterprise-infrastructure-doesnt-have-a-visibility-probl-13337.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #13337. Breaking: Enterprise infrastructure doesn’t have a visi &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-five-predictions-for-the-agentic-enterprise-in-2027-13508.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13508. Industry News: Five predictions for the agentic enterprise in 2027
+        </a>
+        
+        <a href="industry-news-magnus-strm-unveils-pre-designed-aims-for-simpler-q-12940.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12940. Industry News: Magnus Ström unveils pre-designed aims for “simpler, quicker and less expensive” architect-designed homes
+        </a>
+        
+        <a href="why-delta-moves-up-flight-departure-times-by-five-minutes-just-as-12673.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12673. Why Delta Moves Up Flight Departure Times By Five Minutes Just As Boarding Starts
+        </a>
+        
+        <a href="industry-news-reinventannouncing-the-next-frontier-of-new-relic-a-11524.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11524. Industry News: re:Invent—Announcing the next frontier of New Relic + AWS AI and SAP innovations
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-13645.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13645. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-13644.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13644. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-13643.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13643. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-13642.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13642. Breaking: White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-13641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13641. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-13640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13640. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="apollo-cppib-to-take-capital-power-private-in-14-billion-deal-13639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13639. Apollo, CPPIB to take Capital Power private in $14-billion deal</a></li><li style="margin-bottom:5px;"><a href="industry-news-government-workers-in-yukon-vote-against-tentative--13638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13638. Industry News: Government workers in Yukon vote against tentative collective agreement</a></li><li style="margin-bottom:5px;"><a href="ai-generated-deepfakes-a-growing-threat-to-female-athletes-13637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13637. AI-generated deepfakes a growing threat to female athletes</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-13636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13636. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-13635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13635. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="bc-government-freezing-car-insurance-rates-until-march-2028-13634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13634. B.C. government freezing car insurance rates until March 2028</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP</title>
+    <meta name="description" content="AI-assisted summary, reviewed by NullTX editors. A lending protocol asks one pool a single question: what is ETH worth right now? The pool answers with wha">
+    <meta name="keywords" content="tech, oracle, manipulation, block, moves, price">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-is-oracle-manipulation-how-one-block-moves-a-pri-12574.html">
+    <meta property="og:title" content="Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP">
+    <meta property="og:description" content="AI-assisted summary, reviewed by NullTX editors. A lending protocol asks one pool a single question: what is ETH worth right now? The pool answers with wha">
+    <meta property="og:image" content="https://cdn.nulltx.com/uploads/1796283727440-vt5ci8xc4td.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-is-oracle-manipulation-how-one-block-moves-a-pri-12574.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP", "image": ["https://cdn.nulltx.com/uploads/1796283727440-vt5ci8xc4td.jpg"], "datePublished": "2026-12-03T07:42:53.193Z", "dateModified": "2026-12-05T15:25:23.726980", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-is-oracle-manipulation-how-one-block-moves-a-pri-12574.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-is-oracle-manipulation-how-one-block-moves-a-pri-12574.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What I?", "acceptedAnswer": {"@type": "Answer", "text": "A lending protocol asks one pool a single question: what is ETH worth right now? The pool answers with whatever its reserves say this second. If an attacker can change the reserves in the same block, the protocol believes the new answer."}}, {"@type": "Question", "name": "What are the key details about Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What I?", "acceptedAnswer": {"@type": "Answer", "text": "This guide follows What Is a Stablecoin Depeg? How the Redemption Math Breaks a $1 Peg, another case where one price number decides whether money is safe. Below is a spot-price attack worked out in dollars, then what a 30-minute time-weighted average price (TWAP) costs to move."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T07:42:53.193Z">
+    <meta property="article:modified_time" content="2026-12-05T15:25:23.726980">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP">
+    <meta name="twitter:description" content="AI-assisted summary, reviewed by NullTX editors. A lending protocol asks one pool a single question: what is ETH worth right now? The pool answers with wha">
+    <meta name="twitter:image" content="https://cdn.nulltx.com/uploads/1796283727440-vt5ci8xc4td.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP</h1>
+        <div class="meta-line">🌐 Source: <strong>Nulltx</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 5 min read (917 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-is-oracle-manipulation-how-one-block-moves-a-pri-12574.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-is-oracle-manipulation-how-one-block-moves-a-pri-12574.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A lending protocol asks one pool a single question: what is ETH worth right now?</li><li style='margin-bottom:6px;'>This guide follows What Is a Stablecoin Depeg?</li><li style='margin-bottom:6px;'>A lending protocol needs to know what collateral is worth.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12574"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12574"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12574"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: What Is Oracle Manipulation? How One Block Moves a Price and What It Costs to Break a TWAP" loading="lazy" src="https://cdn.nulltx.com/uploads/1796283727440-vt5ci8xc4td.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12574">AI-assisted summary, reviewed by NullTX editors.</p>
+<p>A lending protocol asks one pool a single question: what is ETH worth right now? The pool answers with whatever its reserves say this second. If an attacker can change the reserves in the same block, the protocol believes the new answer.</p>
+<p>This guide follows What Is a Stablecoin Depeg? How the Redemption Math Breaks a $1 Peg, another case where one price number decides whether money is safe. Below is a spot-price attack worked out in dollars, then what a 30-minute time-weighted average price (TWAP) costs to move.</p>
+<p>A lending protocol needs to know what collateral is worth. Some read the price straight from an on-chain exchange pool. In a constant-product pool, that price is just the ratio of the two reserves. OWASP lists price oracle manipulation as SC02 in its 2025 Smart Contract Top 10, and warns it can lead to unauthorized withdrawals, excess leverage or drained pools.</p>
+<p>ETH reserve times USDC reserve stays at 3,000,000,000.</p>
+<p>Reads this pool's spot price, lends 80% of collateral value.</p>
+<p>Owns 100 ETH ($300,000) and can take a flash loan.</p>
+<p>1. Borrow with a flash loan. The attacker borrows 464,100 USDC with no collateral. It must be repaid inside the same transaction.</p>
+<p>2. Push the price. Swapping that USDC into the pool leaves it with about 866.03 ETH and 3,464,100 USDC. The reserve ratio now reads $4,000, up 33%. The attacker receives about 133.97 ETH.</p>
+<p>3. Borrow against the fake price. The attacker deposits their own 100 ETH. The lender values it at $400,000 and lends 80%, or $320,000 USDC. At the true price it would lend only $240,000.</p>
+<p>4. Put the price back. The attacker sells the 133.97 ETH into the pool. Reserves return to 1,000 ETH and 3,000,000 USDC, and the attacker gets back about 464,100 USDC.</p>
+<p>5. Repay and leave. The flash loan is repaid. The attacker keeps $320,000 and abandons the loan.</p>
+<p>It has been revealed that the lender now holds 100 ETH worth $300,000 against $320,000 of debt. That is $20,000 of bad debt, 6.25% of the loan. Pool fees at 0.3% cost the attacker about $2,400 on the round trip, plus about $230 for an assumed 0.05% flash-loan fee. The attacker nets about $17,350 with no capital at risk. All five steps happen in one transaction, so no one can step in between them.</p>
+<p>According to recent reports, A TWAP reads the pool twice, at the start and end of a window, and divides the change in a running price total by the time. Uniswap V2 records the price standing at the end of the previous block. A swap and its reversal inside one block never enters the average.</p>
+<p id="sec-mid-12574">To drag a 30-minute TWAP to $4,000, the attacker must hold the price there across about 150 blocks, since Ethereum blocks arrive roughly every 12 seconds. Flash loans can't span blocks. Arbitrage bots also push the price back each block, and the attacker pays that loss every time. The paper's formula for one block is the reserve times (√(1+ε) + 1/√(1+ε) − 2), where ε is the price rise. Here ε is one third and the USDC reserve is $3,000,000.</p>
+<p>$62,200 lost per block, 150 blocks.</p>
+<p>One block at $153,000, 51 times the price.</p>
+<p>Recent findings suggest that the held TWAP costs about 3,500 times more than the spot attack. For this exploit to pay, the lender would need about $149 million of borrowable liquidity, because $9.33 million divided by the 6.25% bad debt is $149 million. My arithmetic, not the paper's.</p>
+<p>Industry observers note that the paper's cost model assumes arbitrageurs fix the price every block. It also found that for large price moves, one massive spike costs less than holding the price, and its cost grows with the square root of the window, not in proportion to it. For a 135-block window the two routes cost the same at a price rise of about 57%, and above that the spike is cheaper.</p>
+<p>The worst case is an attacker who controls two blocks in a row, since no arbitrage bot can intervene. In the paper's own example, doubling a 30-minute TWAP on a $2 million pool cost about $16.2 million held, $9.75 million as a spike and about $160,000 with two controlled blocks. That last figure is a 2022 proof-of-work estimate, and the paper notes colluding proof-of-stake proposers could do the same. It cites a $15.6 million loss at Inverse Finance's Anchor lending protocol in 2022.</p>
+<p>A longer window helps, but it makes the feed lag the real market.</p>
+<p>Sources indicate that 1. Ask what it reads. A pool's spot price can be moved in one block. A TWAP or a signed feed takes more.</p>
+<p>2. Check the pool's depth. Manipulation cost scales with reserves, so a thin pool is cheap to move.</p>
+<p>Recent findings suggest that 3. Compare the cost to the prize. If the money the feed protects is far larger than the cost to move it, expect an attacker.</p>
+<p>Off-chain oracle networks, liquidation attacks, and other chains. The pool, prices and loan are hypothetical. The paper's formula assumes no fees and perfect arbitrage every block, and my steps assume a 0.3% pool fee and a 0.05% flash-loan fee.</p>
+<p>For another worked example in numbers, read NullTX on NEAR's inflation cut and the math behind a 5.27% to 3.37% staking yield.</p>
+<p>One email a week unpacking one crypto or AI mechanism with the math shown.</p>
+<p id="sec-end-12574">More explainers and analysis from NullTX.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-my-feeling-one-of-pochettinos-former-players-makes-ma-12010.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: “My feeling…” – One of Pochettino’s former players makes Man United relegation prediction</a></li><li><a href="quicken-willmaker-trust-review-wills-trusts-directives-for-a-one--10787.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Quicken WillMaker &amp; Trust Review – Wills, Trusts &amp; Directives for a One-Time Price</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://nulltx.com/what-is-oracle-manipulation-how-one-block-moves-a-price-and-what-it-costs-to" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="trump-media-sends-25m-after-bitcoin-loan-margin-call-as-btc-dips--12575.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12575. Trump Media Sends $25M After Bitcoin Loan Margin Call a</a></div>
+        <div><a href="digital-mining-operator-buys-mineeai-for-15-million-12573.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #12573. Digital Mining Operator Buys Minee.ai for $1.5 Million &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-moves-icertis-names-ceo-qualtrics-gets-newly-introduced-exec-12583.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12583. Tech Moves: Icertis names CEO; Qualtrics gets newly introduced exec; CEO of Amazon’s Twitch to step down
+        </a>
+        
+        <a href="tech-report-my-feeling-one-of-pochettinos-former-players-makes-ma-12010.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12010. Tech Report: “My feeling…” – One of Pochettino’s former players makes Man United relegation prediction
+        </a>
+        
+        <a href="tech-report-manchester-united-fans-block-team-bus-at-training-gro-11936.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11936. Tech Report: Manchester United fans block team bus at training ground, match against Coventry officially delayed
+        </a>
+        
+        <a href="tech-report-rare-three-day-break-lets-raptors-reflect-reset-11782.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11782. Tech Report: Rare three-day break lets Raptors reflect, reset
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-13645.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13645. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-13644.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13644. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-13643.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13643. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-13642.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13642. Breaking: White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-13641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13641. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-13640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13640. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="apollo-cppib-to-take-capital-power-private-in-14-billion-deal-13639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13639. Apollo, CPPIB to take Capital Power private in $14-billion deal</a></li><li style="margin-bottom:5px;"><a href="industry-news-government-workers-in-yukon-vote-against-tentative--13638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13638. Industry News: Government workers in Yukon vote against tentative collective agreement</a></li><li style="margin-bottom:5px;"><a href="ai-generated-deepfakes-a-growing-threat-to-female-athletes-13637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13637. AI-generated deepfakes a growing threat to female athletes</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-13636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13636. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-13635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13635. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="bc-government-freezing-car-insurance-rates-until-march-2028-13634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13634. B.C. government freezing car insurance rates until March 2028</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Validation from 2.5 to 114 GB/s with SIMD</title>
+    <meta name="description" content="It has been revealed that I wanted to learn more about SIMD. The best camera programming language is the one that's with you that you know. For me that is ">
+    <meta name="keywords" content="ascii, validation, simd">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/ascii-validation-from-25-to-114-gbs-with-simd-12991.html">
+    <meta property="og:title" content="ASCII Validation from 2.5 to 114 GB/s with SIMD">
+    <meta property="og:description" content="It has been revealed that I wanted to learn more about SIMD. The best camera programming language is the one that's with you that you know. For me that is ">
+    <meta property="og:image" content="https://modulovalue.com/assets/posts/vectorizing-ascii-decoding/social_preview.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/ascii-validation-from-25-to-114-gbs-with-simd-12991.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "ASCII Validation from 2.5 to 114 GB/s with SIMD", "image": ["https://modulovalue.com/assets/posts/vectorizing-ascii-decoding/social_preview.png"], "datePublished": "2026-12-05T00:00:00+01:00", "dateModified": "2026-12-05T15:29:46.062520", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/ascii-validation-from-25-to-114-gbs-with-simd-12991.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "ASCII Validation from 2.5 to 114 GB/s with SIMD", "item": "https://railfansday.github.io/artikelsemuanew/artikel/ascii-validation-from-25-to-114-gbs-with-simd-12991.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding ASCII Validation from 2.5 to 114 GB/s with SIMD?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that I wanted to learn more about SIMD. The best camera programming language is the one that's with you that you know. For me that is Dart, and its SIMD support was incomplete, so I learned by contributing many missing pieces. ~100 PRs later, Dart's SIMD story is meaningfully be"}}, {"@type": "Question", "name": "What are the key details about ASCII Validation from 2.5 to 114 GB/s with SIMD?", "acceptedAnswer": {"@type": "Answer", "text": "In this post, we take one small problem, ASCII validation, and rewrite it one step at a time, from a scalar loop to a vectorized one, and see how fast it gets. Each section is a single idea you can carry to other languages, and you don't even need real SIMD for those ideas to apply to your language,"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T00:00:00+01:00">
+    <meta property="article:modified_time" content="2026-12-05T15:29:46.062520">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ASCII Validation from 2.5 to 114 GB/s with SIMD">
+    <meta name="twitter:description" content="It has been revealed that I wanted to learn more about SIMD. The best camera programming language is the one that's with you that you know. For me that is ">
+    <meta name="twitter:image" content="https://modulovalue.com/assets/posts/vectorizing-ascii-decoding/social_preview.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>ASCII Validation from 2.5 to 114 GB/s with SIMD</h1>
+        <div class="meta-line">🌐 Source: <strong>Modulovalue</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 15 min read (2961 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=ASCII Validation from 2.5 to 114 GB/s with SIMD%20https://railfansday.github.io/artikelsemuanew/artikel/ascii-validation-from-25-to-114-gbs-with-simd-12991.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=ASCII Validation from 2.5 to 114 GB/s with SIMD&url=https://railfansday.github.io/artikelsemuanew/artikel/ascii-validation-from-25-to-114-gbs-with-simd-12991.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that I wanted to learn more about SIMD.</li><li style='margin-bottom:6px;'>In this post, we take one small problem, ASCII validation, and rewrite it one step at a time, from a scalar loop to a vectorized one, and see how fast it gets.</li><li style='margin-bottom:6px;'>According to recent reports, before you can build something, you need to understand it.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12991"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12991"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12991"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="ASCII Validation from 2.5 to 114 GB/s with SIMD" loading="lazy" src="https://modulovalue.com/assets/posts/vectorizing-ascii-decoding/social_preview.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12991">It has been revealed that I wanted to learn more about SIMD. The best camera programming language is the one that's with you that you know. For me that is Dart, and its SIMD support was incomplete, so I learned by contributing many missing pieces. ~100 PRs later, Dart's SIMD story is meaningfully better, and I know enough to write about it. Everything here works on Dart 3.14.</p>
+<p>In this post, we take one small problem, ASCII validation, and rewrite it one step at a time, from a scalar loop to a vectorized one, and see how fast it gets. Each section is a single idea you can carry to other languages, and you don't even need real SIMD for those ideas to apply to your language, but more on that later.</p>
+<p>According to recent reports, before you can build something, you need to understand it. Everyone agrees what ASCII is, but not everyone agrees what to do when something isn't ASCII.</p>
+<p>Every ASCII character fits in seven bits, so a valid ASCII byte has its high bit clear. A byte is non-ASCII exactly when b &amp; 0x80 is non-zero. Validating a buffer is asking that one question over every byte, and the whole post is about asking it faster. ASCII validation is worth optimizing because it is the fast path in UTF-8 decoding. In practice, you should use simdutf for UTF-8, but I'm getting ahead of myself. It's also a good warm-up. Your language might add overhead you don't see, such as bounds checks the compiler fails to eliminate, and starting with a format much simpler than UTF-8 indicates you how much you can squeeze out of the language before the format itself gets in the way.</p>
+<p>In a recent development, everyone agrees on the bytes 0x00 to 0x7F. What a decoder labeled "ASCII" does with the bytes 0x80 to 0xFF is a different story, and it depends on who wrote the decoder:.</p>
+<p>For the rest of this post, ASCII means the strict reading, where a byte is ASCII exactly when its high bit is clear.</p>
+<p>A normal instruction operates on one value. A SIMD instruction operates on a vector (aka list) of them, say four 32-bit integers at once, in a single wide register. This lets us solve some problems much faster. When a loop does the same thing to every byte, one SIMD instruction can do the work of sixteen ordinary ones, so the loop needs a fraction of the iterations and instructions to get through the same data.</p>
+<p>We are going to write our SIMD code in Dart. Dart is a programming language like any other, and it has SIMD support in its standard library, where dart:typed_data exposes 128-bit vectors as types with lane-wise arithmetic, bitwise operations and comparisons. Everything here applies to other languages as well.</p>
+<p>On the VM an Int32x4 lives in one 128-bit register, and bitwise operations like &amp; and | compile to single hardware instructions.</p>
+<p>The simplest validator, which we'll call scalar, checks every byte and returns at the first one that isn't ASCII.</p>
+<p>According to recent reports, every iteration does one load of a single byte and one branch. The rest of the post is about touching more bytes per load and per instruction.</p>
+<p>The charts in the steps come from an M3 MacBook Air, with the code compiled ahead of time. Each point is the fastest of five rounds of about 10 ms, after two warm-up rounds, in a fresh process for every buffer size. The charts use a build of Dart's main branch, and Dart 3.14.2 gives the same numbers within a few percent.</p>
+<p>Instead of testing every byte, OR every byte into an accumulator and check the high bit once at the end.</p>
+<p>According to recent reports, the branchless scalar version is only about 13 to 15% faster than scalar. With valid input the if is never taken. What the branchless form buys is that every byte goes through the same instructions, which the next steps build on.</p>
+<p>Before any vector types, there is a free trick called SWAR, SIMD Within A Register. Treat a plain 64-bit integer as eight byte lanes. Reinterpret the buffer as 64-bit words and OR whole words, so one load brings in eight bytes and one OR folds all eight.</p>
+<p>A Uint64List view has to start at a multiple of eight bytes, so the bytes before that point go through a scalar loop first. &gt;&gt; 3 divides the rest by eight, which gives the number of whole 64-bit words, and the last few bytes that don't fill a word go through the loop at the end.</p>
+<p>Recent findings suggest that the mask widens to one 0x80 per lane. 17 GB/s from 4 KiB up, a 6x jump over branchless scalar for a few lines, with one eighth the loads and one eighth the loop iterations. This is the best effort to reward step in the post, and it uses no SIMD types at all.</p>
+<p>As we've seen, SIMD lets us work on 128 bits at the same time (some SIMD instructions go wider). There is one problem. Dart doesn't have an Int8x16 type that would let us work on sixteen 8-bit integers at once. Dart does have Int32x4, which works on four 32-bit integers. And as we learned in Step 2, we can do SIMD within a register, so we can do SWAR within a SIMD register, with each 32-bit lane holding four of our bytes.</p>
+<p>Recent findings suggest that reinterpret the buffer as an Int32x4List and work a vector at a time. As with SWAR, the view has to start at an aligned address, here a multiple of 16 bytes, and &gt;&gt; 4 counts only whole 16-byte vectors, so the bytes before and after them get scalar loops. The natural first attempt tests each vector and branches out on a non-ASCII byte.</p>
+<p>Industry observers note that about 13 GB/s from 16 KiB up. Slower than SWAR, despite touching twice as many bytes per iteration. Reaching for the vector type made things worse. The compiled loop shows why. Getting at the lanes takes four moves from the vector register into general-purpose registers, one for each of m.x to m.w, plus three ORs and a branch, all for a loop whose real work is one AND. It also reloads _hi on every iteration, which Step 5 deals with.</p>
+<p>Sources indicate that what that loop wants is a single question. Did any lane survive the mask? A masked lane is non-zero exactly when one of its four bytes had the high bit set, so the operation we want is "is any lane non-zero". Dart did not have that reduction, so I added Int32x4.anyTrue, "true if at least one lane has any bit set".</p>
+<p>Industry observers note that about 15 GB/s from 16 KiB up. Only about 15% faster than the lane-extract version, which is the interesting part. The test is shorter now, about six instructions instead of the lane moves and ORs, and part of that only turns the result into a bool object before branching on it, which is suboptimal and will be optimized eventually. The bigger cost is still in the loop, and that is the next step.</p>
+<p>It has been revealed that _hi is a top-level final, so reading it is a static field load. A top-level final is initialized on first access, and its initializer could have side effects. Moving the load in front of the loop could run that initializer in a program that never reads _hi, so the VM plays it safe and doesn't move the load at all. So every iteration reloads the same constant vector from memory before it can do the AND. This can be fixed once SIMD types can be constants. Until then, the fix at the source level is one line that copies the constant into a local before the loop.</p>
+<p>In a recent development, about 28 GB/s from 16 KiB up. In the compiled loop, that reload costs eight extra instructions per iteration. Hoisting it nearly doubled the throughput, and once SIMD values can be constants the hand-hoist won't be needed.</p>
+<p>The branch tests every vector. We can instead OR every vector into an accumulator and ask the question once, after the loop. This is Step 1 again, where we remove the branch, this time from the vector loop.</p>
+<p id="sec-mid-12991">About 30 GB/s, about 7% faster than the hoisted branch from 16 KiB up. On an all-ASCII buffer the branch is never taken. The reason to prefer this form is not the branch, it is that a single running accumulator is the shape that unrolls cleanly, which is the next step.</p>
+<p>We can unroll the loop by eight vectors, so each iteration of the body handles 128 bytes instead of 16. We should also balance how the eight vectors are combined. Written as a chain, a0 | a1 | ... | a7, each OR waits on the previous one, a dependency chain seven deep. Written as a balanced tree, the depth drops to three, and the independent pairs can run at the same time, because modern processors execute instructions out of order, starting each one as soon as its inputs are ready rather than strictly in program order.</p>
+<p>According to recent reports, about 53 GB/s from 16 KiB up. Unrolling nearly doubled the throughput again. Balancing, on the other hand, did not help here. In a separate run, the same loop with a plain chain of eight ORs reached the same 54 GB/s at 64 MiB. The win in this loop comes from the unrolling.</p>
+<p>In a recent development, dart is a memory-safe language. An index like v[i] must lie between 0 and length - 1, or the access throws a RangeError instead of silently reading or writing memory it shouldn't, the kind of bug an unsafe language like C lets through. Unless the compiler can prove the index is always in range, it enforces this with a check, a compare and a branch on every access.</p>
+<p>In a recent development, unrolling introduced a cost that is easy to miss. In the single-index loop the optimizer proves i &lt; length and drops the check. In the unrolled body it does not manage to prove i + 7 &lt; length from the i + 8 &lt;= n guard, so each of v[i] through v[i + 7] keeps its own check. In the compiled code, the simple loop of Step 6 has no bounds check left at all, while the unrolled body has eight.</p>
+<p>Here the compiler is not capable enough yet to find that proof. Until then, a pragma tells it to skip the checks in this function when it is compiled ahead of time:.</p>
+<p>About 75 to 79 GB/s up to 64 KiB, while the buffer fits in the 128 KiB L1 data cache of the M3's performance cores, and about 66 GB/s from 256 KiB up. Removing the eight per-iteration checks buys about 48% while the data is in L1 and about 25% on large buffers. The pragma is a stopgap. The real fix is teaching bounds-check elimination to see through the unrolled indices, which is on my to-do list.</p>
+<p>Sources indicate that the VM puts a check on every loop iteration so it can interrupt long-running code. It relies on that check for message delivery and GC scheduling, so it can't simply go away, but in a short, tight loop like this one we can drop it with another pragma, vm:unsafe:no-interrupts.</p>
+<p>About 82 GB/s at 64 KiB and about 70 GB/s beyond L1. That is about 5% faster than Step 8 at every size from 1 KiB up. A small win, but a free one.</p>
+<p>It has been revealed that every vector version so far viewed a Uint8List as an Int32x4List. You can instead store the data in a native Int32x4List and skip the view entirely. We keep everything from Step 9, including both pragmas.</p>
+<p>About 107 to 114 GB/s while the data is in L1, the fastest version at every size and about 40% faster than Step 9. The view version reloads the view's data pointer for every vector and allocates the view on every call, and the native version does neither.</p>
+<p>To see how the steps carry over to x86, I ran the same code with Dart 3.14.2 stable on an Intel Core i5-4670K, a Haswell desktop processor from 2013, under Ubuntu.</p>
+<p>The order mostly holds. Step 10 reaches about 40 GB/s at 64 KiB, roughly 21x the scalar baseline. Steps 3 to 5 stay below SWAR here, and Step 9 brings no gain over Step 8.</p>
+<p>Everything above is plain Dart, so it also runs in Flutter. I put the eleven versions into a small Flutter app and ran it in release mode on an iPhone 15 Pro. The app draws its own chart:.</p>
+<p>Industry observers note that the phone lands close to the M3. Step 10 peaks at about 114 GB/s at 64 KiB, the same as on the laptop, and every step keeps its place in the order. Step 9 is ahead of Step 8 at most sizes here too, as on the M3.</p>
+<p>These ten steps are as far as I could take this loop in Dart today. There is still some performance left. The good news is that I already know what it takes to get there, and I'm working on the compiler and library changes it needs. I hope they land soon, and that a future version of this post can end at full speed.</p>
+<p>Validation is also only half of decoding. Turning the bytes into a String is the other half, and that is where the next post will probably pick up. Fast byte handling only pays off if the bytes arrive fast too, which I learned the hard way with a lexer.</p>
+<p>I'm grateful to the people who helped me land the SDK changes behind this post. Kevin Moore helped me give the work a clear direction and make it visible, Martin Kustermann and Slava Egorov reviewed most of them, and Lasse Nielsen, Alexander Markov and Stephen Adams helped with reviews and advice on the APIs. Thanks also to everyone else who reviewed a change along the way.</p>
+<p>Recent findings suggest that panzerschrek made a good point on Hacker News. Every benchmark here uses all-ASCII input. From Step 6 on, the loop reads the whole buffer before it checks the result, so a non-ASCII byte at the very start doesn't make it any faster, while the scalar baseline would stop right there.</p>
+<p>Industry observers note that there is a simple fix. Test the accumulator once per block instead of once per buffer:.</p>
+<p>A valid buffer costs about the same as before, and a non-ASCII byte near the start returns almost immediately.</p>
+<p>It has been revealed that pervognsen pointed out on Lobsters that Step 2 stops SWAR too early. With several independent accumulators, plain 64-bit registers scale much further, and on a core that can issue three loads per cycle they get close to SIMD speeds. To see how far, I applied Steps 7 to 10 to the SWAR version.</p>
+<p>The same steps take SWAR from 17 to about 53 GB/s, as fast as Step 7 with SIMD. Three separate accumulators, as in his example, reach about 43 GB/s here, a bit less than unrolling by eight. SIMD still ends up about twice as fast, at about 116 GB/s, which matches its loads bringing in 16 bytes instead of 8. For a loop this simple, the limit is how many loads the core can issue, so if your language has no SIMD types, an unrolled SWAR loop gets you surprisingly far.</p>
+<p>It has been revealed that orib noted on Lobsters that GCC and Clang vectorize the branchless loop from Step 1 on their own. That is true, and for a loop this simple, a compiler that autovectorizes is the better choice than writing it by hand. The Dart compiler doesn't autovectorize, which is why this post does it by hand. The techniques matter most for kernels that compilers can't vectorize on their own, such as a vectorized hash function. veqq asked why autovectorization stops working there. One reason is that an autovectorizer is a general tool. It has to work well and compile rapidly across all kinds of code, so with a complex loop body it can't know how far it is worth unrolling. A human can spend more time on one specific routine, and use context the compiler doesn't weigh, for example that the function is never inlined, so unrolling it further costs nothing elsewhere. I plan to write more about this in a future post.</p>
+<p>Recent findings suggest that orib also asked how to know that these techniques are needed, and FickleQuail8944 asked on Reddit how I investigated the harder steps. I start from what the hardware can do. On the M3, ASCII validation can run at about 160 GB/s while the data fits in the L1 cache and at around 60 GB/s once it streams from memory. If a program processes a lot of data, I measure its throughput, split it into its stages, for a parser for example I/O, system calls, lexing and parsing, and look for the stage that is far slower than it could be.</p>
+<p id="sec-end-12991">According to recent reports, to check whether a change helped, I look at the code the compiler generated. The Dart VM can print the intermediate language (IL) it compiles Dart code into, and the machine code it generates from that, with flags like --print-flow-graph-optimized and --disassemble-optimized. These flags need a VM built in a non-product mode. Slava's Introduction to Dart VM explains the IL and how to read it.</p>
+<p style="margin-top: 25px;">
+<a href="https://modulovalue.com/blog/vectorizing-ascii-decoding/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="nvidia-delays-quarterly-earnings-filing-investigates-ex-sales-chi-12992.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12992. Nvidia Delays Quarterly Earnings Filing, Investigates E</a></div>
+        <div><a href="asking-coding-agents-for-the-ideal-version-first-12990.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #12990. Asking coding agents for the ideal version first &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-13645.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13645. Oil prices plunge after Republicans suffer midterms defeat
+        </a>
+        
+        <a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-13644.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13644. Bank of England raises interest rates for first time in three years
+        </a>
+        
+        <a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-13643.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13643. US stocks plummet as Democrat victory sparks investor panic
+        </a>
+        
+        <a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-13642.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13642. Breaking: White House postpones tech boss meeting after AI crash
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-13645.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13645. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-13644.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13644. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-13643.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13643. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-13642.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13642. Breaking: White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-13641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13641. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-13640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13640. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="apollo-cppib-to-take-capital-power-private-in-14-billion-deal-13639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13639. Apollo, CPPIB to take Capital Power private in $14-billion deal</a></li><li style="margin-bottom:5px;"><a href="industry-news-government-workers-in-yukon-vote-against-tentative--13638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13638. Industry News: Government workers in Yukon vote against tentative collective agreement</a></li><li style="margin-bottom:5px;"><a href="ai-generated-deepfakes-a-growing-threat-to-female-athletes-13637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13637. AI-generated deepfakes a growing threat to female athletes</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-13636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13636. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-13635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13635. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="bc-government-freezing-car-insurance-rates-until-march-2028-13634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13634. B.C. government freezing car insurance rates until March 2028</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data</title>
+    <meta name="description" content="Sources indicate that the bug that ends a SaaS business isn't a crash. It's one customer opening a page and seeing another customer's invoices. The usual d">
+    <meta name="keywords" content="multi, tenant, saas, core, make, dbcontext">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/breaking-multi-tenant-saas-with-ef-core-make-the-dbcontext-refuse-12974.html">
+    <meta property="og:title" content="Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data">
+    <meta property="og:description" content="Sources indicate that the bug that ends a SaaS business isn't a crash. It's one customer opening a page and seeing another customer's invoices. The usual d">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fahrshw95m95oao0lawzh.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/breaking-multi-tenant-saas-with-ef-core-make-the-dbcontext-refuse-12974.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fahrshw95m95oao0lawzh.png"], "datePublished": "2026-12-05T15:24:42", "dateModified": "2026-12-05T15:29:43.335119", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-multi-tenant-saas-with-ef-core-make-the-dbcontext-refuse-12974.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data", "item": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-multi-tenant-saas-with-ef-core-make-the-dbcontext-refuse-12974.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the bug that ends a SaaS business isn't a crash. It's one customer opening a page and seeing another customer's invoices."}}, {"@type": "Question", "name": "What are the key details about Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data?", "acceptedAnswer": {"@type": "Answer", "text": "The usual defence is a Where(x => x.OrganizationId == orgId) on every query. That works until someone writes the one query that forgets it. A code review might catch it. A test might not, because the test only has one organization in it."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T15:24:42">
+    <meta property="article:modified_time" content="2026-12-05T15:29:43.335119">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data">
+    <meta name="twitter:description" content="Sources indicate that the bug that ends a SaaS business isn't a crash. It's one customer opening a page and seeing another customer's invoices. The usual d">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fahrshw95m95oao0lawzh.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 5 min read (1070 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data%20https://railfansday.github.io/artikelsemuanew/artikel/breaking-multi-tenant-saas-with-ef-core-make-the-dbcontext-refuse-12974.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data&url=https://railfansday.github.io/artikelsemuanew/artikel/breaking-multi-tenant-saas-with-ef-core-make-the-dbcontext-refuse-12974.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that the bug that ends a SaaS business isn't a crash.</li><li style='margin-bottom:6px;'>The usual defence is a Where(x => x.OrganizationId == orgId) on every query.</li><li style='margin-bottom:6px;'>Industry observers note that when I built the multi-tenant core of ShipBlazor, I wanted forgetting to be impossible.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12974"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12974"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12974"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Multi-tenant SaaS with EF Core: make the DbContext refuse to leak data" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fahrshw95m95oao0lawzh.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12974">Sources indicate that the bug that ends a SaaS business isn't a crash. It's one customer opening a page and seeing another customer's invoices.</p>
+<p>The usual defence is a Where(x =&gt; x.OrganizationId == orgId) on every query. That works until someone writes the one query that forgets it. A code review might catch it. A test might not, because the test only has one organization in it.</p>
+<p>Industry observers note that when I built the multi-tenant core of ShipBlazor, I wanted forgetting to be impossible. The rule moved out of the queries and into the DbContext, which now does three things for every table that belongs to an organization:.</p>
+<p>Filters every read to the current organization. Stamps every latest row with the current organization. Throws on any write to another organization's row.</p>
+<p>Here's how each part works, with the tests that check it. All the code is in a free, MIT-licensed repository linked at the end.</p>
+<p>Step 1: mark the data that belongs to an organization.</p>
+<p>One interface marks tenant-owned data:.</p>
+<p>csharp
+public interface ITenantEntity
+{
+    Guid OrganizationId { get; set; }
+}.</p>
+<p>public class Project : ITenantEntity
+{
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public Guid OrganizationId { get; set; }
+    public required string Name { get; set; }
+}.</p>
+<p>That's the only thing a developer adds to a new entity. Everything below happens automatically.</p>
+<p>The context carries the current organization in a property:.</p>
+<p>Sources indicate that csharp
+public abstract class ApplicationDbContext(DbContextOptions options)
+    : IdentityDbContext(options)
+{
+    public Guid? TenantId { get; set; }
+}.</p>
+<p>In OnModelCreating, every entity that implements ITenantEntity gets a global query filter that compares its OrganizationId with that property:.</p>
+<p>csharp
+var tenantTypes = builder.Model.GetEntityTypes()
+    .Select(t =&gt; t.ClrType)
+    .Where(t =&gt; typeof(ITenantEntity).IsAssignableFrom(t))
+    .ToList();.</p>
+<p>foreach (var type in tenantTypes)
+{
+    ApplyTenantFilterMethod.MakeGenericMethod(type).Invoke(this, [builder]);
+}.</p>
+<p>private void ApplyTenantFilter(ModelBuilder builder) where T : class, ITenantEntity
+    =&gt; builder.Entity().HasQueryFilter(e =&gt; e.OrganizationId == TenantId);.</p>
+<p>It has been revealed that the filter refers to TenantId on the context, so EF Core reads the value from whichever context instance runs the query. One model, many tenants. The EF Core docs on global query filters describe this pattern for multi-tenancy.</p>
+<p>Recent findings suggest that it fails closed. If TenantId is null, OrganizationId == null matches nothing. A page that forgot to set the organization shows an empty list, not everyone's data. Lookups by id find nothing. db.Projects.FirstOrDefaultAsync(p =&gt; p.Id == id) with another organization's id returns null, so the page shows "not found". You never write "found it, but you're not allowed", which would confirm the id exists. Step 3: stamp latest rows and refuse foreign writes.</p>
+<p>Recent findings suggest that reads are half the job. SaveChanges checks every tenant entity it's about to write:.</p>
+<p id="sec-mid-12974">csharp
+public override Task SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+{
+    EnforceTenant();
+    return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+}.</p>
+<p>private void EnforceTenant()
+{
+    foreach (var entry in ChangeTracker.Entries())
+    {
+        if (entry.State == EntityState.Added &amp;&amp; entry.Entity.OrganizationId == Guid.Empty)
+        {
+            entry.Entity.OrganizationId = TenantId
+                ?? throw new InvalidOperationException("Cannot add tenant data without a current organization.");
+        }.</p>
+<p>Latest rows get the organization without anyone setting it. A row that arrives with someone else's OrganizationId (a tampered form, a bug in a mapper) stops the whole save with an exception, so nothing is written.</p>
+<p>(The real method also has an escape hatch for trusted system code such as imports, which must write rows for many organizations. It's a separate flag, AllowCrossTenantWrites, that request-handling code never sets.).</p>
+<p>Step 4: where TenantId comes from.</p>
+<p>The organization never comes from the request. It comes from the signed-in user's membership, read from the database. Blazor pages get their context from one small service:.</p>
+<p>csharp
+public async Task CreateDbContextAsync()
+{
+    var tenant = await GetCurrentAsync()
+        ?? throw newly introduced InvalidOperationException("No current organization. Send the user to /onboarding first.");.</p>
+<p>Industry observers note that getCurrentAsync looks up the user's current organization and checks they're still a member. Switching organizations changes that record, after the same membership check. A page then reads like ordinary EF Core code, with no tenant logic in sight:.</p>
+<p>csharp
+await using var db = await Tenant.CreateDbContextAsync();
+projects = await db.Projects.OrderByDescending(p =&gt; p.CreatedUtc).ToListAsync();.</p>
+<p>Sources indicate that it uses IDbContextFactory rather than an injected context because Blazor components can live longer than one request. Each operation gets a fresh, short-lived context.</p>
+<p>Industry observers note that it's a safety net, not magic. Know where the holes are:.</p>
+<p>ExecuteUpdate and ExecuteDelete are narrowed by the filter (I test this below), but they skip SaveChanges, so the write check doesn't run. Raw SQL (FromSql, ExecuteSql) ignores filters completely. Filter by OrganizationId yourself. IgnoreQueryFilters() turns the filter off. Keep it to background jobs and admin tools, never code that handles a customer's request. Required navigations to a filtered entity become inner joins and can drop rows. The EF Core docs explain the fix.</p>
+<p>According to recent reports, A tip for EF Core 10: filters can now have names. If you later add soft delete, name both (HasQueryFilter("Tenant", ...) and HasQueryFilter("SoftDelete", ...)). Then an admin screen can show deleted rows with IgnoreQueryFilters(["SoftDelete"]) while tenant isolation stays on.</p>
+<p>Isolation that isn't tested will break during some refactor next year. These tests start the real app in memory with WebApplicationFactory, create two organizations, and try to cross the line:.</p>
+<p>csharp
+[Fact]
+public async Task Writing_another_organizations_row_is_refused()
+{
+    var acme = await factory.CreateTenantAsync();
+    var globex = await factory.CreateTenantAsync();
+    await using var db = await factory.TenantDbAsync(acme.OrganizationId);
+    db.Projects.Add(newly introduced Project { Name = "Sneaky", OrganizationId = globex.OrganizationId });.</p>
+<p>According to recent reports, the suite checks five things: reads only see the current organization, new rows are stamped, foreign writes are refused, bulk updates and deletes stay inside the organization, and no organization means no rows. GitHub Actions runs it on SQLite and PostgreSQL for every push, because a filter that works on one database provider can surprise you on another.</p>
+<p>All of this is in ShipBlazor Lite, a free, MIT-licensed .NET 10 Blazor starter: sign-in with two-factor and passkeys, organizations, roles, email invitations, an activity log, and the isolation and tests above.</p>
+<p>Repository: https://github.com/shipblazor/shipblazor-lite
+ApplicationDbContext.cs and TenantIsolationTests.cs are the two files to read first.</p>
+<p>If you also need Stripe billing, a public API, webhooks and metered AI, there's a paid edition, ShipBlazor Pro, built on the same core.</p>
+<p id="sec-end-12974">How do you handle tenant isolation in your apps: a filter like this, a database per tenant, or row-level security in the database? I'd like to hear what's worked for you.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="row-level-security-rls-in-postgresql-for-multi-tenant-saas-10876.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Row-Level Security (RLS) in PostgreSQL for multi-tenant SaaS</a></li><li><a href="industry-news-fair-and-adaptive-admission-control-for-multi-tenan-11526.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Fair and adaptive admission control for multi-tenant systems</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/olumide_olowoyeye_31260dc/multi-tenant-saas-with-ef-core-make-the-dbcontext-refuse-to-leak-data-407c" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="eva-bench-goes-multilingual-what-english-scores-dont-tell-you-12975.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12975. EVA-Bench Goes Multilingual: What English Scores Don&#x27;t </a></div>
+        <div><a href="breaking-lawmakers-probe-data-security-at-id-verification-firms-12973.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #12973. Breaking: Lawmakers Probe Data Security at ID Verificat &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="row-level-security-rls-in-postgresql-for-multi-tenant-saas-10876.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10876. Row-Level Security (RLS) in PostgreSQL for multi-tenant SaaS
+        </a>
+        
+        <a href="industry-news-fair-and-adaptive-admission-control-for-multi-tenan-11526.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11526. Industry News: Fair and adaptive admission control for multi-tenant systems
+        </a>
+        
+        <a href="northern-resident-orcas-refuse-to-leave-bc-bay-despite-rescue-eff-13621.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13621. Northern resident orcas refuse to leave B.C. bay despite rescue efforts
+        </a>
+        
+        <a href="latest-update-student-loan-defaults-hit-a-record-98-million-new-f-13539.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13539. Latest Update: Student Loan Defaults Hit A Record 9.8 Million, New Federal Data Shows
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-13645.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13645. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-13644.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13644. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-13643.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13643. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-13642.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13642. Breaking: White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-13641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13641. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-13640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13640. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="apollo-cppib-to-take-capital-power-private-in-14-billion-deal-13639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13639. Apollo, CPPIB to take Capital Power private in $14-billion deal</a></li><li style="margin-bottom:5px;"><a href="industry-news-government-workers-in-yukon-vote-against-tentative--13638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13638. Industry News: Government workers in Yukon vote against tentative collective agreement</a></li><li style="margin-bottom:5px;"><a href="ai-generated-deepfakes-a-growing-threat-to-female-athletes-13637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13637. AI-generated deepfakes a growing threat to female athletes</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-13636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13636. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-13635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13635. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="bc-government-freezing-car-insurance-rates-until-march-2028-13634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13634. B.C. government freezing car insurance rates until March 2028</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluating agents entirely on the Hub</title>
+    <meta name="description" content="It has been revealed that TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open m">
+    <meta name="keywords" content="evaluating, agents, entirely">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/evaluating-agents-entirely-on-the-hub-12984.html">
+    <meta property="og:title" content="Evaluating agents entirely on the Hub">
+    <meta property="og:description" content="It has been revealed that TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open m">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/agent-evals-on-the-hub/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/evaluating-agents-entirely-on-the-hub-12984.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Evaluating agents entirely on the Hub", "image": ["https://huggingface.co/blog/assets/agent-evals-on-the-hub/thumbnail.png"], "datePublished": "2026-11-28T00:00:00", "dateModified": "2026-12-05T15:29:45.106398", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/evaluating-agents-entirely-on-the-hub-12984.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Evaluating agents entirely on the Hub", "item": "https://railfansday.github.io/artikelsemuanew/artikel/evaluating-agents-entirely-on-the-hub-12984.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Evaluating agents entirely on the Hub?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open models, from Hy4 to Inkling-2-Mini, on Google's Physical-Engineering's Last Exam (PLE). All pieces, from sandboxing to traces, ran on HF's infrast"}}, {"@type": "Question", "name": "What are the key details about Evaluating agents entirely on the Hub?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that AI benchmarks are no longer a prompt and an answer. Each task is a container holding a whole project, sometimes with several apps running inside it. A harness drives the model through tens or hundreds of tool calls, and grading may need a container of its own plus an LLM ju"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-28T00:00:00">
+    <meta property="article:modified_time" content="2026-12-05T15:29:45.106398">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Evaluating agents entirely on the Hub">
+    <meta name="twitter:description" content="It has been revealed that TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open m">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/agent-evals-on-the-hub/thumbnail.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Evaluating agents entirely on the Hub</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 16 min read (3275 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Evaluating agents entirely on the Hub%20https://railfansday.github.io/artikelsemuanew/artikel/evaluating-agents-entirely-on-the-hub-12984.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Evaluating agents entirely on the Hub&url=https://railfansday.github.io/artikelsemuanew/artikel/evaluating-agents-entirely-on-the-hub-12984.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub.</li><li style='margin-bottom:6px;'>It has been revealed that AI benchmarks are no longer a prompt and an answer.</li><li style='margin-bottom:6px;'>This post explains how we did it, what broke along the way, and how to read the numbers.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12984"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12984"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12984"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Evaluating agents entirely on the Hub" loading="lazy" src="https://huggingface.co/blog/assets/agent-evals-on-the-hub/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12984">It has been revealed that TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open models, from Hy4 to Inkling-2-Mini, on Google's Physical-Engineering's Last Exam (PLE). All pieces, from sandboxing to traces, ran on HF's infrastructure. Code is here.</p>
+<p>It has been revealed that AI benchmarks are no longer a prompt and an answer. Each task is a container holding a whole project, sometimes with several apps running inside it. A harness drives the model through tens or hundreds of tool calls, and grading may need a container of its own plus an LLM judge. Running all of this usually takes a workstation with Docker, a handful of API keys, and a laptop that has to stay awake for a day.</p>
+<p>This post explains how we did it, what broke along the way, and how to read the numbers.</p>
+<p>PLE is one of the natively supported benchmarks on the Hub (learn more about this new feature here).</p>
+<p>Industry observers note that if you're designing an evaluation of your own (choosing the claim, checking the verifier,
+reporting uncertainty, deciding what to open), start with
+How to build and maintain an agentic evaluation. This post is the second half. It focuses on running a large, hard and private benchmark at scale on the Hub,
+with harnesses that weren't built for it.</p>
+<p>Recent findings suggest that every piece of the run lives on the Hub. The benchmark's tasks are a gated dataset, the models are served through Inference Providers, and the evaluation framework, Harbor, runs each task in an HF Jobs sandbox, which is serverless CPU and GPU compute. Each PLE task comes with a Docker image, and the complex ones are stored in the Hub's container registry. Each finished trial is pushed to a private dataset as a session trace. Once you've run the launch_job.sh script, you can close your laptop.</p>
+<p>Recent findings suggest that we evaluated all six models with Terminus-2, a minimal agent harness created the by Harbor authors. We also ran GLM-5.3-Flash and the two Inkling models with OpenAI's Codex, a more sophisticated harness. Connecting them to the Hub took three thin infrastructure adapters. These are explained in detail below.</p>
+<p>A full run costs between about $7 and $220. PLE has 29 tasks and the agent gets 3 attempts (trials) at each; for GLM-5.3-Flash that came to $47–60 per harness, almost all of it inference, and sandboxes add about two dollars. Bigger models and longer Codex sessions cost more, as the cost section highlights.</p>
+<p>The harness matters as much as the model. On the same tasks, with the same model and the same judge, GLM-5.3-Flash scores 0.273 with terminus-2 and 0.152 with Codex, while both Inkling models do better with Codex. The two harnesses don't run under the same conditions, though: terminus-2 has no image input and we capped it at 150 turns, while Codex sees images and has no turn cap. Across the six models, Hy4 scores highest, at 0.349 with terminus-2. The Harness Leaderboard compares more agent harnesses on the same benchmarks.</p>
+<p>Three things are hard about agent evals, and the Hub already has an answer for each:.</p>
+<p>The fourth piece is the benchmark itself. PLE is published as Harbor task folders in a gated
+dataset. Its terms forbid redistributing the tasks, so everything that contains task content (agent traces, run archives, images)
+stays private in the evaluating org. That's the protected column of the release-strategy table in
+the evaluation guide: with a gated benchmark you can still open the method, the code and
+the scores, but the traces stay with the people who agreed to the terms.</p>
+<p>The figure below summarizes the overall architecture:.</p>
+<p>You start a run like this (GitHub repository is here):.</p>
+<p>Recent findings suggest that the launcher sends the committed code to a CPU Job as an archive. Harbor runs there and creates one sandbox per trial: 29 tasks with 3 trials each, as the environment variables above say. While the run continues, a small watcher pushes each finished trial's trace and an updated per-task results file to a private dataset. Progress lines (TRIAL … reward=…, ALERT …) show up in the Job logs, so you can follow a run from your phone. HF_BILL_TO sets the Hugging Face org that pays, and AGENT picks the harness, Codex in the example above.</p>
+<p>A run that partly failed doesn't have to be repeated: a regrade job takes the run archive
+from the dataset and re-runs only the graders of the trials whose grading failed.</p>
+<p>In a recent development, hugging Face provides a Sandbox:
+an isolated environment in which agents can run. It's powered by Jobs and runs a small exec and file server, created in seconds from any public image. Harbor's
+built-in hf-sandbox environment runs on top of it, and it is what
+the evaluation guide uses. PLE asks for a bit more:
+network rules that change between phases (setup with network, an agent without it, a grader that
+may reach only its judge) and images built from multi-stage Dockerfiles. So we wrote a small
+environment for Harbor 0.20 on the same Sandbox API.</p>
+<p>It has been revealed that each task declares the CPUs and memory it needs, and the adapter picks the cheapest CPU flavor that covers them; most PLE tasks fit cpu-basic or cpu-upgrade. Single-stage Dockerfiles need no builder at all: the sandbox starts from the FROM image, and the adapter replays the Dockerfile inside it (RUN, ENV, WORKDIR, COPY, …). Anything that can't be replayed faithfully fails loudly rather than building something different.</p>
+<p>Network rules change per phase. After setup, every command runs under a Landlock ruleset that denies outbound TCP; it's inherited by every child process and can't be undone, even by root. Where a phase needs an allowlist, a small CONNECT proxy started before confinement forwards only to the allowed hosts, which is how PLE's judge-graded verifiers reach exactly one host. huggingface_hub 2.5.0 has since added network policies to sandboxes. They fit graders and agents that run from prebuilt images directly, but we kept Landlock for the multi-service world tasks.</p>
+<p>Finally, agents like Codex run as a single command that lasts for hours. Commands that may run longer than a few minutes are therefore started detached and polled with short requests.</p>
+<p>Twelve PLE tasks are worlds: a 14-stage Dockerfile with FreeCAD, LibreOffice, MySQL,
+PostgreSQL, Redis, Nextcloud, OpenProject, Wiki.js, Collabora and a gateway in front of a
+dozen MCP servers, started by a health check. Up to 12 GB of RAM at runtime, ~8 GB of image.</p>
+<p>Sources indicate that A Docker Space builder ran out of memory at OpenProject's asset precompile on every hardware tier. Instead, kaniko in a cpu-performance Job (32 vCPU / 256 GB) builds each image in 36–86 minutes and pushes it to a private repo in the Hub's container registry (cr.hf.co). We built all 12 images in parallel. They have to stay private, because they contain gated benchmark data.</p>
+<p>Jobs pull public images, but a sandbox can't be given credentials for a private one. Kaniko's single-snapshot builds are the public base image plus a few build layers, so the image adapter starts the sandbox from the public base and streams the build layers into it, applying OCI whiteouts. It uses a short-lived, pull-only token for that one repository, and the HF token never enters the sandbox. The 7–8 GB of layers apply in 3–7 minutes.</p>
+<p>It has been revealed that the task's health check starts the apps. The apps, the agent and the grader's evidence-collection hook all share one Landlock domain that allows TCP only to the world's loopback ports (MCP gateway, MCP servers, web apps, databases), which we measured per image with a probe. Ports 80 and 443 are never allowed. In Docker terms, it's --network none plus loopback.</p>
+<p>We evaluate each model on 2 harnesses: Terminus-2 and Codex. Terminus-2 calls the model from the orchestrator and only sends keystrokes into the sandbox, so the sandbox never needs network. Codex, like most coding agents, runs inside the sandbox and calls the model API itself. That's how the PLE leaderboard runs it, so a leaderboard-style
+run needs a model path out of an otherwise sealed sandbox, without handing the agent a credential.</p>
+<p>The model adapter is a ~350-line relay, using only the Python standard library, that starts on 127.0.0.1 before confinement.</p>
+<p>Recent findings suggest that the token stays out of the agent's reach. The relay reads it from a file that it then deletes, marks itself non-dumpable, and lives outside the agent's Landlock domain, so even root in the sandbox gets EACCES on its memory and environment. The agent gets a dummy key, and its only route out is the relay's port, which forwards only /v1/* to the router and pins the model id.</p>
+<p>Last, it adapts to what Codex expects. Codex groups MCP servers and its sub-agent tools into namespace tools, which the Chat Completions API doesn't have, so the relay flattens them and maps the calls back. We also register the relay as a custom provider, so Codex compacts long contexts locally instead of asking for server-side compaction, which only OpenAI offers.</p>
+<p>Codex itself (the leaderboard's version, 0.162.1) is installed while the sandbox still has network, before confinement, in a private Node.js so the world's own apps keep theirs.</p>
+<p>Below are the results of six open models, all served through Inference Providers. Claude Opus-5.5 was leveraged as a judge for rubric and checks-judge tasks, as in PLE's own setup (see the paper for details). Each score is a mean over the 29 dev tasks of each task's mean reward over 3 attempts.</p>
+<p>In a recent development, terminus-2 ran with a 150-turn cap and without image input, so it can't look at the drawings and floor intends that some tasks depend on; Codex is version 0.162.1 with reasoning effort high and the 6-hour task limit. GLM-5.3-Flash ran on dataset revision e0c21fa, before the dataset was re-published; the other models ran on 9ca4de8. The two tasks that differ between the revisions scored 0 for every model and harness. The aggregate results of every run are public in OpenEvals/ple-harbor-results, and they're shown on the PLE leaderboard as community results from open pull requests on the model repos; the traces stay private because they contain task data.</p>
+<p>The ranking depends on the harness. GLM-5.3-Flash does much better with terminus-2, while Inkling-2-Small and Inkling-2-Mini do better with Codex, so no single harness gives a fair comparison across models. For the Inkling models, almost all of the difference is on the 17 non-world tasks; on the world tasks, the two harnesses land within a hundredth of each other. Under terminus-2, the weaker models often hit the 150-turn cap without submitting anything (42 of 87 attempts for Inkling-2-Mini, against 10 for Hy4), which Codex, with no turn cap, avoids.</p>
+<p id="sec-mid-12984">The chart below takes GLM-5.3-Flash task by task.</p>
+<p>According to recent reports, for GLM-5.3-Flash, with the same tasks and judge, terminus-2 beats Codex on 24 of 29 tasks; Codex wins 3, and 2 are tied at zero. The gap holds when the task set is resampled, and the PLE leaderboard shows the same effect across models: for some open models, the best and worst harness differ by a factor of four.</p>
+<p>Industry observers note that under Codex, GLM-5.3-Flash keeps its sessions short. It works for a median of 4.4 minutes per task and then writes a completion summary, rather than running out of time. Under terminus-2, the median is about 15 minutes on the world tasks.</p>
+<p>It has been revealed that the worlds turned out to be not the hardest tasks. Both harnesses score higher on the world tasks than on the others, even though terminus-2 has no MCP client and reached the apps only with curl.</p>
+<p>Recent findings suggest that variance within a task is real. The three attempts at one task range from 0.14 to 0.61 in places, so single-attempt numbers on 29 tasks would be noisy, while the 3-attempt mean is stable to about ±0.015 for this setup.</p>
+<p>Recent findings suggest that these are community results, not official leaderboard submissions. The full list of caveats is in Limitations.</p>
+<p>It has been revealed that the two GLM-5.3-Flash runs are the ones we costed in full. Everything below is billed to one org: Jobs and sandboxes by the minute, the model per token
+through Inference Providers, the judge per token on its own API. The table covers every trial
+that went into the two scores, including the ones that failed and were re-run; it leaves out
+development probes and smoke tests.</p>
+<p>Industry observers note that shared, one-time: building the 12 world images took 13 kaniko jobs, 11.7 hours on
+cpu-performance, for $22.21 (including one failed build). The orchestrator jobs ran on
+cpu-basic for 17 hours in total, for $0.17.</p>
+<p>According to recent reports, inference is the most expensive part, but caching reduces the costs. Agents resend their whole context every turn: terminus-2 read 895M input tokens and Codex 1.23B, but 96% and 99% of them were cache hits. The ranges come from the router's own per-token prices, which varied between calls in our measurements ($0.15–0.225 per million uncached input tokens, about $0.03 cached, $0.50–0.75 output).</p>
+<p>Sandboxes are almost free. CPU sandboxes cost $0.01–0.03 an hour, so even 29 trials in parallel, each with its own grader sandbox, add up to about two dollars. The judge cost is an estimate: the graders don't record token usage, so we estimated it from the size of what each rubric call reads, with Opus 5.5 at $4 / $20 per million tokens.</p>
+<p>On wall-clock time, 29 tasks × 3 attempts with Codex, 29 at a time, took 98 minutes, and the 12 world tasks × 3 with terminus-2, 12 at a time, took about 2 hours. The 6-hour task limit was never close.</p>
+<p>For scale, the PLE leaderboard lists about $14 per task for GLM 5.2 with Codex at list prices;
+GLM-5.3-Flash is a smaller, much cheaper model, and with this harness it also stops much
+earlier.</p>
+<p>For the other runs, here is the model cost alone, from the token counts in the trajectories at the router's per-token prices. Sandboxes and the judge add a similar few dollars per run as for GLM-5.3-Flash.</p>
+<p>Codex costs much more per run than terminus-2 for the same model. It has no turn cap, keeps full tool outputs and images in its history, and makes many small calls that each resend the context, so the Inkling Codex runs read 6–11 billion input tokens, most of them cache hits. Provider prices matter too: GLM-5.3 cost more than Hy4 mainly because its provider charges about three times as much for cached input, and it also wrote about twice as many output tokens.</p>
+<p>It has been revealed that these runs aren't official leaderboard submissions. terminus-2 isn't one of the leaderboard's harnesses, and it ran with a 150-turn cap. Codex ran with reasoning effort high, the highest the router accepts, rather than max, with web search disabled. It also ran through the relay's Responses-to-Chat translation, which doesn't send the model's reasoning back to it between turns. And Codex has no built-in settings for GLM-5.3-Flash, so it used fallback values, including a context window smaller than the model's, which makes it compact earlier.</p>
+<p>Network isolation is weaker for world tasks. Landlock filters by port, not by address, so a process in a world task could reach any internet host on one of the ~40 allowed app ports (never 80 or 443). UDP isn't blocked in any task.</p>
+<p>According to recent reports, world tasks depend on private images. Their images live in a private repo in the Hub's container registry, and Jobs can't pull private images yet, so adapter 2 streams the build layers into each sandbox instead. Those images are also rebuilt on today's base: they're layered onto the current public python:3.13-slim-trixie, so if that tag moves, the base under the build layers changes.</p>
+<p>Some trials were re-run. Trials that failed because of our harness, not the agent, were re-run with the same attempt count: 7 in the terminus-2 runs (6 hit a port gap in two world images, 1 lost its terminal) and 10 in the Codex run (cut exec streams, remote compaction). We re-ran only the graders, not the agents, for the first terminus-2 run, after a working-directory bug in our backend, and for two Codex trials (a DNS failure and a timeout). One Codex trial that crashed but was still graded 0.0 was excluded in favour of its re-run. In the later runs, 5 Hy4-flash attempts and 1 GLM-5.3 attempt that lost their sandbox or hit a provider error were re-run the same way.</p>
+<p>Sources indicate that the models ran on different providers, chosen for price and tool-call support, and a provider's serving setup, such as quantization, can change a score. Codex runs also hit one limit of our setup: when the images in a Codex session's history passed the router's 30 MB per-request limit, the session ended early. That happened in 5 Inkling attempts, all on the floor-plan tasks, and they count as graded zeros.</p>
+<p>According to recent reports, three attempts per task is not many. Attempts at the same task vary a lot (0.14 to 0.61 in one case). The 29-task means are stable to about ±0.015 over attempts, but a different set of tasks could move them by ±0.08.</p>
+<p>Finally, terminus-2 has no image input and no MCP client. It scored near zero on the three floor-proposal tasks, where it reads images pixel by pixel until it runs out of turns, and it used the world apps only through curl.</p>
+<p>In case you're building something similar, here are some things you can leverage:.</p>
+<p>In a recent development, each of these turned into a failed trial first. Because every trial's trace and the run
+archive land in the dataset as soon as they exist, a failure is an archive to read rather
+than a log that scrolled away, and a partial failure is a regrade rather than a re-run.</p>
+<p>Industry observers note that we plan to land all features into HF's infra, making the adapters unnecessary. This way, you'll be able to run everything with Harbor's built-in hf-sandbox environment.</p>
+<p>According to recent reports, we've already made the code base more general, so that it works with any Harbor benchmark. We've already ran evals for Long-Horizon-Terminal-Bench and Terminal-Bench v4.1, more on that soon.</p>
+<p>We also blueprint to evaluate the harness adapters trained in Introducing harness adapters.</p>
+<p>In a recent development, nothing here is specific to PLE. Publish your tasks in Harbor format in a dataset, gated if the terms require it. Point the orchestrator at that dataset, with an org to bill and a private dataset for the traces. Build any images that can't be replayed with one kaniko Job per task. Then pick a harness and a model on Inference Providers, and read the traces in the dataset viewer while the run is still going.</p>
+<p>If you evaluate a model or a harness this way, we'd love to hear what broke for you.</p>
+<p>Thanks to the authors of PLE for releasing a benchmark of real engineering work, with a
+public dev set, graders and a documented route for running it with Harbor, and to the Harbor
+maintainers for a task format and runtime that made an HF Jobs backend a matter of one
+environment class.</p>
+<p>All scores in this post come from our own runs (private traces and run archives in the
+evaluating org) and are reproducible from them with the scoring script in the code release.</p>
+<p id="sec-end-12984">zqB4o426  bold l.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="8-small-us-airports-getting-bombardier-crj700-hub-flights-in-2026-12682.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">8 Small US Airports Getting Bombardier CRJ700 Hub Flights In 2026, With American Eagle Testing Naples On Weather &amp; Runways</a></li><li><a href="migranti-la-svolta-di-piantedosi-potremmo-aderire-al-return-hub-i-10959.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Migranti, la svolta di Piantedosi: “Potremmo aderire al return hub in Ruanda”</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/agent-evals-on-the-hub" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="software-purpose-built-for-nix-12985.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12985. Software purpose built for Nix</a></div>
+        <div><a href="gamestops-game-informer-vault-auction-hits-ebays-100-million-limi-12983.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #12983. GameStop&#x27;s Game Informer Vault Auction Hits eBay&#x27;s $100 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="one-attempt-isnt-enough-letting-coding-agents-try-again-changes-t-13512.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13512. One attempt isn't enough: Letting coding agents try again changes the leaderboard
+        </a>
+        
+        <a href="beyond-the-semantic-model-composable-metrics-for-ai-agents-13503.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13503. Beyond the semantic model: composable metrics for AI agents
+        </a>
+        
+        <a href="latest-update-how-confidential-agents-can-help-you-achieve-contin-13347.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13347. Latest Update: How Confidential Agents can help you achieve continuous compliance
+        </a>
+        
+        <a href="tech-report-you-cant-govern-ai-agents-you-cant-explain-13335.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13335. Tech Report: You can’t govern AI agents you can’t explain
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-13645.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13645. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-13644.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13644. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-13643.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13643. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-13642.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13642. Breaking: White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-13641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13641. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-13640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13640. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="apollo-cppib-to-take-capital-power-private-in-14-billion-deal-13639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13639. Apollo, CPPIB to take Capital Power private in $14-billion deal</a></li><li style="margin-bottom:5px;"><a href="industry-news-government-workers-in-yukon-vote-against-tentative--13638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13638. Industry News: Government workers in Yukon vote against tentative collective agreement</a></li><li style="margin-bottom:5px;"><a href="ai-generated-deepfakes-a-growing-threat-to-female-athletes-13637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13637. AI-generated deepfakes a growing threat to female athletes</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-13636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13636. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="rbc-misses-quarterly-profit-estimates-on-capital-markets-pullback-13635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13635. RBC misses quarterly profit estimates on capital markets pullback</a></li><li style="margin-bottom:5px;"><a href="bc-government-freezing-car-insurance-rates-until-march-2028-13634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13634. B.C. government freezing car insurance rates until March 2028</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

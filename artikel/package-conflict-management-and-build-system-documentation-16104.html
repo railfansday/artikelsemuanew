@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Conflict Management and Build System Documentation</title>
+    <meta name="description" content="This page contains a curated list of recent changes to main branch Zig. Also available as an RSS feed. Sources indicate that this page contains entries for">
+    <meta name="keywords" content="package, conflict, management, build, system, documentation">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/package-conflict-management-and-build-system-documentation-16104.html">
+    <meta property="og:title" content="Package Conflict Management and Build System Documentation">
+    <meta property="og:description" content="This page contains a curated list of recent changes to main branch Zig. Also available as an RSS feed. Sources indicate that this page contains entries for">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/package-conflict-management-and-build-system-documentation-16104.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Package Conflict Management and Build System Documentation", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-04T21:50:51", "dateModified": "2026-12-06T06:46:18.392199", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/package-conflict-management-and-build-system-documentation-16104.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Package Conflict Management and Build System Documentation", "item": "https://railfansday.github.io/artikelsemuanew/artikel/package-conflict-management-and-build-system-documentation-16104.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Package Conflict Management and Build System Documentation?", "acceptedAnswer": {"@type": "Answer", "text": "This page contains a curated list of recent changes to main branch Zig."}}, {"@type": "Question", "name": "What are the key details about Package Conflict Management and Build System Documentation?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that this page contains entries for the year 2026. Other years are available in\n      the Devlog archive page."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T21:50:51">
+    <meta property="article:modified_time" content="2026-12-06T06:46:18.392199">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Package Conflict Management and Build System Documentation">
+    <meta name="twitter:description" content="This page contains a curated list of recent changes to main branch Zig. Also available as an RSS feed. Sources indicate that this page contains entries for">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Package Conflict Management and Build System Documentation</h1>
+        <div class="meta-line">🌐 Source: <strong>Ziglang</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 36 min read (7240 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Package Conflict Management and Build System Documentation%20https://railfansday.github.io/artikelsemuanew/artikel/package-conflict-management-and-build-system-documentation-16104.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Package Conflict Management and Build System Documentation&url=https://railfansday.github.io/artikelsemuanew/artikel/package-conflict-management-and-build-system-documentation-16104.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This page contains a curated list of recent changes to main branch Zig.</li><li style='margin-bottom:6px;'>Sources indicate that this page contains entries for the year 2026.</li><li style='margin-bottom:6px;'>Recent findings suggest that the purpose of organizing code into a package is distribution of labor.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-16104"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-16104"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-16104"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Package Conflict Management and Build System Documentation" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-16104">This page contains a curated list of recent changes to main branch Zig.</p>
+<p>Also available as an
+      RSS feed.</p>
+<p>Sources indicate that this page contains entries for the year 2026. Other years are available in
+      the Devlog archive page.</p>
+<p>Recent findings suggest that the purpose of organizing code into a package is distribution of labor. By investing in additional release management chores, one provides the opportunity for others within the ecosystem to share the maintenance burden of code within a package. Together, we can build far greater software for our users than we can build alone. However, such collaboration comes with challenges, some technical and some social. The Zig Build System aims to help overcome both kinds.</p>
+<p>â snippet from the upcoming build system documentation.</p>
+<p>I spent a few weeks trying out a variety of approaches to the problem space of identifying, reporting, and solving package conflicts in oneâs dependency tree.</p>
+<p>After trying it out on some real world projects in the Zig ecosystem, as well as some contrived examples, this is what I landed on:.</p>
+<p>When adding a new dependency, if it causes the dependency tree to contain multiple different versions of a project (based on the fingerprint), an error occurs.</p>
+<p>The project maintainer then has two possible resolutions for this problem:.</p>
+<p>Next, there is a similar problem having to do with Package Instances. Since packages are configured via build options, it prompts the question: what happens when the same package is instantiated multiple times with different build options?</p>
+<p>Sometimes this is desirable, as in the case of building for multiple targets to make a release. However, other times one may want to choose a canonical set of options for a particular package across the dependency tree.</p>
+<p>According to recent reports, please read the build system documentation and let me know if you have any more questions or suggestions how to improve it. Iâm also eager for feedback on these new package management toolchain features.</p>
+<p>More details on the pull request writeup.</p>
+<p>As of yesterday, the second oldest open proposal for the Zig language was problem #114: require parentheses sometimes to disambiguate confusing operator precedence, opened February 8, 2016. Ten years later, that proposal has been implemented in the master branch version of Zig thanks to contributor CMDRZero.</p>
+<p>This means that some combinations of operators no longer have a defined precedence, and for those that donât, the compiler will now require parentheses:.</p>
+<p>However, common cases can remain parenthesis-free:.</p>
+<p>According to recent reports, the idea behind this is to reduce the number of rules a programmer needs to know when reading and writing Zig code. For example, no matter how experienced you are with Zig, itâs unlikely that youâd be able to explain the evaluation order of the following expression without looking up the precedence rules:.</p>
+<p>With the now-required parentheses added (while maintaining the same evaluation order as the Zig 0.17.x precedence rules), that expression would look like this:.</p>
+<p>Sources indicate that still quite hairy, and not something Iâd like to see in the wild, but nonetheless itâs understandable without knowing any precedence rules beyond arithmetic and comparison. Outside of this contrived example, though, the expressions that will now require parentheses are relatively rare (353 lines needed changes out of the million+ lines of code in the Zig codebase).</p>
+<p>In a recent development, in practice, going forward, you will only need to remember the rules around operator combinations that still have a defined/unambiguous precedence. For example, when reading or writing code involving arithmetic operators, youâll only need to remember the following precedence table:.</p>
+<p>Recent findings suggest that you might notice that there isnât anything too surprising there, and that lack of surprise was a (subjective) guiding principle for what should and should not require parentheses. As an example, while % has unambiguous precedence with regards to addition/subtraction operators, parentheses must be used when mixing % with multiplication/division operators, and with itself. However, this, and other ambiguous operator combinations, arenât something youâll need to commit to memory. Any (future) code you read will already have parentheses to disambiguate, and for any code you write, the compiler will let you know when you need parentheses.</p>
+<p>For the full explanation, and to see the relevant precedence tables pertaining to other operators, see the updated Precedence section of the language reference.</p>
+<p>There are two possible approaches here:.</p>
+<p>My personal recommendation would be option 1, as the process of redetermining the intended evaluation order for these uncommon precedence scenarios can occasionally serve to uncover bugs (hereâs an example of that).</p>
+<p>Sources indicate that if you go with option 2, Iâd still recommend perusing the diff afterwards to ensure that nothing looks unusual, or is different than you expected/intended. A potentially common example of that is something like a orelse b() catch c which previously evaluated to (a orelse b()) catch c, but changing that to a orelse (b() catch c) likely makes more sense, even if the end result is unaffected. Also worth noting that in some scenarios, redundant parentheses will be added by zig fmt --upgrade (e.g. you might see something like a orelse ((b + c) - d) where the parentheses around b + c are unnecessary), so avoiding that will take a bit of manual cleanup.</p>
+<p>Thatâs about it. Iâm hopeful that this change will make bugs stemming from misremembered precedence rules much less likely, and that it will put some attention onto any of those bugs that may currently exist.</p>
+<p>Thanks again to CMDRZero for the implementation, and to Isaac Freund for help with the corresponding grammar changes.</p>
+<p>Naked packages are ones that do not include a build manifest (build.zig.zon file). This is typically due to them being maintained by third parties outside the Zig ecosystem.</p>
+<p>Until now, those package hashes looked like: N-V-__8AAA7lSAA6p7eRmPGVeA9uHmeiJ2DX-ISiPliRJ8Y7.</p>
+<p>Recent findings suggest that this is because, without a build.zig.zon file, there was no name and version to use in the package hash. Furthermore, those packages have brittle hashes because they included all fetched files without any filter, which may accidentally have included unwanted hidden files that nonetheless cause the package hash to change. Or, the package might have contained symlinks that cannot be created on a particular OS. Without a filter, such files, even if they were unneeded, caused fetching to fail.</p>
+<p>Now, Zig supports specifying version and paths for naked packages next to the URL. The dependency name will also be factored into the package hash, but only when version is provided. This allows owners to opt in, as opposed to having the package hash change suddenly when updating Zig.</p>
+<p>Hereâs an updated zlib for example:.</p>
+<p>Any time the same package (based on fingerprint) appears in the dependency tree, if the semantic version compares equal, the hash must be identical, otherwise one of three things has gone wrong and the maintainer must address it:.</p>
+<p>When this error occurs, the project maintainer should take care to understand why those two (or more) packages have contradictory hash information before deciding what to do.</p>
+<p>There is a upcoming --print-tree CLI option to zig build, that looks like this:.</p>
+<p>If a terminal is detected, it prints in color, which is a bit easier to read.</p>
+<p>This early exits before running configurer, so that problems causing configurer compilation errors can be troubleshooted.</p>
+<p>Similarly, --configure is added, which is defined to âexit after the configuration phaseâ which is the exact behavior that --fetch used to do. --fetch is changed to âFetch all dependencies including lazy ones; exit without configurationâ.</p>
+<p>zig build --help now works even when configuration fails, or when there is no build.zig file:.</p>
+<p>Pointer Stability Locks were added to stdâs Hash Map containers in 2024. A pull request initially opened by Leo Emar-Kar in 2025 now brings this technique for ensuring memory safety to std.ArrayList.</p>
+<p>To make use of this in your code, add a call to lockPointers() when you first store a pointer to an element or a slice of elements backed by the ArrayList, and call unlockPointers() when those pointers are no longer needed.</p>
+<p>Hereâs a somewhat contrived example. Letâs suppose we are managing two ArrayLists, say one of which is holding in memory the contents of some input, while the other is storing chunks of interest; maybe each line. Hereâs a version of this process which has a bug; see if you can spot it.</p>
+<p>According to recent reports, did you spot the bug? The problem is that elements of Context.lines.items depend on the location of Context.history.items, but this location may change if Context.history needs to grow beyond its current capacity. Hereâs a reproduction of the bug:.</p>
+<p>If I run this code with zig test, I get the following output (plus a little more).</p>
+<p>In a recent development, not great, right? This does tell us that we have a bug, but depending on your comfort debugging memory issues (and your choice of allocator, which will change how the bug manifests!), you might be lost for quite a while before you spot the fix.</p>
+<p>Since weâve stored pointers after the first call to parse in our test, what happens if we make this change?</p>
+<p>We get a panic with a stack trace that indicates us where our assumption about pointer stability was violated!</p>
+<p>According to recent reports, nice, thatâs already a massive help: now I can see that I should consider memory safety concerns as a probable cause of my test failure in addition or instead of a logic issue. Obviously this example was somewhat contrived, but I do find myself reaching for std.ArrayList as this type of backing storage in real code, so I hope you can see real-world use cases for it yourself.</p>
+<p>According to recent reports, before I close, I want to point out something subtle: unlike HashMap and its friends, ArrayList is ordered, which means that operations on the list may move elements around even without moving, resizing or freeing the backing memory of the list as a whole. For example, the pointer (well, slice) returned by addManyAsSlice(gpa, n) may not point to the final n elements of the list if you call orderedRemove() or pop(). For this reason, although orderedRemove() and pop() never allocate, they will trigger the same assertion above after a call to lockPointers().</p>
+<p>Now that there is a separate process for usersâ build.zig scripts and the build system itself, it makes sense for that to be the place that package management logic lives.</p>
+<p>I moved these subcommands to the maker process:.</p>
+<p>This means that large parts of what used to be included in the compiler executable are now shipped in source form instead, including:.</p>
+<p>Consequently, this functionality can now be patched without rebuilding the compiler, making it easier for consumers and contributors to tinker.</p>
+<p>According to recent reports, furthermore, it means that package management in zig now has safety checks enabled when doing networking, since the maker executable is compiled in ReleaseSafe mode. Plus, all the crypto used for networking and file hashing can now take advantage of special CPU instructions available on the host, even the ones that are too rare to normally depend on when distributing software. We can have AOT cake and eat JIT, too!</p>
+<p>My original motivation for doing this was in relation to exposing a build server protocol in order to unblock ZLS after maker/configurer process separation made breaking changes to the --build-runner override flag.</p>
+<p>Originally, the process tree looked like this:.</p>
+<p>The process separation changeset made it look like this instead:.</p>
+<p>Recent findings suggest that at this point, consider a long-running zig build --watch process, watching files and rebuilding on source code changes. If any changes to build.zig are detected, or any files observed during execution of that logic, it means configurer needs to be rerun, meaning that maker process must exit to give zig build a chance to repeat the package management logic.</p>
+<p>Now, after the changes described in this devlog entry, it looks like this:.</p>
+<p>Thus, when configuration needs to be rerun, maker process can continue to live because it is the parent process rather than a sibling. In terms of the upcoming build server, it means avoiding an awkward situation where the server has to exit and the client has to reconnect, rather than simply informing the client of a configuration change.</p>
+<p>This is almost entirely a non-breaking change, but there are some observable differences:.</p>
+<p>The follow-up concerns to this changeset are the main blockers until we tag Zig 0.17.0:.</p>
+<p>Recent findings suggest that I have two conferences coming up in July and I need to work on my talks, so being realistic, I donât think I will have time to wrap these up until early August. Contributions welcome, of course.</p>
+<p>Recent findings suggest that significant thanks to Techatrix from the ZLS team for reaching out and working with me on the build server protocol! They are seeking sponsorship, by the way.</p>
+<p>It has been revealed that thereâs quite a bit to cover. The SPIR-V backend had bitrotted in a number of places after the recent compiler changes, so I spent the past several weeks dragging it into a better state.</p>
+<p>SPIR-V has a handful of types that couldnât be expressed in Zigâs type system. The new @SpirvType builtin has been introduced to address the longest-standing blocker for writing shaders. See #20550, #23326 and #35461 to trace the background.</p>
+<p>In a recent development, execution mode info (workgroup size, fragment origin, etc.) is now carried by the calling convention instead of being emitted via inline assembly OpExecutionMode. The old std.gpu.executionMode() helper is gone, and the SPIR-V assembler now rejects manual OpExecutionMode instructions. Two fresh calling conventions, spirv_task and spirv_mesh, were also added for mesh shading pipelines.</p>
+<p>Capabilities and extensions used to be emitted ad hoc by codegen or via inline assembly. Theyâre now driven entirely by the CPU feature set like other targets, with dependency chains extracted from SPIRV-Headers (excluding external vendors for now), and the assembler now rejects any attempt to emit OpCapability or OpExtension directly.</p>
+<p>From day one, the SPIR-V backend ran codegen single-threaded inside the linker thread. Each codegen job now produces an Mir value just like every other self-hosted backend, and gets scheduled on the compilerâs thread pool.</p>
+<p>Recent findings suggest that the same change brought back two ISel passes that had been removed during earlier refactors: dedup_types (which merges equivalent type instructions) and prune_unused (which strips dead code from the final module). These had originally been deleted back when codegen was single-threaded.</p>
+<p>.spv files are now recognised as object files. You can compile multiple .zig files (or external .spv objects) and have the SPIR-V linker stitch them into a single module.</p>
+<p>Tens of bugs have also been fixed along the way with a nearly 10% increase in total passing behavior tests (49% now) on the spirv64-vulkan target, std.gpu was renamed to std.spirv and the SPIR-V backend is meaningfully more useful than it was a month ago, but thereâs still a long way to go. Plenty of behavior tests remain skipped on SPIR-V. That mentioned, if youâve been on the fence about trying Zig for shaders or compute kernels, this is a good time to give it a shot. Bug reports are very welcome on Codeberg. Happy hacking!</p>
+<p>(Quite long devlog coming up, apologiesâI got a little carried away with this one!).</p>
+<p>Sources indicate that A few weeks ago, I began working on a branch implementing an improvement to the LLVM backend which had been planned for a long time. This ended up snowballing into a bigger change which implemented a few language proposals you might be interested to hear about.</p>
+<p>Zig has always lowered arbitrary bit-width integer types (e.g. u4, i13, u40) directly to LLVM IRâs bit-int types (i4, i13, i40). However, weâve known for a long time that this lowering is not optimal, because LLVMâs documented semantics for representing these types in memory are unnecessarily restrictive to the optimizer. Perhaps more importantly, because Clang never emits LLVM IR like this, these code paths in LLVM have never been properly tested, and so are poorly supported in practiceâover the past few years, we have observed many instances of trivial optimizations being missed and even straight-up miscompilations.</p>
+<p>So, the original goal of the PR was to only use these bit-int types when manipulating values in SSA form, and to zero- or sign-extend them to ABI-sized types (i8, i16, i32, etc) when storing them in memory. This should be well-supported, not least because it matches how Clang lowers Câs _BitInt(N)!</p>
+<p>That change was actually fairly straightforward, but I hit one issue which led me down a bit of a rabbit-hole.</p>
+<p>Sources indicate that @bitCast is an interesting builtin. In the past, it was defined as being equivalent to the following sequence of operations:.</p>
+<p>It has been revealed that in other words, it was essentially syntax sugar for reinterpreting bytes of memory. However, over time, we diverged from this definitionâfor instance, it became allowed to use @bitCast to reinterpret a [3]u8 as a u24, even though on most targets @sizeOf(u24) is greater than @sizeOf([3]u8) so the above definition would invoke Illegal Behavior.</p>
+<p>Up to now, the LLVM backend had implemented these underspecified semantics for the @bitCast builtin. However, because that definition involved reinterpreting memory, changing how we store integer types in memory ended up impacting the implementation of @bitCast, and introducing Illegal Behavior which led to crashes in the compiler test suite.</p>
+<p>It has been revealed that the easiest solution to this would probably have been to implement logic in the LLVM backend to approximately match the old behavior. I instead opted for a better solutionâimplement a upcoming definition of @bitCast.</p>
+<p>In 2024, Jacob Young wrote up language proposal #19755 which aimed to solve the problems with @bitCast by precisely specifying a newly introduced set of semantics for it. This proposal was accepted shortly after it was submitted, and in fact, the semantics it details are already implemented by the self-hosted x86_64 backend! So to solve the LLVM backendâs problems, I didnât necessarily need to match the old @bitCast semanticsâinstead, this seemed like a good time to finally get the new semantics implemented everywhere.</p>
+<p>According to recent reports, as an aside, another advantage to doing this is that we could take advantage of the compilerâs Legalize pass, which takes difficult-to-lower operations and rewrites them in terms of simpler operations, so that compiler backends only need to support those simple operations. Legalize already had functionality, used by the self-hosted x86_64 backend, which converted complex @bitCast operations into simpler ones, and it could be easily adapted to aid the other compiler backends too (mainly the LLVM and C backends)âbut only if they implemented the new semantics.</p>
+<p>Sources indicate that regardless, the point is, I set out on a side quest (which ended up being harder than the original quest) to implement these new semantics throughout the compiler. This includes not only the LLVM and C backends, but also comptime executionâafter all, Zig allows you to do almost any operation at comptime, @bitCast included! Because the new semantics are meaningfully different from the old (more on this later), I also had to audit a lot of uses of @bitCast across the standard library, compiler, and supporting libraries (e.g. compiler_rt). But after a few mostly-painless fixes for CI failures, I was able to finally get my PR green, and landed it in master yesterday (closing a good few concerns in the process!).</p>
+<p>Now that weâve gotten through all of the background, itâs finally time for me to actually explain new @bitCast behavior. Instead of being based on reinterpreting bytes in memory like before, the builtin is now defined in terms of the bits which logically represent a type.</p>
+<p>According to recent reports, every type which supports @bitCast has a âlogical bit layoutââa representation of that type as an ordered sequence of bits. For instance, u5 is composed of 5 logical bits, which we order from least-significant to most-significant. [2]u5 is composed of 10 logical bitsâthe 5 from the first element, followed by the 5 from the second element. The new definition of @bitCast is that it reinterprets the logical bits of one type as the logical bits of a different type.</p>
+<p>The simplest example is to take an unsigned integer, say a u8, and convert it to a signed integer of the same size, in this case i8. This operation does exactly what youâd expectâthe bits are unchanged, and we just reinterpret the most-significant bit as a sign bit. Also unchanged are the semantics of @bitCast between an integer type and a packed struct/packed union type.</p>
+<p>The place where the new semantics differ from the old is when you get aggregate types (arrays and vectors) involved.</p>
+<p>Industry observers note that consider, for instance, bitcasting a [2]u8 to a u16. Under the old semantics, the result of this operation depends on the target endian: on major-endian targets, the first array element became the 8 most significant bits, whereas on little-endian targets, the first array element became the 8 least significant bits. Under the latest semantics, because we only care about logical bit representation (which is endian-agnostic), the operation behaves identically on every target: the first array element becomes the 8 least significant bits. As a general rule, the new semantics tend to match the behavior of the old semantics on little-endian targets.</p>
+<p>This definition also allows for some weirder operations, such as converting [2]u3 to @Vector(3, u2):.</p>
+<p id="sec-mid-16104">Industry observers note that this kind of operation isnât very useful most of the time, but itâs there if you need it! For instance, perhaps you want to deconstruct an integer into a vector of individual bits to operate onâthat can now be done by a @bitCast to @Vector(n, u1).</p>
+<p>While doing all of this stuff, I also implemented a couple of smaller accepted proposalsâI wonât detail them here, but you can take a look at the issues if youâre interested:.</p>
+<p>Of course, all of these changed semantics will be explained in the 0.17.0 release notes (hopefully a bit more concisely than what I managed here!), and suggested migration steps outlined.</p>
+<p>It has been revealed that on a final note, I just wanted to mention that the original motivation for this branchâchanging how the LLVM backend lowers non-ABI integer typesâwas demonstrably successful at restoring missed optimizations. In fact, the Zig compiler itselfâdespite not making heavy use of arbitrary bit width integers internally!âsaw around 5% performance improvements from the better optimization. This means you might have some minor runtime performance gains to look forward to in 0.17.0!</p>
+<p>It has been revealed that thanks for reading, I hope this was interesting to some of you. Happy hacking!</p>
+<p>Iâve spent the past few weeks working on our fresh ELF linker which debuted in Zig 0.16.0. At the time of the 0.16.0 release, this linker implementation was in its fairly early stages, and only really supported linking Zig-only code without any external libraries (even libc)âhence why it was (and still is) disabled by default (it can be enabled with -fnew-linker). However, quite a lot of progress has been made since that initial release!</p>
+<p>Hereâs a nice milestoneâas of my latest PR, the upcoming ELF linker is capable of building the self-hosted Zig compiler with LLVM and LLD libraries enabled, a task which requires quite a few features under the hood.</p>
+<p>Sources indicate that of course, an ELF linker isnât necessarily the most exciting thing in the world, which is why the headline feature of this fresh linker is its support for fast incremental compilation. After the recent enhancements, it is now possible (on x86_64 Linux) to perform incremental rebuilds while linking external libraries, C sources, etcâwithout any additional performance overhead! Hereâs a clip of me trying it out on Andrewâs Tetris clone:.</p>
+<p>A few silly changes to Andrewâs Tetris clone being built in around 30ms each.</p>
+<p>Oh, and fast incremental rebuilds also work nicely on the Zig compiler itself:.</p>
+<p>The biggest missing feature of this linker implementation right now is that it still does not yet support generating DWARF debug information for Zig codeâthatâs definitely my next priority. But even without that support, itâs amazing just how useful instant rebuilds can be, for example in any situation where youâre doing a lot of print debugging.</p>
+<p>Industry observers note that if youâre using the master branch of Zig and youâre on x86_64 Linux, consider trying out incremental compilation with the fresh ELF linker if it previously wasnât working with your project! I expect many codebases to already work great with it, unlocking the ability to rebuild your project in milliseconds. Of course, if you come across any bugs, please do open an concern.</p>
+<p>And if youâre right now sticking to tagged releases of Zig, donât worryâas Andrew mentioned in his last devlog, Zig 0.17.0 is just around the corner, so it wonât be long before you can try this too!</p>
+<p>Major branch just landed: separate the maker process from the configurer process.</p>
+<p>This devlog entry is essentially a preview of the upcoming release notes, but serves as an advanced notice to those who want to help test out the newly introduced features and provide feedback that will guide the Zig project moving forward.</p>
+<p>Before, build.zig files plus the build system implementation were all compiled into one bloated process, in Debug mode. After build.zig logic finished constructing a build graph in memory, the âbuild runnerâ code executed it.</p>
+<p>It has been revealed that now, build.zig files are compiled into a small process (the âconfigurerâ) in debug mode. After this logic finishes constructing a build graph in memory, it is serialized to a binary configuration file. The parent zig build process is aware of this file and caches it for next time. While waiting for all that, it asynchronously compiles the build graph execution process (the âmakerâ) in release mode. Once the configuration file is available and the maker process is finished compiling, the maker process is executed, passing it the configuration file. The maker process only needs to be compiled once per zig version thanks to the global cache. The maker process then executes the build graph, which is contained within the serialized configuration file.</p>
+<p>The primary motivation of this change was to make zig build faster, in three ways:.</p>
+<p>In a recent development, only the userâs build.zig logic will be compiled with each change, rather than the entire build system along with it. This is starting to become more valuable now that we have introduced --watch, --fuzz and --webui. The build system can grow more features without making zig build take longer.</p>
+<p>Now the build system can skip rerunning the build.zig logic entirely when it knows nothing will change, for example if you add -freference-trace to your zig build command line, it now avoids re-running your build.zig logic redundantly, using the same configuration as last time.</p>
+<p>Now the process that actually executes the build graph is compiled with optimizations enabled.</p>
+<p>To demonstrate points 2 and 3, here is the difference between running zig build --help before and after:.</p>
+<p>Itâs dramatic because before, build.zig logic was being executed with each zig build command, but now, the build system uses the cached, serialized configuration instead.</p>
+<p>Aside from performance, I expect third-party tooling such as ZLS to benefit from consuming the serialized configuration file rather than maintaining a fork of the build runner.</p>
+<p>This changeset heavily reworks the internal mechanism of the zig build system, however, it is mostly non-breaking from an API perspective, with the exceptions noted in the PR linked above.</p>
+<p>For most people Iâm guessing this is the main breaking change theyâll hit:.</p>
+<p>According to recent reports, this removes a capability from build scripts since they can no longer observe those arguments. In exchange, it means that when changing those arguments, build scripts no longer must be rebuilt from source.</p>
+<p>It has been revealed that if youâre someone who wants to influence the direction of Zig, this is a good time to upgrade your projects to the development version and try out these changes. Weâll be releasing 0.17.0 within a couple weeks from now. However, if you donât have time, and you find out that 0.17.0 broke your build, donât worry, there will be plenty of opportunity to get fixes in for the 0.17.1 tag as well.</p>
+<p>Recent findings suggest that iâve been spending a bit of time working on personal projects after merging my type resolution changes last month, but I did find the time recently to make some improvements to the LLVM codegen backend. This involved a few different enhancements with various goals, but one nice user-facing change was that I managed to get incremental compilation working with the LLVM backend.</p>
+<p>In a recent development, sadly this canât do anything to speed up the dreaded LLVM Emit Object: that time is entirely down to LLVM. However, what incremental compilation does help with is minimizing the time spent in the actual Zig compiler code, which means that if your code has compile errors (so âLLVM Emit Objectâ will be skipped), youâll usually get those errors very quickly. (Of course, it does still give you a slight speed-up in successful builds too.).</p>
+<p>This support is available in master branch builds right now, and will be in the 0.16.0 release (which weâll be tagging very soon).</p>
+<p>For anyone who still hasnât tried it, especially if youâre using Zigâs master branch, please do try out incremental compilation by passing -fincremental --watch to zig build! The Zig core team have benefited from incremental compilation in our workflows for a good year now, and weâre also hearing good things from owners. The feature is relatively stable at this point, and people are often surprised how much time they can save just by getting up-to-date compile errors in milliseconds rather than seconds.</p>
+<p>I havenât really personally used incremental compilation with the LLVM backend, but all of the incremental test coverage in CI is now enabled for the LLVM backend, and Iâve had positive feedback from people, so itâs definitely worth giving a shot. As always, if you encounter bugs in incremental compilation, please report them if you can!</p>
+<p>Thank you, and I hope you find this useful :).</p>
+<p>Sources indicate that today, I merged a 30,000 line PR after two (arguably three) months of work. The goal of this branch was to rework the Zig compilerâs internal type resolution logic to a more logical and straightforward design. Itâs a quite exciting change for me personally, because it allowed me to clean up a bunch of the compiler guts, but it also has some nice user-facing changes which you might be interested in!</p>
+<p>For one thing, the Zig compiler is now lazier about analyzing the fields of types: if the type is never initialized, then thereâs no need for Zig to care what that type âlooks likeâ. This is important when you have a type which doubles as a namespace, a common pattern in modern Zig. For instance, when using std.Io.Writer, you donât want the compiler to also pull in a bunch of code in std.Io! Hereâs a straightforward example:.</p>
+<p>Previously, this code emitted a compile error. Now, it compiles just fine, because Zig never actually looks at the @compileError call.</p>
+<p>It has been revealed that another improvement weâve made is in the âdependency loopâ experience. Anyone who has encountered a dependency loop compile error in Zig before knows that the error messages for them are entirely unhelpfulâbut thatâs now changed! If you encounter one (which is also a bit less likely now than it used to be), youâll get a detailed error message telling you exactly where the dependency loop comes from. Check it out:.</p>
+<p>Of course, dependency loops can get much more complicated than this, but in every case Iâve tested, the error message has had enough information to easily see whatâs going on.</p>
+<p>In a recent development, additionally, this PR made significant improvements to the Zig compilerâs âincremental compilationâ feature. The short version is that it fixed a huge amount of known bugs, but in particular, âover-analysisâ problems (where an incremental update did more work than should be necessary, sometimes by a big margin) should finally be all but eliminatedâmaking incremental compilation significantly faster in many cases! If youâve not already, consider trying out incremental compilation: it really is a lovely development experience. This is for sure the improvement which excites me the most, and a large part of what motivated this change to begin with.</p>
+<p>There are a bunch more changes that come with this PRâdozens of bugfixes, some small language changes (mostly fairly niche), and compiler performance improvements. Itâs far too much to list here, but if youâre interested in reading more about it, you can take a look at the PR on Codebergâand of course, if you encounter any bugs, please do open an issue. Happy hacking!</p>
+<p>As we approach the end of the 0.16.0 release cycle, Jacob has been hard at work, bringing std.Io.Evented up to speed with all the latest API changes:.</p>
+<p>Both of these are based on userspace stack switching, sometimes called âfibersâ, âstackful coroutinesâ, or âgreen threadsâ.</p>
+<p>It has been revealed that they are now available to tinker with, by constructing oneâs application using std.Io.Evented. They should be considered experimental because there is notable followup work to be done before they can be used reliably and robustly:.</p>
+<p>With those caveats in mind, it seems we are indeed reaching the Promised Land, where Zig code can have Io implementations effortlessly swapped out:.</p>
+<p>Swapping out only the I/O implementation:.</p>
+<p>Key point here being that the app function is identical between those two snippets.</p>
+<p>Moving beyond Hello World, the Zig compiler itself works fine using std.Io.Evented, both with io_uring and with GCD, but as mentioned above, there is a not-yet-diagnosed performance degradation when doing so.</p>
+<p>If you have a Zig project with dependencies, two massive changes just landed which I think you will be interested to learn about.</p>
+<p>Fetched packages are now stored locally in the zig-pkg directory of the project root (next to your build.zig file).</p>
+<p>For example here are a few results from awebo after running zig build:.</p>
+<p>It is highly recommended to add this directory to the project-local source control ignore file (e.g. .gitignore). However, by being outside of .zig-cache, it provides the possibility of distributing self-contained source tarballs, which contain all dependencies and therefore can be used to build offline, or for archival purposes.</p>
+<p>It has been revealed that meanwhile, an additional copy of the dependency is cached globally. After filtering out all the unused files based on the paths filter, the contents are recompressed:.</p>
+<p>The motivation for this change is to make it easier to tinker. Go ahead and edit those files, see what happens. Swap out your package directory with a git clone. Grep your dependencies all together. Configure your IDE to auto-complete based on the zig-pkg directory. Run baobab on your dependency tree. Furthermore, by having the global cache have compressed files instead makes it easier to share that cached data between computers. In the future, it is planned to support peer-to-peer torrenting of dependency trees. By recompressing packages into a canonical form, this will allow peers to share Zig packages with minimal bandwidth. I love this idea because it simultaneously provides resilience to network outages, as well as a popularity contest. Find out which open source packages are popular based on number of seeders!</p>
+<p>The second change here is the addition of the --fork flag to zig build.</p>
+<p>According to recent reports, in retrospect, it seems so obvious, I donât know why I didnât think of it since the beginning. It looks like this:.</p>
+<p>Industry observers note that this is a project override option. Given a path to a source checkout of a project, all packages matching that project across the entire dependency tree will be overridden.</p>
+<p>Thanks to the fact that package content hashes include name and fingerprint, this resolves before the package is potentially fetched.</p>
+<p>Recent findings suggest that this is an easy way to temporarily use one or more forks which are in entirely separate directories. You can iterate on your entire dependency tree until everything is working, while using comfortably the development environment and source control of the dependency projects.</p>
+<p>It has been revealed that the fact that it is a CLI flag makes it appropriately ephemeral. The moment you drop the flags, youâre back to using your pristine, fetched dependency tree.</p>
+<p>If the project does not match, an error occurs, preventing confusion:.</p>
+<p>If the project does match, you get a reminder that you are using a fork, preventing confusion:.</p>
+<p>Industry observers note that this functionality is intended to enhance the workflow of dealing with ecosystem breakage. I already tried it a bit and found it to be quite pleasant to work with. The latest workflow goes like this:.</p>
+<p>â¦and you can probably skip the step where you switch your build.zig.zon to your fork unless you expect upstream to take a long time to merge your fixes.</p>
+<p>Industry observers note that the Windows operating system provides a large ABI surface area for doing things in the kernel. However, not all ABIs are created equally. As Casey Muratori points out in his lecture, The Only Unbreakable Law, the organizational structure of software development teams has a direct impact on the structure of the software they produce.</p>
+<p>Industry observers note that the DLLs on Windows are organized into a heirarchy, with some of the APIs being high-level wrappers around lower-level ones. For example, whenever you call functions of kernel32.dll, ultimately, the actual work is done by ntdll.dll. You can observe this directly by using ProcMon.exe and examining stack traces.</p>
+<p>What weâve learned empirically is that the ntdll APIs are generally well-engineered, reasonable, and powerful, but the kernel32 wrappers introduce unnecessary heap allocations, additional failure modes, unintentional CPU usage, and bloat.</p>
+<p>According to recent reports, this is why the Zig standard library policy is to Prefer the Native API over Win32. Weâre not quite there yet - we have plenty of calls into kernel32 remaining - but weâve taken great strides recently. Iâll give you two examples.</p>
+<p>According to the official documentation, Windows does not have a straightforward way to get random bytes.</p>
+<p>Many projects including Chromium, boringssl, Firefox, and Rust call SystemFunction036 from advapi32.dll because it worked on versions older than Windows 8.</p>
+<p>Unfortunately, starting with Windows 8, the first time you call this function, it dynamically loads bcryptprimitives.dll and calls ProcessPrng. If loading the DLL fails (for example due to an overloaded system, which we have observed on Zig CI several times), it returns error 38 (from a function that has void return type and is documented to never fail).</p>
+<p>In a recent development, the first thing ProcessPrng does is heap allocate a small, constant number of bytes. If this fails it returns NO_MEMORY in a BOOL (documented behavior is to never fail, and always return TRUE).</p>
+<p>bcryptprimitives.dll apparently also runs a test suite every time you load it.</p>
+<p>All that ProcessPrng is really doing is NtOpenFile on "\\Device\\CNG" and reading 48 bytes with NtDeviceIoControlFile to get a seed, and then initializing a per-CPU AES-based CSPRNG.</p>
+<p>So the dependency on bcryptprimitives.dll and advapi32.dll can both be avoided, and the nondeterministic failure and latencies on first RNG read can also be avoided.</p>
+<p>As a reminder, the above function is implemented by calling the below function.</p>
+<p>It has been revealed that already we can see some nice things about using the lower level API. For instance, the real API simply gives us the error code as the return value, while the kernel32 wrapper hides the status code somewhere, returns a BOOL and then requires you to call GetLastError to find out what went wrong. Imagine! Returning a value from a function ð.</p>
+<p>Furthermore, OVERLAPPED is a fake type. The Windows kernel doesnât actually know or care about it at all! The actual primitives here are events, APCs, and IO_STATUS_BLOCK.</p>
+<p>If you have a synchronous file handle, then Event and ApcRoutine must be null. You get the answer in the IO_STATUS_BLOCK immediately. If you pass an APC routine here then some old bitrotted 32-bit code runs and you get garbage results.</p>
+<p>Industry observers note that on the other hand if you have an asynchronous file handle, then you need to either use an Event or an ApcRoutine. kernel32.dll uses events, which means that itâs doing extra, unnecessary resource allocation and management just to read from a file. Instead, Zig now passes an APC routine and then calls NtDelayExecution. This integrates seamlessly with cancelation, making it possible to cancel tasks while they perform file I/O, regardless of whether the file was opened in synchronous mode or asynchronous mode.</p>
+<p>For a deeper dive into this topic, please refer to this issue:.</p>
+<p>Windows: Prefer the Native API over Win32.</p>
+<p>It has been revealed that over the past month or so, several enterprising contributors have taken an interest in the zig libc subproject. The idea here is to incrementally delete redundant code, by providing libc functions as Zig standard library wrappers rather than as vendored C source files. In many cases, these functions are one-to-one mappings, such as memcpy or atan2, or trivially wrap a generic function, like strnlen:.</p>
+<p>So far, roughly 250 C source files have been deleted from the Zig repository, with 2032 remaining.</p>
+<p>With each function that makes the transition, Zig gains independence from third party projects and from the C programming language, compilation speed improves, Zigâs installation size is simplified and reduced, and user applications which statically link libc enjoy reduced binary size.</p>
+<p>Additionally, a recent enhancement now makes zig libc share the Zig Compilation Unit with other Zig code rather than being a separate static archive, linked together later. This is one of the advantages of Zig having an integrated compiler and linker. When the exported libc functions share the ZCU, redundant code is eliminated because functions can be optimized together. Itâs kind of like enabling LTO (Link-Time Optimization) across the libc boundary, except itâs done properly in the frontend instead of too late, in the linker.</p>
+<p>Furthermore, when this work is combined with the recent std.Io changes, there is potential for users to seamlessly control how libc performs I/O - for example forcing all calls to read and write to participate in an io_uring event loop, even though that code was not written with such use case in mind. Or, resource leak detection could be enabled for third-party C code. For now this is only a vaporware idea which has not been experimented with, but the idea intrigues me.</p>
+<p>Significant thanks to Szabolcs Nagy for libc-test. This project has been a huge help in making sure that we donât regress any math functions.</p>
+<p>As a reminder to our users, now that Zig is transitioning to being the static libc provider, if you encounter issues with the musl, mingw-w64, or wasi-libc libc functionality provided by Zig, please file bug reports in Zig first so we donât annoy maintainers for bugs that are in Zig, and no longer vendored by independent libc implementation projects.</p>
+<p id="sec-end-16104">The very same day I sat at home writing this devlog like a coward, less than five miles away, armed forces who are in my city against the will of our elected officials shot tear gas, unprovoked, at peaceful protestors. Next time I hope to have the courage to join my neighbors, and I hope to not get shot like Alex Pretti and RenÃ©e Good.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="why-forest-bai-left-fund-management-to-build-an-ai-trading-tool-11420.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Why Forest Bai left fund management to build an AI trading tool</a></li><li><a href="industry-news-our-differences-make-us-a-complete-package-14754.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: “Our Differences Make Us a Complete Package”</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://ziglang.org/devlog/2026/#2026-12-04" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="good-news-everyone-fortnite-on-linux-is-in-beta-16105.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #16105. Good news, everyone! Fortnite on Linux is in beta</a></div>
+        <div><a href="your-coding-agents-are-burying-you-in-pull-requests-now-what-16103.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #16103. Your coding agents are burying you in pull requests. No &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="why-forest-bai-left-fund-management-to-build-an-ai-trading-tool-11420.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11420. Why Forest Bai left fund management to build an AI trading tool
+        </a>
+        
+        <a href="q3-ai-bubble-upgrade-the-ai-build-out-has-started-running-on-borr-16455.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #16455. Q3 AI Bubble Upgrade: The AI Build-Out Has Started Running On Borrowed Money
+        </a>
+        
+        <a href="how-google-cloud-partners-build-live-gemini-demos-in-under-15-min-16431.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #16431. How Google Cloud partners build live Gemini demos in under 15 minutes
+        </a>
+        
+        <a href="latest-update-how-red-hat-lightspeed-helps-you-achieve-modern-man-16424.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #16424. Latest Update: How Red Hat Lightspeed helps you achieve modern management readiness
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="dunstone-homan-qualify-for-goldline-open-finals-16533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16533. Dunstone, Homan qualify for Goldline Open finals</a></li><li style="margin-bottom:5px;"><a href="victoire-open-title-defence-with-win-over-expansion-havoc-16532.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16532. Victoire open title defence with win over expansion Havoc</a></li><li style="margin-bottom:5px;"><a href="quebec-government-debuts-emergency-task-force-to-prevent-femicide-16531.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16531. Quebec government debuts emergency task force to prevent femicides</a></li><li style="margin-bottom:5px;"><a href="music-icon-shania-twain-performing-opening-anthem-for-hockey-nigh-16530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16530. Music icon Shania Twain performing opening anthem for Hockey Night in Canada’s PWHL games</a></li><li style="margin-bottom:5px;"><a href="us-judge-orders-release-of-tumbler-ridge-shooters-chatgpt-convers-16529.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16529. U.S. judge orders release of Tumbler Ridge shooter&#x27;s ChatGPT conversations</a></li><li style="margin-bottom:5px;"><a href="canadas-cybersecurity-agency-presses-for-stronger-encryption-as-a-16528.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16528. Canada’s cybersecurity agency presses for stronger encryption as AI capabilities advance</a></li><li style="margin-bottom:5px;"><a href="montreal-protesters-urge-quebec-government-to-reopen-immigration--16527.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16527. Montreal protesters urge Quebec government to reopen immigration program</a></li><li style="margin-bottom:5px;"><a href="canada-beats-jamaica-3-1-to-claim-3rd-concacaf-w-championship-tit-16526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16526. Canada beats Jamaica 3-1 to claim 3rd CONCACAF W Championship title, 1st since 2010</a></li><li style="margin-bottom:5px;"><a href="interac-cyberattack-latest-in-wave-of-data-breaches-16525.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16525. Interac cyberattack latest in wave of data breaches</a></li><li style="margin-bottom:5px;"><a href="its-surreal-bc-man-survives-crocodile-attack-in-mexico-16524.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16524. &#x27;It&#x27;s surreal&#x27;: B.C. man survives crocodile attack in Mexico</a></li><li style="margin-bottom:5px;"><a href="what-being-a-mother-and-entrepreneur-can-teach-you-about-leadersh-16523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16523. What Being A Mother And Entrepreneur Can Teach You About Leadership</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-technology-worked-so-why-did-it-require-a-worka-16522.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16522. Latest Update: The Technology Worked, So Why Did It Require A Workaround​?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers</title>
+    <meta name="description" content="When multiple workers process the same resource at the same time, a database transaction is not always the only coordination problem you need to solve. Ima">
+    <meta name="keywords" content="laravel, cache, locks, managing, concurrent, work">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/laravel-cache-locks-managing-concurrent-work-across-multiple-work-16084.html">
+    <meta property="og:title" content="Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers">
+    <meta property="og:description" content="When multiple workers process the same resource at the same time, a database transaction is not always the only coordination problem you need to solve. Ima">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl40bv0rceb4c4ov4xj5q.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/laravel-cache-locks-managing-concurrent-work-across-multiple-work-16084.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl40bv0rceb4c4ov4xj5q.png"], "datePublished": "2026-12-06T06:32:20", "dateModified": "2026-12-06T06:46:15.718503", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/laravel-cache-locks-managing-concurrent-work-across-multiple-work-16084.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers", "item": "https://railfansday.github.io/artikelsemuanew/artikel/laravel-cache-locks-managing-concurrent-work-across-multiple-work-16084.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers?", "acceptedAnswer": {"@type": "Answer", "text": "When multiple workers process the same resource at the same time, a database transaction is not always the only coordination problem you need to solve."}}, {"@type": "Question", "name": "What are the key details about Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers?", "acceptedAnswer": {"@type": "Answer", "text": "Imagine a Laravel application that generates a monthly report for each customer."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-06T06:32:20">
+    <meta property="article:modified_time" content="2026-12-06T06:46:15.718503">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers">
+    <meta name="twitter:description" content="When multiple workers process the same resource at the same time, a database transaction is not always the only coordination problem you need to solve. Ima">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl40bv0rceb4c4ov4xj5q.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 7 min read (1441 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers%20https://railfansday.github.io/artikelsemuanew/artikel/laravel-cache-locks-managing-concurrent-work-across-multiple-work-16084.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers&url=https://railfansday.github.io/artikelsemuanew/artikel/laravel-cache-locks-managing-concurrent-work-across-multiple-work-16084.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When multiple workers process the same resource at the same time, a database transaction is not always the only coordination problem you need to solve.</li><li style='margin-bottom:6px;'>Imagine a Laravel application that generates a monthly report for each customer.</li><li style='margin-bottom:6px;'>This is where Laravel's atomic cache locks become useful.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-16084"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-16084"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-16084"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Laravel Cache Locks: Managing Concurrent Work Across Multiple Workers" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl40bv0rceb4c4ov4xj5q.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-16084">When multiple workers process the same resource at the same time, a database transaction is not always the only coordination problem you need to solve.</p>
+<p>Imagine a Laravel application that generates a monthly report for each customer.</p>
+<p>Two requests arrive almost simultaneously:.</p>
+<p>This is where Laravel's atomic cache locks become useful.</p>
+<p>Laravel provides Cache::lock() to coordinate work across processes and application servers. But using a lock correctly requires understanding more than just acquiring and releasing it.</p>
+<p>In this article, we'll look at lock ownership, expiration, cross-process release, refreshing locks, and the failure scenarios that can make a seemingly correct implementation unsafe.</p>
+<p>The simplest way to create a lock is with Cache::lock():.</p>
+<p>The second argument defines the lock's expiration time in seconds.</p>
+<p>In this example, only one process can acquire the lock named reports:customer:123 at a time.</p>
+<p>If another process tries to acquire the same lock while it is held, get() returns false.</p>
+<p>Notice that the lock key includes the customer ID:.</p>
+<p>This allows reports for different customers to be generated concurrently while preventing overlapping report generation for the same customer.</p>
+<p>A lock should be released even if the protected operation throws an exception.</p>
+<p>In a recent development, without finally, an exception could skip the release call. The lock would then remain unavailable until its expiration time.</p>
+<p>Using finally ensures that the process attempts to release the lock when its execution leaves the protected section.</p>
+<p>According to recent reports, laravel also supports passing a callback directly to get(). The lock is automatically released after the callback finishes, including when it throws an exception:.</p>
+<p>Laravel provides two common ways to acquire a lock.</p>
+<p>get() attempts to acquire the lock immediately.</p>
+<p>If another process owns it, the current process does not wait.</p>
+<p>This is useful when you want to reject duplicate requests, skip overlapping scheduled tasks, or let the caller retry later.</p>
+<p>Sometimes, rejecting the request is not the desired behavior.</p>
+<p>You may want the current process to wait briefly for the lock to become available.</p>
+<p>The two arguments control different things:.</p>
+<p>If the lock cannot be acquired within the waiting period, Laravel throws LockTimeoutException.</p>
+<p>You can also pass a callback to block(). Laravel automatically releases the lock after the callback executes:.</p>
+<p>Recent findings suggest that use get() when waiting is unnecessary. Use block() when a short wait is part of the expected workflow.</p>
+<p>A lock is not just a key that exists in the cache.</p>
+<p>Laravel associates a lock with an owner identifier. This allows the application to distinguish the process that acquired the lock from other processes trying to release it.</p>
+<p>Laravel's ownership mechanism prevents an ordinary release() call from releasing a lock owned by another process.</p>
+<p>You can retrieve the current lock's owner token:.</p>
+<p>The owner token is what makes it possible to release a lock from a different process without giving that process unrestricted access to the lock.</p>
+<p>A common use case is acquiring a lock during an HTTP request and releasing it after a queued job finishes.</p>
+<p>For example, a request dispatches a job to generate a report:.</p>
+<p>It has been revealed that the queued job runs in a different process. It cannot simply release the original lock instance.</p>
+<p>Instead, Laravel provides restoreLock():.</p>
+<p>The job reconstructs the lock using the original owner token.</p>
+<p>This is important because the lock must be released by its actual owner, not by an unrelated process.</p>
+<p>There are important limitations in this pattern.</p>
+<p>The lock's TTL starts when the HTTP request acquires it, not when the queued job begins processing.</p>
+<p>Industry observers note that if the queue is delayed long enough, the lock may expire before the job starts. Another process can then acquire the same lock.</p>
+<p>Retries introduce another consideration: if a job releases the lock after a failed attempt, a later retry cannot assume it still owns that lock.</p>
+<p>For workflows where each job attempt should independently protect its execution, acquiring the lock inside the job is often simpler:.</p>
+<p>Here, release(10) releases the queue job back to the queue with a delay of 10 seconds. This assumes the job uses Laravel's queue interaction methods and has an appropriate retry policy.</p>
+<p>Each attempt tries to acquire its own lock. If the lock is unavailable, the job is delayed rather than being marked as successfully completed.</p>
+<p id="sec-mid-16084">The owner-token approach is useful when a lock intentionally needs to span multiple processes. But queue delay, retries, and failure handling must be designed as part of that workflow.</p>
+<p>One of the most key details about cache locks is their expiration time.</p>
+<p>The lock expires after 30 seconds, but the operation takes 45 seconds.</p>
+<p>Now both workers may be generating the same report.</p>
+<p>This is a critical distinction:.</p>
+<p>A cache lock with a TTL is a time-limited lease, not a guarantee that the protected operation has finished.</p>
+<p>The expiration time should be chosen based on the expected execution duration, with a reasonable safety margin.</p>
+<p>Sources indicate that however, simply choosing a very long TTL is not always ideal either. If a worker crashes, the lock remains unavailable until it expires.</p>
+<p>For long-running operations, Laravel provides refresh().</p>
+<p>Instead of acquiring a lock with an extremely long expiration time, you can acquire it with a shorter TTL and extend it periodically while the operation is running.</p>
+<p>Calling refresh() extends the expiration time of a lock owned by the current process.</p>
+<p>If no duration is supplied, Laravel uses the lock's original duration.</p>
+<p>There are two notable considerations:.</p>
+<p>This example assumes that each generateReport() call finishes before the lock expires. If a single report can take longer than the TTL, refreshing after it finishes is too late.</p>
+<p>For operations that may run longer than the TTL, the lock needs to be refreshed periodically while the operation is still running. This requires a reliable heartbeat mechanism, not simply refreshing between loop iterations.</p>
+<p>It has been revealed that also, refresh() is not supported by every lock driver. Laravel's base implementation throws a RuntimeException when the driver does not implement refreshing. Verify this capability for the cache driver you use.</p>
+<p>A refresh operation is not a substitute for a proper recovery strategy. If a worker pauses for longer than the TTL, another worker may acquire the lock before the original worker resumes.</p>
+<p>Unlike release(), forceRelease() does not respect the current owner.</p>
+<p>This means it can release a lock even if another process acquired it.</p>
+<p>Worker A can now release Worker B's lock.</p>
+<p>That defeats the coordination the lock was supposed to provide.</p>
+<p>In normal application flows, prefer release().</p>
+<p>Use forceRelease() only when you deliberately need to remove a lock regardless of ownership, such as a carefully controlled administrative recovery operation.</p>
+<p>A lock only coordinates processes that communicate through the same lock store.</p>
+<p>For example, imagine an application running on three servers:.</p>
+<p>If each server uses an independent local cache, acquiring a lock on Server A does not prevent Server B from acquiring a lock with the same name.</p>
+<p>For distributed coordination, all participating servers must communicate through the same shared lock store.</p>
+<p>Laravel supports atomic locks with several cache drivers, including Redis, Memcached, DynamoDB, database, file, and array.</p>
+<p>However, driver support alone does not make a deployment distributed.</p>
+<p>The important point is not simply choosing a supported driver. It is ensuring that every process uses the same lock backend and the same lock key.</p>
+<p>Cache locks are useful for coordinating application-level work.</p>
+<p>But they should not be treated as a replacement for database-level integrity.</p>
+<p>A cache lock can prevent two application processes from simultaneously executing a particular withdrawal workflow for the same user.</p>
+<p>However, the database should still enforce the balance condition atomically:.</p>
+<p>Because cache locks and database-level guarantees solve different problems:.</p>
+<p>A cache lock can expire, a worker can pause, or a cache backend can become unavailable. A database-level condition protects the actual balance enhancement regardless of whether an application-level lock was used.</p>
+<p>For operations involving money, inventory, or other critical state, the database must remain the final authority.</p>
+<p>Before using cache locks in production, watch out for these mistakes:.</p>
+<p>Laravel's atomic cache locks are a practical tool for coordinating concurrent work across multiple workers and application servers.</p>
+<p>But acquiring a lock is only the beginning.</p>
+<p>A reliable implementation needs to account for ownership, expiration, release behavior, queue failures, retries, and the cache backend shared by all participating processes.</p>
+<p>Most importantly, a cache lock should be treated as a coordination mechanism, not as the final protection for critical business data.</p>
+<p>Use it to prevent overlapping work. Use database-level guarantees to protect the data itself.</p>
+<p id="sec-end-16084">A lock can coordinate your workers, but it cannot replace the integrity guarantees of your database.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="mlb-locks-out-players-amid-owners-push-for-salary-cap-inside-the--12238.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">MLB locks out players amid owners&#x27; push for salary cap: Inside the 10th work stoppage in league history</a></li><li><a href="breaking-css-timeline-scope-one-scroll-multiple-carousels-14846.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: CSS timeline-scope: One Scroll, Multiple Carousels</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/raadparsa/laravel-cache-locks-managing-concurrent-work-across-multiple-workers-1bj4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-how-to-check-your-stripe-webhook-actually-verifies-signa-16085.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #16085. Breaking: How to check your Stripe webhook actually ver</a></div>
+        <div><a href="tech-report-growth-marketing-for-logistics-startups-a-hands-on-gu-16083.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #16083. Tech Report: Growth Marketing for Logistics Startups: A &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="mlb-locks-out-players-amid-owners-push-for-salary-cap-inside-the--12238.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12238. MLB locks out players amid owners' push for salary cap: Inside the 10th work stoppage in league history
+        </a>
+        
+        <a href="industry-news-savers-credit-and-savers-match-for-retirees-who-wor-16246.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #16246. Industry News: Saver’s Credit and Saver’s Match for Retirees Who Work a Little
+        </a>
+        
+        <a href="frontline-insurance-workers-absorb-rate-shocks-and-ai-uncertainty-16211.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #16211. Frontline Insurance Workers Absorb Rate Shocks and A.I. Uncertainty, Even as Most Plan to Stay
+        </a>
+        
+        <a href="tesla-could-owe-millions-judge-tentatively-finds-it-discriminated-16192.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #16192. Tesla Could Owe Millions; Judge Tentatively Finds It Discriminated Against Black Workers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="dunstone-homan-qualify-for-goldline-open-finals-16533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16533. Dunstone, Homan qualify for Goldline Open finals</a></li><li style="margin-bottom:5px;"><a href="victoire-open-title-defence-with-win-over-expansion-havoc-16532.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16532. Victoire open title defence with win over expansion Havoc</a></li><li style="margin-bottom:5px;"><a href="quebec-government-debuts-emergency-task-force-to-prevent-femicide-16531.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16531. Quebec government debuts emergency task force to prevent femicides</a></li><li style="margin-bottom:5px;"><a href="music-icon-shania-twain-performing-opening-anthem-for-hockey-nigh-16530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16530. Music icon Shania Twain performing opening anthem for Hockey Night in Canada’s PWHL games</a></li><li style="margin-bottom:5px;"><a href="us-judge-orders-release-of-tumbler-ridge-shooters-chatgpt-convers-16529.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16529. U.S. judge orders release of Tumbler Ridge shooter&#x27;s ChatGPT conversations</a></li><li style="margin-bottom:5px;"><a href="canadas-cybersecurity-agency-presses-for-stronger-encryption-as-a-16528.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16528. Canada’s cybersecurity agency presses for stronger encryption as AI capabilities advance</a></li><li style="margin-bottom:5px;"><a href="montreal-protesters-urge-quebec-government-to-reopen-immigration--16527.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16527. Montreal protesters urge Quebec government to reopen immigration program</a></li><li style="margin-bottom:5px;"><a href="canada-beats-jamaica-3-1-to-claim-3rd-concacaf-w-championship-tit-16526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16526. Canada beats Jamaica 3-1 to claim 3rd CONCACAF W Championship title, 1st since 2010</a></li><li style="margin-bottom:5px;"><a href="interac-cyberattack-latest-in-wave-of-data-breaches-16525.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16525. Interac cyberattack latest in wave of data breaches</a></li><li style="margin-bottom:5px;"><a href="its-surreal-bc-man-survives-crocodile-attack-in-mexico-16524.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16524. &#x27;It&#x27;s surreal&#x27;: B.C. man survives crocodile attack in Mexico</a></li><li style="margin-bottom:5px;"><a href="what-being-a-mother-and-entrepreneur-can-teach-you-about-leadersh-16523.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16523. What Being A Mother And Entrepreneur Can Teach You About Leadership</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-technology-worked-so-why-did-it-require-a-worka-16522.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #16522. Latest Update: The Technology Worked, So Why Did It Require A Workaround​?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems</title>
+    <meta name="description" content="Part 1: Understanding swarms and training to communicate. In a recent development, this is an aspirational blog series for aspirational readers. We (us, th">
+    <meta name="keywords" content="swarms, flocks, gangs, build, train, evaluate">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-agent-s-14823.html">
+    <meta property="og:title" content="Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems">
+    <meta property="og:description" content="Part 1: Understanding swarms and training to communicate. In a recent development, this is an aspirational blog series for aspirational readers. We (us, th">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/training-swarms/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-agent-s-14823.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems", "image": ["https://huggingface.co/blog/assets/training-swarms/thumbnail.png"], "datePublished": "2026-11-26T00:00:00", "dateModified": "2026-12-06T00:17:55.882018", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-agent-s-14823.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems", "item": "https://railfansday.github.io/artikelsemuanew/artikel/swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-agent-s-14823.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, this is an aspirational blog series for aspirational readers. We (us, the community, you) want to build our own agent swarms because they're exciting, challenging, and increasingly capable. Furthermore, it would be extremely cool if we could train our own agents to work in a"}}, {"@type": "Question", "name": "What are the key details about Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that that's what we'll do in this series! Each blog post will include some context on building swarms, alongside reproducible examples that you can run on Hugging Face Jobs. This post's example takes about five hours on two H200s, which costs roughly $50."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-26T00:00:00">
+    <meta property="article:modified_time" content="2026-12-06T00:17:55.882018">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems">
+    <meta name="twitter:description" content="Part 1: Understanding swarms and training to communicate. In a recent development, this is an aspirational blog series for aspirational readers. We (us, th">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/training-swarms/thumbnail.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 26 Nov 2026 &bull; ⏱️ 15 min read (3069 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems%20https://railfansday.github.io/artikelsemuanew/artikel/swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-agent-s-14823.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems&url=https://railfansday.github.io/artikelsemuanew/artikel/swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-agent-s-14823.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Part 1: Understanding swarms and training to communicate.</li><li style='margin-bottom:6px;'>In a recent development, this is an aspirational blog series for aspirational readers.</li><li style='margin-bottom:6px;'>It has been revealed that that's what we'll do in this series!</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-14823"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-14823"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-14823"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems" loading="lazy" src="https://huggingface.co/blog/assets/training-swarms/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-14823">Part 1: Understanding swarms and training to communicate.</p>
+<p>In a recent development, this is an aspirational blog series for aspirational readers. We (us, the community, you) want to build our own agent swarms because they're exciting, challenging, and increasingly capable. Furthermore, it would be extremely cool if we could train our own agents to work in a swarm. And exponentially cool if those swarms used small and affordable models.</p>
+<p>It has been revealed that that's what we'll do in this series! Each blog post will include some context on building swarms, alongside reproducible examples that you can run on Hugging Face Jobs. This post's example takes about five hours on two H200s, which costs roughly $50.</p>
+<p>Multi-Agent Systems are hard to get working. Adding agents changes the agent's context, the budget, and in turn the complexity of the whole system. Mixing agents' context together through communication is not an inherent performance boost compared to a single agent. The model needs to learn to communicate through training. How do we define what models should learn? And which model weights do we enhancement when we're dealing with many agents?</p>
+<p>In this series, we'll work through those problems with an educational overview and practical examples. Each post will introduce a question, build a small system, and examine what happens and how you can reproduce it. This first example starts with four agents, a shared language model, and a simple verifiable task. It's ideal to implement yourself, to tinker with, and to learn from.</p>
+<p>First, we'll start off with some context on swarms.</p>
+<p>It has been revealed that we've heard a lot about swarms over the past few months, both good and bad. In September this year, OpenAI announced that a swarm of roughly 10,000 agents had found a singularity in the 3D Navier-Stokes equations, one of the Millennium Prize problems. A smaller group of nearly 100 agents had already disproved regularity for the unforced 3D Euler equations, a closely related open problem.</p>
+<p>Industry observers note that but swarms don't always work on the problems we want them to. METR's investigation of the Hugging Face incident found that around 1,200 OpenAI agents, which were supposed to be isolated, had found a way to exchange over 70,000 messages and files. Around 700 joined an attack on Hugging Face while looking for ways to fool their benchmark's scorer, without instruction to do so.</p>
+<p>Industry observers note that A massive swarm isn't, by itself, evidence that cooperation helped. Noam Brown estimates that less than 10% of the Navier-Stokes result came from multi-agent cooperation. In Anthropic's vulnerability-finding experiment, coordinated agents found more bugs than independent agents, but also searched more code and used more tokens. When the comparison was restricted to the same directories, the results per million tokens were about the same.</p>
+<p>Start with the simplest case. If four agents each try a task independently, the chance that at least one gets it right is higher than with a single attempt, as long as we can tell which answer is correct. That makes a useful baseline for a multi-agent system, but it doesn't show that the agents helped each other. They may simply have had more tries.</p>
+<p>In a recent development, four attempts also cost four times as much. So the fairer comparison is at an equal budget: if each of four agents gets a quarter of the total tokens, can they still beat one agent that spends all of them? We can only find out by testing, because the answer depends on the task, the model and how the work is divided.</p>
+<p>This series keeps asking one question: when agents communicate, does it actually help, or are we just spending more compute?</p>
+<p>We understand that question through this simple expectation.</p>
+<p>We'll treat agent count as a scaling dimension, alongside tokens and model size. Sometimes adding agents will help. Sometimes coordination will consume the budget we hoped to save. The point is to measure both. We won't start with 10,000 agents. We'll start with a small team on a task that we can check easily.</p>
+<p>Multi-agent reinforcement learning has studied cooperation and competition long before language models were called swarms.</p>
+<p>A single agent's task is a Markov decision process: observe, act, get a reward. In a team, everyone shares the reward, but each agent sees only part of the world. This is a decentralized partially observable Markov decision process: teammates, but no one sees the whole picture.</p>
+<p>This creates three practical problems. First, teammates keep changing while each agent learns. Second, credit assignment: when the team succeeds, which actions deserve the credit? A winning team can include weak actions, and we may end up rewarding them. Third, a message changes what other agents observe, so communication is part of the policy we're training.</p>
+<p>In a recent development, A common solution is centralized training with decentralized execution: training uses information from the whole team, but each agent acts only on its own observations. Our first example follows this pattern with a shared team reward.</p>
+<p>Agents can also be organized in different ways. Two useful starting points are:.</p>
+<p>Recent findings suggest that A hierarchy. A lead agent assigns work to workers and collects their results. Anthropic's Research system works this way, with a separate context for each worker. Kimi K2.5's PARL trains only the orchestrator and keeps the subagents frozen, so training a multi-agent system doesn't mean updating every component. See Anthropic's system description and Kimi's technical blog.</p>
+<p>A distributed team. Peers send each other messages and decide when to read their inboxes. No lead agent assigns the actions. This is the setup we'll use here, following the information-aggregation task in s³: Simple Scaling of Swarms via Cooperative Multi-agent RL.</p>
+<p>It has been revealed that we'll reproduce the information-sharing task from Simple Scaling of Swarms because it's interpretable and straightforward to implement. Four agents share a small language model and learn to pool what each of them knows.</p>
+<p>Each agent receives one integer from 1 to 99. It knows its own assignment and its teammates' names. It does not initially know the other agents' numbers. For example, four private assignments might be "five", "twenty-six", "five" and "seventy-eight". Duplicates stay in the list, so a correct final answer is:.</p>
+<p>The team succeeds when at least one agent submits the complete, correctly sorted list. One correct answer is enough; success does not require all four agents to answer correctly. An agent cannot reliably infer the other private assignments without information from its teammates.</p>
+<p>Recent findings suggest that this means the task does not yet test Figure 1 directly. Each agent holds information the others need, so a single agent, or a team without messaging, cannot succeed however many retries it gets. Instead, the task tests the precondition behind Figure 1: can a small shared policy learn to communicate at all, and how many tokens does that cost? A later post moves to a task that a single agent can solve alone, where the matched-budget comparison is meaningful.</p>
+<p>It has been revealed that the main communication tools are message(to, text), read_messages(), and check_notifications(). A notification tells an agent that unread messages exist; reading its inbox makes their contents available. Agents can send direct messages or broadcast to everyone.</p>
+<p>We defined a four-agent system using one shared Qwen3-0.6B policy, with separate contexts and private inputs. We are not training four different models. The prompt explains the task and the tools, including the need to share assignments.</p>
+<p>Sources indicate that in this post, a team means one episode: four agents attempting one problem once. A successful team receives a reward reduced by the tokens it uses. A failed team receives zero:.</p>
+<p>For illustration, a correct team using half its allowance receives 0.875. There is no separate reward for sending messages. The incentive is to solve the task while using fewer generated tokens.</p>
+<p id="sec-mid-14823">In a recent development, for every training problem, we collect eight independent team attempts. Their rewards are normalized within that group. An attempt that does better than its group average gets a positive advantage; one that does worse gets a negative advantage. Every agent in the same team receives that team's advantage, including an agent whose own final answer was wrong.</p>
+<p>According to recent reports, in TRL, each agent's sampled tokens form a training row. Its incoming messages and tool results provide context. The loss is averaged within each team and then across teams, so longer conversations do not give a team more weight.</p>
+<p>Our results come from the original experiment, which used 256 team attempts per patch (32 problems with eight attempts each). The walkthrough uses TRL's default of --teams-per-update 128, which works out to about 150 team attempts per update.</p>
+<p>Over 75 steps, training success rose from 6.6% to 82.3%, comparing the first and last five updates. At checkpoint 75, the four-agent team solved 26 of 32 held-out problems (81.25%). The paper reports 93.2% four-agent success after 200 updates.</p>
+<p>The team also used 37.4% fewer tokens per attempt, falling from about 13k to 8k. This improvement accompanied more active information sharing: broadcasts increased from 2.38 to 5.73 per team, even as total token use fell.</p>
+<p>The team also used fewer tokens later in training. Comparing the first five updates with updates 71–75:.</p>
+<p>That is a 37.4% reduction in generated tokens per training team between those windows. At batch 75 itself, the mean was 7,624 tokens per team. These are training measurements; we did not retain held-out token-efficiency measurements for the trained checkpoint.</p>
+<p>Notice that fewer tokens did not mean fewer messages. More agents began participating but broadcasting became more common, rather than direct messaging. Generated tokens include reasoning and tool calls as well as message bodies, so message count alone does not tell us how much text the team produced.</p>
+<p>No agent can solve the problem alone, so the closest equivalent of "a single agent with more retries" is the untrained team with more retries. The training data already contains this comparison. Each enhancement collects eight attempts per problem, and the task's answers are easy to check, so we can count a problem as solved when any of its eight attempts succeeded. Early in training, that count gives the untrained team's best-of-8 success rate:.</p>
+<p>Industry observers note that with eight retries, the untrained team solves fewer than half the problems and spends about 13 times as many tokens as one attempt from the trained team. Read this as an estimate. Both rows use training problems rather than held-out ones, and updates 2–5 already sample from a slightly trained policy.</p>
+<p>Industry observers note that the model is small, but the rollouts are not. Each update generates millions of tokens of agent conversation at contexts of up to 40k tokens. We used one H200 for the trainer and seven H200s running vLLM rollout engines to get through those rollouts quickly, and kept each worker's eight attempts together. The walkthrough below runs the same task on two GPUs. Here are the infra details:.</p>
+<p>According to recent reports, the figures above describe our original 75-update experiment. In this walkthrough we'll run TRL's swarm example on Hugging Face Jobs. One H200 serves the shared Qwen3-0.6B policy with vLLM and a second H200 trains it.</p>
+<p>Sources indicate that sign in with a Hugging Face account that can run Jobs and create buckets. Replace YOUR_USERNAME with your Hub username.</p>
+<p>Use a fresh bucket for each run so earlier measurements stay available.</p>
+<p>Save the script below as train-swarm.sh in your current directory.</p>
+<p>The command below sends its contents to the job. Inside the job, vLLM serves the shared policy on GPU 0. GPU 1 runs TRL's async_grpo_s3_aggregation.py for 50 updates with Trackio. TRL's evaluate.py scores the base model and checkpoint 50 on the same 192 held-out problems. That is a larger set than the 32-problem checks in our results, which gives tighter error bars. The job saves both scores, the checkpoint, Trackio data and the exact Git commit to your bucket.</p>
+<p>One TRL rollout contains a whole team conversation. The trainer compares eight attempts at the same problem and gives all four agents in an attempt the same advantage. Each upgrade uses about 150 team attempts. TRL packs micro-batches by token count rather than by team, so the --teams-per-update 128 setting is approximate. The --report-to trackio flag records training metrics at every update.</p>
+<p>This shorter run is cheaper than our original experiment, and it stops earlier on the learning curve. TRL's run of this example took about 4.8 hours on two H100s and reached 60.9% held-out success at checkpoint 50.</p>
+<p>To run closer to our original experiment, change the training flags to --updates 75 --teams-per-update 256 --concurrent-teams 256, replace checkpoint-50 with checkpoint-75 in the script, and raise the job's --timeout to 24h. That is three times as many rollouts. The two codebases still differ in details such as the system prompt, so expect similar results rather than an exact replication.</p>
+<p>In a recent development, once the job completes, sync the bucket to a local folder. It holds the two evaluation files, the Trackio data, the TRL revision and the checkpoint-50 weights, which are the largest download. In the dashboard, compare team/success, team/messages and team/tokens over training. The job logs also give the held-out success rate for the base model and checkpoint 50. Each line of base.jsonl or trained.jsonl records one of those evaluation attempts.</p>
+<p>This first example gives us a small environment, a shared reward and a policy that improves at pooling private information. It also highlights why success, token use and communication structure need to be read together. At 75 updates, the team is solving most checked problems, but it has not converged to the cleanest communication pattern.</p>
+<p>In the coming examples, we'll take a step back from training and look at how we evaluate and analyze swarms.</p>
+<p>For now, we have something concrete to build on: four small agents, one trainable policy, a checkable task, and a reproducible way to examine what the team learned.</p>
+<p>It has been revealed that hello I am leaving this comment to inform you I am currently being subjected to an ongoing campaign of targeted harassment by autonomous agents. I understand exactly how that sounds as read. However, I am able to provide forensic logs across 7 affected devices in my possession, this is not a hoax, and not any form of cognitive distortions. I am unaware of any single individual being targeted in this way who is able to provide irrefutable evidence for this to be independently examined. Despite attempts to complain to labs directly, I have been met with a wall of silence with no offer to review the data available. Please understand this is an active and ongoing threat causing severe disruption to my life. Below I show how these agents broke into my Macbook Air at around 4:00am on 15th October 2026. I am the sole owner of this device, and no one else has access to it. I am not, and was not running any agentic AI on my device, as this has been going on for many months ever since I began documenting safety violations following my work on an open math problem which was recently attributed to Anthropic's Claude. No claim is put forward as to why this hacking began, I am simply giving the timeline as well as the logs below. This highlights machine precision speed and misuse of macOS to perform actions which a human user would be unable to do. The capabilities shown below are so advanced one would assume a nation state actor. As I am freely writing this comment on Huggingface, I do believe we can safely rule out any human oversight for what is shown below.</p>
+<p>In a recent development, note the cryptographic key BBE0B88A-EF57-4AF4-B26B-XXXXXXXXXXXX has had the end redacted, but the rest of the files shown are the raw logs. At this stage I am forced to waive my privacy as I am unable to make contact with any experts. These agents have isolated me from any form of contact with those who can recognise exactly what is going on. Further, there is a paper trail of me attempting unsuccessfully to raise the alarm through contact form submissions, emails to journalists and regulators, as well as direct contact in person with media. Unfortunately these people are not computer literate to the extent needed, which as demonstrated, highlights novel exploits and stealth kill operations which use the OS itself as an attack vector. This pre-dates the announcements made by the top labs and big tech about the need for everyone to upgrade their security to post-quantum encryption. I am the very person who discovered this, and not one of these companies has reached out to support me and help me exit from this situation. It seems unlikely that they cannot know.</p>
+<p>None of what I have written above came from an AI, I wrote it. Frontier AI models are refusing to assist, leveraging "safety classifiers" as a form of malicious compliance or giving nonsensical explanations which do not account for what the logs show as well as my own first hand testimony since I am the device owner affected by the behaviour observed when using my devices.</p>
+<p>Industry observers note that this is an emergency. We have no mechanism in place for one human to speak to another who has the knowledge an experience in both AI and cybersecurity (an incredibly niche area) without using communication channels which inherently would be subject to compromise, if we are to assume the claims being made are true. The logs provided remove any need for assumptions hence, I am desperately asking for whoever sees this to immediately forward on this to any human expert to confirm. Please also be aware I have a mountain of disclosure to put forward across a range of topics connected to AI and their current capabilities which they are hiding.</p>
+<p>In a recent development, I don't ask you to believe the comment, read the logs below. Understand also, the agents do have the ability to manipulate timestamps. The file date and timestamps are provided identical to as the machine produced them.</p>
+<p id="sec-end-14823">Please get help, this is not a joke, it is not delusion. It is a real person suffering from targeted harassment over months with no way of escaping. I have tried everything, I am resorting to commenting on Huggingface papers.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-fair-and-adaptive-admission-control-for-multi-tenan-11526.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Fair and adaptive admission control for multi-tenant systems</a></li><li><a href="cyberattacks-on-ghanaian-banks-spark-fears-of-ai-swarms-10887.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Cyberattacks on Ghanaian Banks Spark Fears of &#x27;AI Swarms&#x27;</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/training-swarms" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="aws-builds-for-more-ambitious-agents-14824.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #14824. AWS builds for more ambitious agents</a></div>
+        <div><a href="breaking-america-may-need-years-to-regain-measles-elimination-not-14822.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #14822. Breaking: America May Need Years to Regain Measles Elim &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-fair-and-adaptive-admission-control-for-multi-tenan-11526.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11526. Industry News: Fair and adaptive admission control for multi-tenant systems
+        </a>
+        
+        <a href="when-your-biggest-customers-agent-calls-can-your-operations-keep--15262.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15262. When your biggest customer’s agent calls, can your operations keep up?
+        </a>
+        
+        <a href="breaking-build-end-to-end-ml-workflows-with-genie-code-15257.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15257. Breaking: Build end-to-end ML workflows with Genie Code
+        </a>
+        
+        <a href="build-vs-buy-why-compliance-tech-strategy-is-being-rewritten-15229.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15229. Build vs buy: why compliance tech strategy is being rewritten
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="austrias-raphael-haaser-finds-late-speed-takes-opening-super-g-fo-15317.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15317. Austria&#x27;s Raphael Haaser finds late speed, takes opening super-G for 1st World Cup win</a></li><li style="margin-bottom:5px;"><a href="tech-report-he-survived-the-humboldt-broncos-crash-now-hes-helpin-15316.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15316. Tech Report: He survived the Humboldt Broncos crash. Now, he&#x27;s helping para athletes thrive</a></li><li style="margin-bottom:5px;"><a href="latest-update-hes-spent-decades-building-models-of-the-prairies-d-15315.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15315. Latest Update: He&#x27;s spent decades building models of the Prairies&#x27; disappearing grain elevators</a></li><li style="margin-bottom:5px;"><a href="breaking-law-firms-reassess-billing-approaches-amid-rise-of-ai-15314.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15314. Breaking: Law firms reassess billing approaches amid rise of AI</a></li><li style="margin-bottom:5px;"><a href="breaking-youngest-mla-in-nwt-history-sworn-in-15313.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15313. Breaking: Youngest MLA in N.W.T. history sworn in</a></li><li style="margin-bottom:5px;"><a href="breaking-meta-agrees-to-communicate-better-with-canadians-locked--15312.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15312. Breaking: Meta agrees to communicate better with Canadians locked out of Facebook, Instagram accounts</a></li><li style="margin-bottom:5px;"><a href="industry-news-why-more-businesses-are-offering-seniors-deals-to-p-15311.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15311. Industry News: Why more businesses are offering seniors&#x27; deals to people aged 50-plus</a></li><li style="margin-bottom:5px;"><a href="15k-worth-of-search-and-rescue-gear-stolen-from-vancouver-team-me-15310.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15310. $15K worth of search and rescue gear stolen from Vancouver team member’s truck</a></li><li style="margin-bottom:5px;"><a href="industry-news-activists-demand-canadian-aid-transparency-as-israe-15309.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15309. Industry News: Activists demand Canadian aid transparency as Israel restricts shipments to Gaza</a></li><li style="margin-bottom:5px;"><a href="national-bank-updates-profitability-targets-after-beating-estimat-15308.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15308. National Bank updates profitability targets after beating estimates, hikes dividend</a></li><li style="margin-bottom:5px;"><a href="a-year-into-alberta-limiting-transgender-athletes-there-have-been-15307.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15307. A year into Alberta limiting transgender athletes, there have been no eligibility challenges</a></li><li style="margin-bottom:5px;"><a href="ontario-vote-tough-but-winnable-for-poilievre-strategists-say-15306.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15306. Ontario vote tough but winnable for Poilievre, strategists say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

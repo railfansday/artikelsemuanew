@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Proof-oriented programming in Verus vs. Lean</title>
+    <meta name="description" content="It has been revealed that A lot of people are now interested in software verification, both because AI is finding many bugs, and because AI is lowering the">
+    <meta name="keywords" content="proof, oriented, programming, verus, lean">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-proof-oriented-programming-in-verus-vs-lean-14076.html">
+    <meta property="og:title" content="Latest Update: Proof-oriented programming in Verus vs. Lean">
+    <meta property="og:description" content="It has been revealed that A lot of people are now interested in software verification, both because AI is finding many bugs, and because AI is lowering the">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-proof-oriented-programming-in-verus-vs-lean-14076.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Proof-oriented programming in Verus vs. Lean", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-03T09:42:09", "dateModified": "2026-12-06T00:13:20.460225", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-proof-oriented-programming-in-verus-vs-lean-14076.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Proof-oriented programming in Verus vs. Lean", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-proof-oriented-programming-in-verus-vs-lean-14076.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Proof-oriented programming in Verus vs. Lean?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that A lot of people are now interested in software verification, both\nbecause AI is finding many bugs, and because\nAI is lowering the barrier to entry to formal methods. I\nbelieve the future of verification is proof-oriented\nprogramming, a term I take from F*. A core element of"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Proof-oriented programming in Verus vs. Lean?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that A common concern with verification tools is that they can verify a\nmodel of your system, but not the system itself. For example, one can\nmodel the correctness of a consensus protocol like Raft in\nTLA+, but TLA+ cannot check that a Rust\nimplementation of Raft is written corr"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T09:42:09">
+    <meta property="article:modified_time" content="2026-12-06T00:13:20.460225">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Proof-oriented programming in Verus vs. Lean">
+    <meta name="twitter:description" content="It has been revealed that A lot of people are now interested in software verification, both because AI is finding many bugs, and because AI is lowering the">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Proof-oriented programming in Verus vs. Lean</h1>
+        <div class="meta-line">🌐 Source: <strong>Willcrichton</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 20 min read (3947 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Proof-oriented programming in Verus vs. Lean%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-proof-oriented-programming-in-verus-vs-lean-14076.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Proof-oriented programming in Verus vs. Lean&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-proof-oriented-programming-in-verus-vs-lean-14076.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that A lot of people are now interested in software verification, both
+because AI is finding many bugs, and because
+AI is lowering the barrier to entry to formal methods.</li><li style='margin-bottom:6px;'>It has been revealed that A common concern with verification tools is that they can verify a
+model of your system, but not the system itself.</li><li style='margin-bottom:6px;'>Sources indicate that specifically, we’re going to implement a verified bitset.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-14076"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-14076"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-14076"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Proof-oriented programming in Verus vs. Lean" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-14076">It has been revealed that A lot of people are now interested in software verification, both
+because AI is finding many bugs, and because
+AI is lowering the barrier to entry to formal methods. I
+believe the future of verification is proof-oriented
+programming, a term I take from F*. A core element of proof-oriented
+programming is that a system’s specification can be proven directly
+about its implementation. As of November 2026, there are two
+proof-oriented programming languages that seem poised to catch on: Verus and Lean. This post describes a small case
+study which illustrates the contrasts between the two approaches.</p>
+<p>It has been revealed that A common concern with verification tools is that they can verify a
+model of your system, but not the system itself. For example, one can
+model the correctness of a consensus protocol like Raft in
+TLA+, but TLA+ cannot check that a Rust
+implementation of Raft is written correctly. There are plenty of
+workarounds like differential
+testing, but hopefully the future does not consist solely of
+workarounds.</p>
+<p>Sources indicate that specifically, we’re going to implement a verified bitset. A bitset is
+an efficient data structure for sets of numbers over a small fixed
+domain. For example, say we want a set which can contain the numbers 0
+to 127. We can represent that set as two 64-bit integers. To insert the
+number 5, we set the 5th bit on the first integer to a 1. Operations
+like set union reduce to bit operations like
+bitwise-OR.</p>
+<p>Industry observers note that bitsets are a nice case study because their implementation is small
+and self-contained, and their specification is straightforward: a bitset
+should behave like a “normal” or “abstract” set. Moreover, neither Verus
+nor Lean appears to have a bitset implementation, so it was a fun
+exercise for me! For context, I know a lot about Rust, a moderate amount
+about Lean, and very little about Verus. I apologize in advance for
+errors or unnecessarily complex proofs. All code in this post is
+publicly available at willcrichton/verified-bitset.</p>
+<p>AI disclosure: The text of this post was
+written entirely by hand. I largely wrote the specifications by hand
+with light AI assistance. I used AI heavily to
+generate the proof terms.</p>
+<p>A bitset is defined by a domain, or the maximum number of
+elements in the set. The bitset contains an array of fixed-size
+integers, for simplicity always 64-bit. This array needs
+⌈domain / 64⌉ words. We’ll look at the Verus definition on
+the left, and the Lean definition on the right (or top / bottom on
+mobile).</p>
+<p>It has been revealed that one difference is that the domain is encoded as a field in Rust and
+as a type parameter in Lean. The type parameter encoding seems like the
+most proof-oriented design, because the field words carries
+its length numWords d in its type (i.e., it is
+intrinsically verified). But the field encoding is idiomatic
+for Rust, and a type parameter would not work as expected — a type such
+as [u64; num_words(d)] is at the moment unstable in Rust and
+unsupported in Verus (we thus must use extrinsic
+verification).</p>
+<p>Recent findings suggest that another difference is that the Rust words array contains
+unboxed integers, while in Lean, words will box each word
+individually. We would need to use a specialized type of unboxed integer
+arrays in Lean to get memory-parity with Rust.</p>
+<p>Sources indicate that the num_words implementation in Rust is more complex
+than Lean in two ways. First is auto_spec, which we will
+discuss shortly. Second is the idiosyncratic implementation of ceiling
+division. In Rust, the domain is a usize, meaning it can
+overflow (which Verus categorically prevents). The expression
+(d + 63) / 64 overflows for
+d &gt; usize::MAX - 63. This is not an problem in Lean
+because most arithmetic happens on natural numbers (Nat)
+which have unbounded size.</p>
+<p>In a recent development, A seasoned Rust programmer might observe that div_ceil
+is exactly the function we want. The problem is that as of the time of
+writing, the Verus standard library does not provide a formal semantics
+for div_ceil. We could in theory provide one ourselves, but
+I don’t want to make this post more complicated than it already is!</p>
+<p>The last difference is how we encode data structure invariants. Bitsets have two key invariants:.</p>
+<p>Lean has the length invariant encoded already, so it only needs the
+padding invariant. You can read WF as: “for all words and
+for all bits, if the number corresponding to the word/bit is outside the
+domain, then its bit should be 0” (represented as a helper function
+testBit). We then attach WF to
+Bitset by making it a field
+wf : Bitset.WF words. Thus the data structure always
+carries its proof of well-formedness.</p>
+<p>Rust needs both invariants encoded in wf. The first one
+is straightforward, that the number of words is correct. The
+wf_padding invariant reveals how Verus properties can be more
+verbose than equivalent Lean properties in two ways:.</p>
+<p>It has been revealed that lean contains a rich library of auxiliary types to support
+specification. To articulate “for all numbers less than 64”, you can
+quantify over Fin 64, the type of such numbers. But in
+Verus, you have to write
+forall |bit: usize| bit &lt; 64 ==&gt; ....</p>
+<p>In a recent development, verus requires annotations to inform the underlying
+SMT solver how to deal with quantifiers. The
+#[trigger] annotation on test_bit tells the
+solver how to instantiate idx and bit (see the Verus
+guide).</p>
+<p>Industry observers note that in Verus, we can attach wf to Bitset in one
+of two ways. One option is to add requires self.wf() and
+ensures self.wf() on every method. The other option is to
+use a specific mechanism called #[type_invariant]. I tried this, but it seems to interact poorly with methods requiring
+longer-lived mutable borrows (such as union, which uses
+iter_mut over words), so I abandoned it in favor of the
+first approach.</p>
+<p>Sources indicate that the foundation of the bitset is checking whether it contains an
+element. Given a number n, we look it up by first getting
+its coordinates, or which word and which bit to check. Then we
+test whether that word contains that bit.</p>
+<p>Sources indicate that the Rust code here is largely idiomatic with two Verus additions. First, we would like to use functions such as coords and
+num_words within both specifications (such as
+wf) and implementations (such as contains). In
+Verus, these are different languages, so auto_spec allows
+coords to be used in both places. (This only works under
+certain conditions, and I can’t find good documentation for
+auto_spec, so hard to offer more details.) Second, in Rust,
+contains has a requires clause indicating the
+preconditions that the bitset is well-formed (recall the previous
+section) and that n is within the domain.</p>
+<p>The Lean code is simpler but with its own idiosyncrasies. The word
+index produced by coords is of type
+Fin (numWords d), which requires us to prove that
+n / 64 &lt; numWords d. Thankfully the grind
+tactic can easily dispatch this proof. Note that the
+@[grind] annotation on coords makes the
+definition of coords transparent to the grind
+tactic, similar to the concept of an broadcast proof in
+Verus.</p>
+<p>The two preconditions are already captured by the wf
+field on Bitset and the type of n as
+Fin d. Another notable detail is that in Lean, because
+s.words is indexed by a Fin (i.e., a proof
+that the index is in-bounds), indexing does not incur a bounds-check. In
+Rust, while Verus does ensure that the bounds-check never panics, Verus
+does not change the underlying Rust semantics. To actually eliminate the
+runtime bounds-check, you have to write (provably safe)
+unsafe code like this:.</p>
+<p>To prove the correctness of the bitset, we need to show that it
+behaves like a normal set. First, we need a way to convert a bitset into
+a normal set.</p>
+<p>Lean’s Mathlib provides a data structure of finite sets called Finset,
+so we model the bitset as a Finset (Fin d), or a finite set
+of the numbers up to d. We construct this with
+Finset.univ (the set of all values in the type
+Fin d), and filter it to those numbers contained in
+s. Additionally, we provide a theorem which relates
+Bitset.contains to the membership operator on
+Finset and add it to the simp tactic
+(comparable to grind, but with different search
+strategies). This theorem is necessary to make the proofs of the
+remaining theorems which connect Bitset to
+Finset relatively compact.</p>
+<p>The eagle-eyed functional programmer may notice an unnecessary
+eta-expansion where (s.contains ·) is shorthand for
+fun x =&gt; s.contains x. We have to do this because
+Finset.filter expects a function which returns a
+Prop (a proposition, True or
+False, potentially undecidable), but contains
+returns a Bool (a boolean, true or
+false, decidable). The eta-expansion allows Lean to
+automatically convert from Bool to Prop on our
+behalf. It’s useful to observe this distinction because it doesn’t exist
+in Verus!</p>
+<p>Sources indicate that verus provides a standard library of abstract collection
+types for which the SMT solver provides a theory. Thankfully this includes a set, so we model our bitset as a
+Set. Verus provides first-class support for the
+idea of “the abstract view on this concrete Rust object”, represented by
+the View trait. Hence, we implement View for
+Bitset with the view type being
+Set.</p>
+<p>According to recent reports, in Verus, we define the set as a filtered range. The range goes from
+0 to domain, and then we filter for containment. Note that
+@ is a Verus shorthand for .view(). So
+self.words@ converts the Rust type
+Vec into the SMT/Verus type
+Seq.</p>
+<p>According to recent reports, one small but annoying thing here is the difference in integer types. Rust vectors are indexed by usize, while Verus sequences
+are indexed by the abstract SMT int type,
+hence we have to cast idx as int. A consequence of this
+annoyance is that the implementation of contains is largely
+duplicated here. Whereas in Lean we could directly use
+contains at the specification and implementation levels, we
+can’t do that in Verus. auto_spec does not work for
+contains due to the index type mismatch.</p>
+<p>Our bitset theorems will need to reason about a bunch of bit
+operations. These lower-level lemmas are more general than the bitset
+library, so we can extract them as standalone statements which might
+exist in a separate module. Here’s one example:.</p>
+<p>According to recent reports, this theorem states that bitwise-OR is equivalent to
+logical-OR with respect to testBit. The
+statement of the theorem is pretty similar between Verus and Lean. The
+proof similarly mostly consists of “run a bitvector solver”, either
+by (bit_vector) or bv_decide. Annoyingly in Verus, you have to fully restate the theorem when stuffing
+it into the solver. Both theorems are registered with solvers — Lean
+using simp, grind like before, and Verus using broadcast. The broadcast use declaration allows the bitset to
+explicitly import these proofs into the solver’s scope.</p>
+<p>Now we can put all the pieces together to define a verified method
+which constructs an empty bitset.</p>
+<p>In both Rust and Lean, we build a vector of length
+num_words. We also ensure the resulting set is well-formed,
+either by providing the proof wf := ... or by
+ensures set.wf(). To declare that the resulting set is the
+empty set, we assert that it is equal to the empty abstract set, either
+Set::empty() in Verus or Finset.empty (∅) in
+Lean.</p>
+<p>Notably in Verus, we also declare that
+set.domain() == d. This is because Verus only reasons
+modularly about executable code such as empty, meaning
+proofs about code using empty cannot look into its
+implementation. This equality predicate is necessary for library clients
+to write code such as Bitset::empty(10).contains(9), since
+they need to know that d == 10 to know that 9
+is within the domain. In Lean, the domain is already in the bitset’s
+type, so this is not necessary.</p>
+<p>In a recent development, next, we see how to insert an element into the set. This follows a
+familiar pattern from the previous function, except now it involves
+mutation.</p>
+<p>In a recent development, the Lean implementation uses a purely-functional style. (We’ll see an
+imperative Lean style shortly.) Mutating the vector with
+s.words.modify nominally produces a latest vector, which we
+put into a new Bitset. However, if no other code holds a
+reference to words, then the Vector.modify
+documentation says that the underlying storage is modified in-place. The
+theorem that insert is correct is still short and sweet:
+the insert on a Bitset behaves like insert on a
+Finset.</p>
+<p id="sec-mid-14076">Sources indicate that one bizarre piece of Lean syntax is the (eq := _)
+annotation on the first let-binding. This annotation is needed because
+the wf proof is produced inside the definition of
+insert rather than outside. Specifically, let-bindings with
+pattern matching by default “forget” their provenance, so the
+grind tactic does not know that
+idx = (coords n).1. The (eq := _) annotation
+puts that fact into the function’s type context, enabling
+grind to succeed in proving well-formedness.</p>
+<p>In Verus, we use an idiomatic &amp;mut self reference. This requires us to show that the data structure is still valid after
+being changed, specifically we ensure final(self).wf() and
+also ensure that domain has not changed. This uses the
+old(..) and final(..) syntaxes to refer to a
+variable’s value at the beginning and end of the function. The theorem
+that insert is correct again looks like the one in Lean,
+but using @ instead of toFinset.</p>
+<p>Thus far the proofs have been relatively trivial — one or two tactics
+in Lean, and fully automated in Verus. A more interesting example is
+computing whether one bitset is the subset of another, relying on the
+helper function word_subset(a, b) = a &amp; !b == 0.</p>
+<p>According to recent reports, in Rust, we idiomatically define is_subset using the
+.iter().zip(..).all(..) iterator sequence. The semantics of
+is_subset is modeled in terms of the abstract set
+.subset_of method in Verus. However, Verus requires two
+additional forms of specification. First, a postcondition on the
+.all lambda states that it returns its body. This feels
+unfortunately redundant, but Verus needs it due to its modularity
+requirements. Second, Verus needs a lemma to support the
+SMT solver, which cannot automatically verify
+is_subset without it. The lemma itself relates the concepts
+of subsetting and containment, saying that A ⊆ B iff all the words in A
+are bit-subsets of the words in B.</p>
+<p>It has been revealed that in Lean, we use the Vector.isEqv
+function which works similarly to .zip(..).all(..): it
+returns true iff the two inputs are equivalent under the given function,
+wordSubset. The correctness of isSubset is
+similarly defined as iff A is a bit-subset of B, then
+Finset of A is a subset of the Finset of B. The proof involves several tactics, including helper theorems from the
+Vector, Finset, and UInt64
+modules.</p>
+<p>Why these proofs? How did I know to define
+lemma_is_subset exactly as it is, or to use
+simp with its particular inputs? I did not know. I largely
+relied on AI assistance (specifically Claude Fable 5.2) to
+generate the proof terms and supporting lemmas. I’ll speak more to this
+in the reflection at the end.</p>
+<p>Recent findings suggest that finally, we conclude with the most ambitious method: unioning one
+bitset into another. Specifically, union s t will add all
+the elements from t to s, and it will return
+true if s changed in the process. We will now
+consider each language in turn.</p>
+<p>In the Rust implementation, I picked a style I felt most idiomatic
+for non-Verus Rust: using iter_mut().zip to get mutable
+references to pairs of words, and then bitwise-OR-ing them
+in a for-loop. In both the Rust and Lean versions, it would likely
+simplify the proof to iterate over just an integer range, and then index
+in the loop body. But my goal is to write implementations that look
+beautiful, and then find the proofs that match.</p>
+<p>The majority of the function is dedicated to Verus code. The pre/post
+conditions are similar to those for insert. The loop
+performs the bitwise-OR over all the words of
+self, and updates changed accordingly. This
+loop requires an invariant to describe its behavior. The first invariant
+indicates “the function has mutated self for all i
+up to the current iteration”, and the second invariant says “changed
+reflects whether t is not a subset of self”. The loop_isolation(false) attribute allows the solver to
+reason about the loop in its context, so for example we do not need to
+write final(self).wf() as part of the invariant.</p>
+<p>In a recent development, verus uses a =~= b to mean “a is
+extensionally equal to b”. This is primarily used for data
+structures, so for a set this means k ∈ a ⇔ k ∈ b. Normally
+Verus automatically converts == to =~= when
+equating sets, but this conversion only happens for simple clauses. Because of the negation operator, we have to spell out
+=~=.</p>
+<p>One confusing element is that the loop invariant has to be written in
+terms of the “ghost” variables (non-runtime variables)
+old_words and new_words rather than
+self.words@ and final(self).words@ directly. If you substitute the let ghost definitions into the
+invariant, then Rust will complain that
+self.words.iter_mut() conflicts with
+final(self). Intuitively this does not make sense, because
+let ghost should disappear at runtime, but it seems a
+limitation of Verus’s particular macro expansion.</p>
+<p>Industry observers note that finally, observe that the lemma_is_subset must be
+imported into the solver’s context via the proof { .. }
+block for the whole proof to succeed.</p>
+<p>Union can be implemented in several ways depending on the style of
+programming and constraints in terms of computation and memory.</p>
+<p>A straightforward functional-style implementation of
+union in Lean which uses Lean’s libraries looks like
+this:.</p>
+<p>In a recent development, this uses Vector.mapFinIdx
+to map over each word along with its index, bitwise-ORing
+with t. The proof of well-formedness is straightforward. However, the Δ implementation is less efficient than in
+Rust, because (a) isSubset requires three bit operations
+per word rather than one, and (b) isSubset requires a
+second pass over the data with all its attendant cache issues.</p>
+<p>This simple implementation has a correspondingly simple proof of
+correctness:.</p>
+<p>The first theorem says that unionFunc on bitsets
+implements union on Finset. The second theorem says that
+iff Δ is true, then the unioned set is not equal to the
+original set.</p>
+<p>Another possibility is to write an imperative-style implementation
+using Lean’s support for monads:.</p>
+<p>Sources indicate that this code reads more like the Rust implementation. However, the inner
+loop needs to be factored into a separate unionImpWords
+helper function. The reason is that unlike empty and
+insert, here the proof of well-formedness
+(wf := by ...) requires nontrivial reasoning. The proof is
+therefore dramatically simpler if we can write a lemma about
+unionImpWords and use that inside the proof of
+well-formedness as well as in the proof of functional correctness of
+union. This pattern is often used in Lean libraries by
+having an inner “raw” data structure which lacks an invariant (e.g., Std.DHashMap.Raw),
+and then an outer “nice” data structure which bundles the raw data with
+an invariant (e.g., Std.DHashMap).</p>
+<p>I originally implemented unionImpWords with a subtle
+performance matter. If the for-loop iterates over both vectors like
+sw in s, tw in t, then both s' and the
+for-loop’s iterator hold a reference to the same input data, which
+causes a copy rather than in-place update when s'.set is
+called.</p>
+<p>The proof of correctness for unionImpWords involves
+using Lean’s vcgen
+tactic for verifying imperative code:.</p>
+<p>Recent findings suggest that this proof is tough to explain without a lot more context — I
+recommend reading Lean’s guide to
+vcgen. Focus on the theorem statement which describes
+the high-level behavior of unionImpWords. First, the
+resulting words contain the bitwise-OR of the input words. Second, the Δ boolean reflects whether the second set of
+words is not a subset of the first set (duplicating the implementation
+of isSubset, which could be factored into a helper).</p>
+<p>The unionImpWords_spec theorem is used in the
+unionImp well-formedness proof, and it also supports the
+corresponding toFinset_unionImp_words and
+toFinset_unionImp_Δ theorems which are very similar to
+those for unionFunc, so I do not reproduce them here.</p>
+<p>Recent findings suggest that an intermediate approach is to write in a functional-inductive style. This loses some of the conciseness of the functional-library style, but
+it has equivalent efficiency to the imperative style while requiring a
+much smaller proof:.</p>
+<p>Like the imperative proof, this requires a separate
+unionInd.go_spec theorem which proves a lower-level
+statement of behavior about unionInd through induction. Specifically, it proves that unionInd implements
+union for indices starting at i and
+onward.</p>
+<p>Note that the if-expression requires the syntax
+_ : i &lt; numWords d for a similar reason to the
+let (eq := _) annotation earlier. It introduces the fact
+that i &lt; numWords d into the function body’s type
+context, which allows the indexing such as s.words[i] to
+prove that i is in-bounds.</p>
+<p>Recent findings suggest that overall, I am fairly pleased with the result in
+both languages. I felt that I did not have to seriously sacrifice code
+style or performance to achieve correctness.</p>
+<p>I did experience several “abstraction taxes” where trying to write a
+clean implementation led to an ugly or impossible proof.</p>
+<p>It has been revealed that lean: I disliked how I have to sprinkle various
+let (eq := _) and if _ : ... annotations
+around to bring a proof term into the function body scope. In the
+union example, I had to forgo abstraction to achieve
+optimal performance.</p>
+<p>Verus: The spec language being different from
+the implementation language introduces a lot of papercuts, like the
+limitations of #[auto_spec]. I also had to fight a bit to
+use the abstractions I wanted like .iter().zip(..).all(..),
+which required an additional lemma specifically to model the interaction
+of zip, all, and the postcondition. It wasn’t
+impossible, but the solver would have been happier if I wrote C-like
+Rust.</p>
+<p>I found that my AI assistant would continually make lots
+of small choices that passed the verifier but reduced the code quality
+(often related to the abstraction tax). For example in Verus, the
+AI will happily inline definitions into lemmas (causing
+repeated code), and it will stuff a function full of proofs even when
+some of those facts ought to live as standalone statements. Taste still
+matters!</p>
+<p>Sources indicate that I came into this experience with a lot of skepticism about primarily
+SMT-based approaches to verification. I still have no idea
+how people are supposed to debug the spartan “postcondition not
+satisfied” errors that get emitted from Verus, versus interactively
+proving theorems in Lean and always having a clear statement of the
+current goal and its environment. But perhaps proof is a non-glitch now
+due to AI. I certainly would have taken 10x longer to write
+both the Verus and Lean proofs if purely by hand.</p>
+<p id="sec-end-14076">At least, specifications will always matter because they need to be
+either written or reviewed by humans. Lean has an unambiguously better
+spec language than Verus, both for its consistency (same as
+implementation language) and for its breadth (full of rich primitives
+like Fin and Finset). Lean offers the ability
+to express both extrinsic and intrinsic forms of verification, while
+Verus seems largely targeted at extrinsic verification. Yet, Lean as an
+implementation language is still much more experimental compared to the
+battle-tested Rust language and compiler. My intuition is that Verus
+feels like the near future of proof-oriented programming, and Lean feels
+like the far future.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-openai-tells-employees-it-must-lean-into-the-pressu-9966.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: OpenAI tells employees it must ‘lean into the pressures’ of being public tech giant</a></li><li><a href="what-is-lean-a-guide-to-the-software-verifying-ai-maths-breakthro-9769.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What is Lean? A guide to the software verifying AI maths breakthroughs</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://willcrichton.net/notes/verus-lean-bitset/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-why-do-we-tolerate-bad-leaders-14077.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #14077. Latest Update: Why Do We Tolerate Bad Leaders?</a></div>
+        <div><a href="latest-update-yes-p-256-is-probably-cooked-14075.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #14075. Latest Update: Yes, P-256 is probably cooked &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="bitcoin-could-quantum-proof-80-of-its-supply-in-4-hours-analyst-s-15201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15201. Bitcoin Could Quantum-Proof 80% of Its Supply in 4 Hours, Analyst Says
+        </a>
+        
+        <a href="eight-great-programming-books-that-are-still-must-reads-11239.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11239. Eight great programming books that are still must-reads
+        </a>
+        
+        <a href="towards-proof-of-authorship-10903.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10903. Towards Proof of Authorship
+        </a>
+        
+        <a href="latest-update-openai-tells-employees-it-must-lean-into-the-pressu-9966.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9966. Latest Update: OpenAI tells employees it must ‘lean into the pressures’ of being public tech giant
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="austrias-raphael-haaser-finds-late-speed-takes-opening-super-g-fo-15317.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15317. Austria&#x27;s Raphael Haaser finds late speed, takes opening super-G for 1st World Cup win</a></li><li style="margin-bottom:5px;"><a href="tech-report-he-survived-the-humboldt-broncos-crash-now-hes-helpin-15316.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15316. Tech Report: He survived the Humboldt Broncos crash. Now, he&#x27;s helping para athletes thrive</a></li><li style="margin-bottom:5px;"><a href="latest-update-hes-spent-decades-building-models-of-the-prairies-d-15315.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15315. Latest Update: He&#x27;s spent decades building models of the Prairies&#x27; disappearing grain elevators</a></li><li style="margin-bottom:5px;"><a href="breaking-law-firms-reassess-billing-approaches-amid-rise-of-ai-15314.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15314. Breaking: Law firms reassess billing approaches amid rise of AI</a></li><li style="margin-bottom:5px;"><a href="breaking-youngest-mla-in-nwt-history-sworn-in-15313.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15313. Breaking: Youngest MLA in N.W.T. history sworn in</a></li><li style="margin-bottom:5px;"><a href="breaking-meta-agrees-to-communicate-better-with-canadians-locked--15312.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15312. Breaking: Meta agrees to communicate better with Canadians locked out of Facebook, Instagram accounts</a></li><li style="margin-bottom:5px;"><a href="industry-news-why-more-businesses-are-offering-seniors-deals-to-p-15311.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15311. Industry News: Why more businesses are offering seniors&#x27; deals to people aged 50-plus</a></li><li style="margin-bottom:5px;"><a href="15k-worth-of-search-and-rescue-gear-stolen-from-vancouver-team-me-15310.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15310. $15K worth of search and rescue gear stolen from Vancouver team member’s truck</a></li><li style="margin-bottom:5px;"><a href="industry-news-activists-demand-canadian-aid-transparency-as-israe-15309.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15309. Industry News: Activists demand Canadian aid transparency as Israel restricts shipments to Gaza</a></li><li style="margin-bottom:5px;"><a href="national-bank-updates-profitability-targets-after-beating-estimat-15308.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15308. National Bank updates profitability targets after beating estimates, hikes dividend</a></li><li style="margin-bottom:5px;"><a href="a-year-into-alberta-limiting-transgender-athletes-there-have-been-15307.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15307. A year into Alberta limiting transgender athletes, there have been no eligibility challenges</a></li><li style="margin-bottom:5px;"><a href="ontario-vote-tough-but-winnable-for-poilievre-strategists-say-15306.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15306. Ontario vote tough but winnable for Poilievre, strategists say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

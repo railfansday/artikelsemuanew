@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker</title>
+    <meta name="description" content="According to recent reports, A marketplace contract download should return a recipient-marked PDF through a short-lived, single-purpose URL, while an appen">
+    <meta name="keywords" content="implementing, node, contract, watermarks, expiring, links">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/implementing-nodejs-contract-watermarks-expiring-links-with-a-go--14788.html">
+    <meta property="og:title" content="Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker">
+    <meta property="og:description" content="According to recent reports, A marketplace contract download should return a recipient-marked PDF through a short-lived, single-purpose URL, while an appen">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fe5eijcgxtjzy8yct7tan.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/implementing-nodejs-contract-watermarks-expiring-links-with-a-go--14788.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fe5eijcgxtjzy8yct7tan.png"], "datePublished": "2026-12-06T00:10:39", "dateModified": "2026-12-06T00:17:51.830469", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/implementing-nodejs-contract-watermarks-expiring-links-with-a-go--14788.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker", "item": "https://railfansday.github.io/artikelsemuanew/artikel/implementing-nodejs-contract-watermarks-expiring-links-with-a-go--14788.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, A marketplace contract download should return a recipient-marked PDF through a short-lived, single-purpose URL, while an append-only audit event binds the recipient, document revision, watermark digest, and download decision. The least complex design that preserves batch"}}, {"@type": "Question", "name": "What are the key details about Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker?", "acceptedAnswer": {"@type": "Answer", "text": "Short answer: watermark asynchronously, publish only after the artifact and audit record both succeed, and expire authorization independently from object retention. A page for download latency means this boundary failed; adding more request workers merely hides it until the next contract batch."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-06T00:10:39">
+    <meta property="article:modified_time" content="2026-12-06T00:17:51.830469">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker">
+    <meta name="twitter:description" content="According to recent reports, A marketplace contract download should return a recipient-marked PDF through a short-lived, single-purpose URL, while an appen">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fe5eijcgxtjzy8yct7tan.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 7 min read (1360 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker%20https://railfansday.github.io/artikelsemuanew/artikel/implementing-nodejs-contract-watermarks-expiring-links-with-a-go--14788.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker&url=https://railfansday.github.io/artikelsemuanew/artikel/implementing-nodejs-contract-watermarks-expiring-links-with-a-go--14788.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, A marketplace contract download should return a recipient-marked PDF through a short-lived, single-purpose URL, while an append-only audit event binds the recipient, document revision, watermark digest, and download decision.</li><li style='margin-bottom:6px;'>Short answer: watermark asynchronously, publish only after the artifact and audit record both succeed, and expire authorization independently from object retention.</li><li style='margin-bottom:6px;'>It has been revealed that the page states contract_download_latency_burn_rate_high.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-14788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-14788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-14788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Implementing Node.js Contract Watermarks — Expiring Links with a Go Worker" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fe5eijcgxtjzy8yct7tan.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-14788">According to recent reports, A marketplace contract download should return a recipient-marked PDF through a short-lived, single-purpose URL, while an append-only audit event binds the recipient, document revision, watermark digest, and download decision. The least complex design that preserves batch throughput is a Node.js control plane backed by a bounded Go worker pool: prepare each recipient copy once, store it under an opaque object key, and authorize downloads without regenerating the PDF on the request path.</p>
+<p>Short answer: watermark asynchronously, publish only after the artifact and audit record both succeed, and expire authorization independently from object retention. A page for download latency means this boundary failed; adding more request workers merely hides it until the next contract batch.</p>
+<p>It has been revealed that the page states contract_download_latency_burn_rate_high. On-call sees successful authorization checks followed by requests waiting on CPU-heavy PDF work, a growing preparation queue, and no corresponding rise in object-store reads. The user sees a spinner precisely when a signed contract should feel final.</p>
+<p>That is the wrong moment to compose a document.</p>
+<p>The earlier signal is queue age, not queue depth. Depth states how much work exists, but a marketplace batch can legitimately create a large queue; the age of the oldest ready job says whether available capacity is keeping its promise. Define two service-level indicators: preparation success before the contract's publish deadline, and authorization latency for an already prepared artifact. Keep PDF execution time as a diagnostic distribution, not as the user-facing objective.</p>
+<p>Capacity planning starts with a plain inequality. If a launch produces 48,000 recipient artifacts over a 20-minute preparation window, required sustained throughput is 40 artifacts per second before headroom. Measure one worker's safe throughput on representative contracts, including font embedding and image-heavy pages, then set the concurrency bound from CPU and memory saturation rather than from queue length. Those numbers are an example workload, not a benchmark; replace them with measured arrival volume and service time. Suppose a test demonstrates a worker slowing sharply on image-heavy contracts: increasing the pool from 8 to 16 might raise completions while also pushing memory into swap, so the apparent capacity gain disappears in the tail. I would keep the smaller bound until a mixed corpus demonstrates that the larger pool improves deadline attainment without exhausting memory. That is a capacity decision, not a preference for a runtime.</p>
+<p>The alert should compare oldest-job age with the remaining publish window and page only when the error-budget burn is actionable. A warning can fire when projected drain time approaches the deadline. The page fires when the projection crosses it for long enough to exclude a short batch spike.</p>
+<p>The control plane accepts a contract revision and recipient identifier, creates an opaque job ID, and records the requested operation. A worker retrieves immutable source bytes, applies visible recipient text, computes a digest of the resulting bytes, stores the artifact, and commits an audit event before marking the job publishable. The object key must not contain an email address or contract title.</p>
+<p>Do not treat a visible watermark as an access-control system. It supplies attribution after authorized delivery; authorization still requires a narrowly scoped, expiring capability. Likewise, signing a URL does not sign the contract's contents. PDF structure is standardized by ISO 32000-2, while the legal or cryptographic meaning of a contract signature is a separate concern that must be specified for the jurisdiction and workflow.</p>
+<p>This runnable Go example isolates the concurrency and publication rule. Render stands behind a PDF implementation tested against the document profiles the marketplace accepts; keeping that interface narrow makes malformed-input tests and renderer replacement possible without changing delivery semantics.</p>
+<p>One detail matters: a retry uses the same job ID and therefore the same object key. The store and audit layer must make that operation idempotent by accepting the same digest and rejecting a different digest for an already published job. Otherwise a renderer change during a retry can leave the audit trail describing bytes the recipient never received.</p>
+<p id="sec-mid-14788">It has been revealed that short-lived download authorization should bind an artifact key, recipient, expiry instant, and random token ID. Store only a hash of that token ID if one-time redemption is required. Evaluate expiry with server time, reject an artifact whose job is not publishable, append the outcome, and then redirect or stream; never put recipient data into a query string merely to make the watermark traceable.</p>
+<p>According to recent reports, four measurements are enough to expose the first-order failure: oldest ready-job age, completed artifacts per second, preparation failures by bounded reason, and active workers against the configured limit. Add histograms for render duration and output size because the tail, not the average, determines how much concurrency fits in memory.</p>
+<p>In a recent development, instrumentation belongs around state transitions. A job moving from ready to running records queue wait; running to prepared records execution duration; an authorization decision records allow or deny without logging the raw capability. Audit events and operational logs serve different retention and access needs, even when both begin with the same event envelope.</p>
+<p>According to recent reports, the transition schema deliberately excludes email addresses, names, signed URLs, and contract text. Correlation uses pseudonymous identifiers; privileged audit lookup can resolve them through a separately controlled system. Logs remain useful without becoming a second document repository.</p>
+<p>In a recent development, test the unhappy paths before tuning concurrency: a truncated source PDF, a renderer timeout, an object write that succeeds before the audit append fails, duplicate delivery of one queue message, an expired capability, and two workers claiming the same job. For batch tests, vary page count and embedded image size rather than cloning one small fixture thousands of times. A uniform fixture gives a reassuring throughput number and a misleading memory ceiling.</p>
+<p>According to recent reports, the relevant buy-versus-build question is who owns the throughput envelope and the evidence chain. It is not a feature checklist.</p>
+<p>A managed route can reduce component ownership, but quota behavior and evidence export become acceptance criteria. A self-operated route gives direct control over concurrency and telemetry, while placing parser security, dependency updates, and capacity tests on the platform team. Neither answer is universally safer. The batch arrival curve, deadline, document complexity, compliance review, and staffed on-call rotation decide.</p>
+<p>In a recent development, the worker-pool design has a clear limitation: it is a poor fit when every download must reflect data changed seconds earlier, because precomputation either serves stale content or repeatedly discards expensive artifacts. In that case, generate on demand behind a strict concurrency gate and accept a higher latency objective, or generate a stable base PDF ahead of time and add only the recipient overlay during delivery. It is also the wrong ownership choice for a team without capacity to patch a parser and rehearse recovery; a managed document service may reduce that burden, provided its quota, audit-export, deletion, and exit behavior pass review. The trade-off is control over batch throughput in exchange for more on-call surface.</p>
+<p>Deployment should canary renderer changes against a fixed corpus and compare output digests only when deterministic output is an explicit invariant. Otherwise validate structural readability, expected page count, required watermark presence, and audit linkage. Roll back before mixing renderer versions inside one contract revision unless the audit schema records the renderer build.</p>
+<p>The final trap is paging on any nonzero queue age. That threshold catches normal bursts, wakes someone who cannot improve the outcome, and teaches the team to distrust the signal. Conversely, a threshold at the full publish window leaves no time to drain the queue.</p>
+<p>Set warning and page thresholds from measured drain rate, remaining deadline, and error-budget policy. Recalculate the projection when worker saturation or render-time distribution changes. Then replay representative batch traces against the rule and count pages that demanded no action; false-positive cost belongs in the review alongside missed deadlines, because an alert that is routinely silenced is not a control.</p>
+<p id="sec-end-14788">The operational decision is concise: keep watermark generation off the download path, publish only audited artifacts, and page on threatened deadlines rather than on raw backlog. Everything else is an implementation choice that should survive a load test and an evidence review.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="global-economy-to-add-89-million-net-new-jobs-by-2032-but-worker--13515.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms</a></li><li><a href="tech-report-ex-nasa-worker-stole-40k-space-wheel-to-sell-on-faceb-10947.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Ex-NASA worker stole $40k space wheel to sell on Facebook and now faces years in prison</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/quintonshaw1483/implementing-nodejs-contract-watermarks-expiring-links-with-a-go-worker-m8" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="upgrade-your-next-grilled-cheese-with-a-sweet-tangy-store-bought--14789.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #14789. Upgrade Your Next Grilled Cheese With A Sweet &amp; Tangy S</a></div>
+        <div><a href="mcdonalds-customer-places-a-savvy-egg-mcmuffin-order-to-load-up-o-14787.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #14787. McDonald&#x27;s Customer Places A Savvy Egg McMuffin Order T &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-links-1252026-15274.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15274. Tech Report: Links 12/5/2026
+        </a>
+        
+        <a href="data-centres-arent-an-insurance-problem-theyre-a-contract-problem-14992.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #14992. Data centres aren't an insurance problem, they're a contract problem, Marsh execs say
+        </a>
+        
+        <a href="breaking-the-nightingale-by-shaw-contract-unfolds-across-a-fictio-14708.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #14708. Breaking: The Nightingale by Shaw Contract Unfolds Across a Fictional Boutique Hotel
+        </a>
+        
+        <a href="googles-uk-ai-click-tag-travels-with-shared-links-via-sejournal-m-14451.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #14451. Google’s UK AI Click Tag Travels With Shared Links via @sejournal, @MattGSouthern
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="austrias-raphael-haaser-finds-late-speed-takes-opening-super-g-fo-15317.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15317. Austria&#x27;s Raphael Haaser finds late speed, takes opening super-G for 1st World Cup win</a></li><li style="margin-bottom:5px;"><a href="tech-report-he-survived-the-humboldt-broncos-crash-now-hes-helpin-15316.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15316. Tech Report: He survived the Humboldt Broncos crash. Now, he&#x27;s helping para athletes thrive</a></li><li style="margin-bottom:5px;"><a href="latest-update-hes-spent-decades-building-models-of-the-prairies-d-15315.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15315. Latest Update: He&#x27;s spent decades building models of the Prairies&#x27; disappearing grain elevators</a></li><li style="margin-bottom:5px;"><a href="breaking-law-firms-reassess-billing-approaches-amid-rise-of-ai-15314.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15314. Breaking: Law firms reassess billing approaches amid rise of AI</a></li><li style="margin-bottom:5px;"><a href="breaking-youngest-mla-in-nwt-history-sworn-in-15313.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15313. Breaking: Youngest MLA in N.W.T. history sworn in</a></li><li style="margin-bottom:5px;"><a href="breaking-meta-agrees-to-communicate-better-with-canadians-locked--15312.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15312. Breaking: Meta agrees to communicate better with Canadians locked out of Facebook, Instagram accounts</a></li><li style="margin-bottom:5px;"><a href="industry-news-why-more-businesses-are-offering-seniors-deals-to-p-15311.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15311. Industry News: Why more businesses are offering seniors&#x27; deals to people aged 50-plus</a></li><li style="margin-bottom:5px;"><a href="15k-worth-of-search-and-rescue-gear-stolen-from-vancouver-team-me-15310.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15310. $15K worth of search and rescue gear stolen from Vancouver team member’s truck</a></li><li style="margin-bottom:5px;"><a href="industry-news-activists-demand-canadian-aid-transparency-as-israe-15309.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15309. Industry News: Activists demand Canadian aid transparency as Israel restricts shipments to Gaza</a></li><li style="margin-bottom:5px;"><a href="national-bank-updates-profitability-targets-after-beating-estimat-15308.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15308. National Bank updates profitability targets after beating estimates, hikes dividend</a></li><li style="margin-bottom:5px;"><a href="a-year-into-alberta-limiting-transgender-athletes-there-have-been-15307.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15307. A year into Alberta limiting transgender athletes, there have been no eligibility challenges</a></li><li style="margin-bottom:5px;"><a href="ontario-vote-tough-but-winnable-for-poilievre-strategists-say-15306.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #15306. Ontario vote tough but winnable for Poilievre, strategists say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

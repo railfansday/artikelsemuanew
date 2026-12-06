@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why we built LumoAuth: identity for people and AI agents</title>
+    <meta name="description" content="We started LumoAuth because identity platforms model two kinds of principal: a person and an OAuth client. An AI agent is neither. An agent acts for a pers">
+    <meta name="keywords" content="built, lumoauth, identity, people, agents">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/why-we-built-lumoauth-identity-for-people-and-ai-agents-17497.html">
+    <meta property="og:title" content="Why we built LumoAuth: identity for people and AI agents">
+    <meta property="og:description" content="We started LumoAuth because identity platforms model two kinds of principal: a person and an OAuth client. An AI agent is neither. An agent acts for a pers">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1pv4dy7mqh7r4d7nto9y.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/why-we-built-lumoauth-identity-for-people-and-ai-agents-17497.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why we built LumoAuth: identity for people and AI agents", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1pv4dy7mqh7r4d7nto9y.png"], "datePublished": "2026-12-06T20:02:54", "dateModified": "2026-12-06T20:10:52.760216", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/why-we-built-lumoauth-identity-for-people-and-ai-agents-17497.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Why we built LumoAuth: identity for people and AI agents", "item": "https://railfansday.github.io/artikelsemuanew/artikel/why-we-built-lumoauth-identity-for-people-and-ai-agents-17497.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why we built LumoAuth: identity for people and AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "We started LumoAuth because identity platforms model two kinds of principal: a person and an OAuth client. An AI agent is neither. An agent acts for a person, runs as a workload, calls tools that it was not written for, and makes decisions that nobody reviewed. Existing products answer that with a c"}}, {"@type": "Question", "name": "What are the key details about Why we built LumoAuth: identity for people and AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, A lot. The last fifteen years of identity work gave us OpenID Connect for sign-in, SAML and SCIM for the enterprise, WebAuthn passkeys that finally beat phishing, and OAuth 2.1 as a sane baseline. Auth0, Okta, Microsoft Entra, Amazon Cognito and the open-source servers all d"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-06T20:02:54">
+    <meta property="article:modified_time" content="2026-12-06T20:10:52.760216">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why we built LumoAuth: identity for people and AI agents">
+    <meta name="twitter:description" content="We started LumoAuth because identity platforms model two kinds of principal: a person and an OAuth client. An AI agent is neither. An agent acts for a pers">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1pv4dy7mqh7r4d7nto9y.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why we built LumoAuth: identity for people and AI agents</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 5 min read (973 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why we built LumoAuth: identity for people and AI agents%20https://railfansday.github.io/artikelsemuanew/artikel/why-we-built-lumoauth-identity-for-people-and-ai-agents-17497.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why we built LumoAuth: identity for people and AI agents&url=https://railfansday.github.io/artikelsemuanew/artikel/why-we-built-lumoauth-identity-for-people-and-ai-agents-17497.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>We started LumoAuth because identity platforms model two kinds of principal: a person and an OAuth client.</li><li style='margin-bottom:6px;'>The last fifteen years of identity work gave us OpenID Connect for sign-in, SAML and SCIM for the enterprise, WebAuthn passkeys that finally beat phishing, and OAuth 2.1 as a sane baseline.</li><li style='margin-bottom:6px;'>The incumbents have also started on agents, and some of it is good work.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-17497"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-17497"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-17497"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why we built LumoAuth: identity for people and AI agents" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1pv4dy7mqh7r4d7nto9y.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-17497">We started LumoAuth because identity platforms model two kinds of principal: a person and an OAuth client. An AI agent is neither. An agent acts for a person, runs as a workload, calls tools that it was not written for, and makes decisions that nobody reviewed. Existing products answer that with a client ID, a long-lived secret and a list of scopes. The result is an agent with a bearer token that can do everything that the user can do, forever, with no record of who asked.</p>
+<p>In a recent development, A lot. The last fifteen years of identity work gave us OpenID Connect for sign-in, SAML and SCIM for the enterprise, WebAuthn passkeys that finally beat phishing, and OAuth 2.1 as a sane baseline. Auth0, Okta, Microsoft Entra, Amazon Cognito and the open-source servers all do this well. We use the same standards and we are not pretending otherwise.</p>
+<p>The incumbents have also started on agents, and some of it is good work. Checked 23 October 2026:.</p>
+<p>Each of these fixes one piece. None of them fixes the model.</p>
+<p>Three things that a classic OAuth client never had to deal with.</p>
+<p>Recent findings suggest that the caller is not the author. A person asked for something, a model decided how to do it, and a tool call happened. The resource server receives a token. Whose token? If it is the user's, the audit log records that the human did it. If it is the agent's, the log has no record of the human. Both answers are wrong on their own. RFC 8693 token exchange defined the act claim for exactly this chain, and almost nobody challenges it.</p>
+<p>It has been revealed that the scope is decided at runtime. A deployment pipeline has a fixed list of APIs before it runs. An agent only finds out mid-task. The classic fix is to grant everything up front, which is how a research assistant ends up with permission to problem refunds. The standards answer exists. Rich authorization requests (RFC 9396) describe one action. Client-initiated backchannel authentication (OpenID CIBA) lets a human approve it while the agent waits.</p>
+<p>Input is hostile. A tool result, a web page or an email can carry instructions that the model will follow. Authentication cannot stop prompt injection. What it can do is make sure that a hijacked agent holds a narrow, short-lived credential. The damage is then bounded by what the agent was allowed to do in the next few minutes, not by everything that it could ever do.</p>
+<p>Industry observers note that here is the list that we kept writing on whiteboards. Each row names the gap, what teams do today, and the standard that already solves it.</p>
+<p>Industry observers note that none of this needs a new protocol. It needs one server that implements the existing ones together and treats the agent as the subject.</p>
+<p>Because scopes are static strings granted at registration and checked by string comparison. They name which API, never which record, which amount or which user. A payments:write scope does not express "refund order 4821 for up to 50 dollars, once, approved by the account owner". Rich authorization requests do. A client credentials grant hands back a bearer token with every scope that the client was ever granted, and the token stays valid until it expires. That is the wrong shape for software that takes instructions from untrusted text.</p>
+<p id="sec-mid-17497">The other reason is ownership. An OAuth client has no owner. When an agent misbehaves at 2 a.m., the question is not "which client ID" but "whose agent, running where, doing what for whom". A principal model has to carry that.</p>
+<p>LumoAuth is one hosted service with a US and an EU region. The person-facing half is passkeys, magic links, one-time codes, push approval, social and enterprise sign-in. The agent-facing half is below.</p>
+<p>The full list with spec links is on the standards reference.</p>
+<p>Is LumoAuth only for AI agents? No. Half the product is passwordless sign-in and enterprise SSO for people. Agents act for people, so both halves have to be in one place, or the delegation chain breaks at the boundary.</p>
+<p>It has been revealed that does an agent need a secret at all? Not when it runs somewhere that can vouch for it. GitHub Actions, Kubernetes, the major clouds and any OpenID Connect issuer can attest where the code runs, and LumoAuth exchanges that proof for a token. For a laptop or a long-running host, an AAuth key pair or a hashed API key is the fallback.</p>
+<p>What happens to the human's identity when an agent calls an API? It stays in the token. The subject is the person; the act claim names the agent and anything that the agent delegated to, up to five hops. Your API receives both and your audit log keeps both.</p>
+<p>Can I keep my current identity provider? Yes. LumoAuth federates with any OpenID Connect or SAML provider for people, and imports agent records from Entra Agent ID, Okta, AWS AgentCore and Salesforce Agentforce so the governance layer sits across all of them.</p>
+<p>Recent findings suggest that is it open source? The SDKs and the generated API clients are published. The service itself is hosted, in a US or an EU region that you choose when you create your organization.</p>
+<p>How does this compare with Auth0 for AI Agents? Both offer a token vault and CIBA-based approval. LumoAuth also treats the agent as a registered principal with capabilities, a budget and a kill switch, signs agent requests with RFC 9421, and authorizes MCP servers per tool. A full comparison with dates is on the Auth0 comparison page.</p>
+<p>Related: AI agent identity on the solutions pages, and the agent architecture overview in the docs.</p>
+<p>Register your first agent at app.lumoauth.dev/register.</p>
+<p id="sec-end-17497">Originally published at https://blog.lumoauth.dev/ai-agent-identity/why-we-built-lumoauth/.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cisco-intros-privileged-infrastructure-access-for-people-and-ai-a-14429.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Cisco Intros Privileged Infrastructure Access for People and AI Agents</a></li><li><a href="newsroom-ai-agents-should-help-people-talk-about-the-news-12786.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Newsroom AI agents should help people talk about the news</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/lumoauth/why-we-built-lumoauth-identity-for-people-and-ai-agents-3b54" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="cop-pulled-over-a-mom-and-two-teens-at-gunpoint-after-another-mis-17498.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #17498. Cop Pulled Over a Mom And Two Teens At Gunpoint After A</a></div>
+        <div><a href="industry-news-our-iframe-widget-fit-its-frame-in-every-case-we-te-17496.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #17496. Industry News: Our iframe widget fit its frame in every &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="cisco-intros-privileged-infrastructure-access-for-people-and-ai-a-14429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #14429. Cisco Intros Privileged Infrastructure Access for People and AI Agents
+        </a>
+        
+        <a href="newsroom-ai-agents-should-help-people-talk-about-the-news-12786.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12786. Newsroom AI agents should help people talk about the news
+        </a>
+        
+        <a href="ai-is-changing-jobscompanies-need-to-stop-managing-people-by-job--18038.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18038. AI Is Changing Jobs—Companies Need To Stop Managing People By Job Title
+        </a>
+        
+        <a href="tech-report-when-identity-can-be-rented-your-hiring-process-has-a-18018.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18018. Tech Report: When Identity Can Be Rented, Your Hiring Process Has A Handoff Problem
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-18106.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18106. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-18105.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18105. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="rebranding-hockey-night-in-canadas-latest-logo-was-deeply-persona-18104.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18104. Rebranding Hockey Night in Canada’s latest logo was deeply personal to designer</a></li><li style="margin-bottom:5px;"><a href="tech-report-are-your-finances-as-secure-as-you-think-in-your-50s-18103.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18103. Tech Report: Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-kings-brian-dumoulin-fined-5000-us-for-cross-checki-18102.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18102. Industry News: Kings&#x27; Brian Dumoulin fined $5,000 US for cross-checking Senators&#x27; Jordan Spence</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-18101.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18101. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-18100.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18100. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-18099.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18099. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-18098.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18098. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-18097.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18097. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-18096.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18096. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-fresh-mortgage-make-sure-you-dont-overlook-this-vital-18095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #18095. Taken out a fresh mortgage? Make sure you don’t overlook this vital step</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

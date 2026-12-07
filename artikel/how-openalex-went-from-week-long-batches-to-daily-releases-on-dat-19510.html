@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How OpenAlex went from week-long batches to daily releases on Databricks</title>
+    <meta name="description" content="OpenAlex is a non-profit that develops a free and open catalog of the world's research. It describes 445 million research works: articles, books, datasets ">
+    <meta name="keywords" content="openalex, went, week, long, batches, daily">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-openalex-went-from-week-long-batches-to-daily-releases-on-dat-19510.html">
+    <meta property="og:title" content="How OpenAlex went from week-long batches to daily releases on Databricks">
+    <meta property="og:description" content="OpenAlex is a non-profit that develops a free and open catalog of the world's research. It describes 445 million research works: articles, books, datasets ">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/blog_images/how-openalex-went-from-week-long-batches-blog-img-og.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-openalex-went-from-week-long-batches-to-daily-releases-on-dat-19510.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How OpenAlex went from week-long batches to daily releases on Databricks", "image": ["https://www.databricks.com/sites/default/files/blog_images/how-openalex-went-from-week-long-batches-blog-img-og.png"], "datePublished": "Thu, 12/03/2026 - 17:00", "dateModified": "2026-12-07T07:27:37.348316", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-openalex-went-from-week-long-batches-to-daily-releases-on-dat-19510.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How OpenAlex went from week-long batches to daily releases on Databricks", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-openalex-went-from-week-long-batches-to-daily-releases-on-dat-19510.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How OpenAlex went from week-long batches to daily releases on Databricks?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAlex is a non-profit that develops a free and open catalog of the world's research. It describes 445 million research works: articles, books, datasets and other scholarly outputs. These link to 98 million authors, 151,000 institutions and 277,000 journals and other sources, and to each other thr"}}, {"@type": "Question", "name": "What are the key details about How OpenAlex went from week-long batches to daily releases on Databricks?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that the API is easy to use and free for basic use, and the whole dataset is free to download from Amazon S3 every quarter. That openness has made OpenAlex part of the infrastructure of research. Universities, research agencies, university rankings, research tools and enterpr"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Thu, 12/03/2026 - 17:00">
+    <meta property="article:modified_time" content="2026-12-07T07:27:37.348316">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How OpenAlex went from week-long batches to daily releases on Databricks">
+    <meta name="twitter:description" content="OpenAlex is a non-profit that develops a free and open catalog of the world's research. It describes 445 million research works: articles, books, datasets ">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/blog_images/how-openalex-went-from-week-long-batches-blog-img-og.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How OpenAlex went from week-long batches to daily releases on Databricks</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Thu, 12/03 &bull; ⏱️ 8 min read (1612 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How OpenAlex went from week-long batches to daily releases on Databricks%20https://railfansday.github.io/artikelsemuanew/artikel/how-openalex-went-from-week-long-batches-to-daily-releases-on-dat-19510.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How OpenAlex went from week-long batches to daily releases on Databricks&url=https://railfansday.github.io/artikelsemuanew/artikel/how-openalex-went-from-week-long-batches-to-daily-releases-on-dat-19510.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>OpenAlex is a non-profit that develops a free and open catalog of the world's research.</li><li style='margin-bottom:6px;'>Recent findings suggest that the API is easy to use and free for basic use, and the whole dataset is free to download from Amazon S3 every quarter.</li><li style='margin-bottom:6px;'>It has been revealed that when universities and enterprise consumers depend on your data, they need errors fixed in days, not months.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-19510"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-19510"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-19510"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How OpenAlex went from week-long batches to daily releases on Databricks" loading="lazy" src="https://www.databricks.com/sites/default/files/blog_images/how-openalex-went-from-week-long-batches-blog-img-og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-19510">OpenAlex is a non-profit that develops a free and open catalog of the world's research. It describes 445 million research works: articles, books, datasets and other scholarly outputs. These link to 98 million authors, 151,000 institutions and 277,000 journals and other sources, and to each other through about 3.7 billion citations.</p>
+<p>Recent findings suggest that the API is easy to use and free for basic use, and the whole dataset is free to download from Amazon S3 every quarter. That openness has made OpenAlex part of the infrastructure of research. Universities, research agencies, university rankings, research tools and enterprise users build on it. Several universities and national research organizations have cancelled paid citation databases and pointed their researchers to OpenAlex instead. API traffic grew from 115 million calls a month in March 2024 to more than a billion today.</p>
+<p>It has been revealed that when universities and enterprise consumers depend on your data, they need errors fixed in days, not months. And they need reassurance that the corrections are right.</p>
+<p>OpenAlex used to run on a Python application backed by two Postgres databases holding about 9 TB. Worker processes pulled records from queues, processed them, and wrote them to Elasticsearch in batches. That design kept up with the large daily flow of new publications, but it had no room to go faster.</p>
+<p>In a recent development, it struggled whenever we needed to improve a large batch of them at once, such as re-matching author affiliations or correcting a source's metadata. A batch like that could take five to seven days to get through the pipeline. Fixes that users reported took two weeks or more to go live. And curations, the corrections users submit themselves, could take months.</p>
+<p>Recent findings suggest that the breakthrough wasn't just making our jobs faster. We changed how the system works: process the catalog as a whole, validate the results, and make improvements available the next morning. That turned changes affecting millions of records from special projects into routine engineering work.</p>
+<p>In 2025 the team rebuilt OpenAlex’s backend on Databricks, in a project called Walden. It launched in November 2025 and added more than 190 million newly introduced works on its first day.</p>
+<p>Recent findings suggest that walden is built from Apache Spark Declarative Pipelines and Lakeflow Jobs, defined in one Declarative Automation Bundle. Every table is in Delta format and governed by Unity Catalog. Code changes deploy automatically, but updated catalog data isn't published to owners until the nightly validation checks pass.</p>
+<p>At its center is one nightly job. Every night it:.</p>
+<p>Industry observers note that walden blends two kinds of processing on purpose. Large sources we take in every day, such as Crossref, PubMed and the repositories, are processed incrementally. Each night we read only the records that are latest or changed. After that, wherever the cost is reasonable, the pipeline rebuilds whole tables from those inputs, including the final table of research works, instead of patching them in place.</p>
+<p>Sources indicate that we chose that design over a fully incremental pipeline, whose bookkeeping adds complexity and can hide bugs or leave stale data behind. A full rebuild costs some extra compute, but every night starts from the source records, so a change to any rule reaches the whole catalog by morning. Only the research works that changed then go to search and Lakebase Postgres. It’s about 9 million lookups on a typical night, or 2% of the catalog.</p>
+<p>Walden on Databricks, from sources to outputs.</p>
+<p>Because a change reaches every research work overnight, the team ships continuously. Over the course of 90 days we committed around a dozen code changes a day (1,256 in all), and the pipeline deployed them to production about eight times a day. What counts is what reaches customers, and the timeline demonstrates the major releases and data-bug fixes since launch.</p>
+<p>OpenAlex release dates, from launch posts, announcements and job logs.</p>
+<p>Large improvements now ship in a single night. On 12 October one nightly run was re-processed and published 65 million research works in 9.3 hours. Since 26 October the team has also shipped 61 data-bug fixes, each measured on a fixed sample before and after.</p>
+<p>The nightly safety checks stop publishing if anything moves unexpectedly. The engineer who owns a large planned change sizes it and clears it in advance, so the checks catch bugs without slowing the team down. Every scheduled nightly run since 7 October has succeeded.</p>
+<p>Sources indicate that of the API's billion-plus requests a month, 58% look up one publication by its OpenAlex ID, DOI or PubMed ID. Those simple lookups used to run on the same Elasticsearch cluster that handles every search.</p>
+<p id="sec-mid-19510">In July 2026 we moved every lookup to Lakebase, leaving the Elasticsearch cluster free for search and filtering. The nightly job writes each work's record to a Delta table, and Lakebase synced tables copy only the ones that changed into Postgres.</p>
+<p>Lookups stayed fast too, at about 2 milliseconds each.</p>
+<p>Recent findings suggest that we split serving this way on purpose. It protects Elasticsearch, the most critical part of the API; it helps keep single-record lookups free for everyone, even without an API key; and lookups keep working via Lakebase even if the search cluster has trouble. Keeping the two in step is a part of the nightly job, since both are fed from the same records.</p>
+<p>Databricks lets a small team apply AI to the whole catalog, not a sample.</p>
+<p>Embeddings for search and matching.</p>
+<p>Linking authors to institutions.</p>
+<p>A nightly GPU job links 165 million affiliation lines, such as "Dept. of Physics, University of Oxford", to the institutions they name. These links decide which universities get credit for a paper, in their own research reports and in rankings built on OpenAlex. The new matcher names exactly the right institutions for 89% of lines, up from 73%. We presented these results at the OpenAlex People Meeting in Paris in October, and the code, models and test sets are public.</p>
+<p>Recent findings suggest that since 3 November, models decide which work a latest record describes when no DOI settles it: Databricks GPUs find the likely candidates, and a trained model picks the match. When it joins a record to an existing work, it is right 99.1% of the time, against 76.9% for the old rule that matched on titles. When run over the existing catalog, it found 17.3 million duplicates, which are now merged, so researchers find one record for each paper instead of several copies.</p>
+<p>ai_query runs Claude models as judges over pipeline output in plain SQL: about 125,000 requests in the last month.</p>
+<p>Designing our architecture with Databricks and AI is key to how fast we move. A team of five makes nearly all of these changes with AI coding agents, but engineers design the system the agents work in. They set the data contracts, matching rules, model thresholds and release safeguards, and take extra time over architecture to keep the pipeline clean: clear names, deterministic results, and tables that can be rebuilt from their source records.</p>
+<p>We wrote Claude skills to map the pipeline and its rules, so an agent knows where each change belongs, and one of them reviews changes for naming and needless complexity before they ship. Because the pipeline is code governed by Unity Catalog, agents test changes against real tables, and the team checks results against real data before publication. We move faster without treating generated code or model output as trustworthy by default.</p>
+<p>Industry observers note that openAlex exists to give everyone a free and open record of research. On Databricks a fix shipped today is available the following day and checked before it goes out.</p>
+<p>To learn more about what we are building at OpenAlex, visit our website.</p>
+<p>OpenAlex is a free and open catalog of the world's research. It describes 445 million research works linked to 98 million authors, 151,000 institutions and 3.7 billion citations. Its API handles more than a billion requests a month and is used by universities, research agencies, rankings and enterprise users.</p>
+<p>Sources indicate that A lakebase is a transactional database that keeps its data on the lake, for a modern, agentic app stack. Traditional databases run on single machines. A lakebase runs a stateless database engine and keeps data in durable cloud object storage, so compute can scale on its own and storage is used on demand. Lakebase Postgres is Databricks' fully managed, serverless Postgres database built on this architecture.</p>
+<p>According to recent reports, the original Postgres-and-Python pipeline couldn't keep up with large-scale improvements. Re-processing a batch of records took five to seven days, user-reported fixes took two weeks or more to go live and curations could take months. The team needed a system that could process the entire catalog overnight and ship changes daily.</p>
+<p>One nightly job ingests new and changed records from sources like Crossref, PubMed and more than 12,000 repositories, then processes the full catalog. It runs about a dozen safety checks before publishing. If any check fails, the pipeline stops and nothing goes out. Only the research works that actually changed — typically about 2% of the catalog — are pushed to search and Lakebase Postgres.</p>
+<p id="sec-end-19510">It has been revealed that the team uses AI at several stages: embedding every work in the catalog with a Qwen3 model for search and entity resolution, linking 165 million author-affiliation lines to institutions with a nightly GPU job (89% accuracy, up from 73%) and matching incoming records to existing works with a trained model (99.1% accuracy, up from 76.9%). Claude models also run as quality judges over pipeline output via ai_query in SQL.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="this-weeks-japanese-game-releases-attack-on-titan-3-professor-lay-17160.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">This Week’s Japanese Game Releases: Attack on Titan 3, Professor Layton and the Newly introduced World of Steam, more</a></li><li><a href="on-this-day-in-space-dec-4-1965-nasa-releases-gemini-7-astronauts-15349.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">On this day in space! Dec. 4, 1965: NASA releases Gemini 7 astronauts on 2-week test flight to make the 1st-ever orbital rendezvous</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/how-openalex-went-week-long-batches-daily-releases-databricks" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="battery-thermal-management-by-design-how-advanced-materials-are-e-19511.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #19511. Battery Thermal Management by Design: How Advanced Mate</a></div>
+        <div><a href="breaking-ai-is-changing-the-labor-market-even-if-its-not-killing--19509.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #19509. Breaking: AI is changing the labor market — even if it’ &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="this-weeks-japanese-game-releases-attack-on-titan-3-professor-lay-17160.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #17160. This Week’s Japanese Game Releases: Attack on Titan 3, Professor Layton and the Newly introduced World of Steam, more
+        </a>
+        
+        <a href="on-this-day-in-space-dec-4-1965-nasa-releases-gemini-7-astronauts-15349.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15349. On this day in space! Dec. 4, 1965: NASA releases Gemini 7 astronauts on 2-week test flight to make the 1st-ever orbital rendezvous
+        </a>
+        
+        <a href="breaking-f-16-jet-went-down-after-incorrect-targeting-by-another--19587.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19587. Breaking: F-16 jet went down after 'incorrect targeting' by another U.S. aircraft, military states
+        </a>
+        
+        <a href="5-questions-and-answers-about-medicaid-enrollees-who-use-long-ter-19484.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19484. 5 Questions and Answers About Medicaid Enrollees Who Use Long-Term Care (LTC)
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-oil-prices-plunge-after-republicans-suffer-midterms-d-19622.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19622. Tech Report: Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-19621.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19621. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-19620.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19620. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-19619.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19619. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-19618.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19618. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-19617.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19617. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-19616.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19616. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="households-face-back-to-back-interest-rate-rises-19615.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19615. Households face back-to-back interest rate rises</a></li><li style="margin-bottom:5px;"><a href="anthropic-achieves-2tn-valuation-as-shares-soar-19614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19614. Anthropic achieves $2tn valuation as shares soar</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-19613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19613. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-19612.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19612. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="verstappen-wins-f1s-season-ending-race-in-abu-dhabi-with-daring-l-19611.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19611. Verstappen wins F1&#x27;s season-ending race in Abu Dhabi with daring late overtake</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

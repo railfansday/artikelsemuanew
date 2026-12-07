@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Industry observers note that weekly. Free. One click to leave. 7 Day Fr">
+    <meta name="keywords" content="defense, depth, designing, security, layers, behind">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-defense-in-depth-designing-the-security-layers-behi-19018.html">
+    <meta property="og:title" content="Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Industry observers note that weekly. Free. One click to leave. 7 Day Fr">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_withdraw_cover76_9c6b875394.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-defense-in-depth-designing-the-security-layers-behi-19018.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_withdraw_cover76_9c6b875394.jpg"], "datePublished": "2026-12-02T12:31:33", "dateModified": "2026-12-07T07:10:13.157720", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-defense-in-depth-designing-the-security-layers-behi-19018.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-defense-in-depth-designing-the-security-layers-behi-19018.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw?", "acceptedAnswer": {"@type": "Answer", "text": "Stay up to date with AI tools, model releases, and developer workflows that matter."}}, {"@type": "Question", "name": "What are the key details about Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that weekly. Free. One click to leave."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-02T12:31:33">
+    <meta property="article:modified_time" content="2026-12-07T07:10:13.157720">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button">
+    <meta name="twitter:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Industry observers note that weekly. Free. One click to leave. 7 Day Fr">
+    <meta name="twitter:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_withdraw_cover76_9c6b875394.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 8 min read (1612 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-defense-in-depth-designing-the-security-layers-behi-19018.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-defense-in-depth-designing-the-security-layers-behi-19018.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>Industry observers note that weekly.</li><li style='margin-bottom:6px;'>Recent findings suggest that one button, many layers.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-19018"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-19018"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-19018"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Defense in Depth: Designing the Security Layers Behind a Withdraw Button" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_withdraw_cover76_9c6b875394.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-19018">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>Industry observers note that weekly. Free. One click to leave.</p>
+<p>7 Day Free Trial. Cancel Anytime.</p>
+<p>Recent findings suggest that one button, many layers. A system-design walkthrough of how high-value platforms such as crypto exchanges protect their most dangerous endpoint, with a tested Node.js module you can adapt for any app that moves money or sensitive data.</p>
+<p>Recent findings suggest that every application has one endpoint that keeps its engineers up at night. For a social network it might be "change email address". For a SaaS product it might be "export all data". For a crypto exchange it's the withdraw button, because a successful withdrawal is final. There's no chargeback and no bank to call. Once the transaction is signed and broadcast, the money is gone.</p>
+<p>It has been revealed that that makes exchanges a useful case study in a principle every developer has heard of and few apply rigorously: defense in depth. The idea is simple. Don't rely on any single control. Stack several independent layers, and design each one on the assumption that the layer before it has already failed.</p>
+<p>This article walks through the layers a well-designed withdrawal flow uses, from the login screen down to the private keys. Along the way we'll build a small Node.js module, with tests, that implements the application-side layers. It uses only built-in modules, so there's nothing to install.</p>
+<p>Sources indicate that the first line adds a second rule that's worth copying even if you never build an exchange: after a password reset or a 2FA change, lock sensitive actions for a day. Account takeovers almost always start by changing credentials. A short lock turns a silent takeover into a delay the real owner has time to notice.</p>
+<p>Sources indicate that notice the return value. Every check in this module returns one of three outcomes, built by tiny helpers: pass(), deny(reason) or hold(reason). Keeping every layer to the same small interface is what lets us compose them later.</p>
+<p>It has been revealed that even a legitimately logged-in user can be tricked into sending funds to an attacker, or have their session used by malware. So the second layer moves from "who are you?" to "do you really mean this?".</p>
+<p>Recent findings suggest that the most effective pattern here is the address allowlist with a cool-off period. Consumers can only withdraw to addresses they've saved in advance, and a newly added address can't be used straight away.</p>
+<p>The cool-off is the clever part. An attacker who gets into an account wants to move fast. A rule that says "new destinations only work tomorrow", combined with an email and push notification whenever one is added, gives the real owner a day to notice and freeze the account. It costs legitimate users very little, because most people withdraw to the same few addresses again and again.</p>
+<p>According to recent reports, the confirmation screen is part of this layer too. OWASP's Transaction Authorization Cheat Sheet calls it "What You See Is What You Sign": the user should see and approve the destination and the amount, not a generic "Are you sure?" dialog.</p>
+<p>Assume layers 1 and 2 have both failed. How much damage can one compromised account do? Velocity limits answer that question in advance.</p>
+<p>Two implementation notes. Store amounts as integers in the smallest unit (cents, satoshis, wei), never as floats, or rounding errors will eventually let a request slip past a limit it should hit. And make the request idempotent: the client sends a unique key with each withdrawal, and the server refuses to process the same key twice. Without that, a flaky mobile connection and an impatient user tapping "retry" can turn one withdrawal into three. An IETF Internet-Draft, still a work in progress rather than a published standard, proposes this pattern as an Idempotency-Key HTTP header.</p>
+<p>The first three layers are rules. Rules are predictable, which is good for people and also good for attackers, who can learn them. The fourth layer adds judgment: a risk score built from signals such as a latest device, an unusual country, or a withdrawal that empties the account straight after a deposit.</p>
+<p>A single weak signal shouldn't stop anyone. People buy new phones and travel. A new device on its own scores 40 and passes; a new device in a new country scores 70 and is held for review. A high score doesn't reject the request, it holds it. That distinction matters: denying legitimate owners is expensive in support tickets and trust, while a short hold for a person to look at the case is usually acceptable for a rare, high-value action.</p>
+<p>With every check sharing one interface, the withdrawal flow becomes a short pipeline. This is also where idempotency, failure handling and the audit log live, because they apply to every request rather than to one layer.</p>
+<p>A few design decisions are worth pointing out:.</p>
+<p>It has been revealed that here's the complete module, including the pieces above. It keeps state in an in-memory store so you can run it without a database.</p>
+<p id="sec-mid-19018">The tests cover each layer and the cases that usually break in production: a stale 2FA check, an attacker's address, a brand-fresh address, a second withdrawal that crosses the daily limit, a single innocent risk signal, a retried request, a failing dependency and the audit trail.</p>
+<p>Recent findings suggest that save the two files side by side as withdrawals.mjs and withdrawals.test.mjs, then run node --test in that folder. It needs Node.js 20 or later and nothing else, and all eight tests passed in our environment.</p>
+<p>The signing step is where the money actually moves, so it lives in a separate, much more locked-down system. Exchanges commonly split funds into tiers:.</p>
+<p>In a recent development, the design goal is that even a full compromise of the web application can, at worst, drain the hot wallet, and the hot wallet is deliberately kept small. The signing service accepts requests only from the withdrawal queue, validates them again (never trust the caller) and has no other way in.</p>
+<p>The general lesson applies well beyond crypto: put your most sensitive capability behind a separate service, with its own credentials and a deliberately narrow API.</p>
+<p>The last layer isn't about stopping attackers. It's about being able to prove, to yourself and to your users, that the other layers worked.</p>
+<p>Internally, that's the append-only audit log from our pipeline. Externally, exchanges have gone a step further with proof of reserves: publishing cryptographic evidence that customer balances are fully backed. As one example, the XT.COM proof-of-reserves page describes a Merkle tree method that lets each user verify that their own balance is included, and it indicates reserve reports are issued regularly. Its reserve-ratio table showed no data when we checked in December 2026, so treat any such page as a claim to verify. Done well, proof of reserves is defense in depth applied to trust itself: customers can check instead of taking the platform's word for it.</p>
+<p>Sources indicate that stacking layers only helps if they fail independently. A few rules of thumb:.</p>
+<p>Avoid shared dependencies. If your 2FA check and your allowlist both trust the same session token, stealing that token defeats both. Each layer should rely on different evidence.</p>
+<p>Industry observers note that watch the layers, not just the outcome. A sudden rise in address_in_cool_off holds is an early warning of an account-takeover campaign, long before any money moves.</p>
+<p>Test each layer alone, and test it missing. Because every check shares one interface, you can unit-test each in isolation, then remove one from the checks array and see what the others still catch.</p>
+<p>Sources indicate that roll out changes gradually. Run a fresh rule in "log only" mode first, recording what it would have done, before it starts holding real users' money.</p>
+<p>It has been revealed that it's a security design in which several independent controls protect the same asset, so that the failure of any one of them doesn't lead to a breach. Each layer is designed on the assumption that the others may already have failed.</p>
+<p>No. Login 2FA protects the start of a session, but sessions can be hijacked afterwards. Step-up authentication checks again at the moment of the risky action, and only accepts a recent check.</p>
+<p>Industry observers note that most suspicious-looking requests are legitimate: a fresh phone, a trip abroad, a large but planned withdrawal. Blocking them frustrates real owners. A hold lets a person decide, and for rare high-value actions a short delay is usually acceptable.</p>
+<p>It has been revealed that yes. Mobile networks, proxies and load balancers can all resend a request your code only sent once. An idempotency key makes a duplicate harmless.</p>
+<p>Sources indicate that yes. Any endpoint that moves money, exports data or changes who controls an account benefits from the same layers: payouts, refunds, bulk exports and admin role changes are common examples.</p>
+<p>The withdraw button looks like one action. Behind it, a well-designed system asks five separate questions: is this really you, is this really your destination, how much can go wrong, does this look normal, and who holds the keys. A sixth layer makes the answers verifiable.</p>
+<p>You probably aren't building an exchange. But you almost certainly have an endpoint that deserves the same treatment, whether that's a payout, a data export or an admin role change. Pick it, list the layers that protect it today, and ask what happens when each one fails. If the answer is ever "everything", you've found your next layer.</p>
+<p id="sec-end-19018">It has been revealed that 7 Day Free Trial. Cancel Anytime.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tornado-cash-people-urged-to-withdraw-over-bn254-security-risk-19410.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tornado Cash people urged to withdraw over BN254 security risk</a></li><li><a href="method-security-raises-140-million-to-deploy-ai-cyber-defense-in--15147.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Method Security raises $140 million to deploy AI cyber defense in restricted environments</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/defense-in-depth-designing-the-security-layers-behind-a-withdraw-button/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-best-buy-slashes-890-off-the-rtx-5070-powered-hp-hyperx--19019.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #19019. Breaking: Best Buy slashes $890 off the RTX 5070-powere</a></div>
+        <div><a href="california-sues-kalshi-using-ninth-circuit-losses-against-its-spo-19017.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #19017. California sues Kalshi, using Ninth Circuit losses agai &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tornado-cash-people-urged-to-withdraw-over-bn254-security-risk-19410.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19410. Tornado Cash people urged to withdraw over BN254 security risk
+        </a>
+        
+        <a href="method-security-raises-140-million-to-deploy-ai-cyber-defense-in--15147.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15147. Method Security raises $140 million to deploy AI cyber defense in restricted environments
+        </a>
+        
+        <a href="pentagon-belatedly-confirms-us-friendly-fire-behind-downed-f-16-n-19532.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19532. Pentagon Belatedly Confirms US Friendly Fire Behind Downed F-16 Near Iran
+        </a>
+        
+        <a href="how-godaddy-brings-openai-daybreak-into-everyday-security-work-19496.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19496. How GoDaddy brings OpenAI Daybreak into everyday security work
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-oil-prices-plunge-after-republicans-suffer-midterms-d-19622.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19622. Tech Report: Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-19621.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19621. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-19620.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19620. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-19619.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19619. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="ai-fuels-fastest-economic-growth-in-two-years-19618.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19618. AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-19617.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19617. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="bosses-increasingly-reluctant-to-hire-as-employment-costs-soar-19616.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19616. Bosses ‘increasingly reluctant’ to hire as employment costs soar</a></li><li style="margin-bottom:5px;"><a href="households-face-back-to-back-interest-rate-rises-19615.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19615. Households face back-to-back interest rate rises</a></li><li style="margin-bottom:5px;"><a href="anthropic-achieves-2tn-valuation-as-shares-soar-19614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19614. Anthropic achieves $2tn valuation as shares soar</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-19613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19613. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-19612.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19612. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="verstappen-wins-f1s-season-ending-race-in-abu-dhabi-with-daring-l-19611.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #19611. Verstappen wins F1&#x27;s season-ending race in Abu Dhabi with daring late overtake</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

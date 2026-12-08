@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Python</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. Industry observers note that 7 Day Fr">
+    <meta name="keywords" content="tech, contact, center, metrics, call, logs">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-contact-center-metrics-from-raw-call-logs-service-lev-23955.html">
+    <meta property="og:title" content="Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Python">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. Industry observers note that 7 Day Fr">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_cc_featured_2966b04b34.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-contact-center-metrics-from-raw-call-logs-service-lev-23955.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Pyt", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_cc_featured_2966b04b34.png"], "datePublished": "2026-12-05T16:02:01", "dateModified": "2026-12-08T18:01:52.068329", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-contact-center-metrics-from-raw-call-logs-service-lev-23955.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Pyt", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-contact-center-metrics-from-raw-call-logs-service-lev-23955.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonme?", "acceptedAnswer": {"@type": "Answer", "text": "Stay up to date with AI tools, model releases, and developer workflows that matter."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonme?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that 7 Day Free Trial. Cancel Anytime."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T16:02:01">
+    <meta property="article:modified_time" content="2026-12-08T18:01:52.068329">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Python">
+    <meta name="twitter:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. Industry observers note that 7 Day Fr">
+    <meta name="twitter:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_cc_featured_2966b04b34.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Python</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 5 min read (984 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Python%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-contact-center-metrics-from-raw-call-logs-service-lev-23955.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Python&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-contact-center-metrics-from-raw-call-logs-service-lev-23955.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>Industry observers note that 7 Day Free Trial.</li><li style='margin-bottom:6px;'>Most phone platforms ship a dashboard with service level, average speed of answer and abandonment rate.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-23955"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-23955"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-23955"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Contact Center Metrics From Raw Call Logs: Service Level, Abandonment and Erlang C in SQL and Python" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_cc_featured_2966b04b34.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-23955">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>Weekly. Free. One click to leave.</p>
+<p>Industry observers note that 7 Day Free Trial. Cancel Anytime.</p>
+<p>Most phone platforms ship a dashboard with service level, average speed of answer and abandonment rate. Developers still end up rebuilding those numbers. The finance team wants them next to revenue, support wants them per product line, and someone needs to know whether the dashboard's "abandoned" includes callers who hung up after two seconds.</p>
+<p>Recent findings suggest that the good news is that every core queue metric comes from a handful of timestamps. If you store when a caller entered the queue, when they were answered and when they left, you can compute the standard metrics yourself, check them against your provider's reports, and feed them into a staffing estimate.</p>
+<p>Sources indicate that this tutorial does exactly that. You'll build a small PostgreSQL table for queue calls, write one query that reports service level, abandonment, average and 90th percentile wait, and handle time per 30-minute interval, then use the Erlang C formula in Python to estimate how many agents the busiest interval needed. If your call events arrive through webhooks, SitePoint's tutorial on handling phone calls with Laravel and Twilio demonstrates the shape of that integration; here we start once the data is in the database.</p>
+<p>Every metric in this article is a calculation over three moments in a call's life: when it entered the queue, when an agent answered, and when it left the queue. Store them as timestamptz, not local time, so intervals and daylight-saving changes don't distort the numbers.</p>
+<p>A few modeling choices matter later:.</p>
+<p>To follow along without a phone system, this seed script inserts 400 reproducible calls across two queues over one morning:.</p>
+<p>According to recent reports, the random values are generated in a subquery on purpose. A first draft of this script put them in a LATERAL subquery that didn't reference the outer row, and PostgreSQL evaluated it once, giving all 400 calls the same timestamp and wait. If your test data looks suspiciously uniform, that's the first thing to check.</p>
+<p>It has been revealed that the standard metrics have simple definitions, but each hides a decision. Here are the ones this query uses:.</p>
+<p>PostgreSQL's aggregate FILTER clause lets you compute all of them in one pass without a stack of CASE expressions, and date_bin groups calls into fixed 30-minute intervals:.</p>
+<p>On the seed data in PostgreSQL 16, the result looks like this:.</p>
+<p>Recent findings suggest that two details are worth noticing. In the billing 10:00 interval, 25 calls were offered and 24 answered, yet abandonment is 0: the missing call was a short abandon and was excluded on purpose. And the ASA of 20 to 25 seconds looks almost acceptable until you read the service level next to it. Only about half of callers were answered within 20 seconds, and one in ten waited close to a minute. That gap is why the 90th percentile belongs in the report.</p>
+<p id="sec-mid-23955">According to recent reports, percentile_cont is one of PostgreSQL's ordered-set aggregate functions, and it also accepts FILTER. The nullif in the service-level expression prevents a division-by-zero error in an interval where every call was a short abandon.</p>
+<p>The report tells you what happened. The next question is how many agents it would have taken to hit the target. The classic answer is the Erlang C formula, a queueing model that A.K. Erlang developed in 1917. It treats the queue as a system where callers wait until an agent is free, and returns the probability that a caller has to wait at all. From that you can derive service level and ASA for any number of agents.</p>
+<p>The inputs are the ones your SQL report already has:.</p>
+<p>The script below adds agents one at a time until the target is met:.</p>
+<p>Sources indicate that the running product in erlang_c matters. The textbook formula uses A^N / N!, and computing those terms directly overflows or loses precision once you reach a few hundred agents. I checked the iterative version against the direct formula with math.factorial for small inputs, and the results match to 15 decimal places.</p>
+<p>The curve near the target is steep, which is the most useful thing to show whoever approves the schedule. For the same 15.2 Erlangs, the script's functions give:.</p>
+<p>It has been revealed that one agent fewer than recommended roughly doubles the average wait. TechTarget's Erlang C overview walks through the same formula and its assumptions if you want the derivation.</p>
+<p>The query and the formula are short. Most disagreements between a homemade report and a vendor dashboard come from definitions, not code.</p>
+<p>Recent findings suggest that finally, reconcile against your provider. Run the query for a day your platform has already reported on and compare offered and answered counts first. If those match, any remaining difference is a definition, and you can document it instead of guessing.</p>
+<p>Whether you should own this pipeline depends on what you need from it. Building it makes sense when queue metrics have to sit next to data the phone system doesn't have, such as revenue, product usage or ticket outcomes, or when you need definitions your platform can't configure.</p>
+<p>In a recent development, if you mainly need standard queue reporting, routing and agent tools, a hosted contact center solution usually covers those out of the box. In that case, the SQL in this article is still useful as an audit: export a day of call records, run the query, and confirm that the platform's service level and abandonment figures use the definitions you expect.</p>
+<p>Either way, the core stays small:.</p>
+<p>With those four steps in place, a disagreement about "the real service level" turns into a quick check of which definition each side is using.</p>
+<p id="sec-end-23955">Sources indicate that 7 Day Free Trial. Cancel Anytime.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-data-center-power-under-baaja-queue-position-is-only--22121.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Data Center Power Under BAAJA: Queue Position Is Only the Beginning</a></li><li><a href="tech-report-fcc-approves-spacexs-million-satellite-data-center-20911.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: FCC approves SpaceX’s million-satellite data center</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/contact-center-metrics-from-raw-call-logs-service-level-abandonment-and-erlang-c-in-sql-and-python/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="if-you-use-tokio-you-should-override-the-default-allocator-23956.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #23956. If you use Tokio, you should override the default alloc</a></div>
+        <div><a href="uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s-23954.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #23954. UK gives social media giants until May 26 to boot out u &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-kovac-inter-one-of-the-best-teams-in-europe-esposito--22771.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22771. Tech Report: Kovac: ‘Inter one of the best teams in Europe, Esposito a top-level striker’
+        </a>
+        
+        <a href="tech-report-data-center-power-under-baaja-queue-position-is-only--22121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22121. Tech Report: Data Center Power Under BAAJA: Queue Position Is Only the Beginning
+        </a>
+        
+        <a href="tech-report-mount-baldy-hiking-trails-reopen-six-days-after-fores-21244.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #21244. Tech Report: Mount Baldy Hiking Trails Reopen Six Days After Forest Service Closure
+        </a>
+        
+        <a href="tech-report-call-for-opinions-2027-predictions-for-education-it-21059.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #21059. Tech Report: Call for Opinions: 2027 Predictions for Education IT
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-25023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25023. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25022. Tech Report: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-25021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25021. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-25020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25020. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-25019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25019. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-25018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25018. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25017. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-25016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25016. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-25015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25015. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="breaking-time-to-make-your-pension-allowance-work-harder-for-you-25014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25014. Breaking: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-25013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25013. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-25012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25012. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

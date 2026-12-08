@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strings in text-overflow: A Win for Truncated Text!</title>
+    <meta name="description" content="Chrome 157 implemented text-overflow: following Firefox 9, which was released in, uhhh… 2011. Safari 27.3 Beta has also shipped it, so we can expect it to ">
+    <meta name="keywords" content="strings, text, overflow, truncated">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/strings-in-text-overflow-a-win-for-truncated-text-23949.html">
+    <meta property="og:title" content="Strings in text-overflow: A Win for Truncated Text!">
+    <meta property="og:description" content="Chrome 157 implemented text-overflow: following Firefox 9, which was released in, uhhh… 2011. Safari 27.3 Beta has also shipped it, so we can expect it to ">
+    <meta property="og:image" content="https://css-tricks.com/wp-content/uploads/2018/04/ellipses-brackets.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/strings-in-text-overflow-a-win-for-truncated-text-23949.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Strings in text-overflow: A Win for Truncated Text!", "image": ["https://css-tricks.com/wp-content/uploads/2018/04/ellipses-brackets.jpg"], "datePublished": "2026-12-04T07:58:11-07:00", "dateModified": "2026-12-08T18:01:50.638043", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/strings-in-text-overflow-a-win-for-truncated-text-23949.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Strings in text-overflow: A Win for Truncated Text!", "item": "https://railfansday.github.io/artikelsemuanew/artikel/strings-in-text-overflow-a-win-for-truncated-text-23949.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Strings in text-overflow: A Win for Truncated Text!?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome 157 implemented text-overflow:  following Firefox 9, which was released in, uhhh… 2011. Safari 27.3 Beta has also shipped it, so we can expect it to be Baseline soon."}}, {"@type": "Question", "name": "What are the key details about Strings in text-overflow: A Win for Truncated Text!?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that but what does text-overflow:  do, exactly? Well, text-overflow: ellipsis adds an ellipsis (…) to the end of the line box, replacing however many characters it takes up. This is unlike text-overflow: clip (the default value), which adds nothing."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T07:58:11-07:00">
+    <meta property="article:modified_time" content="2026-12-08T18:01:50.638043">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Strings in text-overflow: A Win for Truncated Text!">
+    <meta name="twitter:description" content="Chrome 157 implemented text-overflow: following Firefox 9, which was released in, uhhh… 2011. Safari 27.3 Beta has also shipped it, so we can expect it to ">
+    <meta name="twitter:image" content="https://css-tricks.com/wp-content/uploads/2018/04/ellipses-brackets.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Strings in text-overflow: A Win for Truncated Text!</h1>
+        <div class="meta-line">🌐 Source: <strong>Css-tricks</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 4 min read (738 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Strings in text-overflow: A Win for Truncated Text!%20https://railfansday.github.io/artikelsemuanew/artikel/strings-in-text-overflow-a-win-for-truncated-text-23949.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Strings in text-overflow: A Win for Truncated Text!&url=https://railfansday.github.io/artikelsemuanew/artikel/strings-in-text-overflow-a-win-for-truncated-text-23949.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Chrome 157 implemented text-overflow:  following Firefox 9, which was released in, uhhh… 2011.</li><li style='margin-bottom:6px;'>Industry observers note that but what does text-overflow:  do, exactly?</li><li style='margin-bottom:6px;'>First, the text must overflow a block container in its inline direction.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-23949"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-23949"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-23949"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Strings in text-overflow: A Win for Truncated Text!" loading="lazy" src="https://css-tricks.com/wp-content/uploads/2018/04/ellipses-brackets.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-23949">Chrome 157 implemented text-overflow:  following Firefox 9, which was released in, uhhh… 2011. Safari 27.3 Beta has also shipped it, so we can expect it to be Baseline soon.</p>
+<p>Industry observers note that but what does text-overflow:  do, exactly? Well, text-overflow: ellipsis adds an ellipsis (…) to the end of the line box, replacing however many characters it takes up. This is unlike text-overflow: clip (the default value), which adds nothing.</p>
+<p>First, the text must overflow a block container in its inline direction. That’s why I’ve declared inline-size: 170px in that last example, which, assuming that the writing-mode computes to horizontal-tb, determines the width.</p>
+<p>Industry observers note that next, white-space: nowrap prevents text wrapping, causing overflow whenever there’s no room for the text in the inline direction. Yes, this means that text-overflow is for single-line text (for multi-line text, you want line-clamp).</p>
+<p>The overflow must be set to anything but visible.</p>
+<p>And finally, text-overflow: "—" adds an em dash (—) to the end of the line box while truncating however many characters it takes up.</p>
+<p>It has been revealed that note that the string can be blank (text-overflow: ""). This truncates any overflowing characters without replacing them, unlike the default text-overflow: clip, which can leave fractional characters behind.</p>
+<p>The key is making it obvious that the text is truncated. We can, again, use an em dash as they’re are typically for interruptions and abrupt cut-offs of dialogue.</p>
+<p>There’s text-overflow: "…", but this is pretty much the same thing as text-overflow: ellipsis. However, […] can be used to truncate quotes while signaling that it’s an editorial omission or design decision, not the end of the quoted text. If we want it to be clickable, something akin to [read more] (with the square brackets looking like a makeshift button) is a common format. However, the text-overflow string isn’t clickable, and since square brackets already mean something, I don’t recommend this format.</p>
+<p>Other common bracketed interpolations include [truncated], [sic], [snip], and [excerpt], so text-overflow:  lends itself to more use cases than you might think.</p>
+<p id="sec-mid-23949">In a recent development, carets (▾) and chevrons (⌄) (yes, they’re strings) suggest expandability, but again, the text-overflow string isn’t clickable, so we can’t use it to unclip the overflowing text. However, we can make the element itself respond to :hover (or something):.</p>
+<p>It’s not animatable, though. Sorry, not even @starting-style.</p>
+<p>Well, remember how overflow can be set to anything but visible? Well, if the container is scrollable (overflow-inline: scroll, for instance), the two-value syntax can add ellipses/strings to both ends:.</p>
+<p>is what appears after the text, whereas  is what appears before it. So, as we can see in the demo below, an ellipsis appears at the end of the text if there’s more of it to see, and the three forward slashes (///) appears at the start of the text if there’s more of it to see. If the text is overflowing the container at both ends, we’ll see the ellipsis and /// at the same time.</p>
+<p>Only Firefox have implemented this two-value syntax:.</p>
+<p>It has been revealed that elements that are being scrolled or focused elements with editable content fall back to text-overflow: clip so that consumers can see the text in full when trying to interact with it. However, this behavior can differ between browsers.</p>
+<p>text-overflow:  enables us to look beyond ellipses, towards custom strings that indicate why the text was truncated. Also, the single-value syntax respects direction, so it’s logical too.</p>
+<p>It has been revealed that but that’s not all; we also have text-overflow: fade() and] fade on the way. text-overflow: fade(1em) would begin fading the line 1em from the end of the line box whereas text-overflow: fade(10%) would begin fading it 10% from the end, and in any case be completely transparent by the end. text-overflow: fade does the same thing but allows the user agent to determine the value.</p>
+<p>It has been revealed that the line-clamp property is essentially the same as text-overflow, except that it’s for multi-line text. It can, however, only truncate the last line (not the first line), and it doesn’t seem as if it’ll support either fade() or fade.</p>
+<p id="sec-end-23949">According to recent reports, either way, once all of their features are supported by web browsers, I think text-overflow and line-clamp will become quite useful. We’ve been playing with line-clamping for a long while now and it’s nice to have fresh tricks for it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-switch-from-openai-text-to-speech-to-23-native-lang-23926.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Switch from OpenAI text-to-speech to 23 native-language voices by changing one line</a></li><li><a href="tech-report-blockbuster-font-generator-turns-any-text-into-a-90s--20519.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Blockbuster Font Generator turns any text into a 90s time capsule</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://css-tricks.com/css-text-overflow-strings/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="alpine-linux-lets-ai-assisted-code-climb-aboard-23950.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #23950. Alpine Linux lets AI-assisted code climb aboard</a></div>
+        <div><a href="tech-report-docker-and-the-move-to-post-quantum-cryptography-23948.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #23948. Tech Report: Docker and the move to post-quantum crypto &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="barnes-matches-career-high-41-points-as-raps-win-25001.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25001. Barnes matches career high 41 points as Raps win
+        </a>
+        
+        <a href="tesla-gets-a-big-win-regarding-22-million-vehicle-sudden-accelera-24767.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24767. Tesla gets a big win regarding 2.2 million vehicle sudden acceleration recall petition
+        </a>
+        
+        <a href="propertyology-boss-simon-pressley-ends-victoria-boycott-after-coa-24238.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24238. Propertyology boss Simon Pressley ends Victoria boycott after Coalition election win
+        </a>
+        
+        <a href="the-insurance-market-turnedheres-how-to-win-your-next-landlord-in-24234.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24234. The Insurance Market Turned—Here’s How to Win Your Next Landlord Insurance Renewal
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-25023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25023. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25022. Tech Report: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-25021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25021. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-25020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25020. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-25019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25019. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-25018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25018. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25017. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-25016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25016. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-25015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25015. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="breaking-time-to-make-your-pension-allowance-work-harder-for-you-25014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25014. Breaking: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-25013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25013. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-25012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25012. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

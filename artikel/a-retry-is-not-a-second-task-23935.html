@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Retry Is Not a Second Task</title>
+    <meta name="description" content="A retry is a new attempt at the same task, not a new sample. That sounds like bookkeeping until a flaky run quietly changes the denominator of your evaluat">
+    <meta name="keywords" content="retry, second, task">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/a-retry-is-not-a-second-task-23935.html">
+    <meta property="og:title" content="A Retry Is Not a Second Task">
+    <meta property="og:description" content="A retry is a new attempt at the same task, not a new sample. That sounds like bookkeeping until a flaky run quietly changes the denominator of your evaluat">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqaqev1201xeely3slei7.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/a-retry-is-not-a-second-task-23935.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Retry Is Not a Second Task", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqaqev1201xeely3slei7.png"], "datePublished": "2026-12-08T17:57:01", "dateModified": "2026-12-08T18:01:47.713813", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/a-retry-is-not-a-second-task-23935.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A Retry Is Not a Second Task", "item": "https://railfansday.github.io/artikelsemuanew/artikel/a-retry-is-not-a-second-task-23935.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A Retry Is Not a Second Task?", "acceptedAnswer": {"@type": "Answer", "text": "A retry is a new attempt at the same task, not a new sample. That sounds like bookkeeping until a flaky run quietly changes the denominator of your evaluation."}}, {"@type": "Question", "name": "What are the key details about A Retry Is Not a Second Task?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the Codex CLI documentation gives the constraint that makes the mistake easy. In default output mode, codex exec writes progress to stderr and sends the final agent message to stdout. With --json, stdout becomes a JSON Lines event stream, and each line is a JSON object (non-int"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T17:57:01">
+    <meta property="article:modified_time" content="2026-12-08T18:01:47.713813">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Retry Is Not a Second Task">
+    <meta name="twitter:description" content="A retry is a new attempt at the same task, not a new sample. That sounds like bookkeeping until a flaky run quietly changes the denominator of your evaluat">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqaqev1201xeely3slei7.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A Retry Is Not a Second Task</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 5 min read (1038 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=A Retry Is Not a Second Task%20https://railfansday.github.io/artikelsemuanew/artikel/a-retry-is-not-a-second-task-23935.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A Retry Is Not a Second Task&url=https://railfansday.github.io/artikelsemuanew/artikel/a-retry-is-not-a-second-task-23935.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A retry is a new attempt at the same task, not a new sample.</li><li style='margin-bottom:6px;'>Sources indicate that the Codex CLI documentation gives the constraint that makes the mistake easy.</li><li style='margin-bottom:6px;'>Recent findings suggest that the reader who needs this is usually grading agent runs from a script, a CI job or an internal harness.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-23935"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-23935"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-23935"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A Retry Is Not a Second Task" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqaqev1201xeely3slei7.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-23935">A retry is a new attempt at the same task, not a new sample. That sounds like bookkeeping until a flaky run quietly changes the denominator of your evaluation.</p>
+<p>Sources indicate that the Codex CLI documentation gives the constraint that makes the mistake easy. In default output mode, codex exec writes progress to stderr and sends the final agent message to stdout. With --json, stdout becomes a JSON Lines event stream, and each line is a JSON object (non-interactive mode). One task can therefore produce a sequence of stdout records, and a retry can produce another sequence. Neither fact tells you how many independent task outcomes you have.</p>
+<p>Recent findings suggest that the reader who needs this is usually grading agent runs from a script, a CI job or an internal harness. The prerequisites are small but non-negotiable: save stdout and stderr separately for every invocation, keep the exit status, and record whether your wrapper killed the process on a timeout. Do not merge streams and later try to reconstruct what happened.</p>
+<p>The source above documents the shape of stdout, not the names or meanings of the JSON fields. That limit matters. You can count records and check whether every non-empty line parses as a JSON object. You cannot responsibly decide from this source alone which object is the final answer. Treat the JSONL stream as an opaque event log until an official schema or a recorded sample settles the field names.</p>
+<p>In a recent development, the records below are invented. The percentages are arithmetic from the stated rules, not observations from a real run.</p>
+<p>Five tasks, pass or fail, with at most one retry after a timeout:.</p>
+<p>Two task-level rules make the missingness policy explicit.</p>
+<p>First complete: use the first attempt that did not time out and did not leave stdout empty. Under this rule T3 uses its retry.</p>
+<p>Worst case: any attempt that is not a pass, including an incomplete one, makes the task fail. Under this rule T3 fails because its first attempt never completed.</p>
+<p id="sec-mid-23935">The counts are straightforward. There are 5 tasks and 6 attempts, so the retry rate is 1/5 = 20%. First complete gives T1, T3, T4 and T5 as passes: 4/5 = 80%. Worst case gives T1, T4 and T5: 3/5 = 60%. An attempt-level diagnostic that counts every invocation, with incomplete attempts as non-pass, gives 4/6 = 66.7%. The two task-level rules differ by 20 percentage points. If the predeclared materiality threshold is 10 points, the honest report is a range of 60% to 80%, not a single headline number. The attempt-level figure answers a different question: per-invocation reliability, not task success under a retry policy.</p>
+<p>Recent findings suggest that the empty-stdout edge case is worth calling out because it breaks line-counting silently. A timeout that produces zero lines contributes zero records, so a line-counting harness may drop the failure entirely. The plan above counts the attempt as incomplete and carries it into the worst-case rule. If a timeout leaves partial JSONL, keep those bytes for debugging and quarantine them from scoring; the source does not say whether partial lines can appear, so the wrapper should record what it sees rather than assume.</p>
+<p>Change one input and nothing else: T3's retry now fails instead of passing. The task list, retry policy and all other scores stay fixed.</p>
+<p>Recent findings suggest that first complete now gives T1, T4 and T5: 3/5 = 60%. Worst case also gives 3/5 = 60%, because T3 already had an incomplete first attempt. The attempt-level diagnostic becomes 3/6 = 50%. The task-level rules agree, and the spread is zero. The naive attempt rate is 10 points lower, but it is not a substitute for the task rate. This is the check to run on your own logs: recompute both task-level rules and the attempt-level figure, then ask which one your claim is about.</p>
+<p>Sources indicate that counting JSON objects as samples is the first failure. It inflates n with serialization detail and can make a small eval look larger than it is. Treating a retry as an independent task is the second; it rewards whichever tasks happened to fail once. Dropping timed-out attempts is the third; it turns missing data into silent success. Parsing the last line as the final message is the fourth; the supplied source does not identify a final-message field in the JSONL stream. Mixing default-mode and --json runs in one grader is the fifth; one mode puts a final message on stdout and the other puts an event stream there.</p>
+<p>In a recent development, the tradeoff is between optimism and conservatism. First-complete reflects a policy where a retry is allowed and the first usable answer counts. Worst-case reflects a product claim where a failed attempt is a failed task. Reporting both is more honest than choosing after seeing the numbers. Attempt-level rates are legitimate when the question is per-call reliability, but they must be labelled that way and paired with the retry policy.</p>
+<p>According to recent reports, the approach does not fit trajectory-level questions, such as whether the agent chose the right tool at step three. Those require event-level analysis, and the event schema has to come from a source that actually documents it. For task success under a retry budget, the task is the unit. The JSONL stream is evidence of what stdout contained, not a count of samples.</p>
+<p>Sources indicate that what would settle the remaining unknown? A controlled --json invocation with its actual objects inspected, plus official documentation of the event fields. The source cited here establishes the stream shape and the default-mode split; it does not establish the field names. Until that is checked, the honest evaluation blueprint stops at delivery and parseability and leaves semantic extraction to a separately verified parser.</p>
+<p>It has been revealed that AI assistance: this draft was generated with AI assistance. The five-task records are hypothetical, the percentages were calculated by hand from the stated rules, and no Codex CLI command was run for this article. No human review or independent verification is claimed. Before publishing, a human should verify the cited documentation, the current CLI behavior and the destination platform's policy.</p>
+<p id="sec-end-23935">This article was created with AI assistance.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="price-the-task-not-the-token-how-to-evaluate-models-for-ai-agents-24439.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Price the task, not the token: How to evaluate models for AI agents</a></li><li><a href="senior-leader-of-the-sinaloa-cartel-and-one-of-fbis-ten-most-want-23784.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Senior Leader of the Sinaloa Cartel and One of FBI’s Ten Most Wanted Fugitives Arrested in Mexico Following a Homeland Security Task Force Investigation</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/hackhub_6179/a-retry-is-not-a-second-task-b6a" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="amazon-api-gateway-adds-api-portal-to-discover-apis-and-ai-endpoi-23936.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #23936. Amazon API Gateway Adds API Portal to Discover APIs and</a></div>
+        <div><a href="allstate-ceo-notes-widespread-tech-outage-was-necessary-and-done--23934.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #23934. Allstate CEO Notes Widespread Tech Outage Was &#x27;Necessar &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="chinas-november-import-growth-hit-five-year-high-outpacing-export-24802.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24802. China’s November import growth hit five-year high, outpacing exports for second month
+        </a>
+        
+        <a href="price-the-task-not-the-token-how-to-evaluate-models-for-ai-agents-24439.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24439. Price the task, not the token: How to evaluate models for AI agents
+        </a>
+        
+        <a href="tech-report-australias-woolworths-shuts-online-shopping-after-sec-24186.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24186. Tech Report: Australia’s Woolworths Shuts Online Shopping After Second Cyberattack
+        </a>
+        
+        <a href="jcrews-second-us-ski-snowboard-collection-is-officially-shoppable-23789.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #23789. J.Crew’s Second U.S. Ski & Snowboard Collection Is Officially Shoppable
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-25023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25023. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25022. Tech Report: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-25021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25021. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-25020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25020. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-25019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25019. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-25018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25018. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25017. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-25016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25016. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-25015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25015. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="breaking-time-to-make-your-pension-allowance-work-harder-for-you-25014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25014. Breaking: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-25013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25013. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-25012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25012. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

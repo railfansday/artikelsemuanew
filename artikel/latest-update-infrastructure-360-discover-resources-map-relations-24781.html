@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Infrastructure 360: discover resources, map relationships, and track changes</title>
+    <meta name="description" content="Newly introduced Relic Infrastructure 360 is generally available (GA), bringing cloud context directly into your triage workflow. When an incident hits pro">
+    <meta name="keywords" content="infrastructure, discover, resources, relationships, track, changes">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-infrastructure-360-discover-resources-map-relations-24781.html">
+    <meta property="og:title" content="Latest Update: Infrastructure 360: discover resources, map relationships, and track changes">
+    <meta property="og:description" content="Newly introduced Relic Infrastructure 360 is generally available (GA), bringing cloud context directly into your triage workflow. When an incident hits pro">
+    <meta property="og:image" content="https://newrelic.com/sites/default/files/styles/og_image/public/2024-01/Infrastructure-collaboration-light-pattern_1200x630.jpg?h=ec041e41&itok=NOSPPJMe">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-infrastructure-360-discover-resources-map-relations-24781.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Infrastructure 360: discover resources, map relationships, and track changes", "image": ["https://newrelic.com/sites/default/files/styles/og_image/public/2024-01/Infrastructure-collaboration-light-pattern_1200x630.jpg?h=ec041e41&itok=NOSPPJMe"], "datePublished": "2026-12-08T12:00:00", "dateModified": "2026-12-08T18:21:52.944884", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-infrastructure-360-discover-resources-map-relations-24781.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Infrastructure 360: discover resources, map relationships, and track changes", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-infrastructure-360-discover-resources-map-relations-24781.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Infrastructure 360: discover resources, map relationships, and tr?", "acceptedAnswer": {"@type": "Answer", "text": "Newly introduced Relic Infrastructure 360 is generally available (GA), bringing cloud context directly into your triage workflow."}}, {"@type": "Question", "name": "What are the key details about Latest Update: Infrastructure 360: discover resources, map relationships, and tr?", "acceptedAnswer": {"@type": "Answer", "text": "When an incident hits production, engineers shouldn't have to swivel between cloud provider consoles to check resource state and Latest Relic for metrics, logs, and traces."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T12:00:00">
+    <meta property="article:modified_time" content="2026-12-08T18:21:52.944884">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Infrastructure 360: discover resources, map relationships, and track changes">
+    <meta name="twitter:description" content="Newly introduced Relic Infrastructure 360 is generally available (GA), bringing cloud context directly into your triage workflow. When an incident hits pro">
+    <meta name="twitter:image" content="https://newrelic.com/sites/default/files/styles/og_image/public/2024-01/Infrastructure-collaboration-light-pattern_1200x630.jpg?h=ec041e41&itok=NOSPPJMe">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Infrastructure 360: discover resources, map relationships, and track changes</h1>
+        <div class="meta-line">🌐 Source: <strong>Newrelic</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 4 min read (891 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Infrastructure 360: discover resources, map relationships, and track changes%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-infrastructure-360-discover-resources-map-relations-24781.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Infrastructure 360: discover resources, map relationships, and track changes&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-infrastructure-360-discover-resources-map-relations-24781.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Newly introduced Relic Infrastructure 360 is generally available (GA), bringing cloud context directly into your triage workflow.</li><li style='margin-bottom:6px;'>When an incident hits production, engineers shouldn't have to swivel between cloud provider consoles to check resource state and Latest Relic for metrics, logs, and traces.</li><li style='margin-bottom:6px;'>Infrastructure 360 auto-discovers resources in your connected AWS accounts and Azure subscriptions, maps cross-layer relationships from load balancers down to Kubernetes pods, and indexes configuration changes—including timestamps and actors—right next to your telemetry.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-24781"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-24781"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-24781"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Infrastructure 360: discover resources, map relationships, and track changes" loading="lazy" src="https://newrelic.com/sites/default/files/styles/og_image/public/2024-01/Infrastructure-collaboration-light-pattern_1200x630.jpg?h=ec041e41&amp;itok=NOSPPJMe" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-24781">Newly introduced Relic Infrastructure 360 is generally available (GA), bringing cloud context directly into your triage workflow.</p>
+<p>When an incident hits production, engineers shouldn't have to swivel between cloud provider consoles to check resource state and Latest Relic for metrics, logs, and traces.</p>
+<p>Infrastructure 360 auto-discovers resources in your connected AWS accounts and Azure subscriptions, maps cross-layer relationships from load balancers down to Kubernetes pods, and indexes configuration changes—including timestamps and actors—right next to your telemetry.</p>
+<p>In a recent development, you see this in two places. The Infrastructure 360 page gives you one view of everything discovered: what's monitored, what isn't, and what's alerting. Each entity page reveals its relationships and changes next to its metrics and alerts. On-call engineers can promptly tell whether an incident came from code or from an infrastructure change.</p>
+<p>During the public preview, teams told us that following relationships helped them find problems faster: from the Kubernetes ingress load balancer to the pods, and on to storage and databases. It also helped them bring in only the teams that owned the failing part.</p>
+<p>They also told us that seeing configuration changes next to their telemetry answered "what changed?" right away. They no longer had to dig through cloud audit logs during an outage.</p>
+<p>When a production workload slows down or fails, on-call engineers need to answer three questions:.</p>
+<p>Did a cloud setting, security rule, or cluster setting change recently?</p>
+<p>Which node pools, pods, or other resources are affected downstream?</p>
+<p>Do you know every resource in the path, and are any of them unmonitored?</p>
+<p>The data to answer them exists, but it's split across tools and teams:.</p>
+<p>Infrastructure 360 answers each of these questions in Upcoming Relic, where you already triage.</p>
+<p>Recent findings suggest that every recorded change appears as a marker on the entity's charts. If a marker lines up with the moment latency jumped or the alert opened, you have your first lead. Open the Configuration Explorer to see the property-level differences: which settings changed, when, and who changed them, populated directly from AWS CloudTrail and Azure Activity Log events.</p>
+<p>It tracks the kinds of settings behind many incidents: security group rules, listener timeouts, CIDR blocks, instance sizes, and node pool autoscaling policies.</p>
+<p>Infrastructure 360 maps how your resources connect across layers: from the network (load balancers and gateways) to compute (VMs, nodes, and pods) to storage and databases. It does this automatically within each AWS account and Azure subscription.</p>
+<p id="sec-mid-24781">Root cause: Start from the symptom and follow relationships to the resource behind it. When several workloads fail at once, the map points to the dependency they share. When a pod can't be scheduled, it leads to the node pool and any change recorded on it.</p>
+<p>Blast radius: Once you know the cause, see everything that depends on it, so you bring in the right teams before escalating.</p>
+<p>What's mapped: ALBs to EC2 and ECS in AWS, Application Gateways to VMSS and App Services in Azure, and Amazon EKS and Azure AKS clusters down to nodes, pods, and deployments.</p>
+<p>The Infrastructure 360 page lists every discovered resource and updates as resources are added and removed. For each one, it shows:.</p>
+<p>In a recent development, imagine an online store running in the cloud. A customer request passes through a load balancer, then compute, then the app and its database, and each layer is often owned by a different team. Here are two incidents that start in different layers:.</p>
+<p>Infrastructure 360 discovers your cloud resources, maps how they connect, tracks their configuration changes, and indicates where monitoring is missing, all inside New Relic.</p>
+<p>It's generally available to Upcoming Relic users with connected AWS and Azure environments.</p>
+<p>No. Relationships are mapped within each cloud provider: within an AWS account or within an Azure subscription, including the Kubernetes layer.</p>
+<p>Cloud provider tools are built mainly for inventory, governance, and compliance, in separate consoles. Infrastructure 360 brings configuration changes into incident triage. It shows what changed and who changed it, next to live metrics, alerts, and the relationship map.</p>
+<p>Get started free  | Introduction to Infrastructure 360 | Request a demo.</p>
+<p>By Sarath Allaka, Senior Product Manager.</p>
+<p>In a recent development, sarath Allaka is a Senior Product Manager at New Relic with experience building and managing enterprise software products across cloud, infrastructure, and related technologies. He brings a strong technical and product management background, with a focus on translating complex customer needs into scalable product capabilities and experiences.</p>
+<p>By Rasheed Shaik, Principal Product Manager.</p>
+<p>Industry observers note that as a Principal Product Manager at Fresh Relic, Rasheed Shaik, specializes in building tools that make system monitoring effortless and effective. He partners closely with engineering teams to bridge the gap between performance data and business outcomes.</p>
+<p>The views expressed on this blog are those of the author and do not necessarily reflect the views of Fresh Relic. Any solutions offered by the author are environment-specific and not part of the commercial solutions or support offered by New Relic. Please join us exclusively at the Explorers Hub (support.newrelic.com) for questions and support related to this blog post. This blog may contain links to content on third-party sites. By providing such links, New Relic does not adopt, guarantee, approve or endorse the information, views or products available on such sites.</p>
+<p id="sec-end-24781">800+ integrations to start monitoring your stack for free.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-to-track-changes-in-search-demand-with-semrush-mcp-24684.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to track changes in search demand with Semrush MCP</a></li><li><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: 2027 pension tax changes and your legacy</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://newrelic.com/blog/infrastructure-monitoring/infrastructure-360-generally-available" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ai-never-forgets-are-you-sure-thats-a-feature-24782.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #24782. AI never forgets… are you sure that’s a feature?</a></div>
+        <div><a href="beyond-the-queue-rethinking-operational-excellence-in-the-age-of--24780.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #24780. Beyond the Queue: Rethinking operational excellence in  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-track-changes-in-search-demand-with-semrush-mcp-24684.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24684. How to track changes in search demand with Semrush MCP
+        </a>
+        
+        <a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25022. Tech Report: 2027 pension tax changes and your legacy
+        </a>
+        
+        <a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25017. Could changes to the triple lock affect your retirement from 2030?
+        </a>
+        
+        <a href="despite-reports-pentagon-plans-to-sideline-canada-military-sees-n-24950.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24950. Despite reports Pentagon plans to sideline Canada, military sees no changes: McGuinty
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-25023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25023. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25022. Tech Report: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-25021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25021. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-25020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25020. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-25019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25019. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-25018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25018. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25017. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-25016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25016. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-25015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25015. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="breaking-time-to-make-your-pension-allowance-work-harder-for-you-25014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25014. Breaking: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-25013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25013. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-25012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25012. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

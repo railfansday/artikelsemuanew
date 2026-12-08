@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fair and adaptive admission control for multi-tenant systems</title>
+    <meta name="description" content="At Databricks, operating a large-scale, shared platform where hundreds of microservices serve thousands of tenants presents a fundamental engineering chall">
+    <meta name="keywords" content="fair, adaptive, admission, control, multi, tenant">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/fair-and-adaptive-admission-control-for-multi-tenant-systems-24788.html">
+    <meta property="og:title" content="Fair and adaptive admission control for multi-tenant systems">
+    <meta property="og:description" content="At Databricks, operating a large-scale, shared platform where hundreds of microservices serve thousands of tenants presents a fundamental engineering chall">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/blog_images/fair-and-adaptive-admission-control-for-multi-blog-img-og.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/fair-and-adaptive-admission-control-for-multi-tenant-systems-24788.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Fair and adaptive admission control for multi-tenant systems", "image": ["https://www.databricks.com/sites/default/files/blog_images/fair-and-adaptive-admission-control-for-multi-blog-img-og.png"], "datePublished": "Fri, 12/04/2026 - 21:20", "dateModified": "2026-12-08T18:21:53.860454", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/fair-and-adaptive-admission-control-for-multi-tenant-systems-24788.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Fair and adaptive admission control for multi-tenant systems", "item": "https://railfansday.github.io/artikelsemuanew/artikel/fair-and-adaptive-admission-control-for-multi-tenant-systems-24788.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Fair and adaptive admission control for multi-tenant systems?", "acceptedAnswer": {"@type": "Answer", "text": "At Databricks, operating a large-scale, shared platform where hundreds of microservices serve thousands of tenants presents a fundamental engineering challenge: tenant isolation. An unexpected traffic surge or resource-intensive operation from one customer can propagate through shared services and d"}}, {"@type": "Question", "name": "What are the key details about Fair and adaptive admission control for multi-tenant systems?", "acceptedAnswer": {"@type": "Answer", "text": "In an earlier post, we described the high-performance distributed rate-limiting system we built to protect both ingress and service-to-service traffic. Distributed rate limiting provides an essential first line of defense and establishes baseline tenant isolation. However, predefined rate limits can"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Fri, 12/04/2026 - 21:20">
+    <meta property="article:modified_time" content="2026-12-08T18:21:53.860454">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fair and adaptive admission control for multi-tenant systems">
+    <meta name="twitter:description" content="At Databricks, operating a large-scale, shared platform where hundreds of microservices serve thousands of tenants presents a fundamental engineering chall">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/blog_images/fair-and-adaptive-admission-control-for-multi-blog-img-og.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Fair and adaptive admission control for multi-tenant systems</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Fri, 12/04 &bull; ⏱️ 10 min read (1925 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Fair and adaptive admission control for multi-tenant systems%20https://railfansday.github.io/artikelsemuanew/artikel/fair-and-adaptive-admission-control-for-multi-tenant-systems-24788.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Fair and adaptive admission control for multi-tenant systems&url=https://railfansday.github.io/artikelsemuanew/artikel/fair-and-adaptive-admission-control-for-multi-tenant-systems-24788.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>At Databricks, operating a large-scale, shared platform where hundreds of microservices serve thousands of tenants presents a fundamental engineering challenge: tenant isolation.</li><li style='margin-bottom:6px;'>In an earlier post, we described the high-performance distributed rate-limiting system we built to protect both ingress and service-to-service traffic.</li><li style='margin-bottom:6px;'>It has been revealed that to complement distributed rate limiting, we built Adaptive Admission Control (AAC).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-24788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-24788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-24788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Fair and adaptive admission control for multi-tenant systems" loading="lazy" src="https://www.databricks.com/sites/default/files/blog_images/fair-and-adaptive-admission-control-for-multi-blog-img-og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-24788">At Databricks, operating a large-scale, shared platform where hundreds of microservices serve thousands of tenants presents a fundamental engineering challenge: tenant isolation. An unexpected traffic surge or resource-intensive operation from one customer can propagate through shared services and degrade platform performance for others.</p>
+<p>In an earlier post, we described the high-performance distributed rate-limiting system we built to protect both ingress and service-to-service traffic. Distributed rate limiting provides an essential first line of defense and establishes baseline tenant isolation. However, predefined rate limits cannot respond directly to real-time process health or fully account for requests with substantially different execution costs and resource requirements. For example, a spike of traffic from one tenant or a degradation of a single replica can still cause overload.</p>
+<p>It has been revealed that to complement distributed rate limiting, we built Adaptive Admission Control (AAC). Integrated directly into our unified RPC framework, AAC is a zero-configuration safeguard that monitors process health, dynamically adjusts local concurrency, and preserves tenant fairness under overload. AAC is on by default for JVM services, including those powering products like Model Serving, AI Gateway, and Genie. We've also recently extended AAC to Rust, Go, and Python services, such as those powering AI Functions. In this post, we explain how AAC works and share production results. In one overload incident, availability for non-offending tenants stayed at 99.79%, compared with 91.43% in a similar incident before AAC, and their p90 latency fell from 327 ms to 52 ms.</p>
+<p>Databricks supports a wide range of mission-critical workloads, including SQL analytics, streaming pipelines, batch processing, and AI model training and inference. These workloads run on a large-scale, multi-tenant platform where many services and infrastructure components are shared across customers.</p>
+<p>A single user request may traverse multiple service boundaries and fan out to downstream dependencies. In this environment, overload commonly originates from unintended traffic spikes or resource-intensive operations generated by individual tenants. Static limits, whether a per-tenant rate limit or a fixed per-server concurrency limit, guard against this poorly, for two reasons.</p>
+<p>Industry observers note that first, static limits count requests, while load depends on what those requests do. One expensive query can consume as much CPU and memory as a large number of cheap metadata lookups. A limit set low enough to protect a server from a burst of expensive requests needlessly rejects cheap traffic. A limit set high enough to admit that cheap traffic lets a handful of expensive requests overload the server without the limit ever being reached.</p>
+<p>It has been revealed that second, a static limit assumes that capacity is fixed. A garbage collection pause, CPU throttling, a degraded node, or a slow downstream dependency can shrink what a replica can handle at that moment, but a limit chosen in advance cannot shrink with it. In either case requests queue, clients retry, and the slowdown spreads to dependent services.</p>
+<p>Effective service protection therefore requires an in-process mechanism built around four core principles:.</p>
+<p>In a recent development, AAC builds on ideas demonstrated by several large-scale production systems. LinkedIn’s Hodor influenced our use of JVM scheduling delays as an overload signal, while Netflix’s concurrency-limits explored adaptive concurrency control. Amazon’s work on fairness in multi-tenant systems informed our decision to make tenant identity a first-class input to admission control, WeChat’s DAGOR influenced our approach to propagating traffic priority across service boundaries, and Meta's Fail at Scale informed our decision to use CoDel to ensure queue draining. Uber subsequently published Cinnamon, which independently arrived at a similar adaptive load-shedding architecture.</p>
+<p>AAC brings these ideas together and extends them for Databricks’ enterprise multi-tenant environment, where a single customer can generate enough traffic to overwhelm a shared service. To address this challenge, AAC combines adaptive concurrency control with fine-grained fairness at the workspace or account level. It also incorporates workload-aware traffic priority, allowing services to distinguish latency-sensitive requests from deferrable work when making admission decisions under constrained capacity.</p>
+<p>Databricks services are ordinarily built using our unified RPC framework, which provides a standardized request-processing layer across the fleet. This framework gives us a natural integration point to implement admission control once and apply it consistently across services. By integrating AAC directly into this layer, we provide default-on overload protection without requiring every service team to design, configure, and operate its own admission-control system.</p>
+<p>The following sections explain how AAC monitors process health, adjusts concurrency, and makes fairness-aware admission decisions.</p>
+<p>In a recent development, AAC sits directly in the inbound RPC request path. For each request, it decides whether to admit it immediately, queue it until capacity becomes available, or reject it. A key difference between AAC and traditional admission-control systems is that AAC requires no service-specific configuration. Instead of asking service owners to manually tune thread pools, concurrency limits, or queue sizes, AAC dynamically determines how much work the process can safely handle based on its runtime health and the workload in flight.</p>
+<p>Four primary components work together to implement admission control:.</p>
+<p>Putting these components together, an incoming request passes through AAC as follows:.</p>
+<p>The following sections explain how AAC determines the active concurrency limit, distributes constrained capacity fairly across tenants, and isolates the execution of admitted requests.</p>
+<p>The Hiccup Sampler feeds a rolling window of scheduling-delay samples into a control loop that tunes AAC’s maximum concurrency:.</p>
+<p>It has been revealed that when a large share of recent samples exceed the hiccup threshold, AAC reduces the concurrency limit, decreasing the amount of latest work admitted into the process. When only a small share of recent samples exceed it and active requests are approaching the current limit, AAC increases the limit to make use of available capacity. Otherwise, AAC leaves the limit unchanged.</p>
+<p>This feedback loop allows AAC to adapt to the capacity available at runtime. The concurrency limit contracts when the process is under stress and expands when the process remains healthy, without requiring service owners to determine a static limit in advance.</p>
+<p>When the server is overloaded, AAC distributes capacity fairly among the tenants currently in flight. It maintains per-request statistics for each fairness identity, currently defined by the combination of RPC method and tenant ID. This identity is extensible without changing the admission-control algorithm.</p>
+<p id="sec-mid-24788">Sources indicate that each queued request receives a weight based on its tenant’s recent load, active already-admitted work, and traffic priority. The more capacity AAC has spent or committed to a tenant, the lower that tenant’s position in the priority queue. This allows underserved tenants to be admitted first as capacity becomes available.</p>
+<p>Many Databricks JVM services run on OS threads. Before AAC, each service had to manage its own thread pools, and thread-pool exhaustion was a common cause of overload. To fully realize the benefit of dynamic concurrency, we introduced an isolated, elastic threading model.</p>
+<p>According to recent reports, each admitted request receives its own Request Scoped Executor (RSE), a serial executor multiplexed over a shared, direct-handoff, unbounded cached thread pool. When an RSE has work to run, the pool assigns an idle thread or creates a latest one.</p>
+<p>Sources indicate that the RSE ties thread usage to AAC's adaptive concurrency limit. An RSE runs one task at a time, so however a handler is written, the work it runs through its RSE occupies at most one thread at any moment. A blocking handler holds that thread for the life of the request. An asynchronous handler holds it only while one of its callbacks is running, and holds no thread while it waits on a downstream call. Across the process, request-processing threads therefore never exceed the number of admitted requests, and because the underlying pool is unbounded, an admitted request never waits for a thread. When AAC lowers the limit in response to CPU saturation or throttling, thread usage falls with it.</p>
+<p>This holds for work that runs through the RSE, which is the framework's default: blocking RPC handlers run on it automatically, and asynchronous handlers pass it as the executor for their callbacks. It is a contract with the application, not a restriction the runtime enforces. A handler that needs parallelism within a single request can still use a thread pool of its own; those threads are not counted against the concurrency limit, so the service is responsible for sizing that pool.</p>
+<p>Recent findings suggest that AAC isolates tenant-driven overload. Without AAC, non-offending tenants experienced sharply reduced availability and elevated latency. With AAC, their overall availability remained at 99.79% and p90 latency stayed at 52 ms, while the impact remained concentrated on the tenant generating excess traffic.</p>
+<p>According to recent reports, setup: An vital service early in the request path experienced two similar production overload events, one before AAC was enabled and another after its deployment. Both events involved the same service, with overload driven primarily by excess traffic from a single tenant, making them useful for evaluating AAC’s effectiveness in containing tenant-driven overload.</p>
+<p>Sources indicate that before enabling AAC: Load generated by one tenant degraded availability and tail latency for all tenants. Both offending and non-offending customers experienced elevated rejection rates and increased request latency.</p>
+<p>After enabling AAC: AAC dynamically reduced effective concurrency to protect process health. At the same time, fairness enforcement at the tenant level ensured that rejections were primarily applied to the offending tenant, preserving service quality for others.</p>
+<p>Outcome: compared to a deployment without AAC:.</p>
+<p>This demonstrates that AAC can enforce fairness under real overload while significantly improving latency and availability for non-offending tenants.</p>
+<p>Recent findings suggest that AAC safely expands concurrency during a traffic spike without rejecting traffic or increasing success latency. Healthy JVM hiccup signals allowed AAC to raise the maximum concurrency from approximately 100 to 750, supporting more than 300 active requests per pod which would otherwise be rejected by the default concurrency limit.</p>
+<p>Setup: A critical service experienced a sudden traffic surge against a single API endpoint. Despite the increase in active requests, the underlying pods remained healthy and had additional capacity.</p>
+<p>Recent findings suggest that before AAC: The server’s statically configured concurrency limit acted as a hard ceiling. Once active requests reached that limit, the server would begin rejecting traffic, potentially affecting endpoints unrelated to the surge even though the pods could safely handle more work.</p>
+<p>It has been revealed that after AAC: Healthy JVM hiccup signals allowed AAC to automatically raise the maximum concurrency limit from approximately 100 to 750 requests per pod. Active concurrency increased beyond 300 requests per pod without triggering unnecessary rejections.</p>
+<p>Outcome: The service absorbed the traffic spike while pod latency remained low and unrelated endpoints continued operating normally. AAC can therefore safely expand concurrency when capacity is available, rather than only reducing concurrency during overload.</p>
+<p>Protecting a large-scale, multi-tenant platform requires more than setting static traffic limits. Distributed rate limiting provides an essential first line of defense, while Adaptive Admission Control protects each service instance based on its real-time health and the workload it is actually processing.</p>
+<p>AAC combines a local health signal, dynamic concurrency control, and tenant-aware fair scheduling. This allows services to reduce admitted work when a process is under stress, expand concurrency when additional capacity is available, and contain the impact of overload to the tenant generating it.</p>
+<p>It has been revealed that by integrating AAC into our unified RPC framework, we provide this protection by default without requiring every service team to tune and operate its own admission-control system. Production examples demonstrate the result: healthier services, better isolation between tenants, and more efficient use of available capacity.</p>
+<p id="sec-end-24788">If you're interested in building reliable systems for large-scale, multi-tenant workloads, come join the Databricks engineering team!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="what-multi-agent-ai-can-learn-from-decades-of-fault-tolerant-syst-22031.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What multi-agent AI can learn from decades of fault-tolerant systems</a></li><li><a href="breaking-simon-denny-by-knoth-renner-multi-column-archival-web-de-23868.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Simon Denny by Knoth &amp; Renner: Multi-Column Archival Web Design</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="unify-crowdstrike-falcon-security-context-with-dynatrace-runtime--24789.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #24789. Unify CrowdStrike Falcon security context with Dynatrac</a></div>
+        <div><a href="world-economys-buffers-wearing-thin-as-oecd-warns-ai-sell-off-cou-24787.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #24787. World economy’s ‘buffers wearing thin’ as OECD warns AI &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-multi-agent-ai-can-learn-from-decades-of-fault-tolerant-syst-22031.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22031. What multi-agent AI can learn from decades of fault-tolerant systems
+        </a>
+        
+        <a href="latest-update-fewer-systems-dont-always-mean-better-outcomes-24918.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24918. Latest Update: Fewer Systems Don't Always Mean Better Outcomes
+        </a>
+        
+        <a href="falcon-exposure-management-introduces-compensating-control-awaren-24740.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24740. Falcon Exposure Management Introduces Compensating Control Awareness
+        </a>
+        
+        <a href="latest-update-chatgpt-ads-how-to-run-them-and-control-your-costs-24703.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24703. Latest Update: ChatGPT ads: How to run them and control your costs
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-25023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25023. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25022. Tech Report: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-25021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25021. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-25020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25020. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-25019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25019. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-25018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25018. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25017. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-25016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25016. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-25015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25015. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="breaking-time-to-make-your-pension-allowance-work-harder-for-you-25014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25014. Breaking: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-25013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25013. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-25012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25012. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

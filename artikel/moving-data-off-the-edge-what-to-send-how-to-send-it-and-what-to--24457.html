@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving data off the edge: What to send, how to send it, and what to be careful about</title>
+    <meta name="description" content="Sources indicate that we've spent a good amount of time working with customers on edge architectures, and we keep seeing the same pattern: Everyone aims th">
+    <meta name="keywords" content="moving, data, edge, send, careful">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/moving-data-off-the-edge-what-to-send-how-to-send-it-and-what-to--24457.html">
+    <meta property="og:title" content="Moving data off the edge: What to send, how to send it, and what to be careful about">
+    <meta property="og:description" content="Sources indicate that we've spent a good amount of time working with customers on edge architectures, and we keep seeing the same pattern: Everyone aims th">
+    <meta property="og:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/moving-data-off-the-edge-what-to-send-how-to-send-it-and-what-to--24457.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Moving data off the edge: What to send, how to send it, and what to be careful about", "image": ["https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg"], "datePublished": "2026-12-08T00:00:00", "dateModified": "2026-12-08T18:17:40.084283", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/moving-data-off-the-edge-what-to-send-how-to-send-it-and-what-to--24457.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Moving data off the edge: What to send, how to send it, and what to be careful about", "item": "https://railfansday.github.io/artikelsemuanew/artikel/moving-data-off-the-edge-what-to-send-how-to-send-it-and-what-to--24457.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Moving data off the edge: What to send, how to send it, and what to be careful a?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that we've spent a good amount of time working with customers on edge architectures, and we keep seeing the same pattern: Everyone aims the compute layer first (which node, which OS, which container runtime) but leaves the data movement as a secondary problem, when in some cases it'"}}, {"@type": "Question", "name": "What are the key details about Moving data off the edge: What to send, how to send it, and what to be careful a?", "acceptedAnswer": {"@type": "Answer", "text": "Suppose that a camera on a production line produces a huge volume of images (or video frames), but the interesting part (the failure event) occurs only in a small number of them."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T00:00:00">
+    <meta property="article:modified_time" content="2026-12-08T18:17:40.084283">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Moving data off the edge: What to send, how to send it, and what to be careful about">
+    <meta name="twitter:description" content="Sources indicate that we've spent a good amount of time working with customers on edge architectures, and we keep seeing the same pattern: Everyone aims th">
+    <meta name="twitter:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Moving data off the edge: What to send, how to send it, and what to be careful about</h1>
+        <div class="meta-line">🌐 Source: <strong>Redhat</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 15 min read (3044 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Moving data off the edge: What to send, how to send it, and what to be careful about%20https://railfansday.github.io/artikelsemuanew/artikel/moving-data-off-the-edge-what-to-send-how-to-send-it-and-what-to--24457.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Moving data off the edge: What to send, how to send it, and what to be careful about&url=https://railfansday.github.io/artikelsemuanew/artikel/moving-data-off-the-edge-what-to-send-how-to-send-it-and-what-to--24457.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that we've spent a good amount of time working with customers on edge architectures, and we keep seeing the same pattern: Everyone aims the compute layer first (which node, which OS, which container runtime) but leaves the data movement as a secondary problem, when in some cases it's even more relevant than the other layers.</li><li style='margin-bottom:6px;'>Suppose that a camera on a production line produces a huge volume of images (or video frames), but the interesting part (the failure event) occurs only in a small number of them.</li><li style='margin-bottom:6px;'>A fleet of delivery vehicles produces small but constant data (GPS position, fuel level, engine diagnostics) but it's mostly useful only in aggregate.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-24457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-24457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-24457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Moving data off the edge: What to send, how to send it, and what to be careful about" loading="lazy" src="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-24457">Sources indicate that we've spent a good amount of time working with customers on edge architectures, and we keep seeing the same pattern: Everyone aims the compute layer first (which node, which OS, which container runtime) but leaves the data movement as a secondary problem, when in some cases it's even more relevant than the other layers. In this article, we look at how important it is to implement the right data movement architecture depending on your specific edge computing use case (and what options you have to make it happen).</p>
+<p>Suppose that a camera on a production line produces a huge volume of images (or video frames), but the interesting part (the failure event) occurs only in a small number of them.</p>
+<p>A fleet of delivery vehicles produces small but constant data (GPS position, fuel level, engine diagnostics) but it's mostly useful only in aggregate.</p>
+<p>Industry observers note that delivery trucks stream telemetry data through wireless connections to the central cloud gateway. The gateway processes the information through the ingestion layer and the aggregation modules to power the real-time reporting dashboard.</p>
+<p>A wind turbine's vibration sensor produces so much raw data that sending all of it anywhere would be a waste of money, bandwidth, and storage most of the time, but you really need it exactly when something starts to go wrong (and for compliance reasons).</p>
+<p>A drone inspects multiple powerlines for vegetation that might cause outages in the future, so current photos only make sense compared to past photos of the same section.</p>
+<p>Not all edge data use cases are the same, so they shouldn't be treated in the same way, and that's one of the many challenges when designing how to move data. In edge computing scenarios, data movement is hard because bandwidth is limited and sometimes expensive, connectivity isn't 100% reliable, latency could matters for some decisions, storage at the edge is limited (and sometimes non-redundant), security has to hold up outside a controlled data center too, and compliance or data sovereignty rules sometimes force you to keep certain data in certain locations, shaping the whole design.</p>
+<p>It has been revealed that the good news is that there are multiple architectural options that can overcome those challenges depending on your use case needs. That's why every decision while designing your solution for data movement counts, from what to store, where, what to send, and who manages it.</p>
+<p>You basically have 3 options (or a mix of all them).</p>
+<p>Almost all edge computing use cases have a need to send some data back to the core, but that movement implies more questions, such as: What do you actually send?</p>
+<p>Industry observers note that defaulting to "send everything to the core" isn't always a good idea, but it's the first approach many people take because that's the pattern everyone learned building cloud apps. When you have an edge architecture that habit is expensive, and sometimes it's just not physically possible if the site has a bad connection. So what do you send?</p>
+<p>You can send the full raw data, preserving every reading or frame. This minimizes the risk of losing information you may need later, but it's also the most expensive option for transfer and storage.</p>
+<p>Alternatively, you can reduce the amount of data by sending summaries. This could be aggregates and statistics computed at the edge, which are usually enough for dashboards and trend analysis, but prevents later inspection of individual readings. Or you can send only the latest values, discarding historical data for incoming data on the current state. This is ideal for metrics where past values provide little benefit, such as the current temperature in some scenarios.</p>
+<p>Beyond deciding how much detail to keep, you must also decide which data to send. You could apply filtering to forward only values that exceed thresholds or appear anomalous, or you could use sampling and send only 1 out of every N identical reading, reducing cost for slowly changing data. Another option would be to send deltas that only change since the last patch instead of the full state, making replication and synchronization more efficient, although it is more complex to implement because it implies some part of the solution must take care of ordering. Finally, another technique is to send results or actions instead of raw input, for example, transmitting "defect detected, type 1, 94%" rather than the image itself, reducing megabytes to just a few bytes.</p>
+<p>There is no single best approach. In practice, most edge architectures combine several of these techniques to balance cost, bandwidth, and the ability to analyze data when needed.</p>
+<p>Here's where the next architecture question indicates up. Say you have 50 sensors at a site. Do they all talk directly to the core, or does something local sit between them?</p>
+<p>Without a gateway or aggregator, every device connects on its own, often straight to a cloud endpoint. Simple to draw on a whiteboard, but it doesn't scale well. 50 devices means 50 separate connections to manage, 50 separate places where security has to be handled, and no local point where you could filter or combine data before it leaves the site.</p>
+<p>Industry observers note that figure 2: Multiple devices connect directly from the edge to the cloud environment without an intermediary gateway. The infrastructure displays the individual data flows connecting each remote device to the central data center.</p>
+<p>With a gateway or aggregator, you add a layer that collects from all the local devices first. This layer can translate protocols (for example, Modbus to MQTT), filter out noise, do some local aggregation, and then present a much smaller, cleaner stream to the core.</p>
+<p>Figure 3: Multiple devices send data to the edge gateway, which filters and aggregates the information before forwarding the streamlined traffic to the cloud environment.</p>
+<p>If you go past a handful of devices for each site, the gateway pattern almost always wins. It also gives you one place to apply the "store vs. summarize vs. latest value" decisions instead of building that logic into every single device.</p>
+<p>Once you know what data you have and where it needs to live, you need a way to actually move it. There are 5 patterns covering most real deployments. You might find that you need to use more than one at the same time, and that’s OK. What matters is picking the right one for each type of data instead of forcing everything through the same pipe.</p>
+<p>This is a continuous flow of data, moving as it's generated, with as little delay as possible. Think of a live feed of machine telemetry on a plant floor, or the output of a video analytics model running frame by frame on a production line. The data doesn't stop, it just keeps flowing.</p>
+<p>Sources indicate that streaming is a good approach when data "freshness" is notable. A live operator dashboard showing the current state of a machine isn't much use if it's 10 minutes behind. The same is true for a safety system watching for a gas leak or unusual vibration. By the time a batch job could catch it, the damage has already been done. The business case here is reaction time, catching a problem in seconds instead of finding out about it in an outdated report.</p>
+<p>Streaming has a drawback. It can get expensive when you're pushing high volumes constantly, and it can fill a communication channel when more vital information needs to be received or sent. It's usually the wrong fit for raw, high-frequency data, like every single reading on a vibration sensor. You can minimize the impact by only streaming processed output from data (for example, an anomaly score instead of a raw waveform from a vibration sensor).</p>
+<p>Instead of a constant flow of data, you can batch data and send it on a schedule, or whenever a connection window opens. This used to be called store-and-forward, and that name still explains how it works: You store locally, and you forward it when you can.</p>
+<p>Recent findings suggest that this is also a good strategy when connectivity is unreliable, which describes many real small edge sites. In these scenarios, you wait until you have connectivity and then send data back to the core. None of that data gets lost, it just waits its turn.</p>
+<p>Sources indicate that the trade-off is freshness. Your view of the world at the core is only as current as the last sync, and if that window is once a day, then you're always looking slightly into the past. For a lot of business reporting that's completely fine. For anything that needs a live view, it isn't (and in that case, some data needs to be streamed instead).</p>
+<p>Streaming and periodic sync are both about moving a flow of new events forward, readings, frames, log lines, and they mostly go one direction: From edge to core. Replication is a different problem entirely. It's not about a flow of new events, it's about making sure 2 or more full copies of the same data agree, no matter which side changed last, and it can go either direction: From edge to core, core to edge, or even edge to edge between 2 nearby sites that both need to see the same thing. We include this pattern in this article because, at the end of the day, you are "sending" data out from the edge location.</p>
+<p>This pattern can be used, for example, when you have a product catalog that has to be identical across every retail store, or a local database that has to reflect the same reference data as the core, even during an outage. The business reason to care here is continuity. A store shouldn't stop entering sales correctly just because its connection to the core dropped for 20 minutes.</p>
+<p>The hard part is having a solid replication setup that handles that conflict when there are mismatches between replicas.Get this wrong and you end up with multiple sites quietly running on different sources of truth.</p>
+<p>Sometimes you don't want data flowing automatically at all, you want to ask for it only when you actually need it.</p>
+<p>Recent findings suggest that the classic case is an investigation where something went wrong, and someone at the core wants the raw camera footage or the full sensor log from a specific device for a specific hour. You don't need that footage flowing constantly because most days nobody needs it. You only need it to still exist somewhere at the edge, ready to be pulled the moment someone does ask. This is exactly why the "keep it on the device" and “keep it on the edge location” decision matters. On-demand transfers only work when there's something local to transfer.</p>
+<p>It has been revealed that the benefit is that your regular data pipeline stays minimal because you're not moving data nobody's using yet. The cost shows up on the edge storage side instead, and in retrieval time, pulling a full day of raw footage from a site with a slow connection can take a while, so this pattern works best for occasional, specific requests, not for anything time sensitive.</p>
+<p>It has been revealed that if on-demand transfer is a pull, someone at the core asking for data that was already sitting there waiting, then an event-driven strategy is the push side of the same coin. In an event-driven strategy, nobody has to ask, and instead the edge decides on its own that something is worth sending, based on a condition it's watching for. Maybe a threshold is crossed, or an anomaly is flagged, or a door is open when it shouldn't be.</p>
+<p>This used to sit under the broad "messaging" label, but it's more useful to define it by the trigger, not by the transport underneath it. The transport is a separate decision (more on that in the next section).</p>
+<p id="sec-mid-24457">According to recent reports, with this pattern, you're not paying to move data nobody cares about most of the time, which for a lot of use cases is something common. The downside is that you need some kind of intelligence that decides when to move the data, and that logic becomes something you have to build, test and maintain, not unlike a filtering lever. Make the trigger too sensitive and you're flooded with noise, make it too tolerant and you miss the thing that mattered and the whole pattern stops paying off.</p>
+<p>We've looked at 5 strategies answering what to send and when, but you still need to decide how the data actually moves. That's a separate decision, and a big one, because the technology carrying the data shapes latency, reliability and cost. In this section, we compare some of the possible technologies adopted at the edge to cover one or more of the data movement strategies. By no means is this list exhaustive, but it gives you some good hints at the families of protocols and services involved.</p>
+<p>Let's start with the classical store-and-forward situation mentioned in the periodic synchronization section above. This is one of the most common approaches adopted by customers at the edge because it's been proven effective for a long time (MQTT has existed since 1999) and also because it's the one that fits most situations.</p>
+<p>Sources indicate that there are several message brokers available, but we like Active MQ Artemis (in fact, Red Hat AMQ provides an enterprise-ready version of Artemis). Some features of the platform include:.</p>
+<p>According to recent reports, A message broker is often adopted when messages are stored for a few hours, maybe a day, and then read by a consumer somewhere. Typically only small messages are handled, and consumption by applications is based on first-in- first-out (FIFO) pattern.</p>
+<p>Recent findings suggest that temperature sensors, presence sensors, and degradation sensors transmit data at varying qualities of service to the message broker at the edge. The broker routes the telemetry to the data lake and processing systems in the central core.</p>
+<p>As the terminology implies, a streaming broker corresponds to the live streaming use case, but it's not limited to just that.</p>
+<p>Sources indicate that many streaming strategies concentrate on Apache Kafka and alternative products that are APIs compatible with it. Red Hat AMQ provides an enterprise-ready version of Apache Kafka. Usually Kafka is also classified as an event streaming platform, and almost anything at the edge can be classified as an event.</p>
+<p>Kafka is focused on 3 main capabilities:.</p>
+<p>It has been revealed that all this functionality is provided in a distributed, highly scalable, elastic, fault-tolerant platform. Apache Kafka is often adopted in cases where a small data center type of hardware is available at the edge (on a train or cruise ship, or a retail store). Additional logic is applied to the data stream before replicating it centrally.</p>
+<p>The main benefits when compared with a traditional message broker platform:.</p>
+<p>An alternative is NATS, which can perform well in streaming scenarios. While Apache Kafka is a powerful and feature-rich messaging system, it can be more than required for certain use cases. NATS aims to provide a simple and lightweight solution for high performance.</p>
+<p>Industry observers note that while NATS is built for high performance and low latency, Kafka is designed for high-throughput and durability. Kafka provides strong durability guarantees by persisting messages on disk, while NATS is more focused on simplicity and performance, making it more suitable for use cases that don’t require message persistence. Applications connect to a NATS server and exchange messages by subject, and this happens without each system knowing the other's network addresses. NATS is also optimized for a small single binary, low latency at high message rates, and sensible defaults.</p>
+<p>Both a message broker and a streaming broker can scale to multiple instances with clustering capabilities, but what about scaling to zero? Zero Broker (known as ØMQ, 0MQ, or ZMQ) is an embeddable networking library, but it acts like a concurrency framework. Some features of ZMQ:.</p>
+<p>Some of the use cases where ZMQ is adopted:.</p>
+<p>Some of the benefits of this approach are:.</p>
+<p>Some of the use cases where DDS is adopted are:.</p>
+<p>Some of the benefits of adopting this approach:.</p>
+<p>Industry observers note that in this DDS example scenario, a camera container and an image processing container connect to a centralized middleware layer running on top of a container operating system and an operating system kernel. The underlying robot platform links the modular software nodes to the physical environment.</p>
+<p>In a recent development, A common mistake when it comes to planning communication inside and on the perimeter of edge computing is thinking in terms of the cloud. For example:.</p>
+<p>As principles for building communication around edge perimeter you should:.</p>
+<p>We've designed a decision matrix to help guide you as you consider the options available to you.</p>
+<p>As you can see, there are multiple options given a scenario and a use case.</p>
+<p>We didn’t take into consideration other factors that clearly have weight in taking such strategical decision:.</p>
+<p>If you want to see these decisions in the real world, read the customer story about the successful adoption of a message broker at the edge: ABB and Edgenius.</p>
+<p>Senior Principal Specialist Solution Architect.</p>
+<p>Luis Arizmendi is a tech enthusiast at the intersection of Edge Computing, Artificial Intelligence, MLOps, and Physical AI, with a deep background in containerized workloads at scale, and infrastructure optimization for high performance or real-time deterministic operation.</p>
+<p>At Red Hat, he helps organizations design scalable architectures and bring AI beyond the data center, all the way to the edge, into systems that must perceive, decide, and act in the real world.</p>
+<p>Passionate about open source technology and the convergence of AI, Edge, and Robotics into the next wave of intelligent, autonomous systems.</p>
+<p>The latest on IT automation for tech, teams, and environments.</p>
+<p>Updates on the platforms that free customers to run AI workloads anywhere.</p>
+<p>Explore how we build a more flexible future with hybrid cloud.</p>
+<p>The latest on how we reduce risks across environments and technologies.</p>
+<p>Updates on the platforms that simplify operations at the edge.</p>
+<p>The latest on the world’s leading enterprise Linux platform.</p>
+<p>Inside our solutions to the toughest application challenges.</p>
+<p id="sec-end-24457">The future of enterprise virtualization for your workloads on-premise or across clouds.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="star-trek-vi-the-undiscovered-country-at-35-this-cold-war-allegor-22649.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">&#x27;Star Trek VI: The Undiscovered Country&#x27; at 35: This Cold War allegory was a fitting send-off for the Enterprise crew</a></li><li><a href="industry-news-role-calls-appointments-at-deputy-myob-settle-easy--19270.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Role Calls: Appointments at Deputy, MYOB, Settle Easy, Optiscan, Blackbird, Airwallex, Data Zoo, Send Payments, and Felix</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.redhat.com/en/blog/moving-data-edge-what-send-how-send-it-and-what-be-careful-about" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-ku-24458.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #24458. From runtime alert to merge request: An AI agent that m</a></div>
+        <div><a href="whatsapp-rolls-out-scam-alerts-to-flag-scam-like-messages-from-no-24456.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #24456. WhatsApp rolls out Scam Alerts to flag scam-like messag &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="star-trek-vi-the-undiscovered-country-at-35-this-cold-war-allegor-22649.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22649. 'Star Trek VI: The Undiscovered Country' at 35: This Cold War allegory was a fitting send-off for the Enterprise crew
+        </a>
+        
+        <a href="industry-news-role-calls-appointments-at-deputy-myob-settle-easy--19270.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19270. Industry News: Role Calls: Appointments at Deputy, MYOB, Settle Easy, Optiscan, Blackbird, Airwallex, Data Zoo, Send Payments, and Felix
+        </a>
+        
+        <a href="wall-street-pulls-off-all-nighter-with-first-overnight-trading-se-24935.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24935. Wall Street pulls off all-nighter with first overnight trading session
+        </a>
+        
+        <a href="latest-update-most-canadians-may-have-already-overspent-on-holida-24932.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24932. Latest Update: Most Canadians may have already overspent on holiday gifts, TD data indicates
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-25023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25023. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25022. Tech Report: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-25021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25021. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-25020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25020. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-25019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25019. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-25018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25018. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25017. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-25016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25016. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-25015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25015. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="breaking-time-to-make-your-pension-allowance-work-harder-for-you-25014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25014. Breaking: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-25013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25013. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-25012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25012. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

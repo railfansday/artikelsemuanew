@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm</title>
+    <meta name="description" content="It has been revealed that recently, AI has made a significant number of algorithmic discoveries: sub-n-log-n integer multiplication, matrix multiplication ">
+    <meta name="keywords" content="tech, math, like, look, multiplication, algorithm">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-ai-math-is-like-a-look-into-the-sub-n-log-n-mult-23985.html">
+    <meta property="og:title" content="Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm">
+    <meta property="og:description" content="It has been revealed that recently, AI has made a significant number of algorithmic discoveries: sub-n-log-n integer multiplication, matrix multiplication ">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-ai-math-is-like-a-look-into-the-sub-n-log-n-mult-23985.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-08T00:14:13", "dateModified": "2026-12-08T18:01:57.251425", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-ai-math-is-like-a-look-into-the-sub-n-log-n-mult-23985.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-ai-math-is-like-a-look-into-the-sub-n-log-n-mult-23985.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: What AI math is like: a look into the sub-n-log-n multiplication al?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that recently, AI has made a significant number of algorithmic\ndiscoveries: sub-n-log-n\ninteger multiplication, matrix\nmultiplication in O(n9/4), disproving\nthe exponential time hypothesis, a quantum\nquasi-polynomial attack on lattices, and there are reports of more\ncryptographi"}}, {"@type": "Question", "name": "What are the key details about Tech Report: What AI math is like: a look into the sub-n-log-n multiplication al?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that this article will describe in detail one of the above results\n- specifically, how sub-n-log-n multiplication works. The goal\nof this is not to gain any direct value from a particular multiplication\nalgorithm that is galactic and in any case already\nnot optimal. Rather, it's to "}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-08T00:14:13">
+    <meta property="article:modified_time" content="2026-12-08T18:01:57.251425">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm">
+    <meta name="twitter:description" content="It has been revealed that recently, AI has made a significant number of algorithmic discoveries: sub-n-log-n integer multiplication, matrix multiplication ">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm</h1>
+        <div class="meta-line">🌐 Source: <strong>Eth</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 18 min read (3530 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-ai-math-is-like-a-look-into-the-sub-n-log-n-mult-23985.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-what-ai-math-is-like-a-look-into-the-sub-n-log-n-mult-23985.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that recently, AI has made a significant number of algorithmic
+discoveries: sub-n-log-n
+integer multiplication, matrix
+multiplication in O(n9/4), disproving
+the exponential time hypothesis, a quantum
+quasi-polynomial attack on lattices, and there are reports of more
+cryptographic attacks soon to come.</li><li style='margin-bottom:6px;'>Sources indicate that this article will describe in detail one of the above results
+- specifically, how sub-n-log-n multiplication works.</li><li style='margin-bottom:6px;'>It has been revealed that to understand sub-n-log-n multiplication, we need to first understand
+the "classic", quite elegant, \(O(n *
+log(n)^{1+\epsilon})\) algorithm for multiplying two
+integers.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-23985"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-23985"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-23985"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: What AI math is like: a look into the sub-n-log-n multiplication algorithm" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-23985">It has been revealed that recently, AI has made a significant number of algorithmic
+discoveries: sub-n-log-n
+integer multiplication, matrix
+multiplication in O(n9/4), disproving
+the exponential time hypothesis, a quantum
+quasi-polynomial attack on lattices, and there are reports of more
+cryptographic attacks soon to come. As of the time of this writing, the
+most-feared is a rumored O(n1/3) attack on elliptic curves,
+which would move some existing real-world cryptography deployments into
+the realm of (albeit very very expensive) practical attackability. However, most - but not all - of the results appear "galactic" -
+impressive asymptotic runtimes, but with constant factors so large that
+they do not matter at any practical sizes.</p>
+<p>Sources indicate that this article will describe in detail one of the above results
+- specifically, how sub-n-log-n multiplication works. The goal
+of this is not to gain any direct value from a particular multiplication
+algorithm that is galactic and in any case already
+not optimal. Rather, it's to shine a light on some deeper questions
+that the above results have caused many of us to start pondering:.</p>
+<p>It has been revealed that to understand sub-n-log-n multiplication, we need to first understand
+the "classic", quite elegant, \(O(n *
+log(n)^{1+\epsilon})\) algorithm for multiplying two
+integers. Here is how it works:.</p>
+<p>Industry observers note that the core ingredient is the Fast Fourier
+Transform (FFT) (note: sometimes you will see people saying
+"number-theoretic transform" (NTT) instead). The algorithm:.</p>
+<p>The algorithm is \(O(n *
+log(n)^{1+\epsilon})\) because:.</p>
+<p>In our improved algorithm, we will keep the above fundamental
+structure, except we will implement the FFT (and inverse FFT, which as
+you can see above is basically the same thing with a tiny tweak) in a
+different and asymptotically more efficient way.</p>
+<p>Here, instead of working over a power-of-two width, we will work over
+a width that is a product of distinct primes. As it turns out, if you
+reorder \(p_1 *
+p_2 * ... * p_k\) values into a k-dimensional
+hyper-rectangle, where index \(x\) in the full list gets put into
+position \((x\
+mod\ p_1, x\ mod\ p_2\ ...\ x\ mod\ p_k)\), then you do a
+size \(p_i\) FFT
+along each axis, and then you shift back, you get a valid FFT of the
+whole thing. Here's what this looks like for 3 Ã 5:.</p>
+<p>For this kind of decomposition, you can only use each prime once. Hence, as the width goes up, the primes you use will get bigger and
+bigger - scaling roughly with \(log(w)\). Fortunately, we have
+efficient - less concretely efficient but still asymptotically
+\(O(n *
+log(n)^{1+\epsilon})\) - ways to do these FFTs. One of
+these is Rader's
+algorithm. Here's what a size-3 Rader looks like internally:.</p>
+<p>Industry observers note that the core ingredient in each of the Raders is the "\(\sqrt{NOT}\) gate", the 2Ã2 matrix
+that we multiply the pair of values by in each "butterfly" step. This
+matrix is called \(\sqrt{NOT}\) because if you apply it
+twice it sends \((a,
+b)\) to \((b,
+a)\). Larger Raders are similarly a mix of \(\sqrt{NOT}\) matrices and per-item
+multiplications at specific points.</p>
+<p>Now, here is the core trick. Instead of doing the FFTs along each
+dimension (ie. each prime) one after the other, we do all of them in
+parallel. We structure it so that the butterflies are done at the
+same time wherever possible. Whenever there are butterflies
+happening along k dimensions simultaneously, we replace them with a
+k-dimensional Walsh transform.</p>
+<p>The paper also uses a different advanced FFT algorithm that similarly
+can be broken down into parts that get tensored with each other: Bluestein's
+algorithm.</p>
+<p>Now, what is a k-dimensional Walsh transform? The simplest definition
+to understand is: it's the function that you get by arranging \(2^k\)
+numbers into a \(k\)-dimensional hypercube and then
+applying the \(\sqrt{NOT}\) matrix along one
+dimension at a time. But the point here is that we will have an
+algorithm that can do k-dimensional Walsh transforms - at least if \(k\) is
+large and there's a heck of a whole lot of transforms that can be run in
+a batch - just a little bit faster.</p>
+<p>(Technically, this is slightly different from what's formally
+called a Walsh transform, but the two are equivalent and can be
+transformed into each other with a simple per-element multiplication
+layer).</p>
+<p>In a recent development, now, let's focus on the remaining problem. You have a heck of a lot
+of Walshes, and you want to compute them slightly faster. First, let's
+remember what a Walsh is. You have \(2^k\) values in a \(k\)-dimensional hybercube, and you
+apply the \(\sqrt{NOT}\) matrix along one axis
+(ie. dimension) at a time.</p>
+<p>At each point, we track each hypercube's "type" (the AI paper uses
+"frame"). The type refers to the "step" along a Walsh that a
+partially-Walshed hypercube is at. You can add or subtract together
+hypercubes of the same type, but not of different types. For now, we are
+representing types via a bitfield, the 1s are the axes that have already
+been transformed along.</p>
+<p>Now, let's do something that is not yet useful, but is interesting. Let's say we have two Walshes. One thing that is valid to do is: instead
+of treating the starting state as \(000...0\) and the ending state as
+\(111...1\),
+you can make the starting state whatever you want, as long as the ending
+state is the exact opposite. Here, we'll make the starting state \(100...0\) and
+the ending state \(011...1\):.</p>
+<p>Now, let's add some more moving parts. We will introduce a "shear"
+phase that does a series of additions and subtractions, to put X into
+the position of the Y and vice versa:.</p>
+<p>Recent findings suggest that here, you can already see the goal that we are getting towards. The
+left value starts at \(100...0\) and ends at \(111...1\),
+and the right value starts at \(000...0\) and ends at \(011...1\). So
+in principle, we're only moving \(2k-2\) steps. But there's a problem:
+to get the right value to be in a compatible "type" to the left value,
+we need to flip its first bit to \(1\) at some point, and then we need
+to flip it back to \(0\). So we're still doing \(2k\) steps. That is what the remaining construction will be fixing.</p>
+<p>(We're also doing extra linear work with the shears, but remember:
+Walshes are super-linear and linear work is linear, so reasoning purely
+asymptotically, linear work does not matter).</p>
+<p>Industry observers note that here is the full construction. For now, we will track only one of the
+three shears:.</p>
+<p>There are several new ingredients here.</p>
+<p>In a recent development, first of all, "types" are no longer just a bitfield of
+axes. As it turns out, you can do a Walsh not just by going one
+axis at a time, but also by going one direction at a time, eg. a diagonal that moves along the first, third and fourth axis
+simultaneously is a direction.</p>
+<p>The main rule is that the directions must be odd-weight and
+even-intersection. That is, instead of \(\sqrt{NOT}\)-ing each pair of values
+\(x\) and
+\(y\) which
+differ along only one coordinate in the hypercube, you can choose a
+direction \(d_i\), and \(\sqrt{NOT}\) each pair \((x, x \oplus
+d_i)\) (that's xor). The \(d_i\) must have an odd number of
+ones, and any \(d_i
+\land d_j\) (that's and) must have an even number of ones. (The mathematical term for this pair of criteria is "orthonormal over
+\(F_2\)").</p>
+<p>Directions of weight 3 mod 4 must also use \(\sqrt{NOT}^{-1}\) instead of \(\sqrt{NOT}\).</p>
+<p>It has been revealed that introducing non-axis-parallel directions is crucial because over
+\(d\)
+dimensions, there are only \(d\) axis-parallel directions, but
+once you allow weight-3 directions, there are \(\approx
+\frac{dÂ³}{6}\) of them. This lets us have \(\approx
+\frac{dÂ³}{6}\) \((X, Y)\) pairs, and our approach for
+saving a step on each of those wires (so, \(O(dÂ³)\) savings) involves
+introducing \(d\) "center" wires that will have to
+incur \(O(dÂ²)\)
+"extra" steps.</p>
+<p>Second, instead of shearing between each \(X\)
+and \(Y\) directly, we are using
+go-between wires.</p>
+<p>Sources indicate that third, we are using some clever geometry to make sure that
+most of the go-between wires assigned to a particular \(X\)
+never need to interact with that \(X\). This
+is crucial, because each \((X, Y)\) pair as assigned gets a
+direction \(D\),
+and:.</p>
+<p>Sources indicate that the solution is to create two types of go-betweens, called
+side wires and center wires. Roughly,
+center wires are a small number of wires that carry a lot, but not all,
+of the information about \(X\), and side wires apply the
+corrections.</p>
+<p>For each \((X,
+Y)\) pair, there is one side wire for every other
+direction that is orthogonal to that pair (ie. intersects along 0 or 2
+axes). There are only \(d+1\) center wires: one for each
+dimension (ie. axis), plus one global center wire.</p>
+<p>The problem we are solving: how to add \(X\) to \(Y\)?</p>
+<p>In the first \(d\) center wires, the k'th wire gets
+the \(X\) value
+from each direction that contains axis \(k\). The last wire gets all \(X\) values. Thus, in total, for example, if we take the \(d=5\) case, \(c_1\) gets
+the X values from directions \(123, 124, 125, 134, 135,
+145\) (here, "123" is the direction that goes along the
+first, second and third dimension), and the final \(c_*\) wire
+gets all ten directions.</p>
+<p>Then, if you want to recover just the value for direction \(123\), you
+do:.</p>
+<p>In a recent development, sides with zero intersecting axes get a
+plus, sides with two intersecting axes get a minus. In this example
+(five dimensions), zero intersection is not possible so all sides get
+subtracted, with six or more dimensions it becomes possible so some
+sides will get added.</p>
+<p>And that whole expression
+equals:.</p>
+<p id="sec-mid-23985">\(= \frac{1}{2} * 2 * 123
+\\ = 123\).</p>
+<p>Now, to do this adding and subtracting
+inside of a gadget where we can "borrow" wires that are themselves
+values we are computing over, we do a standard reversible-computing
+trick: if some go-between wire s has a pre-existing value you don't
+know, and you want to use it to add x to wire y, then you first subtract
+s from y, then add x to s, then add s to y, then subtract x from
+s:.</p>
+<p>The diagram further above is basically this, except with the role of
+\(s\) split
+between \(S\) wires
+and \(C\)
+wires.</p>
+<p>We have added \(X\) into \(Y\) through a combination of center wires and side
+wires. Each side wire never shares a type with \(X\). It only shares a type with a
+different \(X'\),
+that is perpendicular to the \(X\) we
+are focusing on. Hence, if \(X\) has direction \(D\), the side wire's path is: 0 â D â ALL-BUT-D â ALL,
+which is a valid "path" for a Walsh. The center wires have to go back
+and forth between type 0 and type ALL, but that's fine because there
+are \(d+1\) center wires for \(\approx
+\frac{dÂ³}{6}\) \((X, Y)\) pairs.</p>
+<p>According to recent reports, thus, in total, we have "wasted" \(2d(d+1)\) extra steps moving the
+center wires back and forth between types, and gained two steps among
+each \(\approx
+\frac{dÂ³}{6}\) \((X, Y)\) pairs. And so, it seems
+like we win: we've done \(N\) Walshes with \(O(N)\)
+linear work plus slightly-less-than-\(N\) nonlinear work.</p>
+<p>To wrap this up, there are two further steps we have to take.</p>
+<p>According to recent reports, first, the above was one shear. To do a genuine swap \((X, Y)\) to
+\((-Y, X)\),
+we need to do three shears.</p>
+<p>Here is how we do this. Instead of giving each \((X, Y)\)
+pair a direction \(D\), we arrange the dimensions into
+a cube, and give each pair a triplet (D1,
+D2, D3). Then, to do the three shears, we
+"tensor" the operation. We arrange all the directions that a pair needs
+to move through in a cube. We start \(X\) with type (D1 x
+D2 x D3), and \(Y\) and \(S\) (each side wire) both at
+zero:.</p>
+<p>In the first shear, the direction of movement is (something x D2
+x D3). Thus, at the end of the first shear, here are
+the latest types:.</p>
+<p>In a recent development, for the second shear, we will need upcoming side wires, because we need
+side wires that start from type 0. The direction of movement is (ALL x
+something x D3), so each "step" expands out into \(d\) steps
+(in this example, 6). At the end of the second shear, here are the new
+types:.</p>
+<p>Recent findings suggest that so \(X\) and
+\(S\) all get
+type (ALL x ALL x
+D3) and Y gets type (ALL-BUT-(D1 x
+D2), D3). In this example, that means that
+either 35 or 36 of 216 steps are now done.</p>
+<p>According to recent reports, for the third shear, we again need newly introduced side wires, and the direction
+of movement is (ALL
+x ALL x something), so each "step" expands out to \(dÂ²\) (in
+this example, 36) underlying steps. At the end of the third shear, we
+get to:.</p>
+<p>It has been revealed that so \(X\) and
+\(S\) get
+type (ALL, ALL,
+ALL) and \(Y\) gets type (ALL-BUT-(D1 x
+D2 x D3)). And we're done.</p>
+<p>Sources indicate that second, the base building block of this whole mechanism was so far a
+\(\sqrt{NOT}\) matrix operating over
+two dimensions. To get asymptotic gains, we still need to recurse it. To
+do that, we replace "dimension" with "bucket of dimensions", and "\(\sqrt{NOT}\)" with "Walsh".</p>
+<p>Now, let's look at the asymptotics. We came in doing Walshes on a
+cube containing \(O(d^9)\) \((X, Y)\)
+pairs, and pair had lots of side wires, bringing the total to \(O(d^{12})\)
+wires. This would "normally" take \(O(d^{15})\) steps (remember, the
+total path now has \(dÂ³\) steps because of the tensoring
+we just described). But here, we shaved off a single step from each
+\((X, Y)\)
+pair, so we got it done in \(O(d^{15}) -
+O(d^9)\) steps, plus linear work. Once you fix a constant
+for \(d\), this
+means you can reduce a Walsh batch of size \(k\) to \(l \lt  m\) Walsh batches of size
+\(\frac{k}{m}\) plus linear work. Once
+you recurse this, you can do \(N\) walshes in time \(O(N *
+log(N)^{log_m(l)})\). In practice, that's roughly \(O(N *
+log(N)^{1 - 2^{-182}})\).</p>
+<p>This is where this post ceases to be a math explainer, and becomes a
+very opinionated take.</p>
+<p>Sources indicate that first of all, the above algorithm is made up of building
+blocks that have existed for decades. The idea that if you can
+break up a super-linear thing into fewer superlinear things than you're
+"supposed to" have, plus lots of linear work, then you can get
+asymptotic speedups, is the fundamental trick behind Karatsuba and
+Strassen.</p>
+<p>Second, the above algorithm is complicated. First, we turned multiplication into an FFT. Then, we built an FFT out
+of Walshes, by tensoring multiple sub-FFTs together to run them in
+parallel. Then, we did the pile of Walshes by running them in parallel,
+putting them into (X, Y) pairs that we pretend have different "types",
+and using go-between wires to swap their values during the Walsh. And to
+avoid going backward along the Walsh transform chain, we represented
+each value as a combination of side wires and a small number of shared
+sums. Then, because there are three shears in a swap, we tensored that
+whole algorithm in a cube. And then we recursed by replacing the inner
+\(\sqrt{NOT}\) with a Walsh.</p>
+<p>Think of algorithm design as being a game where there are a
+few hundred types of Lego bricks, and if you arrange them together in
+the right way, you get a useful algorithm. Human math is doing that with
+the constraint that we humans are only able to keep 5-9
+objects in our heads at once. AI math is the same,
+using the same basic Lego bricks, but keeping 6089 objects in its head
+at once instead - and being able to make much more complicated
+constructions to show for it.</p>
+<p>Sources indicate that third, the greater number of moving parts is exactly where
+the "galacticness" comes from. Each step in the tower added its
+own overhead. We had to use a more-obscure less-concretely-efficient FFT
+because it's more amenable to tensoring. We had to cube inside a
+cube, and then add even more side wires on top of that. We
+had to do an ungodly amount of additions, just to avoid a single
+sub-Walsh along the X and Y. The complexity of the algorithm is both
+what put it slightly outside our reach to invent before the bots came,
+and what makes it impractical in real life.</p>
+<p>In a recent development, one other place where you can see the same mechanism playing out is
+indistinguishability
+obfuscation protocols, specifically the more conservative school
+building from close-to-standard assumptions. There too, the
+constructions are a tower stacking half of all the cryptographic
+primitives we invented before on top of each other. And there too, the
+sheer height of the tower is simultaneously what makes it so hard to
+understand, and so impractical in terms of concrete
+runtime.</p>
+<p>Industry observers note that fourth, we get diminishing returns from greater
+complexity. For hundreds of years, we have had the \(O(n^2)\)
+"schoolbook" multiplication algorithm. For about sixty years, we have
+had the \(O(n*log(n)^{1+\epsilon})\) FFT-based
+multiplication algorithm. And now, the
+latest result knocks it down to \(O(n*log(n)^{0.5+\epsilon})\), with
+galactic constants. Complexity goes up exponentially, the gains decrease
+approaching an asymptote. We saw a similar thing with matrix
+multiplication: first we got naive \(O(n^3)\) multiplication, then we got
+\(O(n^{\approx 2.8})\) Strassen
+multiplication, then we got progressively more complicated algorithms
+dropping the exponent down to \(O(n^{\approx
+2.37})\), and this year finally we got an AI-driven leap
+to \(O(n^{2.25})\) - but in reality, only
+Strassen ended up useful, and the later improvements ended up too
+galactic to matter.</p>
+<p>Basically, the jump from "smart high school student" to "2000-era
+human frontier" seems plausibly more meaningful than the jump from
+"2000-era human frontier" to "superintelligent god math".</p>
+<p>It has been revealed that fifth, annoyingly for theoreticians, the asymptotic
+complexity of many problems quite possibly won't be a clean function
+like "n * log(n)". It may well look more like an inverse Busy
+Beaver: an incomputable infimum over an infinite set of
+algorithms, with fresh algorithms that have progressively
+less-meaningfully better asymptotics and progressively worse
+constant-factor overhead that can be discovered at greater and greater
+levels of complexity.</p>
+<p>This is a pattern that has already been playing out. There are quite
+few "elegant" algorithms that have been invented after 2000. Generally,
+the "elegant" algorithms that computer scientists know and love have
+already been around for half a century. So far, AI has been "merely"
+continuing and accelerating this trend. I expect this to continue.</p>
+<p>Now, let's apply these intuitions to the cryptography
+breakthrough everyone is talking about at the time of this writing: the
+potential O(n1/3) elliptic curve break. There, it is
+very plausible that the break will be "meaningful" and non-galactic. The
+basic reason is that the asymptotics are exponential and not polynomial,
+and so it's much easier for better asymptotics to overcome worse
+constant factors.</p>
+<p>The precedent to look at is what already happened to factoring.</p>
+<p>The naive \(O(n^{1/2})\) factoring algorithm is
+trial division: given an \(N\) that equals some unknown \(p*q\), try
+\(p=2\), then
+\(p=3\), then
+\(p=5\), keep
+going until \(p \ge
+\sqrt{N}\). In the 1970s, we discovered \(O(n^{1/3})\) algorithms that beat
+this. The first algorithm to beat it by a wide margin is the quadratic
+sieve. Here is the quadratic sieve:.</p>
+<p>After the quadratic sieve, we came up with something even better, the
+general
+number field sieve (GNFS). The complexity increase from QS to GNFS
+is large, but the gain is smaller than the gain from trial
+division to QS.</p>
+<p>It has been revealed that there is a very plausible story to tell, where similar algorithms
+exist for elliptic curves, perhaps with less favorable (for the
+attacker) asymptotics, where the complexity of coming up with each
+algorithm is a few steps higher. It probably won't look like QS with
+tower of tweaks to adapt it to elliptic curves - it may be a different
+set of lego bricks.</p>
+<p>So on the whole, we get something like:.</p>
+<p>Here, these latest algorithms do have large constant factors. But the constant factors are small relative to the asymptotics. That
+stated, the further rightward we go, the less meaningful each gain in
+asymptotics becomes, and on the flip side, the constant factors will
+probably get exponentially worse.</p>
+<p>This is where I get to my hopeful (for cryptography)
+prediction:.</p>
+<p id="sec-end-23985">In a recent development, this is how I see the future of algorithmic progress. I believe we
+will mostly be discovering bigger combinations of familiar lego bricks. The reactions will be rarely "wow, I was an idiot for not thinking of
+that" and most often "ok yeah I could have invented that if you gave me
+drugs to boost my IQ and my motivation to read all prior art from every
+subfield and let me think about the problem for another 8720 years". And
+the results will feel like an acceleration, but still ultimately
+continuous, with the direction that math has been going so far.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-5-best-movies-like-elf-23146.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: 5 Best Movies Like Elf</a></li><li><a href="tech-report-ai-may-not-work-like-the-human-brain-after-all-scient-21626.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: AI may not work like the human brain after all, scientists discover</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="alibabas-latest-qwen-4-model-lowers-the-barrier-for-local-ai-by-o-23986.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #23986. Alibaba’s latest Qwen 4 model lowers the barrier for lo</a></div>
+        <div><a href="ai-data-centers-will-add-an-average-of-300-to-the-cost-of-new-car-23984.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #23984. AI data centers will add an average of $300 to the cost &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-nl-premier-directs-negotiating-team-to-look-into-upco-24965.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24965. Tech Report: N.L. premier directs negotiating team to look into upcoming concerns over Churchill power deal
+        </a>
+        
+        <a href="tech-report-crunchbase-predicts-what-startup-buyers-will-look-for-23403.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #23403. Tech Report: Crunchbase Predicts: What Startup Buyers Will Look For In 2027
+        </a>
+        
+        <a href="tech-report-5-best-movies-like-elf-23146.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #23146. Tech Report: 5 Best Movies Like Elf
+        </a>
+        
+        <a href="tech-report-ai-may-not-work-like-the-human-brain-after-all-scient-21626.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #21626. Tech Report: AI may not work like the human brain after all, scientists discover
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-25023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25023. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="tech-report-2027-pension-tax-changes-and-your-legacy-25022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25022. Tech Report: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="montreal-canadiens-acquire-dylan-larkin-from-red-wings-in-blockbu-25021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25021. Montreal Canadiens acquire Dylan Larkin from Red Wings in blockbuster trade</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-25020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25020. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-25019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25019. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-25018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25018. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-25017.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25017. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-25016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25016. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-25015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25015. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="breaking-time-to-make-your-pension-allowance-work-harder-for-you-25014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25014. Breaking: Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-25013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25013. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-25012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #25012. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

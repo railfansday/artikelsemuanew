@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. According to recent reports, 7 Day Fr">
+    <meta name="keywords" content="tech, developers, implement, prove, controls, auditors">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-soc-2-for-developers-how-to-implement-and-prove-the-c-21624.html">
+    <meta property="og:title" content="Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. According to recent reports, 7 Day Fr">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_soc2_developers_cover_f34579be0b.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-soc-2-for-developers-how-to-implement-and-prove-the-c-21624.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_soc2_developers_cover_f34579be0b.png"], "datePublished": "2026-12-03T09:03:50", "dateModified": "2026-12-08T01:41:23.202040", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-soc-2-for-developers-how-to-implement-and-prove-the-c-21624.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-soc-2-for-developers-how-to-implement-and-prove-the-c-21624.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Audit?", "acceptedAnswer": {"@type": "Answer", "text": "Stay up to date with AI tools, model releases, and developer workflows that matter."}}, {"@type": "Question", "name": "What are the key details about Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Audit?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, 7 Day Free Trial. Cancel Anytime."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T09:03:50">
+    <meta property="article:modified_time" content="2026-12-08T01:41:23.202040">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check">
+    <meta name="twitter:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. According to recent reports, 7 Day Fr">
+    <meta name="twitter:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_soc2_developers_cover_f34579be0b.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 8 min read (1535 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-soc-2-for-developers-how-to-implement-and-prove-the-c-21624.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-soc-2-for-developers-how-to-implement-and-prove-the-c-21624.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>According to recent reports, 7 Day Free Trial.</li><li style='margin-bottom:6px;'>Industry observers note that SOC 2 usually reaches the engineering team as a vague request: "We need a SOC 2 report by Q3." Most of the work behind that sentence is yours.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-21624"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-21624"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-21624"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_soc2_developers_cover_f34579be0b.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-21624">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>Weekly. Free. One click to leave.</p>
+<p>According to recent reports, 7 Day Free Trial. Cancel Anytime.</p>
+<p>Industry observers note that SOC 2 usually reaches the engineering team as a vague request: "We need a SOC 2 report by Q3." Most of the work behind that sentence is yours. Auditors want proof that every production change was reviewed, that audit logs were on all year, that data is encrypted and that people who left the firm lost access the same day.</p>
+<p>In a recent development, the good news is that almost every SOC 2 control maps to a setting you can define in code and check with an API. In this tutorial, we'll implement the controls auditors look at most closely, using Terraform, GitHub settings and a few short scripts, then build a scheduled job that collects evidence automatically. The examples use GitHub and AWS, but the same approach works on GitLab, Azure or Google Cloud.</p>
+<p>Recent findings suggest that SOC 2 reports are issued by independent CPA firms against the AICPA's Trust Services Criteria. Security is always in scope. Availability, processing integrity, confidentiality and privacy are optional, and you choose them based on what your customers need.</p>
+<p>It has been revealed that there are two report types. A Type I report checks that your controls are designed properly at one point in time. A Type II report checks that they actually operated over an observation window, usually 3 to 12 months. Enterprise customers almost always want Type II, which is why "we fixed it last week" doesn't help if the setting was off for the first half of the window.</p>
+<p>Most of the controls that need engineering evidence fall into a few areas:.</p>
+<p>There are two common ways to collect evidence continuously, and they're not mutually exclusive.</p>
+<p>Scripts you own. You write small checks against the GitHub and cloud APIs and run them on a schedule, which is what this tutorial does. It costs nothing but engineering time, and it teaches you exactly what each control means. The downside is maintenance: every fresh account, repository or tool needs another check, and you still have to manage policies, access reviews and the auditor relationship yourself.</p>
+<p>A compliance platform. Dedicated SOC 2 compliance software runs the same kinds of checks against your systems through read-only integrations, maps them to the Trust Services Criteria and adds policy templates, task tracking and a shared workspace for the auditor. Commercial options include Drata, Scrut, Secureframe and Vanta, and open-source projects such as Comp AI can be self-hosted. You pay a license fee and give the tool read access to your systems, so review exactly which permissions it asks for.</p>
+<p>It has been revealed that many teams start with scripts to learn what's involved, then move to a platform once the number of systems makes the scripts hard to maintain. Either way, the controls themselves are the same, and so is the engineering work in the rest of this guide.</p>
+<p>Sources indicate that change management is the control auditors test most thoroughly. They'll pick a sample of production changes and ask you to show that each one was reviewed by someone other than the author and passed your tests.</p>
+<p>If you manage GitHub with Terraform, define branch protection in code, so it can't be loosened without its own reviewed pull request:.</p>
+<p>Three settings matter most here. enforce_admins applies the rules to admins too, which auditors will ask about. dismiss_stale_reviews removes an approval when new commits are pushed, so code can't change after it was approved. And required_status_checks makes a passing test run part of every change.</p>
+<p>Industry observers note that add a CODEOWNERS file so the right people are asked to review sensitive areas. The last matching pattern wins, so broad rules go first:.</p>
+<p>Industry observers note that emergency fixes are where this control usually breaks. Decide now how a hotfix gets reviewed, even if the review happens after the deploy, and write it down. An undocumented "admin merged it at 2 a.m." is a common audit exception.</p>
+<p>Auditors want to know that you record who did what in your cloud accounts, and that nobody can quietly delete those records. In AWS, that means a CloudTrail trail that covers every region, writing to a bucket the logs can't easily be removed from:.</p>
+<p>A few details are worth calling out:.</p>
+<p id="sec-mid-21624">It has been revealed that SOC 2 doesn't set a specific retention period, so pick one that covers your observation window and write it into your logging policy. The auditor will check that the setting matches what the policy states.</p>
+<p>According to recent reports, encryption controls are easy to pass and easy to fail on a single forgotten resource. Set account-level defaults, so latest resources are covered without anyone remembering to tick a box:.</p>
+<p>According to recent reports, aws_ebs_encryption_by_default encrypts every upcoming EBS volume in the region. Note that it's a per-region setting, so apply it in each region you use. The account-level public access block stops any S3 bucket from being made public by mistake. New S3 objects are already encrypted by default, but RDS encryption has to be set when the database is created, so check older databases. Changing storage_encrypted on an existing instance replaces it.</p>
+<p>It has been revealed that access control evidence usually comes from two places: your identity provider for SSO and offboarding, and your cloud IAM for anything outside SSO. AWS can generate a credential report covering every IAM user. This short script reads it and flags console users without MFA and access keys older than 90 days:.</p>
+<p>Generate the report and pipe it into the script. Generating can take a few seconds, so if get-credential-report says the report isn't ready, run it again:.</p>
+<p>Against a test report, it flags a user without MFA and an old CI key:.</p>
+<p>According to recent reports, the script exits with a non-zero status when it finds problems, so you can run it in CI. For the quarterly access review itself, export the list of people with production access, have each team lead confirm or remove entries in a ticket, and keep the ticket. That ticket is the evidence.</p>
+<p>Auditors don't expect zero vulnerabilities. They expect a process: scanning on a schedule, a written deadline for each severity and proof that you met it. Dependabot covers dependency scanning on GitHub with a few lines of config:.</p>
+<p>According to recent reports, then write the deadlines into your policy, for example critical issues fixed within 7 days and high within 30, and make sure your ticketing tool records when each problem was opened and closed. An auditor will pick a few critical findings and compare those dates against your policy.</p>
+<p>Recent findings suggest that A Type II audit asks whether controls worked throughout the window, so evidence collected once is weak. Instead, snapshot the key settings every day and keep the results. This script records branch protection, CloudTrail, the S3 public access block and default EBS encryption as a single JSON file:.</p>
+<p>Recent findings suggest that run it daily with GitHub Actions. The workflow uses OIDC to assume an AWS role, so there are no long-lived AWS keys in your secrets:.</p>
+<p>.github/workflows/soc2-evidence.yml.</p>
+<p>Give the AWS role read-only access, such as the AWS managed SecurityAudit policy, plus permission to write to the evidence bucket, and enable Object Lock on that bucket as in Step 2. Reading branch protection needs more than the default GITHUB_TOKEN, so use a fine-grained token or GitHub App with read access to repository administration and store it as EVIDENCE_GH_TOKEN.</p>
+<p>Each file is small, but a year of them gives your auditor a day-by-day record that the controls never switched off. If a check ever fails, you'll also find out the next morning instead of during fieldwork.</p>
+<p>SOC 2 feels like paperwork, but for engineers it comes down to a short list: protect the main branch, keep tamper-resistant logs, encrypt by default, review access and fix vulnerabilities on a schedule. Define those controls in code, check them every day and store the results where they can't change. Whether you keep running your own scripts or move to a compliance platform later, the controls and the evidence will already be in good shape when the auditor arrives.</p>
+<p>No. It's an attestation report written by an independent CPA firm. There's no pass or fail certificate. The report describes your controls and whether the auditor found any exceptions.</p>
+<p>Recent findings suggest that SOC 2 doesn't set a fixed number. Keep logs at least for your full observation window plus time for the audit, write that period into your logging policy and make sure your settings match it. Many teams choose about 13 months.</p>
+<p>No. Teams pass with scripts, spreadsheets and a good auditor. Platforms save time as the number of systems grows, but the controls and the engineering work stay the same.</p>
+<p>Industry observers note that close the gaps first, then start the window. Turn on branch protection, logging and encryption defaults, run the access check, start daily evidence collection and confirm everything is passing before the clock starts.</p>
+<p id="sec-end-21624">7 Day Free Trial. Cancel Anytime.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-california-is-proposing-to-send-state-auditors-inside-20671.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: California is proposing to send state auditors inside AI labs and block model releases</a></li><li><a href="tech-report-the-alert-era-rewarded-soc-speed-but-the-context-era--22410.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: The Alert Era Rewarded SOC Speed, But The Context Era Rewards Judgment</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/soc-2-for-developers-how-to-implement-and-prove-the-controls-auditors-check/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="china-sends-four-mice-with-wireless-brain-computer-interfaces-int-21625.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #21625. China sends four mice with wireless brain computer inte</a></div>
+        <div><a href="strange-upcoming-materials-can-crawl-walk-and-dig-like-living-cre-21623.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #21623. Strange upcoming materials can crawl, walk, and dig lik &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-the-alert-era-rewarded-soc-speed-but-the-context-era--22410.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22410. Tech Report: The Alert Era Rewarded SOC Speed, But The Context Era Rewards Judgment
+        </a>
+        
+        <a href="tech-report-california-is-proposing-to-send-state-auditors-inside-20671.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #20671. Tech Report: California is proposing to send state auditors inside AI labs and block model releases
+        </a>
+        
+        <a href="tech-report-mapped-the-uk-towns-and-cities-hit-hardest-by-retaile-22487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22487. Tech Report: Mapped: The UK towns and cities hit hardest by retailers leaving high streets
+        </a>
+        
+        <a href="ftse-100-concedes-gains-amid-fresh-us-tech-woes-22478.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22478. FTSE 100 concedes gains amid fresh US tech woes
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-vancouver-whitecaps-top-stars-shine-in-4-2-playoff-win-o-22495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22495. Breaking: Vancouver Whitecaps top stars shine in 4-2 playoff win over San Jose Earthquakes</a></li><li style="margin-bottom:5px;"><a href="topps-tiles-profits-plummet-amid-trading-woes-and-overhaul-22494.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22494. Topps Tiles’ profits plummet amid trading woes and overhaul</a></li><li style="margin-bottom:5px;"><a href="columbus-flight-unveil-name-and-branding-for-expansion-nwsl-team-22493.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22493. Columbus Flight unveil name and branding for expansion NWSL team</a></li><li style="margin-bottom:5px;"><a href="latest-update-positives-and-negatives-as-world-team-tennis-makes--22492.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22492. Latest Update: Positives and negatives as World Team Tennis makes Toronto return</a></li><li style="margin-bottom:5px;"><a href="aldi-announces-major-pay-rise-for-staff-and-doubles-paternity-lea-22491.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22491. Aldi announces major pay rise for staff and doubles paternity leave</a></li><li style="margin-bottom:5px;"><a href="temp-hiring-falls-to-lowest-rate-in-more-than-a-year-as-pay-growt-22490.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22490. Temp hiring falls to lowest rate in more than a year as pay growth slows – survey</a></li><li style="margin-bottom:5px;"><a href="ovintiv-to-buy-csv-midstream-in-us12-billion-bet-on-albertas-mont-22489.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22489. Ovintiv to buy CSV Midstream in US$1.2-billion bet on Alberta’s Montney region</a></li><li style="margin-bottom:5px;"><a href="admiral-taverns-boss-says-tax-shake-up-urgently-needed-for-pub-se-22488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22488. Admiral Taverns boss says tax shake-up ‘urgently needed’ for pub sector</a></li><li style="margin-bottom:5px;"><a href="tech-report-mapped-the-uk-towns-and-cities-hit-hardest-by-retaile-22487.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22487. Tech Report: Mapped: The UK towns and cities hit hardest by retailers leaving high streets</a></li><li style="margin-bottom:5px;"><a href="vet-group-cvs-hires-ab-foods-sugar-boss-as-latest-chief-executive-22486.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22486. Vet group CVS hires AB Foods sugar boss as latest chief executive</a></li><li style="margin-bottom:5px;"><a href="allegations-against-one-bc-career-college-mirror-concerns-about-o-22485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22485. Allegations against one B.C. career college mirror concerns about Ontario schools</a></li><li style="margin-bottom:5px;"><a href="as-canadas-child-population-shrinks-should-we-close-schools-in-ou-22484.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22484. As Canada’s child population shrinks, should we close schools in our biggest cities?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

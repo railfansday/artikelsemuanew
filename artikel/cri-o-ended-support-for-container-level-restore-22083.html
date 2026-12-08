@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRI-O ended support for container-level restore</title>
+    <meta name="description" content="Posted on December 4, 2026 by Ayato Tokubi (CRI-O Maintainer). CNCF projects highlighted in this post. Recent findings suggest that CRI-O is a container ru">
+    <meta name="keywords" content="ended, support, container, level, restore">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/cri-o-ended-support-for-container-level-restore-22083.html">
+    <meta property="og:title" content="CRI-O ended support for container-level restore">
+    <meta property="og:description" content="Posted on December 4, 2026 by Ayato Tokubi (CRI-O Maintainer). CNCF projects highlighted in this post. Recent findings suggest that CRI-O is a container ru">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/12/CRI-O-ended-support-for-container-level-restore.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/cri-o-ended-support-for-container-level-restore-22083.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "CRI-O ended support for container-level restore", "image": ["https://www.cncf.io/wp-content/uploads/2026/12/CRI-O-ended-support-for-container-level-restore.jpg"], "datePublished": "2026-12-04T12:30:00+00:00", "dateModified": "2026-12-08T01:51:30.841132", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/cri-o-ended-support-for-container-level-restore-22083.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "CRI-O ended support for container-level restore", "item": "https://railfansday.github.io/artikelsemuanew/artikel/cri-o-ended-support-for-container-level-restore-22083.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding CRI-O ended support for container-level restore?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on December 4, 2026\n\t\tby Ayato Tokubi (CRI-O Maintainer)."}}, {"@type": "Question", "name": "What are the key details about CRI-O ended support for container-level restore?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that CRI-O is a container runtime that Kubernetes uses to run containers on each node. Normally, starting a container introduces its application from the beginning. With container-level restore enabled, CRI-O can instead recreate an individual container from a saved execution"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T12:30:00+00:00">
+    <meta property="article:modified_time" content="2026-12-08T01:51:30.841132">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CRI-O ended support for container-level restore">
+    <meta name="twitter:description" content="Posted on December 4, 2026 by Ayato Tokubi (CRI-O Maintainer). CNCF projects highlighted in this post. Recent findings suggest that CRI-O is a container ru">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/12/CRI-O-ended-support-for-container-level-restore.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>CRI-O ended support for container-level restore</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 6 min read (1100 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=CRI-O ended support for container-level restore%20https://railfansday.github.io/artikelsemuanew/artikel/cri-o-ended-support-for-container-level-restore-22083.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=CRI-O ended support for container-level restore&url=https://railfansday.github.io/artikelsemuanew/artikel/cri-o-ended-support-for-container-level-restore-22083.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on December 4, 2026
+		by Ayato Tokubi (CRI-O Maintainer).</li><li style='margin-bottom:6px;'>Recent findings suggest that CRI-O is a container runtime that Kubernetes uses to run containers on each node.</li><li style='margin-bottom:6px;'>This feature operates on individual containers.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-22083"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-22083"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-22083"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="CRI-O ended support for container-level restore" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/12/CRI-O-ended-support-for-container-level-restore.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-22083">Posted on December 4, 2026
+		by Ayato Tokubi (CRI-O Maintainer).</p>
+<p>CNCF projects highlighted in this post.</p>
+<p>Recent findings suggest that CRI-O is a container runtime that Kubernetes uses to run containers on each node. Normally, starting a container introduces its application from the beginning. With container-level restore enabled, CRI-O can instead recreate an individual container from a saved execution state, using Checkpoint/Restore In Userspace (CRIU).</p>
+<p>Checkpoint and restore are separate operations:.</p>
+<p>This feature operates on individual containers. It does not checkpoint and restore an entire Pod as a single unit.</p>
+<p>We have stopped supporting this container-level restore path because it cannot enforce the security guarantees expected in Kubernetes. Container checkpointing remains supported, including for forensic analysis. This post explains the security concerns, what the change means for vulnerability reporting, and how it relates to our work toward Pod-level checkpoint and restore.</p>
+<p>According to recent reports, an ordinary container image supplies a filesystem and configuration used to start new processes. A checkpoint also contains serialized execution state: process memory, registers, open resources, and security attributes.</p>
+<p>It has been revealed that restoring that state is therefore different from starting a fresh container. It can reconstruct credentials, Linux capabilities, and seccomp state from the checkpoint rather than apply the security context requested for the destination container. A workload that appears restricted in its Kubernetes configuration can consequently run with privileges that configuration did not authorize. Our CRI-O security advisory describes this mismatch.</p>
+<p>It has been revealed that this is not simply a matter of checking a few image annotations. The checkpoint contains the process state that restore will reconstruct, and that state must be trusted and appropriate for the destination.</p>
+<p>CRIU provides the underlying checkpoint and restore functionality. Its image security model explicitly assumes trusted input:.</p>
+<p>Sources indicate that CRIU is designed to reconstruct saved process state, not to sanitize malicious checkpoints into workloads that satisfy an unrelated destination policy. Its documentation places responsibility for authenticity, integrity, and confidentiality on the integrating runtime, orchestrator, or storage layer before restore begins.</p>
+<p>Sources indicate that our existing container-level restore path cannot enforce that only trusted checkpoint images reach CRIU. Accepting a checkpoint through the normal container-image workflow does not establish who created it, whether it was modified, or whether its saved privileges are permitted at the destination.</p>
+<p>The reason for withdrawing support is the integration’s inability to uphold the required trust boundary, not a claim that CRIU is violating its documented security model. Asking users to restore only trusted images is not a substitute for an enforceable boundary.</p>
+<p>CRI-O’s [crio.checkpoint_restore] configuration section contains a setting named container_level_enabled. It controls whether checkpoint creation and container-level restore are enabled. The configuration reference defines three possible values:.</p>
+<p>It has been revealed that selecting “checkpoint_restore” enables both operations but does not ensure that restored process state complies with the destination Kubernetes security policy. It is a value of container_level_enabled, not a separate configuration setting.</p>
+<p>Recent findings suggest that container-level restore is unsupported across all supported CRI-O versions. It can still be enabled explicitly through configuration. Operators who choose to enable it are responsible for enforcing trusted checkpoint input and ensuring that saved process privileges are appropriate for the destination.</p>
+<p id="sec-mid-22083">In a recent development, the setting and its “checkpoint_only” default were introduced in CRI-O 1.35.9, 1.36.6, and 1.37.0, and is included in subsequent patch releases within those branches. For upgrades, use a current patch release of a supported branch.</p>
+<p>By default in these versions, checkpoint creation is enabled and container-level restore is disabled. Creating a checkpoint still requires CRIU to be installed on the node and a low-level runtime with checkpoint support. The default configuration is:.</p>
+<p>Industry observers note that configuration files, command-line arguments, or distribution-specific settings can override these defaults. Check the settings actually used on each node before assuming restore is disabled. If CRI-O cannot find the criu executable in its PATH, it disables checkpoint/restore functionality without preventing normal startup.</p>
+<p>The checkpoint-only default does not apply to earlier patch releases in the 1.35 and 1.36 branches, which enabled restore by default when CRIU was available.</p>
+<p>Using container_level_enabled = "checkpoint_only" disables the restore path and prevents exploitation of the vulnerabilities described in the security-context bypass and checkpoint file-write advisories.</p>
+<p>On each node, query the running daemon’s configuration with crio status config:.</p>
+<p>The expected checkpoint-only configuration is:.</p>
+<p>With this output, container-level restore is disabled and the checkpoint-only mitigation is in effect. The deprecated enable_criu_support = true value does not override container_level_enabled = "checkpoint_only" or re-enable restore. A value of “none” also disables restore, along with checkpoint creation.</p>
+<p>Alternatively, if the running daemon reports:.</p>
+<p>both checkpoint and restore are disabled, and the node is not affected by these container-level restore vulnerabilities. This also applies to older builds without container_level_enabled; the newly introduced setting is not required to establish that restore is disabled when enable_criu_support = false.</p>
+<p>If enable_criu_support = true and container_level_enabled = "checkpoint_restore", restore is enabled. Change the configuration to disable restore.</p>
+<p>It has been revealed that we no longer treat issues confined to the unsupported container-level restore feature as vulnerabilities in CRI-O. This vulnerability-reporting scope applies across all supported CRI-O versions, not just the latest release. It does not exclude issues that affect supported functionality, including a way to reach restore despite it being disabled. If you are unsure whether an issue crosses that boundary, contact the CRI-O security maintainers privately through our security reporting process.</p>
+<p>This is a project-specific support decision, not an ecosystem-wide vulnerability policy. Other projects, including Podman, may have different support commitments and threat models. If an issue involves shared code in container-libs, contact those maintainers through the repository’s security reporting process. Our decision does not determine how another project should classify or address the issue.</p>
+<p>We are working toward Pod-level checkpoint and restore, aligned with Kubernetes’ workload model. The upstream effort is tracked in KEP-5823.</p>
+<p>Industry observers note that the goal is not just restoring several containers together. A Kubernetes-aware design needs explicit authorization for restore, protection of checkpoint artifacts, and validation that the restored workload matches its authorized configuration. The pod-level proposal addresses these concerns through mechanisms such as namespace-scoped checkpoint resources, separate restore authorization, and validation against the captured Pod specification.</p>
+<p>Moving to the Pod level does not automatically make checkpoint data trustworthy or remove CRIU’s security requirements. Those requirements still need to be enforced throughout the checkpoint lifecycle. This is ongoing work, not an announcement that a supported pod-level feature is already available.</p>
+<p id="sec-end-22083">Industry observers note that checkpoint and restore remain key capabilities. Our Pod-level work focuses on an integration with clearer authorization, trust, and policy boundaries.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="bitcoin-continues-to-find-support-near-the-50k-level-what-does-th-17826.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Bitcoin continues to find support near the $50K level. What does that mean for you as a trader?</a></li><li><a href="tech-report-france-to-support-authorization-of-teslas-assisted-dr-16213.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: France to Support Authorization of Tesla’s Assisted Driving Technology at EU Level</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-csos-can-outrun-the-vulnerability-tsunami-22084.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #22084. How CSOs can outrun the vulnerability tsunami</a></div>
+        <div><a href="microsoft-warns-of-exploited-exchange-zero-day-22082.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #22082. Microsoft Warns of Exploited Exchange Zero-Day &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="bitcoin-continues-to-find-support-near-the-50k-level-what-does-th-17826.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #17826. Bitcoin continues to find support near the $50K level. What does that mean for you as a trader?
+        </a>
+        
+        <a href="tech-report-france-to-support-authorization-of-teslas-assisted-dr-16213.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #16213. Tech Report: France to Support Authorization of Tesla’s Assisted Driving Technology at EU Level
+        </a>
+        
+        <a href="how-to-build-an-emergency-fund-on-an-entry-level-salary-22364.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22364. How To Build An Emergency Fund On An Entry-Level Salary
+        </a>
+        
+        <a href="beyond-the-container-securing-kubernetes-from-audit-logs-to-runti-22289.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22289. Beyond the Container: Securing Kubernetes from Audit Logs to Runtime
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-vancouver-whitecaps-top-stars-shine-in-4-2-playoff-win-o-22495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22495. Breaking: Vancouver Whitecaps top stars shine in 4-2 playoff win over San Jose Earthquakes</a></li><li style="margin-bottom:5px;"><a href="topps-tiles-profits-plummet-amid-trading-woes-and-overhaul-22494.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22494. Topps Tiles’ profits plummet amid trading woes and overhaul</a></li><li style="margin-bottom:5px;"><a href="columbus-flight-unveil-name-and-branding-for-expansion-nwsl-team-22493.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22493. Columbus Flight unveil name and branding for expansion NWSL team</a></li><li style="margin-bottom:5px;"><a href="latest-update-positives-and-negatives-as-world-team-tennis-makes--22492.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22492. Latest Update: Positives and negatives as World Team Tennis makes Toronto return</a></li><li style="margin-bottom:5px;"><a href="aldi-announces-major-pay-rise-for-staff-and-doubles-paternity-lea-22491.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22491. Aldi announces major pay rise for staff and doubles paternity leave</a></li><li style="margin-bottom:5px;"><a href="temp-hiring-falls-to-lowest-rate-in-more-than-a-year-as-pay-growt-22490.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22490. Temp hiring falls to lowest rate in more than a year as pay growth slows – survey</a></li><li style="margin-bottom:5px;"><a href="ovintiv-to-buy-csv-midstream-in-us12-billion-bet-on-albertas-mont-22489.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22489. Ovintiv to buy CSV Midstream in US$1.2-billion bet on Alberta’s Montney region</a></li><li style="margin-bottom:5px;"><a href="admiral-taverns-boss-says-tax-shake-up-urgently-needed-for-pub-se-22488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22488. Admiral Taverns boss says tax shake-up ‘urgently needed’ for pub sector</a></li><li style="margin-bottom:5px;"><a href="tech-report-mapped-the-uk-towns-and-cities-hit-hardest-by-retaile-22487.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22487. Tech Report: Mapped: The UK towns and cities hit hardest by retailers leaving high streets</a></li><li style="margin-bottom:5px;"><a href="vet-group-cvs-hires-ab-foods-sugar-boss-as-latest-chief-executive-22486.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22486. Vet group CVS hires AB Foods sugar boss as latest chief executive</a></li><li style="margin-bottom:5px;"><a href="allegations-against-one-bc-career-college-mirror-concerns-about-o-22485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22485. Allegations against one B.C. career college mirror concerns about Ontario schools</a></li><li style="margin-bottom:5px;"><a href="as-canadas-child-population-shrinks-should-we-close-schools-in-ou-22484.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22484. As Canada’s child population shrinks, should we close schools in our biggest cities?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

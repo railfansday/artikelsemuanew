@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub needs collective moderation primitives</title>
+    <meta name="description" content="Dec 7, 2026 Tags: dear-github, oss. TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the ope">
+    <meta name="keywords" content="github, needs, collective, moderation, primitives">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/github-needs-collective-moderation-primitives-21583.html">
+    <meta property="og:title" content="GitHub needs collective moderation primitives">
+    <meta property="og:description" content="Dec 7, 2026 Tags: dear-github, oss. TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the ope">
+    <meta property="og:image" content="https://blog.yossarian.net/assets/me.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/github-needs-collective-moderation-primitives-21583.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "GitHub needs collective moderation primitives", "image": ["https://blog.yossarian.net/assets/me.jpg"], "datePublished": "2026-12-07T17:28:30", "dateModified": "2026-12-08T01:41:19.354289", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/github-needs-collective-moderation-primitives-21583.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "GitHub needs collective moderation primitives", "item": "https://railfansday.github.io/artikelsemuanew/artikel/github-needs-collective-moderation-primitives-21583.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding GitHub needs collective moderation primitives?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 7, 2026\n\n       \n\n    \n      \n        Tags:\n        \n        \n          dear-github,\n        \n          oss."}}, {"@type": "Question", "name": "What are the key details about GitHub needs collective moderation primitives?", "acceptedAnswer": {"@type": "Answer", "text": "TL;DR: GitHub currently makes it difficult for open source maintainers\nto collectively moderate (and thus heal) the open source commons, in part\nbecause GitHubâs moderation primitives operate at the scope of individual\naccounts and organizations. To strengthen the commons, GitHub can provide\nbette"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T17:28:30">
+    <meta property="article:modified_time" content="2026-12-08T01:41:19.354289">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GitHub needs collective moderation primitives">
+    <meta name="twitter:description" content="Dec 7, 2026 Tags: dear-github, oss. TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the ope">
+    <meta name="twitter:image" content="https://blog.yossarian.net/assets/me.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>GitHub needs collective moderation primitives</h1>
+        <div class="meta-line">🌐 Source: <strong>Yossarian</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 5 min read (1091 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=GitHub needs collective moderation primitives%20https://railfansday.github.io/artikelsemuanew/artikel/github-needs-collective-moderation-primitives-21583.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=GitHub needs collective moderation primitives&url=https://railfansday.github.io/artikelsemuanew/artikel/github-needs-collective-moderation-primitives-21583.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Dec 7, 2026
+
+       
+
+    
+      
+        Tags:
+        
+        
+          dear-github,
+        
+          oss.</li><li style='margin-bottom:6px;'>TL;DR: GitHub currently makes it difficult for open source maintainers
+to collectively moderate (and thus heal) the open source commons, in part
+because GitHubâs moderation primitives operate at the scope of individual
+accounts and organizations.</li><li style='margin-bottom:6px;'>GitHub is in the midst of a significant spam problem.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-21583"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-21583"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-21583"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="GitHub needs collective moderation primitives" loading="lazy" src="https://blog.yossarian.net/assets/me.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-21583">Dec 7, 2026
+
+       
+
+    
+      
+        Tags:
+        
+        
+          dear-github,
+        
+          oss.</p>
+<p>TL;DR: GitHub currently makes it difficult for open source maintainers
+to collectively moderate (and thus heal) the open source commons, in part
+because GitHubâs moderation primitives operate at the scope of individual
+accounts and organizations. To strengthen the commons, GitHub can provide
+better primitives for allowing open source maintainers to collaborate on
+and mass-apply moderation decisions.</p>
+<p>GitHub is in the midst of a significant spam problem.</p>
+<p>If youâre like me, this is what the recent PR history on some of your
+repositories looks like1:.</p>
+<p>Industry observers note that I find these interesting because theyâre not the kind of spam I was used to,
+circa 18 months ago. In particular, many of these arenât bad per se: if I knew
+a human was working on them, Iâd probably help them finish their contribution.</p>
+<p>However, because I know that the only human involved is playing telephone
+through an LLM, I donât see any reason to do one or two rounds of iteration
+on something that I can just do locally (with my own LLM, as needed).</p>
+<p>Another way to say this is that the spammers here serve as a form of
+unncessary intermediation.</p>
+<p>Sources indicate that like a lot of people in this situation I ban spammers, usually after the first
+incident. Unfortunately, âbanâ on GitHub is a tightly scoped concept: if I ban
+an account because of spam on (say) woodruffw/pyrage, they can (and will!)
+open spam PRs on other organizations I belong to.</p>
+<p>Industry observers note that dealing with this is a frustrating exercise: in the best case I can manually
+copy bans between organizations, itself a tedious process. But this is the best
+case, and not the frequent one: in the more frequent case, I do not have moderation
+privileges on the organizations that I maintain repositories in. Consequently,
+I either:.</p>
+<p>Thus we should ask ourselves: what could GitHub do, or provide, that would be
+better for maintainers here?</p>
+<p>Spam is a well-understood problem on the Internet, and GitHub would do well
+(in my opinion) to adopt techniques that have been effective against it elsewhere3.</p>
+<p>One of those well-worn techniques is a shared blocklist: these get used
+by (for example) the DNS and by adblockers.</p>
+<p>Shared blocklists are nice because they use collaboration primitives that
+open source maintainers are already familiar with: they can be as simple as plaintext
+metadata in a Git repository, can be reviewed like any other contribution, &amp;c.</p>
+<p>And indeed, maintainers are already adopting this technique to deal
+with contribution spam: vouch is probably the best known example,
+and many projects have conceptually similar but bespoke solutions4.</p>
+<p>These solutions scale to a point: they help an individual project
+(or entire organization), but they donât protect5 the open source
+commons writ large.</p>
+<p>This is precisely where I think GitHub is best equipped to
+help maintainers: instead of having to manually curate and propagate
+my own moderation decisions, I would love to federate my effort
+with other maintainers, whom I trust, and collectively
+improve the quality of engagement on all of our projects.</p>
+<p id="sec-mid-21583">GitHub already provides each of the moving parts for this6,
+just not in a shape or configuration that makes collaborative
+moderation presently feasible.</p>
+<p>So, what would make it feasible? I can think of a few things:.</p>
+<p>In my opinion, this fits into a sweet spot that GitHub has already
+inhabited many times before with its products. In particular:
+GitHub has already shown that itâs capable of building
+first-party platforms (like GitHub Actions) whose underlying
+power is in their third-party extension (the actions ecosystem).</p>
+<p>There is no such thing as a perfect moderation system,
+and there is especially no such thing as a perfect
+blocklist.</p>
+<p>In particular, moderation via blocklists is susceptible
+to two forms of abuse:.</p>
+<p>A kind of ânormalization of deviance,â where the
+blocklistâs original stated purpose morphs into a
+more general list of people the maintainers just donât
+like.</p>
+<p>A kind of ossificiation, where parties who lack
+recognition end up on the list because they have nobody
+to advocate for them.</p>
+<p>It has been revealed that this latter risk is the one I fear the most: the open source
+commons is already hostile to newcomers in ways that
+are more difficult than ever to overcome8. With (widely adopted) blocklists, I fear that it will be too easy
+for newcomers to end up effectively
+excluded from projects that participate in collaborative
+moderation, in effect starving those projects of what could
+become valuable future contributors.</p>
+<p>Industry observers note that this is a challenge, but not an insurmountable one. Surmounting
+it requires being intentional in moderation, and not allowing
+the act of blocklisting to effectively become a pre-versus-post
+AI death sentence for newcomers.</p>
+<p>To be clear, I donât understand why this is. I would have thought that the economic
+    value (in terms of âcloutâ and resume value) of contributing to OSS had already been largely
+    evaporated, and that running even cheap LLMs to produce this stuff wouldnât be worth the cost. Maybe, somewhere, people really are getting rewarded for this behavior. I would love to know!Â ↩.</p>
+<p>Another term to describe this would be âfederated moderation,â or something like that. I leave the choice to you, dear reader.Â ↩.</p>
+<p>Recent findings suggest that this should not be read to imply that GitHub is not already preventing a great deal of spam. I think a lot of this boils down to the eye of the beholder: GitHub almost certainly works
+     hard to remove obvious scams and spams, and lets this kind of junk slide because itâs
+     marginally legitimate platform behavior. This is why I want moderation primitives that
+     I (and others) can apply our tastes to.Â ↩.</p>
+<p>Recent findings suggest that for zizmor I have ânudnikâ, which auto-closes and locks issues and PRs that fail\
+       to properly engage with the project. It doesnât yet fully ban offenders, however.Â ↩.</p>
+<p>And do not claim to protect.Â ↩.</p>
+<p>Those parts being moderation records that include times and reasons, blocking APIs,
+      and of course GitHub itself as a code forge for collaboration on blocklists.Â ↩.</p>
+<p>This could be something like a GitHub App, although I would hope for something
+    more ânativelyâ integrated.Â ↩.</p>
+<p id="sec-end-21583">Industry observers note that in short: being a noob in open source is now much more of an instant âdeath sentenceâ
+         than it was in years past. I, and many other maintainers, have far less patience
+         for what would previously pass as âbad, but learningâ behavior, given that the learning
+         aspect appears to have largely disappeared.Â ↩.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid-21574.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">HashiCorp&#x27;s keys to the kingdom allegedly nicked in GitHub raid</a></li><li><a href="industry-news-week-in-review-sap-tight-lipped-on-its-github-envir-17687.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Week in review: SAP tight-lipped on its GitHub environment breach, Patch Tuesday forecast</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="xreal-auras-included-travel-case-is-a-perfect-cherry-on-top-for-t-21584.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #21584. Xreal Aura’s included travel case is a perfect cherry o</a></div>
+        <div><a href="style-queries-as-conditional-modifiers-21582.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #21582. Style Queries as Conditional Modifiers &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ai-analytics-needs-two-business-cases-22395.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22395. AI Analytics Needs Two Business Cases
+        </a>
+        
+        <a href="agentic-ai-needs-an-operating-model-not-another-stack-diagram-22139.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22139. Agentic AI Needs An Operating Model, Not Another Stack Diagram
+        </a>
+        
+        <a href="what-ai-payment-analytics-needs-before-teams-can-trust-it-21580.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #21580. What AI Payment Analytics Needs Before Teams Can Trust It
+        </a>
+        
+        <a href="hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid-21574.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #21574. HashiCorp's keys to the kingdom allegedly nicked in GitHub raid
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-vancouver-whitecaps-top-stars-shine-in-4-2-playoff-win-o-22495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22495. Breaking: Vancouver Whitecaps top stars shine in 4-2 playoff win over San Jose Earthquakes</a></li><li style="margin-bottom:5px;"><a href="topps-tiles-profits-plummet-amid-trading-woes-and-overhaul-22494.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22494. Topps Tiles’ profits plummet amid trading woes and overhaul</a></li><li style="margin-bottom:5px;"><a href="columbus-flight-unveil-name-and-branding-for-expansion-nwsl-team-22493.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22493. Columbus Flight unveil name and branding for expansion NWSL team</a></li><li style="margin-bottom:5px;"><a href="latest-update-positives-and-negatives-as-world-team-tennis-makes--22492.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22492. Latest Update: Positives and negatives as World Team Tennis makes Toronto return</a></li><li style="margin-bottom:5px;"><a href="aldi-announces-major-pay-rise-for-staff-and-doubles-paternity-lea-22491.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22491. Aldi announces major pay rise for staff and doubles paternity leave</a></li><li style="margin-bottom:5px;"><a href="temp-hiring-falls-to-lowest-rate-in-more-than-a-year-as-pay-growt-22490.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22490. Temp hiring falls to lowest rate in more than a year as pay growth slows – survey</a></li><li style="margin-bottom:5px;"><a href="ovintiv-to-buy-csv-midstream-in-us12-billion-bet-on-albertas-mont-22489.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22489. Ovintiv to buy CSV Midstream in US$1.2-billion bet on Alberta’s Montney region</a></li><li style="margin-bottom:5px;"><a href="admiral-taverns-boss-says-tax-shake-up-urgently-needed-for-pub-se-22488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22488. Admiral Taverns boss says tax shake-up ‘urgently needed’ for pub sector</a></li><li style="margin-bottom:5px;"><a href="tech-report-mapped-the-uk-towns-and-cities-hit-hardest-by-retaile-22487.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22487. Tech Report: Mapped: The UK towns and cities hit hardest by retailers leaving high streets</a></li><li style="margin-bottom:5px;"><a href="vet-group-cvs-hires-ab-foods-sugar-boss-as-latest-chief-executive-22486.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22486. Vet group CVS hires AB Foods sugar boss as latest chief executive</a></li><li style="margin-bottom:5px;"><a href="allegations-against-one-bc-career-college-mirror-concerns-about-o-22485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22485. Allegations against one B.C. career college mirror concerns about Ontario schools</a></li><li style="margin-bottom:5px;"><a href="as-canadas-child-population-shrinks-should-we-close-schools-in-ou-22484.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #22484. As Canada’s child population shrinks, should we close schools in our biggest cities?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

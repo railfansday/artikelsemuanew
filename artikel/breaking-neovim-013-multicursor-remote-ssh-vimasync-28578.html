@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async</title>
+    <meta name="description" content="Announcing Nvim 0.13, our most featureful, reliable, nimble, and comfortable release ever. In a recent development, the monumental 0.12 release introduced ">
+    <meta name="keywords" content="neovim, multicursor, remote, async">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/breaking-neovim-013-multicursor-remote-ssh-vimasync-28578.html">
+    <meta property="og:title" content="Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async">
+    <meta property="og:description" content="Announcing Nvim 0.13, our most featureful, reliable, nimble, and comfortable release ever. In a recent development, the monumental 0.12 release introduced ">
+    <meta property="og:image" content="https://neovim.io/logos/neovim-logo-social-preview.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/breaking-neovim-013-multicursor-remote-ssh-vimasync-28578.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async", "image": ["https://neovim.io/logos/neovim-logo-social-preview.png"], "datePublished": "2026-12-03T00:00:00+00:00", "dateModified": "2026-12-09T20:23:18.363745", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-neovim-013-multicursor-remote-ssh-vimasync-28578.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async", "item": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-neovim-013-multicursor-remote-ssh-vimasync-28578.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async?", "acceptedAnswer": {"@type": "Answer", "text": "Announcing Nvim 0.13, our most featureful, reliable, nimble, and comfortable release ever."}}, {"@type": "Question", "name": "What are the key details about Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, the monumental 0.12 release\nintroduced vim.pack, :restart, and :connect. But 0.13 has 2x more of\neverything, in half the (calendar)\ntime."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-09T20:23:18.363745">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async">
+    <meta name="twitter:description" content="Announcing Nvim 0.13, our most featureful, reliable, nimble, and comfortable release ever. In a recent development, the monumental 0.12 release introduced ">
+    <meta name="twitter:image" content="https://neovim.io/logos/neovim-logo-social-preview.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async</h1>
+        <div class="meta-line">🌐 Source: <strong>Neovim</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 7 min read (1415 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async%20https://railfansday.github.io/artikelsemuanew/artikel/breaking-neovim-013-multicursor-remote-ssh-vimasync-28578.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async&url=https://railfansday.github.io/artikelsemuanew/artikel/breaking-neovim-013-multicursor-remote-ssh-vimasync-28578.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Announcing Nvim 0.13, our most featureful, reliable, nimble, and comfortable release ever.</li><li style='margin-bottom:6px;'>In a recent development, the monumental 0.12 release
+introduced vim.pack, :restart, and :connect.</li><li style='margin-bottom:6px;'>Recent findings suggest that neovim endeavors to be a maximally flexible and useful item: the HHGTG
+towel, the office “productivity tooling”, the Usenet “hacker’s spellbook”.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-28578"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-28578"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-28578"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Neovim 0.13: Multicursor, Remote-SSH, vim.async" loading="lazy" src="https://neovim.io/logos/neovim-logo-social-preview.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-28578">Announcing Nvim 0.13, our most featureful, reliable, nimble, and comfortable release ever.</p>
+<p>In a recent development, the monumental 0.12 release
+introduced vim.pack, :restart, and :connect. But 0.13 has 2x more of
+everything, in half the (calendar)
+time.</p>
+<p>Recent findings suggest that neovim endeavors to be a maximally flexible and useful item: the HHGTG
+towel, the office “productivity tooling”, the Usenet “hacker’s spellbook”. What
+you now call an “AI harness” or “worktree multiplexer” is an updated form of the
+HCI prototypes gestured at by the Smalltalk IDE, and Unix-as-IDE. An
+“Exoplexus”, an external nervous system. So you can do stuff with your computer.</p>
+<p>According to recent reports, yes, “like Emacs”, if that implies a holistic, reflective system with a small
+number of concepts that work well together. Yet also unlike Emacs, in that
+Nvim aspires to be “multiplayer”: heterogeneous UIs, many running instances,
+connecting, sharing state, shelling out.</p>
+<p>Neovim 0.13 exudes this connective and reflective duality.</p>
+<p>Nvim’s client-server architecture is powerful and central; even the builtin
+TUI is just a UI client. But for customers, capabilities don’t really “exist” if they aren’t ergonomic.</p>
+<p>Sources indicate that now :connect makes it super easy to connect to any Nvim. It discovers
+Nvim instances and remote-ssh hosts
+automatically. It works with :restart. :detach! tells Nvim to continue running if the UI closes unexpectedly (“tmux
+mode”). Just run :connect to reattach.</p>
+<p>And the building blocks are available for plugins: serverlist{info=true},
+v:startreason, v:useractive, etc. Try :FzfLua serverlist if you use
+fzf-lua.</p>
+<p>vim.async provides
+coroutine-based, Lua-idiomatic structured concurrency. Scripts can use it to chain callbacks, wait for multiple processes, handle
+errors and cancellations. And it works with stdlib features such as
+vim.system() and vim.net.request().</p>
+<p>Industry observers note that unlike JS async/await, functions aren’t “flavored”: any function can await
+within a task context. Cancellation is built-in, there is no AbortController. Task:wait() blocks, and owners can interrupt it by CTRL-C.</p>
+<p>Try it: paste this code into a buffer and run :%lua ….</p>
+<p>It has been revealed that all user actions emit CmdAtom
+events. This is a deep upgrade to the input subsystem, unique to Nvim. It allows you to repeat anything. And it provides the basis for multicursors.</p>
+<p>Recent findings suggest that think of multicursor as “super
+marks” or “semantic macros”. Define a set of marks (cursors), then your actions
+cascade to those positions as CmdAtom steps (structured, unlike a macro’s
+stream-of-bytes).</p>
+<p>To try it, just hit Q (or ctrl-click) to place cursors. Then do something in
+normal, visual, or insert mode. Use zq
+to place lots of cursors. When you’re done, hit CTRL-L. Navigate cursors with
+]C, restore them with gQ.</p>
+<p>And the API is simple: just
+add or remove extmarks in the nvim.multicursor namespace. There is deep
+flexibility, and users have posted their own multicursor extensions. For example, mappings can add/remove cursors during multicursor.</p>
+<p>To make Nvim feel more consistent and alive, we build on common concepts, and
+drop special cases, so features feel interconnected and rewarding.</p>
+<p>In a recent development, cmdwin is an old source of pain in
+the Vim codebase, because it tries to support “nesting” of the editor itself. Besides the fragility of scattered special cases, this limited the cmdwin
+behavior. For example if you open the cmdwin (q:) then try to go to another
+window, you’ll see error E11. And that affects plugins, which also need
+special handling for cmdwin.</p>
+<p>But there’s actually no real reason for any of that. So Nvim 0.13 redesigns
+cmdwin, and drops the limitations: it’s just a buffer in a window. And because
+it’s implemented in Lua, it is easy to expose as a potential building block for
+plugins. It didn’t take long to notice that
+Ex-mode could be
+implemented with cmdwin, which
+then makes Ex-mode itself more flexible and useful….</p>
+<p>In a recent development, all builtin “picker” menus (:browse, :recover, :tselect, z=) delegate to
+vim.ui.select(). So if you have a picker UI like fzf-lua, that third-party UI
+will be activated by those builtin commands.</p>
+<p>In a recent development, netrw was replaced by a very small 🤏 script,
+which we have lovingly named “dir.lua”. To see it in action:.</p>
+<p>Customers are already extending it,
+and :help dir-decorate shows
+a snippet you can paste into your config. The builtin
+zip archive browser is itself a dir.lua
+extension. This kind of flexibility was not possible with netrw!</p>
+<p>Towards a workspace/project concept: :bcd
+sets a buffer-local directory. Similar to :lcd (window-local) and :tcd (tab-local), except not
+“sticky”. Useful for LspAttach
+and :terminal OSC 7. Also
+used automatically by the new dir.lua builtin.</p>
+<p>The bang variants (:lcd!, :tcd!, …) unset their scope-local CWD, which is
+relevant if you want to have a more “multi-project” workflow instead of “one
+Nvim per project”.</p>
+<p id="sec-mid-28578">vim.o accepts table-style values for assignment.</p>
+<p>Lua functions can be directly assigned
+to “func” and “expr” options.</p>
+<p>'autoread' uses file-watchers to detect external changes immediately, instead
+of only on FocusGained and :checktime.</p>
+<p>If :write or :edit is slow it emits msg_show.progress events.</p>
+<p>The introduction of vim.fs.slug()
+unblocks improved storage of undofiles, swapfiles, and later, terminal
+scrollback (for “restart”/sessions).</p>
+<p>Recent findings suggest that CTRL-C handling is faster and more reliable in more situations
+(1,
+2,
+3,
+4). In general, we want owners to be able to “cancel anything”, instead of
+configuring “timeout” fields for various features.</p>
+<p>vim.ui.img displays images using
+the kitty graphics protocol. We plan to generalize this in the UI protocol, for
+non-terminal GUI clients.</p>
+<p>'wrap' is conceal-aware, which means lines with extmark-concealed regions will
+wrap “visually”, the way you would expect.</p>
+<p>vim.pack supports
+packspec, so plugins can declare dependencies.</p>
+<p>:help dev-test-plugin
+documents how to use Nvim’s own test framework in your plugin repo/CI. Further work is planned
+to make this even more “turnkey”.</p>
+<p>Migrating business logic from C to Lua is now operationalized and routine. We
+are seeing code reductions of 2x or 3x, while also improving the same features. For example, migrating the :help local-additions feature gained a bonus layout improvement. Thus the codebase
+becomes more reliable, smaller, and more featureful, at negligible cost.</p>
+<p>We continue to invest in the Zig build, which helped achieve our WebAssembly
+(WASM) build (a GSoC 2026 student project). Our releases include WASM artifacts
+for every commit. You can try it right now:.</p>
+<p>WASM is a path for running Nvim in a more flexible (and controlled) way, in more
+places such as smartphones, browsers, and any environment where a nvim binary
+is not readily available.</p>
+<p>Industry observers note that 0.13 is the first release that feels, to me, like a finished product, with
+respect to our original 2014 plans. Of course there are always more dark
+rituals to explore. But it
+finally feels like wherever we go next will be “new”.</p>
+<p>It has been revealed that back in 2010, the purpose of text editors was in question. Vim
+and Emacs struggled to answer the question. Then LSP tabled the question. And now, AI agents are raising the question again.</p>
+<p>Recent findings suggest that the times are strange, exciting, and disorienting. Editing text is less relevant
+than of yore. Nvim has always occupied a niche, and intentionally so, in order to
+have a clear purpose: “everything” means “nothing”, so we must pick a lane and
+focus on it. That benefits actors and audience.</p>
+<p>Recent findings suggest that neovim and Emacs persist because they adopt the capybara
+approach. That’s
+unintentional if only an accidental lack of people and money is impeding
+a boil-the-ocean vision. For Neovim it is intentional in
+a moneyball sense: doing a lot
+with a little is high-leverage, and avoids unrightable
+cargo.</p>
+<p>Sources indicate that like others, I’m feeling around for the best workflows and trying to decide
+where to spend time. There is no such thing as equilibrium in software. Things
+die if they don’t move.</p>
+<p>Recent findings suggest that the project management of Nvim is in fact more work than ever. It’s full-time
+work, not a hobby. In order for Nvim to stay relevant, there is still another
+year of design and refactoring needed. Some parts have been neglected, such as
+Vim’s old :mksession format, and that needs a redesign. AI can always produce
+“something” easily, but to get good software, humans need to think carefully
+about how things are done.</p>
+<p>According to recent reports, find more updates in the news archive. There's also an RSS feed.</p>
+<p>Neovim is a Vim-based text editor engineered for
+extensibility
+and usability,
+to encourage latest applications and
+contributions.</p>
+<p>Visit
+#neovim:matrix.org
+or #neovim on irc.libera.chat to chat with the team.</p>
+<p id="sec-end-28578">Follow @Neovim on X
+Mastodon
+Bluesky.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="laravel-for-rust-in-public-beta-with-async-runtime-and-compile-ti-28604.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Laravel for Rust in Public Beta with Async Runtime and Compile-Time Safety</a></li><li><a href="breaking-18-ways-managers-can-reduce-loneliness-among-remote-team-29480.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: 18 Ways Managers Can Reduce Loneliness Among Remote Teams</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://neovim.io/news/release-0.13/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-uber-tests-whether-agent-skills-improve-results-28579.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #28579. How Uber Tests Whether Agent Skills Improve Results</a></div>
+        <div><a href="nasa-bids-farewell-to-mars-odyssey-after-a-quarter-century-in-orb-28577.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #28577. NASA bids farewell to Mars Odyssey after a quarter-cent &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-18-ways-managers-can-reduce-loneliness-among-remote-team-29480.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29480. Breaking: 18 Ways Managers Can Reduce Loneliness Among Remote Teams
+        </a>
+        
+        <a href="tech-report-cve-2026-142748-nemesiis-frequently-asked-questions-a-29336.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29336. Tech Report: CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework
+        </a>
+        
+        <a href="breaking-lawfulrat-turns-your-mac-into-a-hidden-remote-workstatio-29131.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29131. Breaking: LawfulRAT turns your Mac into a hidden remote workstation
+        </a>
+        
+        <a href="laravel-for-rust-in-public-beta-with-async-runtime-and-compile-ti-28604.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28604. Laravel for Rust in Public Beta with Async Runtime and Compile-Time Safety
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-29604.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29604. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="industry-news-tui-sees-winter-bookings-fall-as-holidaymakers-stic-29603.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29603. Industry News: Tui sees winter bookings fall as holidaymakers stick to last-minute trips</a></li><li style="margin-bottom:5px;"><a href="royal-mail-to-hire-20000-young-people-and-pay-for-driving-lessons-29602.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29602. Royal Mail to hire 20,000 young people and pay for driving lessons</a></li><li style="margin-bottom:5px;"><a href="tech-report-bank-of-england-raises-interest-rates-for-first-time--29601.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29601. Tech Report: Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="lg-rolls-out-hundreds-of-compulsory-redundancies-in-deplorable-bl-29600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29600. L&amp;G rolls out hundreds of compulsory redundancies in ‘deplorable’ blow to staff</a></li><li style="margin-bottom:5px;"><a href="tiktok-influencer-adverts-for-ai-revision-tools-banned-over-misle-29599.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29599. TikTok influencer adverts for AI revision tools banned over misleading claims</a></li><li style="margin-bottom:5px;"><a href="carbon-removal-startup-deep-sky-secures-green-loan-from-national--29598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29598. Carbon-removal startup Deep Sky secures green loan from National Bank</a></li><li style="margin-bottom:5px;"><a href="breaking-us-stocks-plummet-as-democrat-victory-sparks-investor-pa-29597.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29597. Breaking: US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="complex-probe-into-how-drax-reports-biomass-sourcing-for-power-pl-29596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29596. ‘Complex’ probe into how Drax reports biomass sourcing for power plant closes</a></li><li style="margin-bottom:5px;"><a href="quebec-court-of-appeals-hears-arguments-on-the-number-of-parents--29595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29595. Quebec Court of Appeals hears arguments on the number of parents a child can have</a></li><li style="margin-bottom:5px;"><a href="breaking-the-bank-of-canada-should-be-in-no-rush-to-raise-rates-a-29594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29594. Breaking: The Bank of Canada should be in no rush to raise rates again</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-29593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29593. Breaking: White House postpones tech boss meeting after AI crash</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let’s Create random() CSS Shapes</title>
+    <meta name="description" content="Sources indicate that it’s me again to talk about CSS Shapes! This time, we are going to add a touch of randomness. In case you missed it, we got a upcomin">
+    <meta name="keywords" content="create, random, shapes">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/lets-create-random-css-shapes-28615.html">
+    <meta property="og:title" content="Let’s Create random() CSS Shapes">
+    <meta property="og:description" content="Sources indicate that it’s me again to talk about CSS Shapes! This time, we are going to add a touch of randomness. In case you missed it, we got a upcomin">
+    <meta property="og:image" content="https://css-tricks.com/wp-content/uploads/2026/12/blue-gradient-wavy-edge.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/lets-create-random-css-shapes-28615.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Let’s Create random() CSS Shapes", "image": ["https://css-tricks.com/wp-content/uploads/2026/12/blue-gradient-wavy-edge.png"], "datePublished": "2026-12-07T08:08:32-07:00", "dateModified": "2026-12-09T20:23:21.864705", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/lets-create-random-css-shapes-28615.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Let’s Create random() CSS Shapes", "item": "https://railfansday.github.io/artikelsemuanew/artikel/lets-create-random-css-shapes-28615.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Let’s Create random() CSS Shapes?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that it’s me again to talk about CSS Shapes! This time, we are going to add a touch of randomness. In case you missed it, we got a upcoming random() function and making shapes is the perfect exercise to learn about it. Follow along to master this new CSS feature while creating cool "}}, {"@type": "Question", "name": "What are the key details about Let’s Create random() CSS Shapes?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, let’s start with the simplest shape. A polygon() with three points gets us a triangle:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T08:08:32-07:00">
+    <meta property="article:modified_time" content="2026-12-09T20:23:21.864705">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Let’s Create random() CSS Shapes">
+    <meta name="twitter:description" content="Sources indicate that it’s me again to talk about CSS Shapes! This time, we are going to add a touch of randomness. In case you missed it, we got a upcomin">
+    <meta name="twitter:image" content="https://css-tricks.com/wp-content/uploads/2026/12/blue-gradient-wavy-edge.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Let’s Create random() CSS Shapes</h1>
+        <div class="meta-line">🌐 Source: <strong>Css-tricks</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 8 min read (1648 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Let’s Create random() CSS Shapes%20https://railfansday.github.io/artikelsemuanew/artikel/lets-create-random-css-shapes-28615.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Let’s Create random() CSS Shapes&url=https://railfansday.github.io/artikelsemuanew/artikel/lets-create-random-css-shapes-28615.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that it’s me again to talk about CSS Shapes!</li><li style='margin-bottom:6px;'>In a recent development, let’s start with the simplest shape.</li><li style='margin-bottom:6px;'>If we consider that all the values are percentages, we can generate them using random(0%, 100%).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-28615"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-28615"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-28615"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Let’s Create random() CSS Shapes" loading="lazy" src="https://css-tricks.com/wp-content/uploads/2026/12/blue-gradient-wavy-edge.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-28615">Sources indicate that it’s me again to talk about CSS Shapes! This time, we are going to add a touch of randomness. In case you missed it, we got a upcoming random() function and making shapes is the perfect exercise to learn about it. Follow along to master this new CSS feature while creating cool shapes!</p>
+<p>In a recent development, let’s start with the simplest shape. A polygon() with three points gets us a triangle:.</p>
+<p>If we consider that all the values are percentages, we can generate them using random(0%, 100%).</p>
+<p>We are generating 6 different values uniformly picked from the range [0% 100%].</p>
+<p>Our first random shape is done!</p>
+<p>Sources indicate that hmm, not that good, right? It’s either too small, too stretched, or locked in one corner. Well, an ugly triangle!</p>
+<p>We did nothing wrong, but since we went full random, the points can be placed anywhere, so we can expect any kind of triangles, even the ugly ones.</p>
+<p>Industry observers note that to improve this, we need to control the randomness by limiting the area of each point. In other words, we should not consider the full range [0% 100%] but a smaller and prettier one for each value.</p>
+<p>Industry observers note that A lot better! We have a triangle that fills a bigger area and looks centered.</p>
+<p>The code should be self-explanatory, but here is another demo to illustrate the different areas where each point can be generated.</p>
+<p>The first rule when working with random is to avoid going full random. Controlling or limiting the range of the values is an important strategy to get a good visual result. It’s even better if you introduce CSS variables to have more control. We will see more elaborate examples a bit later.</p>
+<p>Speaking about variables, let’s try the following:.</p>
+<p>In a recent development, two points share the same random() configuration, so let’s use a variable for it. What do you think about this? Will they now have the same value?</p>
+<p>Industry observers note that it may sound surprising, but the above code is the same as the previous one. The computation of random() is done after the variable substitution, so both get a different value. This is not something upcoming or related to random(). CSS variables have always worked that way, but since we generally deal with static values, we don’t really care about when the computation is done.</p>
+<p>This behavior can be changed if we register the value using @property:.</p>
+<p>Now, --r is computed before the substitution.</p>
+<p>Yes, it can be tricky (even the Spec is hard to decipher), but keep it simple in your mind. If the variable is not registered (the default behavior): substitute then compute. If the variable is registered: compute then substitute.</p>
+<p>You will probably face more complex situations but in most of the cases, that simple thinking is enough to understand what’s going on.</p>
+<p>Using the last code, the bottom side of the triangle is straight because both points share the same Y value.</p>
+<p>We can also achieve the same result (without registering the variable) as below:.</p>
+<p>random() accepts a first optional argument called random key defined as below:.</p>
+<p>The optional controls which random functions in the document will share a random base value and which will get distinct values.</p>
+<p>Industry observers note that by defining an explicit name --y, both random() get the same value. We are still computing after the substitution, but the computation will be the same.</p>
+<p>Every random function using the same random cache name will get the same random value; every one using a different random cache name will get unrelated random values.</p>
+<p>Recent findings suggest that did you notice something compared to the previous demo? Look closer.</p>
+<p>Now both triangles share the same values! The naming is not scoped to the element, so all the values within the page are equal. We can scope it per element using element-scoped.</p>
+<p>Now all the values inside the same element are equal.</p>
+<p>The random key is an important feature of random() and another way to have more control over your randomness. For now, keep in mind the “name + element-scoped” combo. You can dig into the other values later.</p>
+<p>We are done with our first shape, and we know how to use random(). Let’s move to fancier shapes. Triangles are for beginners; we are here for the real fun and the complex shapes!</p>
+<p>Let’s add a fourth point and consider a rectangle with slightly inclined edges. I let you dissect the code alone as a small exercise.</p>
+<p id="sec-mid-28615">Another implementation to make sure we never get a straight edge (they are always inclined):.</p>
+<p>It’s the step (optional) argument. By default, a random value can be any value in the specified range (ex: 6.2514px). By providing a step, we define, well, the step!</p>
+<p>Sources indicate that see that? --r1 and --r2 never get the same value; hence, two consecutive points never get the same X or Y value.</p>
+<p>With the step argument, we now have the full syntax of random().</p>
+<p>What about a jagged edge like the below?</p>
+<p>For this, we consider N points evenly spaced, each one with a different Y value.</p>
+<p>Easy, right? I am starting from 0%, and each time I increase the value by 12.5%. 9 points, each one with a random Y value.</p>
+<p>We can rewrite the code differently to make it more generic and easy to adjust:.</p>
+<p>According to recent reports, with the above, we can better see the indexes of each point going from 0 to 8. All you have to do is upgrade --n and add/remove as many points as you want.</p>
+<p>And once we get loops in CSS (yes, it’s on the way!), we can make a more flexible code where you only need to patch the --n variable.</p>
+<p>And, of course, we can adjust the code to have the jagged edge at the bottom.</p>
+<p>It has been revealed that what about the right and the left side? Well, another homework assignment for you! And while we are at it, see if you can do the all-sides configuration (I have an online generator for it).</p>
+<p>What about some random zig-zag:.</p>
+<p>It’s nothing but a special variation of the jagged edge. Can you think about how it could be done?</p>
+<p>The main trick is to divide the points into two groups. Each group will have an Y value within a specific range.</p>
+<p>Industry observers note that each point will either get a value within the range [0 d/2] or [d/2 d]. So the first point will have a bigger value than the second one, the second one a smaller value than the third one, the third one a bigger value than the fourth one, and so on. It’s a Zig-Zag!</p>
+<p>Recent findings suggest that as I stated earlier, playing with the ranges and controlling them is the key to creating a lot of fancy and complex-looking shapes. It’s not about “placing all the points randomly” but more about “placing the points in specific positions with a small touch of randomness”.</p>
+<p>Same as the jagged edge, we can easily create the bottom version or the top &amp; bottom version. Yes, more homework for you, but you can find their code here as well: https://css-tip.com/zig-zag-divider/.</p>
+<p>If you are not in the zig-zag team, then you are for sure in the wavy team!</p>
+<p>Another cool shape we can create with random(), but this one is a bit tricky because we need to rely on shape() and a few calculations.</p>
+<p>In a recent development, in a previous article, I explained how we can create complex shapes using shape() and the curve command. One of the shapes was that wavy divider. If you want to understand the creation process, do yourself a favor and go read that article.</p>
+<p>I will simply translate the pseudo-code I explained there into CSS using random().</p>
+<p>Industry observers note that I know, I know. The code is a bit complex and hard to read, but that’s the price to pay if we want such cool shapes. And to be honest, I already shared more complex code, so I suppose it’s not a big surprise for anyone.</p>
+<p>The good news is that the code contains some kind of patterns where you can easily adjust it if you want to add/remove points. I also have an online generator for the static version if you think the random() version is too much.</p>
+<p>And for other variations (bottom and top-bottom), check this: https://css-tip.com/random-wavy-shapes/.</p>
+<p>We cannot end this article without creating the coolest shape: The blob!</p>
+<p>Recent findings suggest that I also have a detailed article about the creation process of this shape: “Creating Blob Shapes using clip-path: shape()“. I made an implementation using Sass where I was able to use loops and random.</p>
+<p>In a recent development, and now, I can rely on random() to transform that code into native CSS. There is a cool hover effect as well.</p>
+<p>Still complex code, but it follows the same logic as the wavy divider. A logic that we can simplify in the future once we get loops in CSS. And yes, I also have a blob generator for the static version.</p>
+<p>Sources indicate that it was cool, right? We started with ugly random triangles, then we improved things until we reached fancy shapes such as blobs, zig-zag dividers, wavy dividers, etc. It was the perfect exercise to learn about the fresh random() function.</p>
+<p id="sec-end-28615">Recent findings suggest that do you remember when we had to rely on hacky workarounds (border, transform, gradients, etc.) to create simple shapes? Now, we can easily have random complex-looking shapes! Even SVG is probably out of this game. And if you think we are done, then let me tell you we are just at the beginning. This is just an overview of what can be done with modern CSS.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-stagwell-inc-stgw-stock-slides-238-despite-envy-cre-29240.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Stagwell Inc. (STGW) Stock: Slides 2.38% Despite Envy Create Acquisition</a></li><li><a href="latest-update-unconstitutional-california-recycling-provisions-cr-29168.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Unconstitutional California Recycling Provisions Create Opportunity for Broader Reform</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://css-tricks.com/random-css-shapes/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="give-sandboxed-agents-live-web-access-with-the-firecrawl-kit-for--28616.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #28616. Give sandboxed agents live web access with the Firecraw</a></div>
+        <div><a href="microsoft-concerns-a-hotpatch-for-a-hotpatch-on-the-same-day-28614.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #28614. Microsoft concerns a hotpatch for a hotpatch on the sam &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-stagwell-inc-stgw-stock-slides-238-despite-envy-cre-29240.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29240. Industry News: Stagwell Inc. (STGW) Stock: Slides 2.38% Despite Envy Create Acquisition
+        </a>
+        
+        <a href="the-state-of-business-buying-ai-shapes-the-journey-but-trust-driv-29205.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29205. The State Of Business Buying: AI Shapes The Journey, But Trust Drives Decisions
+        </a>
+        
+        <a href="latest-update-unconstitutional-california-recycling-provisions-cr-29168.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29168. Latest Update: Unconstitutional California Recycling Provisions Create Opportunity for Broader Reform
+        </a>
+        
+        <a href="26-year-old-glibc-flaw-could-let-local-attackers-escalate-privile-29109.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29109. 26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-29604.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29604. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="industry-news-tui-sees-winter-bookings-fall-as-holidaymakers-stic-29603.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29603. Industry News: Tui sees winter bookings fall as holidaymakers stick to last-minute trips</a></li><li style="margin-bottom:5px;"><a href="royal-mail-to-hire-20000-young-people-and-pay-for-driving-lessons-29602.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29602. Royal Mail to hire 20,000 young people and pay for driving lessons</a></li><li style="margin-bottom:5px;"><a href="tech-report-bank-of-england-raises-interest-rates-for-first-time--29601.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29601. Tech Report: Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="lg-rolls-out-hundreds-of-compulsory-redundancies-in-deplorable-bl-29600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29600. L&amp;G rolls out hundreds of compulsory redundancies in ‘deplorable’ blow to staff</a></li><li style="margin-bottom:5px;"><a href="tiktok-influencer-adverts-for-ai-revision-tools-banned-over-misle-29599.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29599. TikTok influencer adverts for AI revision tools banned over misleading claims</a></li><li style="margin-bottom:5px;"><a href="carbon-removal-startup-deep-sky-secures-green-loan-from-national--29598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29598. Carbon-removal startup Deep Sky secures green loan from National Bank</a></li><li style="margin-bottom:5px;"><a href="breaking-us-stocks-plummet-as-democrat-victory-sparks-investor-pa-29597.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29597. Breaking: US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="complex-probe-into-how-drax-reports-biomass-sourcing-for-power-pl-29596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29596. ‘Complex’ probe into how Drax reports biomass sourcing for power plant closes</a></li><li style="margin-bottom:5px;"><a href="quebec-court-of-appeals-hears-arguments-on-the-number-of-parents--29595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29595. Quebec Court of Appeals hears arguments on the number of parents a child can have</a></li><li style="margin-bottom:5px;"><a href="breaking-the-bank-of-canada-should-be-in-no-rush-to-raise-rates-a-29594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29594. Breaking: The Bank of Canada should be in no rush to raise rates again</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-29593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29593. Breaking: White House postpones tech boss meeting after AI crash</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

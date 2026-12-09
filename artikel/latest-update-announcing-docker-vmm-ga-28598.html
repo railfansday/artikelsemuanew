@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Announcing Docker VMM GA</title>
+    <meta name="description" content="Today we are announcing general availability (GA) of Docker VMM: our new virtualization layer under Docker Desktop, optimized for container workloads. Comm">
+    <meta name="keywords" content="announcing, docker">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-announcing-docker-vmm-ga-28598.html">
+    <meta property="og:title" content="Latest Update: Announcing Docker VMM GA">
+    <meta property="og:description" content="Today we are announcing general availability (GA) of Docker VMM: our new virtualization layer under Docker Desktop, optimized for container workloads. Comm">
+    <meta property="og:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-announcing-docker-vmm-ga-28598.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Announcing Docker VMM GA", "image": ["https://www.docker.com/app/uploads/brand/social/docker-og-default.png"], "datePublished": "2026-12-01T14:07:23", "dateModified": "2026-12-09T20:23:20.685730", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-announcing-docker-vmm-ga-28598.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Announcing Docker VMM GA", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-announcing-docker-vmm-ga-28598.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Announcing Docker VMM GA?", "acceptedAnswer": {"@type": "Answer", "text": "Today we are announcing general availability (GA) of Docker VMM: our new virtualization layer under Docker Desktop, optimized for container workloads. Common real-world tasks are about twice as fast, and memory is automatically reclaimed when your containers finish. Available on macOS, Windows (x86)"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Announcing Docker VMM GA?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that docker VMM has been in beta for several months while we hardened it and iterated on performance. We will gradually transition to it as the default for new installs. If you already use Docker Desktop, nothing changes: you stay on your current backend, but you can switch if y"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-01T14:07:23">
+    <meta property="article:modified_time" content="2026-12-09T20:23:20.685730">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Announcing Docker VMM GA">
+    <meta name="twitter:description" content="Today we are announcing general availability (GA) of Docker VMM: our new virtualization layer under Docker Desktop, optimized for container workloads. Comm">
+    <meta name="twitter:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Announcing Docker VMM GA</h1>
+        <div class="meta-line">🌐 Source: <strong>Docker</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 8 min read (1542 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Announcing Docker VMM GA%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-announcing-docker-vmm-ga-28598.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Announcing Docker VMM GA&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-announcing-docker-vmm-ga-28598.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Today we are announcing general availability (GA) of Docker VMM: our new virtualization layer under Docker Desktop, optimized for container workloads.</li><li style='margin-bottom:6px;'>It has been revealed that docker VMM has been in beta for several months while we hardened it and iterated on performance.</li><li style='margin-bottom:6px;'>Docker Desktop makes it easy to run Linux containers on Mac and Windows.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-28598"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-28598"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-28598"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Announcing Docker VMM GA" loading="lazy" src="https://www.docker.com/app/uploads/brand/social/docker-og-default.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-28598">Today we are announcing general availability (GA) of Docker VMM: our new virtualization layer under Docker Desktop, optimized for container workloads. Common real-world tasks are about twice as fast, and memory is automatically reclaimed when your containers finish. Available on macOS, Windows (x86), and Linux with Docker Desktop v4.101.</p>
+<p>It has been revealed that docker VMM has been in beta for several months while we hardened it and iterated on performance. We will gradually transition to it as the default for new installs. If you already use Docker Desktop, nothing changes: you stay on your current backend, but you can switch if you want. The other backend solutions are still supported, so new installs can select the option that is best for you.</p>
+<p>Docker Desktop makes it easy to run Linux containers on Mac and Windows. To support this, it creates and manages a Linux VM for you and handles the complex integration of host networking and file sharing, so containers run fast and stay isolated from your machine. The virtual machine monitor (VMM) creates that VM using the native host OS virtualization tools.</p>
+<p>Docker Desktop has previously relied on third-party VMM technologies. Now it runs on Docker VMM, built by us from the ground up. That means we own the full stack, can tune every part of the engine for container workloads, and keep improving it on our own schedule. That gives you:.</p>
+<p>Docker Desktop usually runs in the background while you work, so memory held by its VM is memory your browser, IDE, and other tools can’t use.</p>
+<p>Sources indicate that until now, how much memory the VM held depended on the backend. Some reserve a fixed amount up front and hold all of it, whether your containers use it or not. Others start small and grow as your containers need more, but keep that memory after the work is done.</p>
+<p>With Docker VMM, your containers are still allocated more memory when they need it. However, now when those containers finish, that memory is returned to your machine, so Docker Desktop holds only what your containers are using, and the rest is free for everything else you run.</p>
+<p>In a recent development, on Windows, Docker Desktop’s Hyper-V backend reserves the VM’s full memory allocation up front and holds it the whole time. The WSL 2 backend already reclaims memory. Docker VMM gives you WSL 2’s memory behavior with Hyper-V’s isolation, in a standalone VM that Docker creates and manages.</p>
+<p>Recent findings suggest that figure 1: Memory Docker Desktop holds on the host while a job fills and frees the VM’s memory. What each check runs is in Benchmark details.</p>
+<p>Sources indicate that so you can run memory-heavy work, such as a large image build, a test suite with its databases, or a local Kubernetes cluster, and give it the memory it needs. When the job finishes, that memory is reclaimed by your machine.</p>
+<p>Bind mounts share your project folder from the host into a container. They’re how a Compose service (volumes: - .:/app) or a dev container sees your code, so anything that runs in the container goes through them: the service reading your source, and the installs, builds, and test runs you start there. In a dev container, that’s nearly everything, because your terminal, editor tooling, and tests all run inside it. With Docker VMM, everyday work in a large repository finishes faster. Using the PostHog repository, a large open-source monorepo, as the example project:.</p>
+<p>Sources indicate that on Windows, these checks keep the project on the Windows drive. For WSL 2, Docker recommends keeping code inside the WSL file system, which is faster on the backend, so the WSL 2 comparison reflects the Windows-drive setup.</p>
+<p>Underneath, three kinds of file access got faster, and each maps to work you do in a Compose stack or dev container:.</p>
+<p>According to recent reports, figure 2: Time to complete each check through a bind mount, median of repeated runs. On Windows, the project folder is on the Windows drive. Search and worktree use a fresh PostHog checkout. What each check runs is in Benchmark Details.</p>
+<p>Not everything goes through your project folder. Each container also has its own file system, a writable layer stored on the VM’s disk for state that’s only needed by processes inside the container: database files, caches, logs, temp files, and the layers of the images you build. That disk is faster with Docker VMM, which impacts the following types of workloads:.</p>
+<p>It has been revealed that throwaway test databases. Integration tests often need a real database. Testcontainers and Compose test stacks start a fresh Postgres, MySQL, Redis, or MongoDB for each run, so the data lives inside the container. Every test that inserts rows, runs a query, or resets state reads and writes to disk, so a faster disk means a faster test suite. Dev services that keep their data and logs inside the container, such as Elasticsearch, OpenSearch, or Kafka, work the same way.</p>
+<p>Image builds. Every build step writes to the same disk. COPY brings your source tree into a layer, and RUN npm install, pip install, or apt-get unpacks thousands of files into the next one.</p>
+<p>Figure 3: Time to complete each check on the container’s own file system, median of repeated runs. What each check runs is in Benchmark details.</p>
+<p id="sec-mid-28598">According to recent reports, the figures in this post come from a MacBook Pro with M5 Max and a Dell XPS 15 with an Intel Core i9-13900H, with the VM given 18 CPUs and 16 GiB of memory, and each is the median of repeated runs. We ran the same suite across multiple iterations in differing order to get a fair benchmark. Benchmark details at the end of this post lists what each check runs and the measured times.</p>
+<p>You can check the comparison on your own machine; we’ve written a reproduction guide: step-by-step instructions for running representative checks yourself, including searching and checking out a large repository through a shared folder.</p>
+<p>Bind-mount checks use a project folder on the host’s disk, shared into the VM: the Mac’s internal drive, and the Windows drive (C:) for Docker VMM, WSL 2, and Hyper-V. That’s the one layout every Docker Desktop backend supports, so it compares them like for like.</p>
+<p>On Windows it’s also how most Docker Desktop users work: they run Docker from Windows, not from inside a WSL distro. WSL 2 can also keep code inside a WSL distro’s own Linux file system. It’s much faster that way, and Microsoft and Docker both recommend it for WSL 2. No other backend has that layout, so we didn’t benchmark it. If you already work inside WSL, with your editor running there, WSL 2 remains a good choice.</p>
+<p>With GA, Docker VMM will be the default for newly introduced Docker Desktop installs. You can switch to it yourself at any time, and switch back the same way: open Docker Desktop, go to Settings &gt; General &gt; Virtual Machine Options, and choose Docker VMM.</p>
+<p>If your organization manages Docker Desktop with Settings Management, you can specify your VMM there.</p>
+<p>We will continue working on real-world container performance and sharing updates as we go. Apple’s Virtualization framework, WSL 2, Hyper-V, and QEMU on Linux continue to be supported.</p>
+<p>Our aim is to build on top of this with newly introduced capabilities including governance over the VM boundary and visibility of the process activity in the VM.</p>
+<p>Update to Docker Desktop 4.101 to get started.</p>
+<p>Noticing a difference? Have ideas for where you’d want us to go next? We’re collecting feedback through in-product responses, our community Slack, and support channels.</p>
+<p>In a recent development, each check ran inside a container against Docker VMM and the platform’s existing backend, on the same machine with the same VM allocation. Figures are the median of repeated runs. Lower is better, except for operations per second.</p>
+<p>Sources indicate that mac: MacBook Pro with M5 Max, VM given 18 CPUs and 16 GiB. Apple Virtualization framework compared with Docker VMM.</p>
+<p>Sources indicate that windows: Dell XPS 15, Intel Core i9-13900H, VM given 18 CPUs and 16 GiB. WSL 2 and Hyper-V compared with Docker VMM.</p>
+<p>Sources indicate that on Windows, the project folder sits on the Windows drive, where Windows editors and tools see it, and is shared into the VM. For WSL 2, Docker recommends keeping code inside the WSL file system, which is faster on that backend.</p>
+<p>Docker debuts a newly introduced brand built on trust. Learn why Docker is evolving for AI agents, what stays the same, and how to run agents securely with Docker.</p>
+<p>Industry observers note that on December 2, the NSA advised organizations to speed up their move to post-quantum cryptography. A joint statement from ONCD, NSA and CISA said recent advances do not present an immediate and widespread threat. We agree with the direction, and we are speeding up our own work.</p>
+<p>Docker VMM is now generally available in Docker Desktop 4.101 for macOS, Windows (x86), and Linux, with faster file access and memory returned after jobs.</p>
+<p id="sec-end-28598">Coding agents can reach more than their task needs. See how Docker AI Governance controls network, filesystem, credential, and MCP access, then test it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="give-sandboxed-agents-live-web-access-with-the-firecrawl-kit-for--28616.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Give sandboxed agents live web access with the Firecrawl kit for Docker Sandboxes</a></li><li><a href="latest-update-the-trust-layer-securing-agentic-ai-with-docker-ai--28613.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: The Trust Layer: Securing Agentic AI with Docker AI Governance</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.docker.com/blog/announcing-docker-vmm-ga/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="sms-blaster-operator-busted-after-phishing-texts-hit-the-cops-who-28599.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #28599. SMS blaster operator busted after phishing texts hit th</a></div>
+        <div><a href="industry-news-four-continents-four-latest-aws-heroes-closing-out--28597.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #28597. Industry News: Four Continents, Four Latest AWS Heroes: &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="give-sandboxed-agents-live-web-access-with-the-firecrawl-kit-for--28616.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28616. Give sandboxed agents live web access with the Firecrawl kit for Docker Sandboxes
+        </a>
+        
+        <a href="latest-update-the-trust-layer-securing-agentic-ai-with-docker-ai--28613.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28613. Latest Update: The Trust Layer: Securing Agentic AI with Docker AI Governance
+        </a>
+        
+        <a href="meet-the-upcoming-docker-built-to-run-on-trust-28607.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28607. Meet the Upcoming Docker: Built to Run on Trust
+        </a>
+        
+        <a href="docker-patches-java4shell-and-the-nginx-http2-with-docker-hardene-28606.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28606. Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-29604.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29604. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="industry-news-tui-sees-winter-bookings-fall-as-holidaymakers-stic-29603.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29603. Industry News: Tui sees winter bookings fall as holidaymakers stick to last-minute trips</a></li><li style="margin-bottom:5px;"><a href="royal-mail-to-hire-20000-young-people-and-pay-for-driving-lessons-29602.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29602. Royal Mail to hire 20,000 young people and pay for driving lessons</a></li><li style="margin-bottom:5px;"><a href="tech-report-bank-of-england-raises-interest-rates-for-first-time--29601.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29601. Tech Report: Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="lg-rolls-out-hundreds-of-compulsory-redundancies-in-deplorable-bl-29600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29600. L&amp;G rolls out hundreds of compulsory redundancies in ‘deplorable’ blow to staff</a></li><li style="margin-bottom:5px;"><a href="tiktok-influencer-adverts-for-ai-revision-tools-banned-over-misle-29599.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29599. TikTok influencer adverts for AI revision tools banned over misleading claims</a></li><li style="margin-bottom:5px;"><a href="carbon-removal-startup-deep-sky-secures-green-loan-from-national--29598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29598. Carbon-removal startup Deep Sky secures green loan from National Bank</a></li><li style="margin-bottom:5px;"><a href="breaking-us-stocks-plummet-as-democrat-victory-sparks-investor-pa-29597.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29597. Breaking: US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="complex-probe-into-how-drax-reports-biomass-sourcing-for-power-pl-29596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29596. ‘Complex’ probe into how Drax reports biomass sourcing for power plant closes</a></li><li style="margin-bottom:5px;"><a href="quebec-court-of-appeals-hears-arguments-on-the-number-of-parents--29595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29595. Quebec Court of Appeals hears arguments on the number of parents a child can have</a></li><li style="margin-bottom:5px;"><a href="breaking-the-bank-of-canada-should-be-in-no-rush-to-raise-rates-a-29594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29594. Breaking: The Bank of Canada should be in no rush to raise rates again</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-29593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29593. Breaking: White House postpones tech boss meeting after AI crash</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

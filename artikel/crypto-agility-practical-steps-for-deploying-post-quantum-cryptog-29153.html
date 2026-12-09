@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto-agility: practical steps for deploying post-quantum cryptography</title>
+    <meta name="description" content="Industry observers note that based on headlines in the news lately, you might be asking whether cryptography has been cracked, and if you need to update al">
+    <meta name="keywords" content="crypto, agility, practical, steps, deploying, post">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/crypto-agility-practical-steps-for-deploying-post-quantum-cryptog-29153.html">
+    <meta property="og:title" content="Crypto-agility: practical steps for deploying post-quantum cryptography">
+    <meta property="og:description" content="Industry observers note that based on headlines in the news lately, you might be asking whether cryptography has been cracked, and if you need to update al">
+    <meta property="og:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/crypto-agility-practical-steps-for-deploying-post-quantum-cryptog-29153.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Crypto-agility: practical steps for deploying post-quantum cryptography", "image": ["https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg"], "datePublished": "2026-12-09T00:00:00", "dateModified": "2026-12-09T20:34:14.387174", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/crypto-agility-practical-steps-for-deploying-post-quantum-cryptog-29153.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Crypto-agility: practical steps for deploying post-quantum cryptography", "item": "https://railfansday.github.io/artikelsemuanew/artikel/crypto-agility-practical-steps-for-deploying-post-quantum-cryptog-29153.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Crypto-agility: practical steps for deploying post-quantum cryptography?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that based on headlines in the news lately, you might be asking whether cryptography has been cracked, and if you need to update all your algorithms today!? Cryptography didn't break, but the time interval between \"it could\" and \"it  broke\" just got a lot shorter."}}, {"@type": "Question", "name": "What are the key details about Crypto-agility: practical steps for deploying post-quantum cryptography?", "acceptedAnswer": {"@type": "Answer", "text": "Let’s look past the alarming headlines and examine the actual threat model."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T00:00:00">
+    <meta property="article:modified_time" content="2026-12-09T20:34:14.387174">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Crypto-agility: practical steps for deploying post-quantum cryptography">
+    <meta name="twitter:description" content="Industry observers note that based on headlines in the news lately, you might be asking whether cryptography has been cracked, and if you need to update al">
+    <meta name="twitter:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Crypto-agility: practical steps for deploying post-quantum cryptography</h1>
+        <div class="meta-line">🌐 Source: <strong>Redhat</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 6 min read (1271 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Crypto-agility: practical steps for deploying post-quantum cryptography%20https://railfansday.github.io/artikelsemuanew/artikel/crypto-agility-practical-steps-for-deploying-post-quantum-cryptog-29153.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Crypto-agility: practical steps for deploying post-quantum cryptography&url=https://railfansday.github.io/artikelsemuanew/artikel/crypto-agility-practical-steps-for-deploying-post-quantum-cryptog-29153.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that based on headlines in the news lately, you might be asking whether cryptography has been cracked, and if you need to update all your algorithms today!?</li><li style='margin-bottom:6px;'>Let’s look past the alarming headlines and examine the actual threat model.</li><li style='margin-bottom:6px;'>Recent findings suggest that on October 6, 2026, OpenAI released a ton of research on the math it had solved, which sparked concerns about whether advances like these could put pressure on the math used in cryptography.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-29153"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-29153"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-29153"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Crypto-agility: practical steps for deploying post-quantum cryptography" loading="lazy" src="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-29153">Industry observers note that based on headlines in the news lately, you might be asking whether cryptography has been cracked, and if you need to update all your algorithms today!? Cryptography didn't break, but the time interval between "it could" and "it  broke" just got a lot shorter.</p>
+<p>Let’s look past the alarming headlines and examine the actual threat model.</p>
+<p>Recent findings suggest that on October 6, 2026, OpenAI released a ton of research on the math it had solved, which sparked concerns about whether advances like these could put pressure on the math used in cryptography. It followed a September 8 attempt in which 10,000 coordinated agents spent 88 hours trying to prove a Clay Millennium Prize problem (one of seven unsolved math problems carrying a $1 million prize), specifically the Navier-Stokes existence and smoothness problem. To give you a sense of how big of a deal this was, computer scientist Scott Aaronson called it "the Mathocalypse" -  surely one of the biggest days in mathematical history. Because the research focused on pure mathematics rather than applied cryptanalysis, it did not address what these results mean for traditional encryption.</p>
+<p>Then, on November 30th, Anthropic released a report identifying potential weaknesses in the lattice based algorithms that PQC is based on. There was significant build up for a story that really amounted to “there may be some weaknesses in the lattice-model algorithms that these algorithms use, but it will take a real quantum computer, not a theoretical one to break them sometime in the future. No classical (non-quantum) attacks broke any mainstream lattice crypto algorithms (ML-KEM and ML-DSA), and no quantum progress was made against unstructured lattices (SLH-DSA) at all — if anything, the work strengthens confidence in that family.</p>
+<p>The convergence of machine learning and quantum research is accelerating cryptanalysis timelines faster than expected, compressing the runway IT teams have to modernize their encryption.</p>
+<p>It has been revealed that post Quantum Cryptography refers to cryptographic algorithms designed to secure data against attacks by quantum computers. While classical computers struggle with problems like prime factorization, quantum systems can evaluate them exponentially faster, rendering current public-key encryption vulnerable.</p>
+<p>Classical cryptography comes in 3 main types:.</p>
+<p>In a recent development, asymmetric algorithms are schemes that depend on classical hard mathematical problems which are the bedrock of most modern encryption. These are the ones most at risk when quantum computers get into the mix. This includes ubiquitous public-key infrastructure—from TLS sessions protecting web traffic to the digital certificates authenticating your servers.</p>
+<p>According to recent reports, symmetric algorithms are ciphers that use a secret key to both encrypt and decrypt data. These are considered to be mostly safe, as long as their key sizes are large enough.</p>
+<p>Hash-Based or digest algorithms are used for data fingerprinting and compressing data into a short digest, mostly used in digital signatures and integrity checking. These algorithms include SHA-2 and SHA-3 (SHA-256, SHA-384, etc). These are considered to be mostly safe at large enough sizes.</p>
+<p>In a recent development, PQC or Quantum Resistant Algorithms were standardized by NIST and the NSA mandated a timeline for migration in the CNSA 2.0 guidance first published in 2022. Other global and industry standards are now also mandating this transition. See the image below for more information.</p>
+<p>The table below provides an overview of the algorithms included in RHEL.</p>
+<p>Since 2022, Red Hat has been working on post-quantum cryptography requirements — collaborating with the cryptographic community and helping to bring NIST-aligned algorithms into core open source libraries such as OpenSSL and NSS.</p>
+<p>With the release of RHEL 10 and RHEL 9.7, PQC protections against the two main attacks, Harvest Now, Decrypt Later (HNDL) and Trust Now, Forge Later (Quantum Forgery) are now available. While standards and protocols are in the update process, Red Hat is working alongside the upstreams to get everything updated so that by the time RHEL 11 ships, we will be able to use PQC algorithms by preference and default all across the operating system.</p>
+<p>The core design requirement: Crypto-agility.</p>
+<p>Industry observers note that all of the recent developments show that changes are coming to the security and cryptography industry. This means that today’s strong protections are tomorrow’s broken ones - we need to stop betting on a single algorithm or two to save the world, but focus on being able to quickly change and adapt.</p>
+<p id="sec-mid-29153">Crypto-agility means you can configure and update cryptography as requirements change. Algorithms should not be hard-coded, but able to be switched as needed. We need to be willing to make changes in processes and software/infrastructure design to make sure that algorithm and certificate updates can be more dynamic.</p>
+<p>Sources indicate that in RHEL, we have provided the crypto-policy settings to make this easier and faster. Algorithms should negotiate, starting with the strongest and working down until a connection is made. RHEL works tirelessly to keep our shipped algorithms strong by default (FIPS, DEFAULT policies), and only allows legacy ciphers when absolutely necessary. We also provide the ability to be able to preview the algorithms that are coming in our FUTURE crypto-policy.</p>
+<p>Recent findings suggest that gather an inventory of all systems, applications, data and infrastructure, noting age and sensitivity of the data types that need protection. Migrating to PQC will be a process, and will take some time, so prioritization and planning are key for a successful execution.</p>
+<p>It has been revealed that as part of the migration intends, new hardware and software will need to be purchased (this is already a challenge if you have spent any time looking for CPU/GPUs). Request a Cryptographic Bill of Materials (CBOM) from vendors to map every cipher suite in their software stack. Require suppliers to document compliance rather than accepting broad marketing claims of quantum readiness.</p>
+<p>While total protection and standards updates are still in process, take the available steps now to protect your systems against the HNDL and Quantum Forgery attacks. Right now in RHEL 9.8 and RHEL 10, network communications can be protected for TLS, SSH and ipsec. From the prioritization lists, start moving critical systems to at least RHEL 9.8 or preferably RHEL 10 - but begin now. For systems that will be difficult to migrate, it may be necessary to identify additional strategies like network segmentation or air-gapped networks to protect legacy systems until they can be modernized.</p>
+<p>Auditing and re-encrypting a distributed enterprise is grinding work that cannot happen overnight. You do not have to tackle this challenge alone.</p>
+<p>Ready to blueprint your next steps? Your Red Hat account team can connect you with cryptography specialists to review where you are today and what to test first.</p>
+<p>Principal Product Manager for Red Hat Enterprise Linux.</p>
+<p>It has been revealed that as a Principal Product Manager for Red Hat Enterprise Linux (RHEL), Amy Ralph specializes in identity, security, and compliance strategy. She is responsible for guiding the development of these products, ensuring they align with evolving market demands and customer needs. Amy's expertise in information security and authentication workflows is instrumental in shaping the vision for Red Hat's authentication processes across its entire product portfolio.</p>
+<p>The latest on IT automation for tech, teams, and environments.</p>
+<p>Updates on the platforms that free customers to run AI workloads anywhere.</p>
+<p>Explore how we build a more flexible future with hybrid cloud.</p>
+<p>The latest on how we reduce risks across environments and technologies.</p>
+<p>Updates on the platforms that simplify operations at the edge.</p>
+<p>The latest on the world’s leading enterprise Linux platform.</p>
+<p>Inside our solutions to the toughest application challenges.</p>
+<p id="sec-end-29153">The future of enterprise virtualization for your workloads on-premise or across clouds.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-toobit-commits-5m-to-post-quantum-crypto-security-27933.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Toobit Commits $5M to Post-Quantum Crypto Security</a></li><li><a href="a-newly-introduced-cryptography-clock-starts-ticking-as-ai-labs-a-29163.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">A newly introduced cryptography clock starts ticking as AI labs accelerate post-quantum shift</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.redhat.com/en/blog/crypto-agility-practical-steps-deploying-post-quantum-cryptography" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="frank-elderson-bank-resilience-in-the-age-of-ai-and-emerging-risk-29154.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #29154. Frank Elderson: Bank resilience in the age of AI and em</a></div>
+        <div><a href="maybank-becomes-first-southeast-asian-bank-on-cls-netting-service-29152.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #29152. Maybank Becomes First Southeast Asian Bank on CLS Netti &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="a-newly-introduced-cryptography-clock-starts-ticking-as-ai-labs-a-29163.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29163. A newly introduced cryptography clock starts ticking as AI labs accelerate post-quantum shift
+        </a>
+        
+        <a href="automating-post-quantum-cryptography-discovery-with-scoped-remedi-29158.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29158. Automating post-quantum cryptography discovery with scoped remediation
+        </a>
+        
+        <a href="latest-update-toobit-commits-5m-to-post-quantum-crypto-security-27933.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27933. Latest Update: Toobit Commits $5M to Post-Quantum Crypto Security
+        </a>
+        
+        <a href="palo-alto-ceo-calls-post-quantum-cryptography-shift-a-y2k-event-a-27568.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27568. Palo Alto CEO calls post-quantum cryptography shift a 'Y2K event' as AI strains cyber teams
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-29604.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29604. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="industry-news-tui-sees-winter-bookings-fall-as-holidaymakers-stic-29603.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29603. Industry News: Tui sees winter bookings fall as holidaymakers stick to last-minute trips</a></li><li style="margin-bottom:5px;"><a href="royal-mail-to-hire-20000-young-people-and-pay-for-driving-lessons-29602.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29602. Royal Mail to hire 20,000 young people and pay for driving lessons</a></li><li style="margin-bottom:5px;"><a href="tech-report-bank-of-england-raises-interest-rates-for-first-time--29601.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29601. Tech Report: Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="lg-rolls-out-hundreds-of-compulsory-redundancies-in-deplorable-bl-29600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29600. L&amp;G rolls out hundreds of compulsory redundancies in ‘deplorable’ blow to staff</a></li><li style="margin-bottom:5px;"><a href="tiktok-influencer-adverts-for-ai-revision-tools-banned-over-misle-29599.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29599. TikTok influencer adverts for AI revision tools banned over misleading claims</a></li><li style="margin-bottom:5px;"><a href="carbon-removal-startup-deep-sky-secures-green-loan-from-national--29598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29598. Carbon-removal startup Deep Sky secures green loan from National Bank</a></li><li style="margin-bottom:5px;"><a href="breaking-us-stocks-plummet-as-democrat-victory-sparks-investor-pa-29597.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29597. Breaking: US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="complex-probe-into-how-drax-reports-biomass-sourcing-for-power-pl-29596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29596. ‘Complex’ probe into how Drax reports biomass sourcing for power plant closes</a></li><li style="margin-bottom:5px;"><a href="quebec-court-of-appeals-hears-arguments-on-the-number-of-parents--29595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29595. Quebec Court of Appeals hears arguments on the number of parents a child can have</a></li><li style="margin-bottom:5px;"><a href="breaking-the-bank-of-canada-should-be-in-no-rush-to-raise-rates-a-29594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29594. Breaking: The Bank of Canada should be in no rush to raise rates again</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-29593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29593. Breaking: White House postpones tech boss meeting after AI crash</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

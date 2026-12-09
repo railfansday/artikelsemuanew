@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 CSS Features I Use For Writing Concise Code</title>
+    <meta name="description" content="Brevity is always a good bargain in coding, if haggled right. If leaner piece of code performs better, or just as well, a longer one for the same purpose o">
+    <meta name="keywords" content="features, writing, concise, code">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/7-css-features-i-use-for-writing-concise-code-28601.html">
+    <meta property="og:title" content="7 CSS Features I Use For Writing Concise Code">
+    <meta property="og:description" content="Brevity is always a good bargain in coding, if haggled right. If leaner piece of code performs better, or just as well, a longer one for the same purpose o">
+    <meta property="og:image" content="https://css-tricks.com/wp-content/uploads/2024/07/css-squeeze.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/7-css-features-i-use-for-writing-concise-code-28601.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "7 CSS Features I Use For Writing Concise Code", "image": ["https://css-tricks.com/wp-content/uploads/2024/07/css-squeeze.png"], "datePublished": "2026-12-09T08:05:36-07:00", "dateModified": "2026-12-09T20:23:20.946897", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/7-css-features-i-use-for-writing-concise-code-28601.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "7 CSS Features I Use For Writing Concise Code", "item": "https://railfansday.github.io/artikelsemuanew/artikel/7-css-features-i-use-for-writing-concise-code-28601.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding 7 CSS Features I Use For Writing Concise Code?", "acceptedAnswer": {"@type": "Answer", "text": "Brevity is always a good bargain in coding, if haggled right. If leaner piece of code performs better, or just as well, a longer one for the same purpose or outcome, it could be the better choice. “Could” doing some lifting there, as that may not always be the case. You still want to choose the righ"}}, {"@type": "Question", "name": "What are the key details about 7 CSS Features I Use For Writing Concise Code?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, that said, here a few modern CSS rules — or at least modern ways of using existing ones — I have found that make my code cleaner and more concise in 2026 than previous approaches I’ve relied on in the past. It’s not like any of the past approaches are “wrong” but some ne"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T08:05:36-07:00">
+    <meta property="article:modified_time" content="2026-12-09T20:23:20.946897">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="7 CSS Features I Use For Writing Concise Code">
+    <meta name="twitter:description" content="Brevity is always a good bargain in coding, if haggled right. If leaner piece of code performs better, or just as well, a longer one for the same purpose o">
+    <meta name="twitter:image" content="https://css-tricks.com/wp-content/uploads/2024/07/css-squeeze.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>7 CSS Features I Use For Writing Concise Code</h1>
+        <div class="meta-line">🌐 Source: <strong>Css-tricks</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 6 min read (1298 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=7 CSS Features I Use For Writing Concise Code%20https://railfansday.github.io/artikelsemuanew/artikel/7-css-features-i-use-for-writing-concise-code-28601.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=7 CSS Features I Use For Writing Concise Code&url=https://railfansday.github.io/artikelsemuanew/artikel/7-css-features-i-use-for-writing-concise-code-28601.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Brevity is always a good bargain in coding, if haggled right.</li><li style='margin-bottom:6px;'>According to recent reports, that said, here a few modern CSS rules — or at least modern ways of using existing ones — I have found that make my code cleaner and more concise in 2026 than previous approaches I’ve relied on in the past.</li><li style='margin-bottom:6px;'>Industry observers note that there are plenty of ways to position an element on a page, e.g., columns, flex, anchors, etc., and all of them have their upsides.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-28601"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-28601"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-28601"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="7 CSS Features I Use For Writing Concise Code" loading="lazy" src="https://css-tricks.com/wp-content/uploads/2024/07/css-squeeze.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-28601">Brevity is always a good bargain in coding, if haggled right. If leaner piece of code performs better, or just as well, a longer one for the same purpose or outcome, it could be the better choice. “Could” doing some lifting there, as that may not always be the case. You still want to choose the right tool for whatever specific task you’re tackling.</p>
+<p>According to recent reports, that said, here a few modern CSS rules — or at least modern ways of using existing ones — I have found that make my code cleaner and more concise in 2026 than previous approaches I’ve relied on in the past. It’s not like any of the past approaches are “wrong” but some newer CSS features make writing it a lot more fun for me in my everyday work. Maybe you use them, too, or they’ll become newly introduced resources in your tool belt for certain things you hadn’t thought of.</p>
+<p>Industry observers note that there are plenty of ways to position an element on a page, e.g., columns, flex, anchors, etc., and all of them have their upsides. Our job is to pick the best one for a particular use case. For example, if you’re already reaching for CSS Grid, Flexbox, or Anchor Positioning for a task, that will certainly influence your positioning direction.</p>
+<p>Whenever I need to put up an element over its container’s edge, I reach for the offset property.</p>
+<p>It has been revealed that offset is not traditionally built for layouts. Rather, it’s part of the CSS Motion Path specification that lets us animate and position elements along a defined path instead of simple straight lines. Some of those paths are from the reference boxes, like the border box, where the box’s edges serve as the path for an element to be moved along.</p>
+<p>That’s what makes offset very useful when it comes to edge placement. One line is all it usually takes:.</p>
+<p>Look at how we can position something like text right up against an element’s content box with that alone:.</p>
+<p>According to recent reports, the align-content property, like offset, is nothing latest. It came with the Flexbox over a decade ago for aligning wrapped lines of items as a group. It also became part of Grid for aligning content inside a grid item’s box. Fast-forward to a couple of years ago and this property has made its way to block containers.</p>
+<p>In a recent development, we really needed that. It used to be that aligning a content vertically in a box involved using the box’s height as the text’s line-height value. And for multi-line text, stuff it with padding above and below. Not ideal, but we worked with what we had.</p>
+<p>According to recent reports, so, today, do you need anything aligned in a block element’s box? One line will do, as it should’ve been all along:.</p>
+<p>And that’s just one of the many, many ways to center things in CSS.</p>
+<p>Did you know that the attr() function has existed since the 1990s? I didn’t. But it’s gotten a supercharge in recent days and now supports type casting, i.e., fetching attribute values as more than string type. That means the function can handle values for things like , , and  now… including .</p>
+<p>This is a massive deal that opens up a lot of interesting possibilities, as I’ve written about before.</p>
+<p>For example, Grid uses identifiers for named grid areas, and we can now use attr() to easily map grid items to their grid areas using those identifiers, or use them really anywhere where custom identifiers are supported, like container-name.</p>
+<p>Industry observers note that like I said, this is a bargain for lean CSS. We can use the id values for the grid areas, and use attr() to link them together. This way, we don’t have to manually bind grid area names for every element.</p>
+<p>Just beware, because the updated attr() syntax is still not supported everywhere as I write this.</p>
+<p id="sec-mid-28601">Sometimes we can achieve brevity, in principle, even if rules aren’t trimmed or deleted. It’s the cognitive load that takes the cutback.</p>
+<p>In a recent development, aspect-ratio is a perfect “responsive” feature that, like most CSS features in this article, started its journey elsewhere before reaching where it is now. I say “responsive” because it was initially introduced as a media query and only later became a standard property.</p>
+<p>Industry observers note that set up one dimension, then list the visual ratio the element has to maintain with that. The browser calculates the other dimension needed to keep that ratio. No more updating two values (or hacking) to maintain proportions when sizing changes.</p>
+<p>Responsive text might be relatively smaller in a smaller screen and larger in a larger screen so the words stay in proportion to their display area. However, there is such a thing as too small, or too big. Words could get blown up on a large monitor or turned into too much of a fine print in smaller devices.</p>
+<p>We always had a way to not let that happen, to set some boundaries, i.e., minimum and maximum values, that the font sizes won’t cross. But hardly that was ever as simple as using clamp().</p>
+<p>In a recent development, A single function that takes three values: minimum value, preferred value, and maximum value. If the current/preferred value falls below the minimum, it is treated as the minimum. If it exceeds the maximum, it is capped at the maximum.</p>
+<p>In the past half a decade clamp() has become the gold standard for setting up a fluid typography, and might continue to be so for many decades to come.</p>
+<p>But, of course, it can be very useful any time we need both flexibility and boundaries at the same time. For example, instead of a long-winded chain of media queries, like this:.</p>
+<p>…we can clamp those values together to get that responsive behavior, sans media queries:.</p>
+<p>If we want a “new” element to scroll into view, e.g., a notification, user control, or some content that goes from zero height to it’s full height, that sounds simple to do: add some sort of transition on it that goes from a scale: 0 to scale: 1. But in reality, it could not have been more difficult. Like, bringing-in-JavaScript difficult.</p>
+<p>The issue was that the transition effects could not be triggered like @keyframes animation. However, a couple years ago, @starting-style solved that, giving browsers a way to discern the before-appearance and after-appearance styles of an element and make a transition between the two:.</p>
+<p>It has been revealed that to say this saved us some extra CSS code would be an understatement. It saved us from firing up the JavaScript engine for something as simple as this. We can even transition an element from some size to its auto size.</p>
+<p>In a recent development, I really like this one and it’s really quick. We can certainly allow consumers to toggle between “light” and “dark” modes using a media query to sniff their operating system preferences:.</p>
+<p>The more recent light-dark()` function can simplify this in some cases. Declare it on an element’s property as a one-liner:.</p>
+<p>It has been revealed that this is just a little taste of how I find CSS easier and more fun to write these days, thanks to modern features that tackle situations that used to require verbosity. Not all of them are super new, but it sometimes takes a little time before your muscle memory develops and they become your go-to approaches.</p>
+<p id="sec-end-28601">It’d be really cool to know what newer CSS you’re using to keep code slim. Share in the comments and maybe we can get a nice collection going that gives everyone more resources in their CSS tool belts.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-to-use-docker-sandboxes-with-zed-and-claude-code-28596.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to use Docker Sandboxes with Zed and Claude Code</a></li><li><a href="use-draftkings-promo-code-to-get-150-in-bonus-bets-for-college-ba-27552.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Use DraftKings promo code to get $150 in bonus bets for college basketball betting, West Virginia-Pittsburgh</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://css-tricks.com/7-css-features-for-concise-code/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="us-satellites-sneak-a-peek-inside-chinas-secretive-spaceplane-28602.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #28602. US satellites sneak a peek inside China&#x27;s secretive spa</a></div>
+        <div><a href="prove-your-ai-agent-guardrails-work-28600.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #28600. Prove your AI agent guardrails work &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-use-docker-sandboxes-with-zed-and-claude-code-28596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28596. How to use Docker Sandboxes with Zed and Claude Code
+        </a>
+        
+        <a href="use-draftkings-promo-code-to-get-150-in-bonus-bets-for-college-ba-27552.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27552. Use DraftKings promo code to get $150 in bonus bets for college basketball betting, West Virginia-Pittsburgh
+        </a>
+        
+        <a href="use-betmgm-bonus-code-cbssports-to-get-1500-bonus-bets-for-west-v-27541.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27541. Use BetMGM bonus code CBSSPORTS to get $1,500 bonus bets for West Virginia-Pittsburgh, college basketball, NHL
+        </a>
+        
+        <a href="use-fanduel-promo-code-to-get-200-in-bonus-bets-for-utah-state-by-27519.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27519. Use FanDuel promo code to get $200 in bonus bets for Utah State-BYU, Maple Leafs-Stars, college basketball
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-29604.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29604. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="industry-news-tui-sees-winter-bookings-fall-as-holidaymakers-stic-29603.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29603. Industry News: Tui sees winter bookings fall as holidaymakers stick to last-minute trips</a></li><li style="margin-bottom:5px;"><a href="royal-mail-to-hire-20000-young-people-and-pay-for-driving-lessons-29602.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29602. Royal Mail to hire 20,000 young people and pay for driving lessons</a></li><li style="margin-bottom:5px;"><a href="tech-report-bank-of-england-raises-interest-rates-for-first-time--29601.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29601. Tech Report: Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="lg-rolls-out-hundreds-of-compulsory-redundancies-in-deplorable-bl-29600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29600. L&amp;G rolls out hundreds of compulsory redundancies in ‘deplorable’ blow to staff</a></li><li style="margin-bottom:5px;"><a href="tiktok-influencer-adverts-for-ai-revision-tools-banned-over-misle-29599.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29599. TikTok influencer adverts for AI revision tools banned over misleading claims</a></li><li style="margin-bottom:5px;"><a href="carbon-removal-startup-deep-sky-secures-green-loan-from-national--29598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29598. Carbon-removal startup Deep Sky secures green loan from National Bank</a></li><li style="margin-bottom:5px;"><a href="breaking-us-stocks-plummet-as-democrat-victory-sparks-investor-pa-29597.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29597. Breaking: US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="complex-probe-into-how-drax-reports-biomass-sourcing-for-power-pl-29596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29596. ‘Complex’ probe into how Drax reports biomass sourcing for power plant closes</a></li><li style="margin-bottom:5px;"><a href="quebec-court-of-appeals-hears-arguments-on-the-number-of-parents--29595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29595. Quebec Court of Appeals hears arguments on the number of parents a child can have</a></li><li style="margin-bottom:5px;"><a href="breaking-the-bank-of-canada-should-be-in-no-rush-to-raise-rates-a-29594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29594. Breaking: The Bank of Canada should be in no rush to raise rates again</a></li><li style="margin-bottom:5px;"><a href="breaking-white-house-postpones-tech-boss-meeting-after-ai-crash-29593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #29593. Breaking: White House postpones tech boss meeting after AI crash</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

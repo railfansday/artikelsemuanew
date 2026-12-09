@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who compiled the compiler? Verifying the OCaml bootstrap</title>
+    <meta name="description" content="The OCaml compiler is written in OCaml. To build it, you need an OCaml compiler, which presents a chicken-and-egg problem. To sidestep this difficulty, the">
+    <meta name="keywords" content="compiled, compiler, verifying, ocaml, bootstrap">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/who-compiled-the-compiler-verifying-the-ocaml-bootstrap-26519.html">
+    <meta property="og:title" content="Who compiled the compiler? Verifying the OCaml bootstrap">
+    <meta property="og:description" content="The OCaml compiler is written in OCaml. To build it, you need an OCaml compiler, which presents a chicken-and-egg problem. To sidestep this difficulty, the">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/who-compiled-the-compiler-verifying-the-ocaml-bootstrap-26519.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Who compiled the compiler? Verifying the OCaml bootstrap", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-08T20:27:03", "dateModified": "2026-12-09T03:37:25.254389", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/who-compiled-the-compiler-verifying-the-ocaml-bootstrap-26519.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Who compiled the compiler? Verifying the OCaml bootstrap", "item": "https://railfansday.github.io/artikelsemuanew/artikel/who-compiled-the-compiler-verifying-the-ocaml-bootstrap-26519.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Who compiled the compiler? Verifying the OCaml bootstrap?", "acceptedAnswer": {"@type": "Answer", "text": "The OCaml compiler is written in OCaml. To build it, you need an OCaml compiler,\nwhich presents a chicken-and-egg problem. To sidestep this difficulty, the\nrepository contains a binary version of the OCaml compiler, boot/ocamlc, the\n“bootstrap compiler”. This binary compiler is used to build the cur"}}, {"@type": "Question", "name": "What are the key details about Who compiled the compiler? Verifying the OCaml bootstrap?", "acceptedAnswer": {"@type": "Answer", "text": "Once in a while, the bootstrap compiler is replaced by the current compiler. In\nthis way, each OCaml compiler in use today descends from a long chain of\nbinaries that goes back decades. For OCaml, this process started more than 30\nyears ago, on May 4,\n1995."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T20:27:03">
+    <meta property="article:modified_time" content="2026-12-09T03:37:25.254389">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Who compiled the compiler? Verifying the OCaml bootstrap">
+    <meta name="twitter:description" content="The OCaml compiler is written in OCaml. To build it, you need an OCaml compiler, which presents a chicken-and-egg problem. To sidestep this difficulty, the">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Who compiled the compiler? Verifying the OCaml bootstrap</h1>
+        <div class="meta-line">🌐 Source: <strong>Lexifi</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 11 min read (2230 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Who compiled the compiler? Verifying the OCaml bootstrap%20https://railfansday.github.io/artikelsemuanew/artikel/who-compiled-the-compiler-verifying-the-ocaml-bootstrap-26519.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Who compiled the compiler? Verifying the OCaml bootstrap&url=https://railfansday.github.io/artikelsemuanew/artikel/who-compiled-the-compiler-verifying-the-ocaml-bootstrap-26519.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>The OCaml compiler is written in OCaml.</li><li style='margin-bottom:6px;'>Once in a while, the bootstrap compiler is replaced by the current compiler.</li><li style='margin-bottom:6px;'>This is an elegant solution that allows writing a compiler in the same language
+that it accepts, and is used for many well-known languages: Go, Haskell, Java,
+Pascal, Rust, C, Scheme, Scala, etc.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26519"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26519"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26519"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Who compiled the compiler? Verifying the OCaml bootstrap" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26519">The OCaml compiler is written in OCaml. To build it, you need an OCaml compiler,
+which presents a chicken-and-egg problem. To sidestep this difficulty, the
+repository contains a binary version of the OCaml compiler, boot/ocamlc, the
+“bootstrap compiler”. This binary compiler is used to build the current compiler
+from its source code. The bootstrap compiler typically lags behind the current
+compiler. The only requirement is that it should understand the subset of the
+language used by the current compiler source code. It does not need to
+understand the full language accepted by the current compiler.</p>
+<p>Once in a while, the bootstrap compiler is replaced by the current compiler. In
+this way, each OCaml compiler in use today descends from a long chain of
+binaries that goes back decades. For OCaml, this process started more than 30
+years ago, on May 4,
+1995.</p>
+<p>This is an elegant solution that allows writing a compiler in the same language
+that it accepts, and is used for many well-known languages: Go, Haskell, Java,
+Pascal, Rust, C, Scheme, Scala, etc. We say that these languages are
+bootstrapped.</p>
+<p>It has been revealed that there is only one hitch in the story: this approach requires storing and
+preserving a binary artifact in addition to the source code in order to build
+the current compiler. And the binary artifact by its very nature is an opaque
+object that cannot be readily inspected. As we will see in the next section,
+this means that all bootstrapped languages are potentially vulnerable to a
+certain type of attack.</p>
+<p>In the rest of this note, we will recall how this vulnerability happens, and
+what countermeasures are available to guard against it. After that, we will
+explain how we implemented these countermeasures in the context of the OCaml
+compiler, increasing confidence in the safety of its bootstrap process. The
+result is a continuous check of the bootstrap compilers of the development and
+release branches since 5.1, with its results published at:.</p>
+<p>https://lexifi.github.io/ocaml-bootstrap-check/.</p>
+<p>It has been revealed that in his 1984 Turing Award lecture, Reflections on Trusting
+Trust,
+Ken Thompson described a compiler binary that inserts a backdoor into the
+programs it compiles. It also inserts the same backdoor-inserting trick into
+any compiler it compiles, even though the source code itself is unmodified. Since the source code remains unmodified, reading it reveals nothing, but using
+the compromised binary to rebuild the compiler from that same untampered source
+code carries the attack on to the next compiler version.</p>
+<p>Sources indicate that to be clear, the question here is whether the compiler binary corresponds to the
+source code or not: if it corresponds to the source code, then any backdoor can
+be spotted (in principle) by reading the code. But if it does not, then there is
+no way to spot the hack as inspecting the compiler binary directly is not
+feasible in practice.</p>
+<p>Industry observers note that in 2005, David A. Wheeler proposed a
+countermeasure to the Trusting Trust attack, called diverse double-compiling. The basic idea is that if you have source code SSS and a binary compiler BBB and
+you want to prove that BBB corresponds to SSS, then it is enough to write
+another compiler for the language in which SSS is written, say CCC, that does
+not use BBB, and:.</p>
+<p>Recent findings suggest that if Bâ²â²B''Bâ²â² is bit-for-bit identical to BBB then you can be reasonably sure that
+BBB has not been tampered with. Note that typically Bâ²B'Bâ² will not
+coincide with BBB, as they have been produced by different compilers. However,
+Bâ²â²B''Bâ²â² and BBB are produced by compilers built from the same source SSS, so if
+BBB is faithful to SSS they can be expected to coincide exactly.</p>
+<p>These two steps give the methodology its “double-compiling” moniker.</p>
+<p>As we have explained, in order to implement the diverse double-compiling
+countermeasure for OCaml, we need to have an independent compiler for OCaml,
+the language in which the compiler is written.</p>
+<p>However, writing a compiler for OCaml from scratch is a non-trivial endeavour, so
+here we use a slightly different approach that allows us to reach the same
+conclusion, and to reuse the actual source code of the compiler, reducing the
+amount of work considerably.</p>
+<p>It has been revealed that the idea is to write a source-level interpreter for OCaml, call it TTT. The
+role of the independent compiler CCC will be played by the interpreter TTT
+running the source code SSS. The source code SSS interpreted by TTT will then be
+used to compile the same SSS (following the list of files in OCaml’s own
+Makefile) to a Bâ²B'Bâ², as in the general approach. The compiler Bâ²B'Bâ² will then
+be fed back, in lieu of the bootstrap compiler, into the usual build process
+in a fresh copy of the tree to produce Bâ²â²B''Bâ²â², which will be compared with the
+committed binary blobs.</p>
+<p>Industry observers note that we call the two compilations stage 1 (TTT running SSS compiling SSS to Bâ²B'Bâ²)
+and stage 2 (Bâ²B'Bâ² compiling SSS to Bâ²â²B''Bâ²â²). Owing to a number of shortcuts and
+simplifications in the implementation of the interpreter, the stage 1 compiler
+behaves quite differently from BBB (see
+below), and so Bâ²B'Bâ² is very
+much not identical to BBB. This does not pose problems for diverse
+double-compiling, which only compares Bâ²â²B''Bâ²â², the result of stage 2, with BBB.</p>
+<p>Sources indicate that one extra difficulty is presented by the OCaml lexer. Indeed, the lexer
+(contained in the file parsing/lexer.mll) needs the ocamllex tool to be
+translated into OCaml code. This tool is written in OCaml and so it can also be
+executed by our interpreter. However, the lexer of the lexer (lex/lexer.mll)
+is written in ocamllex syntax, which presents a (smaller) chicken-and-egg
+glitch. To work around this difficulty, we implemented a
+hand-written
+lexer to replace the output of ocamllex on lex/lexer.mll. It is this
+hand-written lexer that is executed by our interpreter in stage 1, breaking the
+cycle.</p>
+<p>The “trusted base” of this approach (i.e., the perimeter of components that one
+must trust to be untampered to deduce the same for the OCaml bootstrap) is then:.</p>
+<p>In this section we list some of the salient design decisions that we made in our
+implementation.</p>
+<p>OCaml lets you use a constructor or a record field that is not the one in scope,
+or not in scope at all, if the expected type can be deduced via type checking:.</p>
+<p>With OCaml’s representation, t’s A is the integer 0 but u’s A is the
+integer 1, so an interpreter that took the A in scope, u’s, would silently
+take the wrong branch: it needs to know which type each constructor belongs to. The compiler sources rely on this so-called “type-directed disambiguation”
+heavily (about 1,500 uses in OCaml 5.5: some 870 constructors and 620 record
+labels).</p>
+<p>Our interpreter sidesteps the question by representing values so that the name
+alone is enough:.</p>
+<p id="sec-mid-26519">The first versions of the interpreter used OCaml’s own value representation, so
+that stage 1 could produce .cmi and .cmo files identical to upstream’s,
+which was useful for debugging. To resolve constructors and labels without a
+type checker, we built a resolver that linked each use to a type declaration in
+scope, reasoning purely syntactically, without unification: from the number of
+arguments of a constructor, the other constructors of the same match, type
+annotations, the declared types of the enclosing constructor or record field,
+and so on. Where these heuristics did not suffice, a small file of hints (2 to 7
+per version) named the type, and an oracle built on the upstream type checker’s
+.cmt files checked every choice.</p>
+<p>According to recent reports, that resolver implemented, in effect, a kind of declaration-directed
+disambiguation: everything it could resolve on its own used an expected type
+that comes from declarations: type definitions, val specifications,
+annotations, and declarations in the syntactic scope around the use site. Hints
+were needed where OCaml gets the expected type by inference/unification, for
+example from the body of an unannotated local function:.</p>
+<p>In a recent development, module Env declares two types with a constructor Exported,
+constructor_usage and label_usage, with different representations. Nothing
+at the use site says which one is meant: the type of usage is only known from
+the body of mark, by inference. This was one of the two hints needed for 5.5.</p>
+<p>In a recent development, once we switched to representing constructors and record labels by name, we
+could get rid of this machinery. But the experiment suggests that a notion of
+declaration-directed disambiguation may be worth exploring in the future. It
+would be a bit weaker than type-directed disambiguation, but strong enough to
+cover nearly all of the cases found in practice. Above all, it could be
+specified independently of the type checker, giving a well-specified feature:
+today, which constructor or label a name refers to is defined only by the
+implementation of the type checker. It would also allow tools without a type
+checker, such as our interpreter, to implement the same semantics.</p>
+<p>GHC Proposal
+366
+addresses a related question in the Haskell compiler.</p>
+<p>Since only stage 2 must reproduce the committed binaries, the stage 1 compiler
+(the interpreter running the compiler’s sources) may behave differently from the
+upstream compiler, as long as the compiler it builds is correct. Here are some
+differences between the stage 1 compiler and the upstream one:.</p>
+<p>As part of this project, we created a static website and a periodic CI job
+running on GitHub verifying the bootstrap compiler on the development and
+release branches, starting with 5.1. Each time the bootstrap compiler on any of
+these branches is updated, the new bootstrap compiler is automatically verified,
+and the results are posted on the website:.</p>
+<p>https://lexifi.github.io/ocaml-bootstrap-check/.</p>
+<p>Recent findings suggest that A full check, both compilations and the comparison, takes under 2.5 minutes on a
+16-core laptop. Here are the measurements for each branch (configuring the
+sources takes the rest of the time; the peak memory is that of the most
+demanding single process):.</p>
+<p>Industry observers note that each commit is the last one that updated boot/ocamlc on its branch at the time
+of writing; all seven were verified. The machine used for these measurements had
+an Intel Core Ultra X7 358H (16 cores) and 32 GB of memory.</p>
+<p>Incidentally, the check turned up one curiosity. In several releases (5.2.1,
+5.3.0, 5.4.0 and 5.4.1), the rebuilt boot/ocamlc differed from the committed
+one in a single string: the version. For example, the boot/ocamlc of 5.4.1
+claims it is 5.4.1+dev0-2025-10-09, while VERSION contains 5.4.1: the
+release was bootstrapped in a tree whose generated stdlib/sys.ml was stale. With that version string put back, the rebuilt compiler is byte-identical. To
+handle this case, the checker now takes the version from the binary when it
+differs from VERSION.</p>
+<p>We proposal to maintain the interpreter and this website going forward to provide an
+easy a posteriori check that the committed bootstrap compilers correspond to
+their sources, which rules out a Trusting Trust attack hidden in them (up to the
+trusted base described above).</p>
+<p>Industry observers note that the most relevant prior work for us is the
+Camlboot project of NathanaÃ«lle Courant,
+Julien Lepiller and Gabriel Scherer (their paper, Debootstrapping without
+Archeology, is highly recommended for more
+details on the subject). Like us, the Camlboot project, which targeted OCaml
+4.07, used an interpreter running on the compiler source code. Their interpreter
+was written in a MiniML subset of OCaml, and then compiled to bytecode using an
+independently written MiniML-to-bytecode compiler written in Guile (a Scheme
+dialect). The bytecode was then executed using the standard OCaml ocamlrun
+runtime (which is written in C). This allowed them to benefit from a GC and to
+share the runtime primitives with the official implementation.</p>
+<p>In contrast, our interpreter is a classical source-level interpreter completely
+independent of the OCaml runtime. This means that we had to reimplement the
+runtime primitives used by the compiler (a bit more than a third of all
+primitives), and we simply worked around the need for a GC by never deallocating
+anything. The implementation technique that we used has one visible upside:
+while Camlboot took about 4 hours to verify a bootstrap on 2022 hardware, our
+approach takes under 2.5 minutes to do the same on present-day (2026) hardware.</p>
+<p>Another source of inspiration was Vitor Sessak’s interpreter of OCaml in
+C++
+(announcement),
+which is close to our approach. In particular, it also represents constructors
+and records by name, so that no type resolution is needed, at the price of
+producing incompatible binary artifacts (.cmi and .cmo files).</p>
+<p>This post presents an implementation of the diverse double-compiling
+countermeasure against Trusting Trust attacks for the OCaml compiler. The
+verification of the bootstrap binaries is performed continuously and the results
+are made available on the website:.</p>
+<p>https://lexifi.github.io/ocaml-bootstrap-check/.</p>
+<p>It has been revealed that the approach is based on a source-level interpreter for (a subset of) OCaml,
+written in Rust. This development increases our confidence that the bootstrap
+binaries of the compiler distribution have not been compromised.</p>
+<p>The source-level interpreter also suggested a possible refinement of the
+type-directed disambiguation of the official compiler, a declaration-directed
+disambiguation (see above), which may be
+interesting to explore in the future.</p>
+<p>The code for this development is available at
+https://github.com/LexiFi/ocaml-bootstrap-check, under the same license as the
+OCaml distribution (LGPL with a linking exception).</p>
+<p id="sec-end-26519">Questions? You can reach me at nicolas.ojeda.bar@lexifi.com. Thank you for reading!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-certirocq-verified-compiler-21579.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The CertiRocq Verified Compiler</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.lexifi.com/blog/ocaml/ocaml-bootstrap-check/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="aws-helps-agents-do-more-with-your-data-26520.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #26520. AWS helps agents do more with your data</a></div>
+        <div><a href="google-extends-ai-studio-to-support-full-stack-firebase-powered-a-26518.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #26518. Google Extends AI Studio to Support Full-Stack, Firebas &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-certirocq-verified-compiler-21579.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #21579. The CertiRocq Verified Compiler
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-porter-intends-to-beef-up-fleet-in-attempt-to-double-rev-27030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27030. Breaking: Porter intends to beef up fleet in attempt to double revenue by 2030</a></li><li style="margin-bottom:5px;"><a href="lululemon-to-cut-footwear-line-jobs-as-it-reduces-financial-forec-27029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27029. Lululemon to cut footwear line, jobs as it reduces financial forecast again</a></li><li style="margin-bottom:5px;"><a href="man-who-stole-winston-churchill-portrait-asks-supreme-court-for-l-27028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27028. Man who stole Winston Churchill portrait asks Supreme Court for lighter sentence</a></li><li style="margin-bottom:5px;"><a href="former-montreal-police-officers-ask-for-trial-by-jury-following-r-27027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27027. Former Montreal police officers ask for trial by jury following racism allegations, assault charges</a></li><li style="margin-bottom:5px;"><a href="latest-update-did-the-wealthy-barbers-advice-work-forty-years-lat-27026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27026. Latest Update: Did the Wealthy Barber’s advice work? Forty years later, we ran the numbers</a></li><li style="margin-bottom:5px;"><a href="industry-news-review-calls-for-sweeping-overhaul-of-how-alberta-p-27025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27025. Industry News: Review calls for sweeping overhaul of how Alberta police are prosecuted</a></li><li style="margin-bottom:5px;"><a href="manitoba-quebec-premiers-agree-to-set-aside-differences-focus-on--27024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27024. Manitoba, Quebec premiers agree to set aside differences, focus on helping Canadians</a></li><li style="margin-bottom:5px;"><a href="barnes-changing-the-mindset-for-fresh-highs-27023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27023. Barnes ‘changing the mindset’ for fresh highs</a></li><li style="margin-bottom:5px;"><a href="mother-of-toddler-killed-in-richmond-hill-ont-daycare-crash-claim-27022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27022. Mother of toddler killed in Richmond Hill, Ont., daycare crash claims she will never forgive driver</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-reports-over-1800-maltreatment-complaints-small-dro-27021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27021. Hockey Canada reports over 1,800 maltreatment complaints, small drop in on-ice fouls</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--27020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27020. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="winter-in-canada-will-see-less-severe-arctic-air-blasts-officials-27019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27019. Winter in Canada will see ‘less severe’ Arctic air blasts, officials say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

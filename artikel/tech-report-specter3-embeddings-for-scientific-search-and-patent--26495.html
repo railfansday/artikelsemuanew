@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval</title>
+    <meta name="description" content="📄 Tech Report | 🤗 Models | 🤗 Data | 💻 Code | 📊 Experimental Results. Today, we’re introducing SPECTER3, a family of embedding models for scientific papers ">
+    <meta name="keywords" content="tech, embeddings, scientific, search, patent, retrieval">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-specter3-embeddings-for-scientific-search-and-patent--26495.html">
+    <meta property="og:title" content="Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval">
+    <meta property="og:description" content="📄 Tech Report | 🤗 Models | 🤗 Data | 💻 Code | 📊 Experimental Results. Today, we’re introducing SPECTER3, a family of embedding models for scientific papers ">
+    <meta property="og:image" content="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-specter3-embeddings-for-scientific-search-and-patent--26495.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval", "image": ["https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png"], "datePublished": "2026-12-08T20:06:21", "dateModified": "2026-12-09T03:37:22.401611", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-specter3-embeddings-for-scientific-search-and-patent--26495.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-specter3-embeddings-for-scientific-search-and-patent--26495.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval?", "acceptedAnswer": {"@type": "Answer", "text": "📄 Tech Report | 🤗 Models | 🤗 Data | 💻 Code | 📊 Experimental Results."}}, {"@type": "Question", "name": "What are the key details about Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval?", "acceptedAnswer": {"@type": "Answer", "text": "Today, we’re introducing SPECTER3, a family of embedding models for scientific papers and patents, alongside SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T20:06:21">
+    <meta property="article:modified_time" content="2026-12-09T03:37:22.401611">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval">
+    <meta name="twitter:description" content="📄 Tech Report | 🤗 Models | 🤗 Data | 💻 Code | 📊 Experimental Results. Today, we’re introducing SPECTER3, a family of embedding models for scientific papers ">
+    <meta name="twitter:image" content="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 11 min read (2108 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-specter3-embeddings-for-scientific-search-and-patent--26495.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-specter3-embeddings-for-scientific-search-and-patent--26495.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>📄 Tech Report | 🤗 Models | 🤗 Data | 💻 Code | 📊 Experimental Results.</li><li style='margin-bottom:6px;'>Today, we’re introducing SPECTER3, a family of embedding models for scientific papers and patents, alongside SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems.</li><li style='margin-bottom:6px;'>In a recent development, embedding models turn text into numerical vectors that search systems can compare across a large corpus of papers, patents, and other documents.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26495"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26495"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26495"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: SPECTER3: Embeddings for scientific search and patent retrieval" loading="lazy" src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26495">📄 Tech Report | 🤗 Models | 🤗 Data | 💻 Code | 📊 Experimental Results.</p>
+<p>Today, we’re introducing SPECTER3, a family of embedding models for scientific papers and patents, alongside SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems.</p>
+<p>In a recent development, embedding models turn text into numerical vectors that search systems can compare across a large corpus of papers, patents, and other documents. The systems judge relevance based on proximity between the vectors, so better embeddings lead the systems to return more relevant documents. SPECTER3 adapts modern large language model–based embedders and their training approaches to the kinds of searches scientists – and the AI research agents they use – regularly perform.</p>
+<p>Before a research agent can answer a question, it needs to find the right evidence. That might mean retrieving a related paper from a large corpus or a specific passage within one. Patent search poses a similar challenge, where prior work relevant to a claim might appear in another patent or a scientific paper.</p>
+<p>SPECTER3 builds on SPECTER2, our popular scientific embedding model. SPECTER2 has been downloaded more than 12 million times from Hugging Face. OpenReview, a platform that helps scientific conferences handle submissions, assign reviewers, and coordinate peer review, offers SPECTER2 as an option for matching submissions with reviewers based on their publication records. Since its release in 2023, SPECTER2 has remained one of the most widely used embedding models for scientific papers, supporting literature search, paper recommendation, and reviewer matching.</p>
+<p>In a recent development, with SPECTER3, we’re releasing four embedding models of varying sizes – from 270 million parameters up to 4 billion – alongside training datasets and evaluation code. We hope these resources will help researchers and developers build more effective scientific search tools and evaluate their ability to retrieve relevant evidence across different tasks and domains.</p>
+<p>The original SPECTER, released in 2020, was built on SciBERT, a language model trained on scientific text. We further trained it on the Semantic Scholar citation graph with paper titles and abstracts, teaching the model to produce similar representations for papers linked by citations. SPECTER has supported our Semantic Scholar search engine, powering features including research feeds, author name disambiguation, and paper clustering.</p>
+<p>In a recent development, SPECTER2 expanded this approach with task-specific adapters, allowing the model to generate different representations depending on the task type. SPECTER2 later replaced SPECTER in our internal applications. Semantic Scholar shares SPECTER2 paper embeddings through its APIs and datasets.</p>
+<p>In a recent development, since SPECTER2’s release in 2023, advances in language models and representation learning have changed how we train embedding models and also the research tools that use them. Our Asta research assistants, including Paper Finder, which finds papers relevant to complex research questions, and Theorizer, which draws on scientific literature to propose explanations researchers can examine and test, depend on retrieving the right papers and passages.</p>
+<p>Off-the-shelf embedding models built on large language models now outperform SPECTER2 on scientific retrieval, but they’re trained on general-purpose queries rather than the actual tasks scientific search depends on. Building a new model also let us rethink several aspects of SPECTER2’s design. SPECTER2 reads up to 512 tokens of a document, while SPECTER3 can read whole papers of up to 32,000 tokens. SPECTER2 uses adapters to switch between tasks, while SPECTER3 follows task instructions. In literature search, the query is a question or another request for information. SPECTER3 embeds each query with a task-specific instruction and compares it with papers that were embedded once without prompts. By contrast, in paper recommendation, the query is itself a paper, so SPECTER3 can use a single stored embedding for both the query paper and search candidates. SPECTER3 is also trained with a compression-aware objective, which matters for a search index the size of Semantic Scholar’s.</p>
+<p>On the data side, SPECTER3 draws on real natural-language research queries and relevance signals from opt-in Asta logs alongside the citation relationships used to train the earlier SPECTER models. This time we also trained on patents, recently added to the Semantic Scholar corpus. These relevance signals include citations, clicks, and quoted sections.</p>
+<p>We fine-tuned four models for scientific and patent retrieval:.</p>
+<p>Among the small, base, and large models, the smaller models offer lower computational and memory requirements, while the larger models provide more capacity for complex retrieval tasks but at a higher cost.</p>
+<p>For this upcoming iteration of the SPECTER models, we adopted the latest practices in training embedding models: contrastive learning via the InfoNCE objective (which pulls matching query–document pairs closer together in vector space while pushing non-matching ones from queries in the same training batch apart), custom prompts for each search task, long-context processing for full-text papers up to 32,000 tokens, and distillation (training the embedder to mimic relevance scores from a stronger reranking model). We also experimented with compression techniques like Matryoshka learning, which produces useful embeddings at multiple dimensions, and evaluated binary quantization that uses 32x fewer bits per dimension. Both approaches give developers options for reducing the storage requirements of large search indexes while balancing retrieval quality.</p>
+<p>Sources indicate that along with SPECTER2, we had released SciRepEval, the collection of tasks it was trained and evaluated on. Continuing the tradition, we release SPECTER-Bench, with 2x as many retrieval tasks including patents and the latest papers from the Semantic Scholar corpus, queries from the Asta logs that retrieval-augmented generation (RAG) agents care about, and the ability to benchmark long-context retrieval. SPECTER-Bench also filters false negatives, as explained below, resulting in a higher-quality benchmark.</p>
+<p>According to recent reports, the major challenge in training scientific embedding models is determining which documents are actually relevant to the query. These relevance signals are incomplete; a paper that wasn’t cited, clicked, or quoted may still contain useful evidence. Treating it as irrelevant during training can teach a model to rank useful results lower. For each query, we used BM25, a keyword-based search method, to add candidate documents from other queries in the same task to the pool of potential negatives. These are challenging examples because they look relevant but aren’t labeled as matches. We then used a cross-encoder (a model that reads a query and candidate document together to score relevance) trained on LLM labels to filter out candidates that may actually be relevant before training on the rest. (We’re also releasing the ModernBERT filter we used to remove likely false negatives.).</p>
+<p id="sec-mid-26495">It has been revealed that to achieve the same high quality in our evaluation sets, we also filtered false negatives from these with an LLM. Existing labels can miss relevant results, potentially penalizing models for finding useful documents. To address this, we used GPT-6.1 to compare known relevant examples against candidate negatives, retaining a negative only when the known positive was judged clearly more relevant, producing more carefully filtered evaluation sets.</p>
+<p>SPECTER-Bench training rows and development and test sets by source.</p>
+<p>It has been revealed that our final training recipe uses our filtered data with in-batch negatives (treating positive documents from other queries in the same training batch as negatives), along with distillation from zerank-2 (a reranker trained on Qwen3-4B), which highlighted strong results on SPECTER-Bench in our early experiments. Rerankers are more powerful but also slower and more expensive than embedding models, because they read each query and candidate document together instead of comparing stored vectors. Training on the reranker’s scores gives SPECTER3 more detailed feedback than simple relevant-or-irrelevant labels. Distillation improved performance on held-out tasks but hurt some tasks included in training, such as retrieving quoted passages. Disabling it selectively for those tasks recovered performance on familiar tasks while preserving nearly all the gains on held-out evaluations.</p>
+<p>According to recent reports, citations are a useful signal that two papers are related, but they capture only part of what makes a document relevant to a search. A researcher might need a specific passage that answers a question, for example, or earlier work that describes an idea similar to a patent claim. The most useful result may not cite – or be cited by – the source document.</p>
+<p>Sources indicate that SPECTER-Bench brings these different forms of relevance into a common training and evaluation framework. It includes 11 training tasks, 28 development sets, and 54 test sets spanning scientific papers and patents. Drawing on Semantic Scholar citation and search data, patent citations, public research datasets, and data from our Asta research agents, the suite covers tasks such as retrieving papers and passages, identifying related research, matching patent claims to prior art, and linking biomedical terms to entries in a knowledge base.</p>
+<p>SPECTER-Bench also includes tasks held out from training, allowing us to assess how well models generalize to new settings, including clinical question answering, citation recommendation, and claim verification. This distinction is key because improvements on familiar tasks don’t necessarily translate to better performance across other scientific search applications.</p>
+<p>In our SPECTER-Bench evaluation, SPECTER3-small, SPECTER3-base, and SPECTER3-large outperform SPECTER2 and the general-purpose embedding models of similar size that we tested. In fact, SPECTER3-small and SPECTER3-base punch above their weight(s), each beating the best general-purpose model one size up. SPECTER3-large scores highest among the embedding models in this comparison.</p>
+<p>According to recent reports, we measured performance in two ways. In ranking, each model orders a short list of labeled candidates for each query, where each instance consists of a single positive and the corresponding GPT-labeled negatives. Across 54 test sets, SPECTER3-base averaged 0.828 nDCG@10 (Normalized Discounted Cumulative Gain at 10, a 0-to-1 ranking metric that rewards placing relevant results higher in the top 10), compared with 0.721 for SPECTER2 and 0.792 for Harrier-0.6B, the model it was fine-tuned from. Compared with Harrier-0.6B, SPECTER3-base improved by 0.065 on 17 test sets from tasks included in training and by 0.033 on the nine held-out test sets.</p>
+<p>In retrieval, each query is searched against its test set’s full candidate pool. Across the 48 test sets large enough for this setting, SPECTER3-base averaged 82.4% Recall@100 (the share of relevant documents retrieved in the top 100 results, regardless of order), compared with 67.1% for SPECTER2 and 79.6% for Harrier-0.6B. SPECTER3-large averaged 83.8%, the highest of any embedding model we tested. These results suggest that fine-tuning improves retrieval performance on both familiar and unseen tasks, showing that the gains are generalizable.</p>
+<p>Sources indicate that finally, SPECTER3-late, our late-interaction model, improves clearly on pplx-embed-v2-late-0.6b, the model it was fine-tuned from, and in ranking it scores approximately level with SPECTER3-base (0.830 vs. 0.833 nDCG@10 on the 50 test sets it covers) but below SPECTER3-large, and it stores one vector per token, which increases index costs.</p>
+<p>SPECTER3 also holds up when its embeddings are compressed. Whether truncated to fewer dimensions or reduced to binary codes, each SPECTER3 model scores above the model it was fine-tuned from at the same size, in both ranking and retrieval. In ranking, each SPECTER3 model truncated to 256 dimensions still outscores its starting model at full size.</p>
+<p>It has been revealed that SPECTER3 embeddings compared with the models they were fine-tuned from (Harrier-270M, Harrier-0.6B, and Octen-Embedding-4B), truncated to each size and shown as full-precision (float) embeddings and as 1-bit binary codes. Top: ranking, mean nDCG@10 over 54 test sets. Bottom: retrieval against each split’s full corpus, mean Recall@100 over 48 test sets.</p>
+<p>We built SPECTER3 and SPECTER-Bench to make scientific search more effective, accessible, and easier to evaluate. Our hope is that researchers and developers will use these resources to build better literature discovery tools, research agents that find evidence across papers, and patent search systems that uncover relevant prior work.</p>
+<p>There’s still room to improve. Retrieval performance varies across tasks, and on tasks excluded from training, SPECTER3-large still trails the reranker it learned from. Shorter embeddings can also reduce storage requirements at the cost of some retrieval quality. These tradeoffs make it important to test models on the kinds of queries and documents they’ll encounter in practice.</p>
+<p>In a recent development, we encourage you to try SPECTER3 on your own collections, whether you’re building a research assistant, exploring connections across scientific fields, or developing new approaches to patent retrieval. SPECTER-Bench’s datasets and evaluation code provide a starting point for comparing models, testing new methods, and identifying where existing approaches fall short. If you’ve been using SciRepEval for scientific retrieval, we recommend switching to SPECTER-Bench. For SPECTER-Bench datasets we can’t redistribute, we’re providing scripts to reconstruct them from their original sources.</p>
+<p id="sec-end-26495">Explore the models, datasets, and evaluation code, and see the technical report for more details on how we built and tested SPECTER3. We hope these releases help the community build on our work and push scientific search further.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-the-week-after-christmas-splits-retailers-when-to-cut-26190.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: The Week After Christmas Splits Retailers – When To Cut Or Keep Search Spend</a></li><li><a href="tech-report-google-tests-ads-for-early-research-questions-in-sear-26161.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Google Tests Ads For Early Research Questions In Search via @sejournal, @MattGSouthern</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/allenai/specter3" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="supplier-hub-how-small-tour-suppliers-run-their-day-from-a-phone-26496.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #26496. Supplier Hub: how small tour suppliers run their day fr</a></div>
+        <div><a href="industry-news-template-driven-report-generation-with-openjiuwen-d-26494.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #26494. Industry News: Template-Driven Report Generation with o &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-the-week-after-christmas-splits-retailers-when-to-cut-26190.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26190. Tech Report: The Week After Christmas Splits Retailers – When To Cut Or Keep Search Spend
+        </a>
+        
+        <a href="tech-report-google-tests-ads-for-early-research-questions-in-sear-26161.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26161. Tech Report: Google Tests Ads For Early Research Questions In Search via @sejournal, @MattGSouthern
+        </a>
+        
+        <a href="tech-report-media-buying-briefing-social-and-search-are-set-to-ri-26152.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26152. Tech Report: Media Buying Briefing: Social and search are set to rise in 2027 even as global ad spending cools
+        </a>
+        
+        <a href="tech-report-winnipeg-womans-push-for-silver-alerts-gains-momentum-27005.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27005. Tech Report: Winnipeg woman’s push for silver alerts gains momentum on Parliament Hill
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-porter-intends-to-beef-up-fleet-in-attempt-to-double-rev-27030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27030. Breaking: Porter intends to beef up fleet in attempt to double revenue by 2030</a></li><li style="margin-bottom:5px;"><a href="lululemon-to-cut-footwear-line-jobs-as-it-reduces-financial-forec-27029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27029. Lululemon to cut footwear line, jobs as it reduces financial forecast again</a></li><li style="margin-bottom:5px;"><a href="man-who-stole-winston-churchill-portrait-asks-supreme-court-for-l-27028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27028. Man who stole Winston Churchill portrait asks Supreme Court for lighter sentence</a></li><li style="margin-bottom:5px;"><a href="former-montreal-police-officers-ask-for-trial-by-jury-following-r-27027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27027. Former Montreal police officers ask for trial by jury following racism allegations, assault charges</a></li><li style="margin-bottom:5px;"><a href="latest-update-did-the-wealthy-barbers-advice-work-forty-years-lat-27026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27026. Latest Update: Did the Wealthy Barber’s advice work? Forty years later, we ran the numbers</a></li><li style="margin-bottom:5px;"><a href="industry-news-review-calls-for-sweeping-overhaul-of-how-alberta-p-27025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27025. Industry News: Review calls for sweeping overhaul of how Alberta police are prosecuted</a></li><li style="margin-bottom:5px;"><a href="manitoba-quebec-premiers-agree-to-set-aside-differences-focus-on--27024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27024. Manitoba, Quebec premiers agree to set aside differences, focus on helping Canadians</a></li><li style="margin-bottom:5px;"><a href="barnes-changing-the-mindset-for-fresh-highs-27023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27023. Barnes ‘changing the mindset’ for fresh highs</a></li><li style="margin-bottom:5px;"><a href="mother-of-toddler-killed-in-richmond-hill-ont-daycare-crash-claim-27022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27022. Mother of toddler killed in Richmond Hill, Ont., daycare crash claims she will never forgive driver</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-reports-over-1800-maltreatment-complaints-small-dro-27021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27021. Hockey Canada reports over 1,800 maltreatment complaints, small drop in on-ice fouls</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--27020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27020. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="winter-in-canada-will-see-less-severe-arctic-air-blasts-officials-27019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27019. Winter in Canada will see ‘less severe’ Arctic air blasts, officials say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

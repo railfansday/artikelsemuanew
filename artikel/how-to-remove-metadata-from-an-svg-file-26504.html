@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Remove Metadata From an SVG File</title>
+    <meta name="description" content="An SVG looks like a simple logo or icon. Open it in a text editor and it turns into something else: plain XML, readable by anyone, including the parts you ">
+    <meta name="keywords" content="remove, metadata, file">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-to-remove-metadata-from-an-svg-file-26504.html">
+    <meta property="og:title" content="How to Remove Metadata From an SVG File">
+    <meta property="og:description" content="An SVG looks like a simple logo or icon. Open it in a text editor and it turns into something else: plain XML, readable by anyone, including the parts you ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp2z6pc4j0mgsssfo5c9x.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-to-remove-metadata-from-an-svg-file-26504.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Remove Metadata From an SVG File", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp2z6pc4j0mgsssfo5c9x.png"], "datePublished": "2026-12-09T03:28:25", "dateModified": "2026-12-09T03:37:23.332371", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-remove-metadata-from-an-svg-file-26504.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to Remove Metadata From an SVG File", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-remove-metadata-from-an-svg-file-26504.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to Remove Metadata From an SVG File?", "acceptedAnswer": {"@type": "Answer", "text": "An SVG looks like a simple logo or icon. Open it in a text editor and it turns into something else: plain XML, readable by anyone, including the parts you never meant to publish."}}, {"@type": "Question", "name": "What are the key details about How to Remove Metadata From an SVG File?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that that is the odd thing about SVG metadata. With a JPEG, the metadata is hidden in binary blocks and most people never see it. With an SVG, the metadata sits in the open. A title element, a description, a comment left by your design tool, layer names from your working file. Anyon"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T03:28:25">
+    <meta property="article:modified_time" content="2026-12-09T03:37:23.332371">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Remove Metadata From an SVG File">
+    <meta name="twitter:description" content="An SVG looks like a simple logo or icon. Open it in a text editor and it turns into something else: plain XML, readable by anyone, including the parts you ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp2z6pc4j0mgsssfo5c9x.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Remove Metadata From an SVG File</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 4 min read (786 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to Remove Metadata From an SVG File%20https://railfansday.github.io/artikelsemuanew/artikel/how-to-remove-metadata-from-an-svg-file-26504.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to Remove Metadata From an SVG File&url=https://railfansday.github.io/artikelsemuanew/artikel/how-to-remove-metadata-from-an-svg-file-26504.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>An SVG looks like a simple logo or icon.</li><li style='margin-bottom:6px;'>Sources indicate that that is the odd thing about SVG metadata.</li><li style='margin-bottom:6px;'>SVG has built-in title and desc elements, meant for accessibility.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26504"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26504"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26504"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to Remove Metadata From an SVG File" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp2z6pc4j0mgsssfo5c9x.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26504">An SVG looks like a simple logo or icon. Open it in a text editor and it turns into something else: plain XML, readable by anyone, including the parts you never meant to publish.</p>
+<p>Sources indicate that that is the odd thing about SVG metadata. With a JPEG, the metadata is hidden in binary blocks and most people never see it. With an SVG, the metadata sits in the open. A title element, a description, a comment left by your design tool, layer names from your working file. Anyone who downloads the file can read all of it.</p>
+<p>Title and description elements. SVG has built-in title and desc elements, meant for accessibility. Editors and export tools often fill them with the document name, which might be a client name, an internal project name, or a draft filename like final-logo-v9-REAL.svg.</p>
+<p>Editor fingerprints. Illustrator, Inkscape, Figma exports and other tools add generator comments, namespaces, and editor-specific attributes. That tells a reader exactly which software made the file, and sometimes which version.</p>
+<p>Recent findings suggest that layer and object names. Every id and class in the file came from somewhere. Layer names like "client-approved-version" or "do-not-use-old-mark" survive export more often than people expect.</p>
+<p>Embedded raster images. Some SVGs contain a base64-encoded PNG or JPEG inside them. That embedded image can carry its own EXIF and XMP metadata, including camera details or location, even though the SVG around it looks clean.</p>
+<p>According to recent reports, comments and unused definitions. Exported files often keep XML comments, empty groups, and unused gradients or symbols. Mostly harmless, but they bloat the file and occasionally reveal how the artwork was built.</p>
+<p>Industry observers note that open the file in any text editor and search for a few things: title, desc, metadata, generator, and comment markers. You will see in seconds what a stranger would see.</p>
+<p>For any images embedded inside the SVG, or for the raster versions you export from it, use an online metadata inspector that reads files in your browser. It lists the EXIF, XMP and IPTC fields it finds, and the file is not uploaded to a server.</p>
+<p id="sec-mid-26504">Clean it on export. Most editors have an option to strip metadata, comments and editor data when saving for the web. In Illustrator that is the SVG export options dialog. In Inkscape it is "Optimized SVG" save. In Figma, check the export settings before you download.</p>
+<p>Edit the text directly. For a file you already have, open it in a text editor, delete the metadata element, the generator comment, and any title or desc you do not want public, then save. Keep a copy of the original first, and open the result in a browser to confirm it still renders.</p>
+<p>Sources indicate that use an optimizer. Tools like SVGO (command line) remove comments, metadata, unused definitions and editor namespaces automatically, and usually shrink the file a lot. That is the best option if you publish SVGs regularly.</p>
+<p>Sources indicate that clean the raster exports too. If you export PNG or JPEG versions of the same artwork, those files get their own metadata. A free metadata cleaner strips descriptive metadata from images in your browser, processed locally on your device. No AI Tag offers 10 image and 2 video cleans per day on the free plan, with no account needed for a quick check.</p>
+<p>In a recent development, whatever route you take, verify. Reopen the cleaned SVG as text and search again. The empty result is the proof.</p>
+<p>According to recent reports, removing metadata does not mean removing everything. A meaningful title and desc help screen readers describe your image. The goal is to remove the accidental stuff, client names, draft notes, editor junk, while keeping a short, deliberate description for people who cannot see the image.</p>
+<p>Industry observers note that it cannot remove a label a platform applies. If a platform marked your post with an "AI info" label, cleaning the file does not remove that label. The label lives on the platform, not in your file.</p>
+<p>It has been revealed that it cannot hide AI authorship. If a file carries C2PA provenance or an AI marker, removing it does not make AI-made work human-made, and presenting it that way is deceptive. Clean metadata for privacy, not to misrepresent where work came from.</p>
+<p>Recent findings suggest that it cannot prove an image is real. Checking for provenance markers is not detection. An SVG with no C2PA record is usually just a normal SVG, which is true of almost every SVG on the web.</p>
+<p id="sec-end-26504">Industry observers note that SVG's openness is its strength. It is also why a quick look inside before you share is worth the minute it takes.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="best-online-3d-file-viewer-in-2026-check-meshes-in-your-browser-b-26535.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Best Online 3D File Viewer in 2026: Check Meshes in Your Browser Before They Ship</a></li><li><a href="nvidia-rushes-to-file-delayed-10-q-as-investor-sues-the-board-24617.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Nvidia Rushes to File Delayed 10-Q as Investor Sues the Board</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/rahim_ratul_53aa910f2c60e/how-to-remove-metadata-from-an-svg-file-51g9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-mirais-iotot-threat-dominance-exposes-persistent-secu-26505.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #26505. Tech Report: Mirai&#x27;s IoT/OT Threat Dominance Exposes Pe</a></div>
+        <div><a href="eva-bench-goes-multilingual-what-english-scores-dont-tell-you-26503.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #26503. EVA-Bench Goes Multilingual: What English Scores Don&#x27;t  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="best-online-3d-file-viewer-in-2026-check-meshes-in-your-browser-b-26535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26535. Best Online 3D File Viewer in 2026: Check Meshes in Your Browser Before They Ship
+        </a>
+        
+        <a href="allegri-napoli-must-remove-anxiety-from-minds-under-champions-lea-25202.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25202. Allegri: ‘Napoli must remove anxiety from minds’ under Champions League pressure
+        </a>
+        
+        <a href="nvidia-rushes-to-file-delayed-10-q-as-investor-sues-the-board-24617.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24617. Nvidia Rushes to File Delayed 10-Q as Investor Sues the Board
+        </a>
+        
+        <a href="how-much-carbon-can-crushed-rock-remove-from-the-air-it-depends-o-23622.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #23622. How much carbon can crushed rock remove from the air? It depends on the field
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-porter-intends-to-beef-up-fleet-in-attempt-to-double-rev-27030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27030. Breaking: Porter intends to beef up fleet in attempt to double revenue by 2030</a></li><li style="margin-bottom:5px;"><a href="lululemon-to-cut-footwear-line-jobs-as-it-reduces-financial-forec-27029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27029. Lululemon to cut footwear line, jobs as it reduces financial forecast again</a></li><li style="margin-bottom:5px;"><a href="man-who-stole-winston-churchill-portrait-asks-supreme-court-for-l-27028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27028. Man who stole Winston Churchill portrait asks Supreme Court for lighter sentence</a></li><li style="margin-bottom:5px;"><a href="former-montreal-police-officers-ask-for-trial-by-jury-following-r-27027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27027. Former Montreal police officers ask for trial by jury following racism allegations, assault charges</a></li><li style="margin-bottom:5px;"><a href="latest-update-did-the-wealthy-barbers-advice-work-forty-years-lat-27026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27026. Latest Update: Did the Wealthy Barber’s advice work? Forty years later, we ran the numbers</a></li><li style="margin-bottom:5px;"><a href="industry-news-review-calls-for-sweeping-overhaul-of-how-alberta-p-27025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27025. Industry News: Review calls for sweeping overhaul of how Alberta police are prosecuted</a></li><li style="margin-bottom:5px;"><a href="manitoba-quebec-premiers-agree-to-set-aside-differences-focus-on--27024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27024. Manitoba, Quebec premiers agree to set aside differences, focus on helping Canadians</a></li><li style="margin-bottom:5px;"><a href="barnes-changing-the-mindset-for-fresh-highs-27023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27023. Barnes ‘changing the mindset’ for fresh highs</a></li><li style="margin-bottom:5px;"><a href="mother-of-toddler-killed-in-richmond-hill-ont-daycare-crash-claim-27022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27022. Mother of toddler killed in Richmond Hill, Ont., daycare crash claims she will never forgive driver</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-reports-over-1800-maltreatment-complaints-small-dro-27021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27021. Hockey Canada reports over 1,800 maltreatment complaints, small drop in on-ice fouls</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--27020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27020. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="winter-in-canada-will-see-less-severe-arctic-air-blasts-officials-27019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27019. Winter in Canada will see ‘less severe’ Arctic air blasts, officials say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark is now the best engine for batch and real-time processing</title>
+    <meta name="description" content="Sources indicate that if you run Apache Spark™ and need millisecond latency, the answer had previously been adding a second engine, such as Apache Flink. T">
+    <meta name="keywords" content="spark, best, engine, batch, real, time">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/spark-is-now-the-best-engine-for-batch-and-real-time-processing-26909.html">
+    <meta property="og:title" content="Spark is now the best engine for batch and real-time processing">
+    <meta property="og:description" content="Sources indicate that if you run Apache Spark™ and need millisecond latency, the answer had previously been adding a second engine, such as Apache Flink. T">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/01-banner-og-2400x1256.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/spark-is-now-the-best-engine-for-batch-and-real-time-processing-26909.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Spark is now the best engine for batch and real-time processing", "image": ["https://www.databricks.com/sites/default/files/2026-12/01-banner-og-2400x1256.png"], "datePublished": "Wed, 12/09/2026 - 00:00", "dateModified": "2026-12-09T03:43:25.884356", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/spark-is-now-the-best-engine-for-batch-and-real-time-processing-26909.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Spark is now the best engine for batch and real-time processing", "item": "https://railfansday.github.io/artikelsemuanew/artikel/spark-is-now-the-best-engine-for-batch-and-real-time-processing-26909.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Spark is now the best engine for batch and real-time processing?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that if you run Apache Spark™ and need millisecond latency, the answer had previously been adding a second engine, such as Apache Flink. That means two systems to deploy, two security models and two skill sets to maintain. Spark 4.3 removes two of the biggest reasons for that choice"}}, {"@type": "Question", "name": "What are the key details about Spark is now the best engine for batch and real-time processing?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that we contributed Real-Time Mode to Apache Spark in version 4.1 so teams wouldn’t need that second engine. It processes each event as it arrives instead of in micro-batches, with up to 100x lower latency than micro-batch mode. The first release handled stateless queries onl"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Wed, 12/09/2026 - 00:00">
+    <meta property="article:modified_time" content="2026-12-09T03:43:25.884356">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spark is now the best engine for batch and real-time processing">
+    <meta name="twitter:description" content="Sources indicate that if you run Apache Spark™ and need millisecond latency, the answer had previously been adding a second engine, such as Apache Flink. T">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/01-banner-og-2400x1256.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Spark is now the best engine for batch and real-time processing</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Wed, 12/09 &bull; ⏱️ 7 min read (1418 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Spark is now the best engine for batch and real-time processing%20https://railfansday.github.io/artikelsemuanew/artikel/spark-is-now-the-best-engine-for-batch-and-real-time-processing-26909.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Spark is now the best engine for batch and real-time processing&url=https://railfansday.github.io/artikelsemuanew/artikel/spark-is-now-the-best-engine-for-batch-and-real-time-processing-26909.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that if you run Apache Spark™ and need millisecond latency, the answer had previously been adding a second engine, such as Apache Flink.</li><li style='margin-bottom:6px;'>Recent findings suggest that we contributed Real-Time Mode to Apache Spark in version 4.1 so teams wouldn’t need that second engine.</li><li style='margin-bottom:6px;'>According to recent reports, spark 4.3 also cuts tail latency on stateless queries.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26909"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26909"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26909"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Spark is now the best engine for batch and real-time processing" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/01-banner-og-2400x1256.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26909">Sources indicate that if you run Apache Spark™ and need millisecond latency, the answer had previously been adding a second engine, such as Apache Flink. That means two systems to deploy, two security models and two skill sets to maintain. Spark 4.3 removes two of the biggest reasons for that choice: Real-Time Mode now runs stateful queries, and on stateless pipelines its latency matches Flink.</p>
+<p>Recent findings suggest that we contributed Real-Time Mode to Apache Spark in version 4.1 so teams wouldn’t need that second engine. It processes each event as it arrives instead of in micro-batches, with up to 100x lower latency than micro-batch mode. The first release handled stateless queries only, which ruled out any workload that has to remember what it has already seen, like counting transactions per card. Spark 4.3 now adds streaming aggregation, dropDuplicates and Scala/Java transformWithState, the building blocks for fraud detection, system monitoring and personalization.</p>
+<p>According to recent reports, spark 4.3 also cuts tail latency on stateless queries. Asynchronous progress tracking saves progress in the background, so processing no longer pauses. On a Kafka pipeline at 100,000 events per second, turning it on cut P99 end-to-end latency from 849 ms to 61.3 ms. In our rerun of an independent third-party benchmark’s Spark 4.3 rerun, Spark’s P99 pipeline latency now matches Flink’s, 27.7 ms vs. 27.4 ms for Flink DataStream, and both have a median of about 6 ms. If you already run Spark, you can build low-latency stateless and stateful streaming applications with the DataFrame APIs and Spark SQL you already use for batch, no second engine needed.</p>
+<p>According to recent reports, real-Time Mode saves its progress at the end of each checkpoint interval. A checkpoint saves progress and state, so your queries can recover after a failure. Spark 4.1 used a synchronous path. Processing waited for each save to finish, and that wait caused latency spikes. Spark 4.3 adds asynchronous progress tracking for Real-Time Mode (SPARK-58131), which saves progress in the background so records keep flowing.</p>
+<p>In a recent development, asynchronous progress tracking is on by default for stateless Real-Time Mode queries. Stateful queries, including transformWithState, don't support it yet and still save progress synchronously at each checkpoint.</p>
+<p>We measured a stateless Kafka-to-Kafka pipeline at 100,000 events per second on Amazon Elastic Kubernetes Service (Amazon EKS). Spark ran on seven CPU cores and 14 GB of memory, the same resources the benchmark harness gives Flink, with durable checkpoints on Amazon S3. We compared Spark 4.3 with asynchronous progress tracking on and off. With it off, Spark 4.3 saves progress synchronously, as Spark 4.1 did. With asynchronous progress tracking, Spark 4.3 cuts 99th-percentile (P99) end-to-end latency by more than 90%. End-to-end latency counts processing time in Spark plus the time spent reading from and writing to Kafka.</p>
+<p>Full details are in the code and results for the benchmark run by Databricks on GitHub.</p>
+<p>Spark RTM 4.3 now matches Apache Flink on stateless latency, delivering about 30 ms P99 latency all within the same processing engine used today for batch and micro-batch transforms.</p>
+<p>In our rerun of an independent third-party benchmark, Spark 4.3 and Flink 2.3 ran the same stateless Kafka pipeline at 100,000 events per second on Amazon EKS, with identical resources and durable 60-second checkpoints:.</p>
+<p>In a recent development, an older independent third-party benchmark comparing Spark 4.1 and Flink 2.2 on the same stateless Kafka pipeline found that while median latency was similar on both engines, P99 latency was 702 ms for Spark's Scala API versus 33 ms for Flink DataStream. The benchmark traced the gap to Spark’s synchronous progress saves, which caused the same tail latency described above. Improving this cut Spark’s P99 latency from 702 ms in Spark 4.1 to 27.7 ms in Spark 4.3, on par with Flink.</p>
+<p>According to recent reports, source: our rerun of an independent third-party benchmark. Figures are geometric means across runs. Spark figures use the Scala API, and Flink figures use its Java DataStream API.</p>
+<p>Industry observers note that many operational streaming applications need state. Fraud detection tracks transaction volumes per card, system monitoring keeps running aggregates and personalization engines update each user's context as events arrive. Apache Spark 4.3 extends Real-Time Mode to these workloads.</p>
+<p>Spark 4.3 adds streaming aggregation, dropDuplicates and Scala/Java transformWithState to Real-Time Mode (SPARK-58635, SPARK-58508, SPARK-57228). You write them with the same Structured Streaming APIs you already use. In the Spark 4.3 release benchmarks, all three stateful workloads tested stayed under 150 ms at P99 end to end.</p>
+<p>Stateful queries don't use asynchronous progress tracking yet, so they still pause to save state at each checkpoint. Expect higher tail latency than on stateless pipelines, and benchmark with your own state size and checkpoint interval before you set a latency target.</p>
+<p>Example: Maintain a running count per device.</p>
+<p>Industry observers note that the only real-time-specific line is trigger(realTime=...). Everything else is ordinary Structured Streaming.</p>
+<p>Enabling stateful operators in Real-Time Mode requires changes to how Spark manages stage boundaries and data movement. Under traditional Spark shuffle semantics, producing stages must fully finish before consumer stages begin. While optimal for bounded batch jobs, this model is incompatible with long-running real-time streams where producer stages run indefinitely. To solve this, Spark 4.3 adds two general engine changes: concurrent stage scheduling and pipelined shuffle (SPARK-58508, SPARK-58263, SPARK-58185). Stages connected via a pipelined shuffle are co-scheduled as a unified execution group. Spark now formalizes two distinct shuffle execution modes:.</p>
+<p>According to recent reports, for Real-Time Mode, Spark 4.3 adds Streaming Shuffle, a pipelined implementation for long-running streaming tasks (SPARK-57141). Producer and consumer stages run concurrently rather than waiting for the full shuffle to materialize. Real-Time Mode stateful operators continue to use Structured Streaming's existing state store and checkpointing for durability and recovery, so low latency does not change the recovery model. Concurrent stage scheduling is a general scheduling primitive in Spark's engine. Real-Time Mode uses it first.</p>
+<p id="sec-mid-26909">According to recent reports, with Real-Time Mode, you can use the same DataFrame APIs, Spark SQL and Structured Streaming semantics for queries that need sub-second latency. Your code, catalog definitions, governance model and operational tooling stay the same, and you choose the latency target per query.</p>
+<p>Real-Time Mode supports a defined set of sources, sinks, and operators and runs only in update-output mode. Check the supported operations before you switch a query.</p>
+<p>Compute only while the query runs.</p>
+<p>trigger(processingTime="1 minute").</p>
+<p>Runs continuously in micro-batches.</p>
+<p>Compute for as long as the query runs.</p>
+<p>Industry observers note that always on. Processes each event as it arrives.</p>
+<p>Spark 4.3 is available now. Download it from the Apache Spark downloads page, or run pip install pyspark==4.3.0. Enable Real-Time Mode with Trigger.RealTime(...) in Scala, or trigger(realTime=...) in PySpark. To try it on Databricks, use Databricks Runtime 19, which includes Spark 4.3.</p>
+<p>To try it, start with a stateless pipeline, where asynchronous progress tracking is on by default, then add a stateful query. These resources cover the details:.</p>
+<p>What is Real-Time Mode in Apache Spark?</p>
+<p>Real-Time Mode is a Structured Streaming execution mode that processes each event as it arrives instead of in micro-batches. You turn it on by changing the query's trigger: trigger(realTime=...) in PySpark or Trigger.RealTime(...) in Scala.</p>
+<p>What's fresh for Real-Time Mode in Apache Spark 4.3?</p>
+<p>In a recent development, spark 4.3 adds stateful processing and asynchronous progress tracking to Real-Time Mode. Streaming aggregation, dropDuplicates, and Scala/Java transformWithState now run in Real-Time Mode. Stateless queries save progress in the background, so records keep flowing with consistent latency.</p>
+<p>How does Spark Real-Time Mode compare with Apache Flink on latency?</p>
+<p>On stateless pipelines, Spark 4.3 now matches Flink. In our rerun of an independent third-party benchmark at 100,000 events per second, Spark 4.3's Scala API P99 pipeline latency was 27.7 ms vs. 27.4 ms for Flink 2.3's DataStream API, and both had a median of about 6 ms. For Python pipelines, PySpark had a lower median than PyFlink, 6.3 ms vs. 8.6 ms.</p>
+<p>Does asynchronous progress tracking work with stateful queries?</p>
+<p>No. In Spark 4.3, asynchronous progress tracking is on by default for stateless Real-Time Mode queries only. Stateful queries, including transformWithState, still save progress synchronously at each checkpoint.</p>
+<p>When should I use Real-Time Mode instead of micro-batch or availableNow?</p>
+<p id="sec-end-26909">According to recent reports, use Real-Time Mode when you need sub-second freshness and can run always-on compute. For freshness of seconds to minutes, use micro-batch with trigger(processingTime=...). For hourly or daily freshness, trigger(availableNow=True) processes new data and then stops, so compute runs only while the query does.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ltap-in-action-lakebase-postgres-now-supports-real-time-analytics-22327.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data</a></li><li><a href="the-13-best-holiday-movie-houses-of-all-time-ranked-26177.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The 13 Best Holiday Movie Houses of All Time, Ranked</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="trump-demands-lowest-rates-of-any-country-ahead-of-fed-policy-ver-26910.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #26910. Trump demands lowest rates ‘of any Country’ ahead of Fe</a></div>
+        <div><a href="breaking-jim-cramer-indicates-higher-interest-rates-wont-fix-amer-26908.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #26908. Breaking: Jim Cramer indicates higher interest rates wo &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ltap-in-action-lakebase-postgres-now-supports-real-time-analytics-22327.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22327. LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data
+        </a>
+        
+        <a href="does-it-spark-joy-real-estate-leaders-are-tidying-up-heading-into-26641.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26641. Does it spark joy? Real estate leaders are tidying up heading into 2027
+        </a>
+        
+        <a href="the-13-best-holiday-movie-houses-of-all-time-ranked-26177.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26177. The 13 Best Holiday Movie Houses of All Time, Ranked
+        </a>
+        
+        <a href="breaking-report-organizations-lack-real-time-ai-performance-monit-26141.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26141. Breaking: Report: Organizations Lack Real-Time AI Performance Monitoring
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-porter-intends-to-beef-up-fleet-in-attempt-to-double-rev-27030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27030. Breaking: Porter intends to beef up fleet in attempt to double revenue by 2030</a></li><li style="margin-bottom:5px;"><a href="lululemon-to-cut-footwear-line-jobs-as-it-reduces-financial-forec-27029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27029. Lululemon to cut footwear line, jobs as it reduces financial forecast again</a></li><li style="margin-bottom:5px;"><a href="man-who-stole-winston-churchill-portrait-asks-supreme-court-for-l-27028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27028. Man who stole Winston Churchill portrait asks Supreme Court for lighter sentence</a></li><li style="margin-bottom:5px;"><a href="former-montreal-police-officers-ask-for-trial-by-jury-following-r-27027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27027. Former Montreal police officers ask for trial by jury following racism allegations, assault charges</a></li><li style="margin-bottom:5px;"><a href="latest-update-did-the-wealthy-barbers-advice-work-forty-years-lat-27026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27026. Latest Update: Did the Wealthy Barber’s advice work? Forty years later, we ran the numbers</a></li><li style="margin-bottom:5px;"><a href="industry-news-review-calls-for-sweeping-overhaul-of-how-alberta-p-27025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27025. Industry News: Review calls for sweeping overhaul of how Alberta police are prosecuted</a></li><li style="margin-bottom:5px;"><a href="manitoba-quebec-premiers-agree-to-set-aside-differences-focus-on--27024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27024. Manitoba, Quebec premiers agree to set aside differences, focus on helping Canadians</a></li><li style="margin-bottom:5px;"><a href="barnes-changing-the-mindset-for-fresh-highs-27023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27023. Barnes ‘changing the mindset’ for fresh highs</a></li><li style="margin-bottom:5px;"><a href="mother-of-toddler-killed-in-richmond-hill-ont-daycare-crash-claim-27022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27022. Mother of toddler killed in Richmond Hill, Ont., daycare crash claims she will never forgive driver</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-reports-over-1800-maltreatment-complaints-small-dro-27021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27021. Hockey Canada reports over 1,800 maltreatment complaints, small drop in on-ice fouls</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--27020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27020. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="winter-in-canada-will-see-less-severe-arctic-air-blasts-officials-27019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27019. Winter in Canada will see ‘less severe’ Arctic air blasts, officials say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

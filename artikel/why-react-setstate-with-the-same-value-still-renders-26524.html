@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why React setState with the Same Value Still Renders</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. 7 Day Free Trial. Cancel Anytime. Une">
+    <meta name="keywords" content="react, setstate, same, value, still, renders">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/why-react-setstate-with-the-same-value-still-renders-26524.html">
+    <meta property="og:title" content="Why React setState with the Same Value Still Renders">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. 7 Day Free Trial. Cancel Anytime. Une">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_data_af1bc45b69.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/why-react-setstate-with-the-same-value-still-renders-26524.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why React setState with the Same Value Still Renders", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_data_af1bc45b69.png"], "datePublished": "2026-12-08T19:16:02", "dateModified": "2026-12-09T03:37:26.471050", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/why-react-setstate-with-the-same-value-still-renders-26524.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Why React setState with the Same Value Still Renders", "item": "https://railfansday.github.io/artikelsemuanew/artikel/why-react-setstate-with-the-same-value-still-renders-26524.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why React setState with the Same Value Still Renders?", "acceptedAnswer": {"@type": "Answer", "text": "Stay up to date with AI tools, model releases, and developer workflows that matter."}}, {"@type": "Question", "name": "What are the key details about Why React setState with the Same Value Still Renders?", "acceptedAnswer": {"@type": "Answer", "text": "Unexpected re-renders are a frequent source of confusion in React applications. Developers call setState with the same value, expect React to skip rendering entirely, and then discover through logging or profiling that the component function still executes."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T19:16:02">
+    <meta property="article:modified_time" content="2026-12-09T03:37:26.471050">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why React setState with the Same Value Still Renders">
+    <meta name="twitter:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. 7 Day Free Trial. Cancel Anytime. Une">
+    <meta name="twitter:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_data_af1bc45b69.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why React setState with the Same Value Still Renders</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 10 min read (2027 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why React setState with the Same Value Still Renders%20https://railfansday.github.io/artikelsemuanew/artikel/why-react-setstate-with-the-same-value-still-renders-26524.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why React setState with the Same Value Still Renders&url=https://railfansday.github.io/artikelsemuanew/artikel/why-react-setstate-with-the-same-value-still-renders-26524.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>Unexpected re-renders are a frequent source of confusion in React applications.</li><li style='margin-bottom:6px;'>Recent findings suggest that this article dissects the internal comparison logic React uses, clarifies the distinction between component execution and DOM commits, and provides practical strategies to avoid unnecessary work.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26524"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26524"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26524"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why React setState with the Same Value Still Renders" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_data_af1bc45b69.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26524">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>Weekly. Free. One click to leave.</p>
+<p>7 Day Free Trial. Cancel Anytime.</p>
+<p>Unexpected re-renders are a frequent source of confusion in React applications. Developers call setState with the same value, expect React to skip rendering entirely, and then discover through logging or profiling that the component function still executes.</p>
+<p>Recent findings suggest that this article dissects the internal comparison logic React uses, clarifies the distinction between component execution and DOM commits, and provides practical strategies to avoid unnecessary work. All examples target React 19 (install: npm install react@19 react-dom@19) and use function components with hooks. Strict Mode implications are noted where relevant.</p>
+<p>Recent findings suggest that clicking the button passes the current count back into setCount. According to the React 19 documentation, React skips re-rendering the component and its children when the next state is identical to the current state as determined by Object.is. Yet the documentation also warns that "in some cases" React may still call the component function before skipping child work. The console log may or may not fire, depending on pending work, batching, and whether the app runs in development with Strict Mode enabled. That ambiguity is the core puzzle this article resolves.</p>
+<p>React compares previous and next state values using Object.is(prevState, nextState). Not ===. Not deep equality. Object.is is a reference comparison for objects and a value comparison for primitives, but it diverges from strict equality in two edge cases:.</p>
+<p>Sources indicate that for state management, the critical takeaway is that two objects with identical properties are still different values if they occupy different memory references. A newly created { count: 0 } is never equal to a previously created { count: 0 }. This comparison rule is consistent between React 18 and React 19. Hook dependency arrays are checked element-by-element, applying Object.is to each individual dependency. The array itself is never compared as a single value. The same per-element Object.is logic also underlies the default prop comparison inside React.memo, though those are separate mechanisms.</p>
+<p>React has two distinct paths for skipping unnecessary work when state has not changed.</p>
+<p>Industry observers note that react eagerly bails out when it determines, before scheduling render work, that the queued revision produces the current state. The component function does not execute, React does not reconcile the tree, and no commit happens.</p>
+<p>Sources indicate that react performs a render-phase bail-out when it has already begun processing work for a fiber. It invokes the component function, discovers that the resulting state is unchanged, and discards the render output without committing to the DOM. As an optimization, React typically does not recurse into children, though child-skipping is not an absolute guarantee. The component function does execute in this case. This is the mechanism behind the "same value still renders" phenomenon.</p>
+<p>Sources indicate that react performs a render-phase bail-out when it has already begun processing work for a fiber. It invokes the component function, discovers that the resulting state is unchanged, and discards the render output without committing to the DOM.</p>
+<p>Industry observers note that the exact conditions determining which path React follows depend on internal scheduling, lanes, batching, reducer queues, transitions, and concurrent rendering. The commonly stated heuristic that eager bail-out fires when there are no pending updates while render-phase bail-out fires when there are pending updates is a useful mental model but is not a stable public guarantee. React's documentation frames same-state skipping as an optimization and explicitly allows component invocation in some cases.</p>
+<p>Sources indicate that after a component has rendered with pending work, React may not eagerly bail out of a subsequent setState call with the same value because it cannot cheaply verify that no intermediate reducer or lazy initializer changed the value. The component function may execute once before React confirms the state is unchanged and discards the output.</p>
+<p>Sources indicate that clicking "Set to 1" transitions state from 0 to 1 and triggers a committed render. Clicking "Set to 1 again" dispatches the same value. In React 19 production mode, the component function typically executes once more (render-phase bail-out) before React confirms nothing changed and skips the commit and child work. A subsequent identical click is then often eagerly bailed out entirely. However, these invocation counts are not guaranteed by React's public API. Strict Mode in development doubles invocations, and batching or concurrent features can alter the sequence. Never rely on console log counts alone to infer whether a DOM commit occurred.</p>
+<p>Calling setState with a upcoming object literal always creates a fresh reference, so Object.is returns false regardless of the object's contents:.</p>
+<p>In a recent development, the first handler creates a new { count: 0 } on every click. Object.is returns false, preventing any state-equality bail-out, so React proceeds with reconciliation. The second handler returns the existing state reference from the updater function. Object.is returns true, making the revision eligible for a bail-out. The same logic applies to arrays ([...items] creates a new reference) and inline callback functions.</p>
+<p>Critically, mutating an object and passing the same reference is a correctness bug:.</p>
+<p>React treats the reference as unchanged and skips the enhancement. State must be treated as read-only; updates should always create new objects when contents change.</p>
+<p>Industry observers note that react permits a component to patch its own state during rendering for narrowly defined derived-state adjustment patterns. This exception applies only to the component updating its own state. React does not permit a component to update another component's state during render and will throw an error in development. When this happens, React discards the current JSX result and immediately retries rendering. The Object.is check still applies, but the retry mechanism is distinct from ordinary event-handler state updates. Render-time state updates must be conditional to avoid infinite render loops.</p>
+<p>The following table summarizes bail-out behavior across common scenarios. Because React's documentation frames these as optimizations rather than guarantees, the table uses qualified language rather than absolute assertions. Component execution and DOM commits are distinct events.</p>
+<p>Recent findings suggest that qualifier convention: "Typical" means the behavior occurs consistently in production builds under normal conditions but is not contractually guaranteed by React's public API. "No" means definitionally excluded. "Yes" means documented expected behavior under stated conditions.</p>
+<p id="sec-mid-26524">Sources indicate that A profiler commit indicates committed work; it does not mean every rendered component changed the host DOM. A upcoming state reference can trigger reconciliation that ultimately produces identical output, resulting in no DOM mutation.</p>
+<p>Primitives pass Object.is checks in constant time with no heap allocation. When a component tracks a single boolean, number, or string, identity comparison is trivially correct. Objects are appropriate when state is naturally structured, but they require disciplined immutable updates to ensure changed values receive fresh references.</p>
+<p>The updater function pattern allows conditional logic that preserves the existing reference when no actual change is needed:.</p>
+<p>It has been revealed that after enabled is already true, clicking the button returns prev unchanged. Object.is sees the same reference and the patch is eligible for a bail-out. The updater must be pure and safe to invoke more than once, as React may call it multiple times in development.</p>
+<p>It has been revealed that when a component computes derived values consumed by memoized children, useMemo returns the same object reference between renders as long as every dependency passes Object.is. It does not prevent the containing component from rendering; it stabilizes values for downstream consumers. useRef preserves a mutable value across renders but does not trigger re-renders when updated. Reading or writing ref.current during the render function body is discouraged in Concurrent Mode; prefer useEffect or useLayoutEffect for side-effectful ref access.</p>
+<p>How do you stop a parent's render-phase bail-out from cascading into children? React.memo compares props with Object.is by default and can skip a child component's render when its props are unchanged. Even if a parent executes due to a render-phase bail-out, memoized children avoid cascading work. However, memo does not prevent re-renders caused by the child's own state updates or consumed context changes. Latest object or function props defeat default memoization unless you stabilize the values with useMemo or useCallback.</p>
+<p>In a recent development, A component function execution without a commit is not equivalent to a DOM revision. The function runs, React compares the output, determines nothing changed, and discards the result without touching the DOM or, in most cases, recursing into children. Profile first to confirm the render costs more than the memoization overhead before adding useMemo, useCallback, React.memo custom comparison functions, or state restructuring.</p>
+<p>Industry observers note that A component function execution without a commit is not equivalent to a DOM patch. The function runs, React compares the output, determines nothing changed, and discards the result without touching the DOM or, in most cases, recursing into children.</p>
+<p>The Profiler records interactions and reports which components rendered and which commits occurred. The "Highlight updates when components render" setting in DevTools visualizes component updates, though it highlights component execution rather than proving whether a commit reached the DOM. Compare profiler commit counts, development console logs, and actual DOM mutations as three separate signals. Test production builds separately, as Strict Mode and development diagnostics alter invocation counts.</p>
+<p>A commit-safe render counter uses useEffect to increment only after committed renders, avoiding the pitfalls of mutating refs during the render phase in Concurrent Mode:.</p>
+<p>Note: This hook counts committed renders via useEffect, which runs only after React commits. This avoids the problem of mutating ref.current during render, which is discouraged in Concurrent Mode because renders can be interrupted and retried, inflating counts without a corresponding commit. The returned value reflects the commit count as of the last completed commit; it will be zero on the initial render before the first effect fires.</p>
+<p>In a recent development, this hook tracks committed renders, not component function invocations. For render-invocation measurement, use the React DevTools Profiler or a Profiler callback, while recognizing that effects run after commits and are also affected by development-mode behavior. Always document whether Strict Mode is enabled when reporting render counts. In Strict Mode (development only), React invokes the render function twice per update, so invocation-based counters will report double the expected value.</p>
+<p>React generally skips the re-render when state has not changed, but the component function may still run before React skips child work. The official React 19 documentation explicitly describes this possibility. Developers who assume "React never re-renders if state hasn't changed" are applying too absolute a rule.</p>
+<p>Object.is is not the same as ===. They diverge for NaN (where Object.is returns true but === returns false) and signed zeros (where Object.is(+0, -0) returns false but +0 === -0 returns true).</p>
+<p>Industry observers note that "React.memo prevents setState re-renders inside the component." No. memo skips renders driven by unchanged parent props. The component still re-renders for its own state updates and consumed context changes.</p>
+<p>useCallback and useMemo stabilize returned values based on dependency comparisons. They do not change how useState compares values or stop the component itself from re-rendering.</p>
+<p>Industry observers note that A upcoming state reference prevents the state-equality bail-out and triggers reconciliation, but if the rendered output is identical, no host DOM mutation occurs. A new object does not automatically mean a DOM update.</p>
+<p>Object.is gates every state comparison in React. When React can confirm before scheduling work that the newly introduced state matches the current state, the component function never executes. When it cannot, the function runs, but React discards the output without committing if nothing changed. Neither behavior is an absolute guarantee; both are implementation optimizations.</p>
+<p>Same-value renders are intentional and not equivalent to DOM updates. Profile before optimizing, prefer primitives for simple state values, and treat objects as immutable.</p>
+<p>Same-value renders are intentional and not equivalent to DOM updates. Profile before optimizing, prefer primitives for simple state values, and treat objects as immutable. The comparison table above provides a quick reference for predicting bail-out behavior across common scenarios.</p>
+<p>For authoritative details, consult the official React documentation for useState, updating objects in state, React.memo, and useEffect.</p>
+<p>Sharing our passion for building incredible internet things.</p>
+<p id="sec-end-26524">Industry observers note that 7 Day Free Trial. Cancel Anytime.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-bitcoin-price-forecast-as-btc-loses-over-60-of-its-va-22189.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Bitcoin Price Forecast as BTC Loses Over 60% of Its Value: Are Investors Still Afraid?</a></li><li><a href="latest-update-discounted-cash-flow-formula-model-and-intrinsic-va-24656.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Discounted Cash Flow: Formula, Model and Intrinsic Value</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/react-setstate-same-value-re-render-bailout/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="batman-arkham-shadows-developer-returns-plus-20-more-announcement-26525.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #26525. Batman Arkham Shadow’s developer returns, plus 20 more </a></div>
+        <div><a href="frank-miller-comic-book-titan-dies-at-69-26523.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #26523. Frank Miller, Comic Book Titan, Dies At 69 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-bitcoin-price-forecast-as-btc-loses-over-60-of-its-va-22189.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22189. Tech Report: Bitcoin Price Forecast as BTC Loses Over 60% of Its Value: Are Investors Still Afraid?
+        </a>
+        
+        <a href="south-korea-q3-gdp-revised-up-to-11-as-sp-states-won-still-underv-26863.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26863. South Korea Q3 GDP revised up to 1.1% as S&P states won still undervalued near 2-year high
+        </a>
+        
+        <a href="buying-a-home-in-2027-the-government-incentives-still-on-offer-fo-26674.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26674. Buying a home in 2027? The government incentives still on offer for home buyers
+        </a>
+        
+        <a href="cyclist-broke-the-law-driver-still-pays-half-26612.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26612. Cyclist broke the law – driver still pays half
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-porter-intends-to-beef-up-fleet-in-attempt-to-double-rev-27030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27030. Breaking: Porter intends to beef up fleet in attempt to double revenue by 2030</a></li><li style="margin-bottom:5px;"><a href="lululemon-to-cut-footwear-line-jobs-as-it-reduces-financial-forec-27029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27029. Lululemon to cut footwear line, jobs as it reduces financial forecast again</a></li><li style="margin-bottom:5px;"><a href="man-who-stole-winston-churchill-portrait-asks-supreme-court-for-l-27028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27028. Man who stole Winston Churchill portrait asks Supreme Court for lighter sentence</a></li><li style="margin-bottom:5px;"><a href="former-montreal-police-officers-ask-for-trial-by-jury-following-r-27027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27027. Former Montreal police officers ask for trial by jury following racism allegations, assault charges</a></li><li style="margin-bottom:5px;"><a href="latest-update-did-the-wealthy-barbers-advice-work-forty-years-lat-27026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27026. Latest Update: Did the Wealthy Barber’s advice work? Forty years later, we ran the numbers</a></li><li style="margin-bottom:5px;"><a href="industry-news-review-calls-for-sweeping-overhaul-of-how-alberta-p-27025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27025. Industry News: Review calls for sweeping overhaul of how Alberta police are prosecuted</a></li><li style="margin-bottom:5px;"><a href="manitoba-quebec-premiers-agree-to-set-aside-differences-focus-on--27024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27024. Manitoba, Quebec premiers agree to set aside differences, focus on helping Canadians</a></li><li style="margin-bottom:5px;"><a href="barnes-changing-the-mindset-for-fresh-highs-27023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27023. Barnes ‘changing the mindset’ for fresh highs</a></li><li style="margin-bottom:5px;"><a href="mother-of-toddler-killed-in-richmond-hill-ont-daycare-crash-claim-27022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27022. Mother of toddler killed in Richmond Hill, Ont., daycare crash claims she will never forgive driver</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-reports-over-1800-maltreatment-complaints-small-dro-27021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27021. Hockey Canada reports over 1,800 maltreatment complaints, small drop in on-ice fouls</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--27020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27020. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="winter-in-canada-will-see-less-severe-arctic-air-blasts-officials-27019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27019. Winter in Canada will see ‘less severe’ Arctic air blasts, officials say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

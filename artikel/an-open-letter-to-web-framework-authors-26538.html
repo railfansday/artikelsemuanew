@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An open letter to web framework authors</title>
+    <meta name="description" content="According to recent reports, I think that the single-page application is a dead end and, with it, full-stack JavaScript. It will always be limited by its i">
+    <meta name="keywords" content="open, letter, framework, authors">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/an-open-letter-to-web-framework-authors-26538.html">
+    <meta property="og:title" content="An open letter to web framework authors">
+    <meta property="og:description" content="According to recent reports, I think that the single-page application is a dead end and, with it, full-stack JavaScript. It will always be limited by its i">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/an-open-letter-to-web-framework-authors-26538.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "An open letter to web framework authors", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-08T16:14:06", "dateModified": "2026-12-09T03:37:28.609959", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/an-open-letter-to-web-framework-authors-26538.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "An open letter to web framework authors", "item": "https://railfansday.github.io/artikelsemuanew/artikel/an-open-letter-to-web-framework-authors-26538.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding An open letter to web framework authors?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, I think that the single-page application is a dead end and, with it, full-stack JavaScript. It will always be limited by its inherent security and performance problems. At scale, where CPU, memory and network are limited, it fails, because it works against the browser."}}, {"@type": "Question", "name": "What are the key details about An open letter to web framework authors?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, the browser already has links, forms, history, the HTTP cache and a fast HTML parser. An SPA moves the application into the browser and recreates these mechanisms using JavaScript. That means more code to download, run and keep secure."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T16:14:06">
+    <meta property="article:modified_time" content="2026-12-09T03:37:28.609959">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="An open letter to web framework authors">
+    <meta name="twitter:description" content="According to recent reports, I think that the single-page application is a dead end and, with it, full-stack JavaScript. It will always be limited by its i">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>An open letter to web framework authors</h1>
+        <div class="meta-line">🌐 Source: <strong>Stardustdb</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 21 min read (4264 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=An open letter to web framework authors%20https://railfansday.github.io/artikelsemuanew/artikel/an-open-letter-to-web-framework-authors-26538.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=An open letter to web framework authors&url=https://railfansday.github.io/artikelsemuanew/artikel/an-open-letter-to-web-framework-authors-26538.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, I think that the single-page application is a dead end and, with it, full-stack JavaScript.</li><li style='margin-bottom:6px;'>According to recent reports, the browser already has links, forms, history, the HTTP cache and a fast HTML parser.</li><li style='margin-bottom:6px;'>Full-stack JS frameworks put JavaScript on the server, where each request costs more CPU and memory than it needs to.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26538"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26538"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26538"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="An open letter to web framework authors" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26538">According to recent reports, I think that the single-page application is a dead end and, with it, full-stack JavaScript. It will always be limited by its inherent security and performance problems. At scale, where CPU, memory and network are limited, it fails, because it works against the browser.</p>
+<p>According to recent reports, the browser already has links, forms, history, the HTTP cache and a fast HTML parser. An SPA moves the application into the browser and recreates these mechanisms using JavaScript. That means more code to download, run and keep secure.</p>
+<p>Full-stack JS frameworks put JavaScript on the server, where each request costs more CPU and memory than it needs to. They couple the client and the server with protocols of their own, each of which introduces an additional attack surface. Two of the worst recent framework bugs are in such protocols. In CVE-2025-55182 (CVSS 10.0), React Server Components decoded a request unsafely, allowing attackers to execute code on the server. In CVE-2025-29927 (CVSS 9.1), Next.js trusted an HTTP header that was meant for internal use, allowing attackers to skip authorization checks. These are not isolated mistakes. They are symptomatic of the complexity introduced by the architecture itself.</p>
+<p>The apps below demonstrate not only that an online shop doesn't need an SPA, but that it may be better off without one.</p>
+<p>I have talked with many web framework authors. Until this month, none of them answered my questions with numbers that I could check. This letter uses the exchange below, with Michael Jackson, a co-creator of Remix, as one example of where simplicity and web standards win.</p>
+<p>It has been revealed that michael Jackson posted that he still loves to read code, even if "we're done reading code". I quoted that post, and after a few replies he asked for a discussion in good faith (post). This was my answer:.</p>
+<p>Sources indicate that I'm very glad Remix is moving towards hypermedia. The part I can't at the moment grok is why its still so complicated when very basic setup will be less code and order less resources and faster. If LLMs truly make reading code less valuable why isn't it doing stuff in ASM directly?</p>
+<p>It has been revealed that aerojeyenth, who built StarMaster with Datastar, asked the Remix authors to look at Datastar (post). Michael Jackson asked where Remix needs Go or a build step (post). My reply:.</p>
+<p>Industry observers note that you seems to be completely missing the point. Even if you choose to use JS instead of a system lang D* is STILL less code and simpler than even the fullstack remix. That doesn't make me happy but sad.</p>
+<p>I'm not even a web guy, I don't get paid anything and yet...</p>
+<p>Industry observers note that then Michael Jackson suggested a Datastar version of shopify.com (post). aerojeyenth asked him to build StarMaster in Remix 3 instead (post). Then he published a Remix 3 version that a coding agent built, with two posts about its measurements (first, second).</p>
+<p>Michael Jackson also gave an architectural reason for a difference in interaction speed (post):.</p>
+<p>In a recent development, the main architectural difference between Remix and datastar is the interaction model. Remix uses islands to hydrate pieces of the page that need interactivity. Datastar evaluates data-* attributes at runtime and leans on SEE patches + DOM morphing for state tx.</p>
+<p>According to recent reports, under a 4x throttled mobile CPU datastar's approach leads to longer main-thread interaction frames, about 2x longer than Remix's model which just uses JS closures for managing state and scopes those state changes to a small set of DOM nodes. In Remix, there is almost no framework machinery between the DOM event and the updated pixels.</p>
+<p>I think that this post is bad form. It reads like an answer that a coding agent gave because he wanted to hear it, and not like the result of a measurement. The benchmark in his own pull request does not show the difference: on a 4x throttled mobile CPU, the median INP is the same for all three apps (measurements). The explanation is also wrong. Datastar does not evaluate data-* attributes at each event. It compiles each expression into a function once, and its signals update only the DOM nodes that depend on them. It morphs the DOM only when the server sends a patch.</p>
+<p>I have read the Remix codebase. I do not think that he has read the Datastar codebase.</p>
+<p>Before this, the only framework author that I know of who put up numbers was Ryan Carniato, the author of Solid. In October he published benchmarks with a Datastar port of a live table, and wrote "improvements welcome" (repo). derekr extended the Datastar side in a separate copy of the repo (pull request). It was not opened on Ryan's repo, which has not changed since 23 October.</p>
+<p>And this is not the first comparison. Michael Bolli measured Vercel's Next.js AI chatbot against his own port of it with Datastar and PHP (SPA vs. Hypermedia: Real-World Performance Under Load). On a throttled mobile device, LCP was 8.85 seconds for the Next.js app and 1.07 seconds for the Datastar port, and the Next.js app sent 1.3 MB of JavaScript against 13.6 KB. In my view, it also fell mostly on deaf ears.</p>
+<p>In a recent development, I am glad that Remix is moving toward hypermedia, and I want Remix and the other frameworks to get better. This letter does not ask anyone to move from Remix to Datastar. My point is that every SPA approach fails at scale when resources are limited. In my view, the only approach that will beat hypermedia first is a better version of what Datastar already does.</p>
+<p>I did not write StarMaster. I come to it only as the author of Datastar, to check whether the Remix claims hold up. But I changed the Bun version in this letter to make it the least bad TypeScript version that I could. I do not advocate JavaScript on the server, and the load test shows why.</p>
+<p>Industry observers note that starMaster is an online shop, a clone of NextFaster (source) with 1,008,768 products. aerojeyenth built it with Datastar, Hono and Bun (starmaster.fly.dev, source). Michael Jackson rebuilt it in Remix 3 with a coding agent (live, remix-run/remix#12513). Datastar on Bun is aerojeyenth's app, changed to send the same HTML and CSS as the Remix version, with Kita templates (source). Datastar on Go is a upcoming port with templ and SQLite (source). The changes to the Bun app and the Go port were made for this letter. All three versions were written with the help of coding agents. I stand by the two Datastar versions. If they are wrong, I will correct them, and if I am way off base, I will eat crow.</p>
+<p>LOC counts every feature of each app: its server code, pages, styles, client scripts, database schema and seed code. It excludes comments, blank lines, tests, generated code and vendored libraries. JS, all pages is the compressed JavaScript that Chrome downloads for a visit to all 11 pages. A catalog page needs 47.4 KB in 18 files for Remix and 23.3 KB in 1 file for each Datastar app. Server RAM is the peak memory of the app during the load test on the exe.dev VM.</p>
+<p>LOC does not count what each app pulls in. Image is the smallest container image that runs the app, uncompressed. The Go app is one static binary that needs nothing else. It uses 12 Go modules directly and 42 in all, and two of them are mine (toolbelt and the Datastar Go SDK). The Bun app needs the Bun runtime, and its lockfile lists 197 npm packages, development tools included. The Remix app needs Node and 495 MB of code and npm packages, with at least 119 packages from npm.</p>
+<p>Datastar alone is 12.8 KB after Brotli compression. Both Datastar apps load the bundle with Rocket, Datastar's web component API, which is 23.3 KB. Rocket is a one-time cost, however many components a page uses. Each component adds only its own code: the analytics globe adds 2.9 KB. Datastar does not remove JavaScript from a page. It keeps JavaScript for what the browser does not do by itself, such as a web component like the analytics globe.</p>
+<p>Recent findings suggest that his two posts about the measurements (first, second) make four claims. The measurements come from the benchmark in the Remix pull request, demos/starmaster/scripts/bench.ts, with no changes (results, Bun, results, Go).</p>
+<p>Google's Core Web Vitals measure how fast a page loads, how stable its layout is, and how fast it responds. With one visitor, each app answers in a few milliseconds on the VM, and the first byte arrives in Chrome after 62–89 ms for every app. Most of that time is the path from my workstation to the VM. The browser then needs 42–111 ms on desktop to parse, lay out and paint the page. So with one visitor, the server language has almost no effect on these metrics.</p>
+<p>Industry observers note that the same exe.dev VM gives the Core Web Vitals under load. Each app runs alone on vCPU 0, and oha keeps it busy from vCPU 1 with 64 to 1,024 connections. When an app does not load a page in time at one level, the higher levels are not run for it. At each level, the Remix team's benchmark measures that app in Chrome on my workstation. The benchmark compares two sites, so both of its sites point to the same app.</p>
+<p>It has been revealed that under load, the apps separate. At 256 connections, desktop LCP is 132 ms for Go, 156 ms for Bun and 1,584 ms for Remix. At 384 connections, Remix needs 4,408 ms on desktop and 3,348 ms on mobile. At 512 connections, Remix did not load the home page within the 30 seconds that the benchmark allows, so the benchmark stopped (report). At 1,024 connections, Go stays below 200 ms on desktop and on mobile, and Bun reaches 228 ms and 296 ms.</p>
+<p>Load does not change the interaction metrics. The median INP is 16 ms for every app at every level, and the worst INP is 16 or 24 ms, one step of Chrome's INP measurement. TBT is at most 7 ms, and CLS is 0.</p>
+<p>To find what each app can do with a whole core, I tested it on an exe.dev VM with 2 vCPUs (AMD EPYC 9554P). The app runs alone on one vCPU, with a memory limit of 6 GB. oha runs on the other vCPU. It sends its requests over localhost, so the network is not in the result (script, results).</p>
+<p>This setup holds Go back on purpose. Go uses every core of a machine from one process, with no extra code. Here Go gets one vCPU, the same as each JavaScript app, which runs as one process. I limit Go to help Remix and the Bun app, and normal use of this hardware would give Go both cores.</p>
+<p>On one vCPU, Go served about 30,000 requests per second, Bun about 15,000 and Remix at most 675. From 1,024 connections up, Remix also failed part of its requests.</p>
+<p>Both Datastar apps cache the public HTML of catalog pages. They still render the parts that change, such as search results and the cart, and send them as HTML fragments. The Remix app renders every request. Remix could add the same cache. The two Datastar apps use the same approach, so most of the difference between them comes from the language and its runtime.</p>
+<p>Neither JavaScript app uses more than one CPU core. The Remix app starts one Node process (server.ts), and the Bun app starts one Bun process (index.ts). Node and Bun can use more cores with the cluster module, which starts more processes. But each process has a separate heap, cache and garbage collector. In Node, the primary process accepts the connections and hands them to the workers (docs). In Bun, each worker opens its own socket, and Linux spreads the connections with SO_REUSEPORT (docs).</p>
+<p>Go does not use io_uring. Its network poller uses epoll on Linux (netpoll_epoll.go). Systems languages such as Zig, Odin and Jai can use io_uring directly, with one worker thread on each core. Zig has io_uring in its standard library (IoUring.zig), and Odin has it in core:nbio. A server built that way can do more work on each core than Go, and much more than JavaScript.</p>
+<p>I do not think that a cluster of processes can ever be as efficient as one process that shares its work queues between its cores.</p>
+<p>In a recent development, the hardest part of this work was to run the Remix app on my production servers. I am used to servers with normal memory and CPU use, and Remix needed fresh strategies. Under load, its memory reached 2.1 GB, and Go stayed below 70 MB.</p>
+<p>In a recent development, this is why I think that JavaScript on the server is a bad choice at any scale. The same work in JavaScript costs more CPU and more memory for each request. With one visitor nobody sees that cost, but under real traffic the slowest requests show it first.</p>
+<p>The apps also differ in what they tell the user after a click. The Remix app reveals "Item added to cart" before its request returns (product-actions.tsx). It also fills the wishlist heart before the server answers (same file). If the request fails, the page has already shown a result that did not happen.</p>
+<p>It has been revealed that the Datastar apps show the intent at once and the result only when the server confirms it. A data-indicator marks the button busy while the request runs (Bun, Go). The message, the cart badge and the saved state change only after the server answers. A failed request keeps the last confirmed state and states so.</p>
+<p>An optimistic upgrade is a lie to the user. The page notes that something happened before it happened. If the request fails, the user has already moved on. Maybe the page changes back later, and maybe the user sees it.</p>
+<p>Industry observers note that I think that this is a social problem, not a technical one. Developers add optimistic updates to hide a slow server or a slow network path. The honest fix is to make the round trip fast, and to show the intent until the server confirms the result. Most web developers hide the delay from the user instead of fixing its cause.</p>
+<p>Sources indicate that remix is not alone in this. Many frameworks and libraries teach optimistic updates as a good practice. But Remix is a major framework, and what its authors publish teaches many developers what normal is. So I call it out here.</p>
+<p id="sec-mid-26538">Industry observers note that people use the web for money, medicine, travel, work and government services. When a page notes that a payment, an order or an application went through and it did not, people make real decisions on false information. The long-term damage to everyone who depends on the web for real-world results is hard to measure. If a page lies about a wishlist heart, why would anyone trust it with a payment? I ask every framework author to stop teaching it.</p>
+<p>romshark compares the two models, with live examples, in UX: why immediate intent is better than optimistic updates. My talk at Software Should Work 2026 is about where state belongs:.</p>
+<p>Put State in the Right Place, Delaney Gillilan, Software Should Work 2026.</p>
+<p>Recent findings suggest that the Remix team joined Shopify in October 2022 (Remix, Shopify). Shopify wrote that at Shopify, the Remix team "will go full steam ahead on their roadmap". The Remix 3 app comes from one of the framework's authors.</p>
+<p>Datastar belongs to Star Federation, a 501(c)(3) nonprofit. It gets minimal donations, and we tell people that most of them do not need Datastar Pro. Nobody at Star Federation has shares or ownership. We are stewards of the project: we carry the responsibilities of an owner without the benefits.</p>
+<p>Our goals are to make web development better and to keep Datastar stable, so that nobody can take it away from its owners, including us.</p>
+<p>Volunteers built the two Datastar apps on their own time, and Datastar is a side project for me. I do not consider myself a web developer.</p>
+<p>A side project by volunteers is smaller and faster than the app from a funded framework team. In my view, the design at the top of this letter explains most of that difference: an application in the browser and JavaScript on the server.</p>
+<p>It has been revealed that this letter is not an attack on the Remix team. I understand why they want to make a full-stack framework. But in my opinion, Remix will stay slower and more complicated than it needs to be until its hypermedia approach is closer to Datastar's.</p>
+<p>I hope that the web community starts to take real-world measurements more seriously. It makes me sad that Datastar is the best option here, because there are better minds than mine in this field. I want them to make something better.</p>
+<p>To framework authors, I ask that you:.</p>
+<p>To web developers, I ask that you read all the code that you deploy, including your dependencies.</p>
+<p>Michael Jackson proposed a larger test:.</p>
+<p>Industry observers note that why don’t you start with making a fresh version of shopify.com using datastar? You can show us everything we did wrong!</p>
+<p>The Datastar community has many capable people who are happy to help Shopify modernize its stack. Star Federation can also talk with Shopify about enterprise support. That support teaches internal teams to write less code that is faster and uses fewer resources. For enterprise questions, write to support@starfederation.dev.</p>
+<p>Many people will not like the tone of this letter or how I present the numbers. That is fair: I am not a teacher, I do not sell courses, and I have no deal with a cloud provider.</p>
+<p>In a recent development, if you want a nicer version of this conversation, talk with me on a live stream (@DelaneyGillilan). I will back my claims with code and numbers, and I will push you on yours.</p>
+<p>You catch more flies with honey than with vinegar.</p>
+<p>But nobody cleans up a mess with honey. Sometimes only vinegar will do.</p>
+<p>Alex Russell has said many of the same things, calmly and carefully, for years. He spent thirteen years at Google on Chrome, where he was its first web standards tech lead, and he named Progressive Web Apps. He has written about what JavaScript-heavy sites cost the people who use them (If Not React, Then What?, The Performance Inequality Gap, 2026). In my view, the industry mostly ignored him. He has told me that the tone policing in this space wears him down. Polite did not work.</p>
+<p>In Theo Browne's debate on React and single-page apps, he noted this:.</p>
+<p>It has been revealed that if this is a conversation about what helps the average user of the web the most, I will throw my towel in right now. I'm going to lose that battle. If we talk about what makes the most websites for the most consumers the best experience, it is deleting my YouTube channel.</p>
+<p>Theo Browne, On the merits &amp; limitations of React &amp; single-page apps.</p>
+<p>On this, at least, we agree. The damage comes from the people who teach bad practices, even when they mean well.</p>
+<p>Recent findings suggest that and it is not only Alex. Many people say this loudly. For example, Tammy Everts studied a month of real-user data from ten large online retailers. On those sites, the LCP with the lowest bounce rate was between 100 ms and 1 second, not the 2.5 seconds that Google calls good. In her talk on the performance plateau, she reveals how to find that point for your own site. A "good" Core Web Vital can still lose you customers, and under load the Remix app passes 1.5 seconds at 256 connections.</p>
+<p>But what these people write is something to read and think about, not something to give to a coding agent, so it gets lost. You cannot ask an agent to make no mistakes when the critical mistake has already been made.</p>
+<p>It has been revealed that now there is field data at web scale. Chrome now measures soft navigations, the page changes inside an SPA, as Core Web Vitals (docs). In November 2026, Annie Sullivan of the Chrome team used this data to compare single-page and multi-page apps (The great SPA vs. MPA speed debate). For sites where 80–90% of views follow a landing:.</p>
+<p>Industry observers note that the deck concludes that SPAs have enough follow-up views to pay for their slower landings. I read the same numbers differently. An SPA loses on every landing, it does not win on the follow-ups, and on mobile it makes most taps slower. An app that streams only the HTML fragments that change, as Datastar does, keeps the fast landing and the fast follow-up. If the point of an SPA was a better experience for the user, this data shows that the user does not get it.</p>
+<p>Sunlight is mentioned to be the best of disinfectants.</p>
+<p>Louis D. Brandeis, What Publicity Can Do, Harper's Weekly, 20 December 1913.</p>
+<p>According to recent reports, in my opinion, web development today is a case of the normalization of deviance. Diane Vaughan named it in her study of the Challenger launch decision (book). Over time, the people involved.</p>
+<p>developed a definition of the situation that allowed them to carry on as if nothing was wrong.</p>
+<p>Diane Vaughan, quoted in What Was Volkswagen Thinking?, The Atlantic, January 2016 (excerpt).</p>
+<p>A JavaScript application in the browser to show a page of text, and JavaScript on the server to render it, are deviance that became normal. The steps were small, and they seemed to work. The users pay for it on every page load.</p>
+<p>It has been revealed that most of us in the Datastar community are tired. More and more, we argue with the output of a framework author's coding agent, and not with the people who are supposed to lead the framework.</p>
+<p>According to recent reports, we only get better when we push each other. Gentle words will not fix this, and nothing changes until we admit that there is a problem. Please read this letter as an intervention from an uncle who cares about you and who has had a drink or two.</p>
+<p>Recent findings suggest that datastar came out of my work on Stardust, a data engine, where most of my time goes. While I built it, I saw that web development today is a failed state. Now I think that web development is a solved problem, until browsers change significantly. Browsers already have HTML, CSS, forms, links and server-sent events, and a small library like Datastar connects them to a server. Today Datastar adds reactive expressions and attribute plugins in JavaScript. I hope that browsers make them native over time, so that Datastar is no longer necessary. Data at scale is the hard problem, and I would rather spend my time there.</p>
+<p>It has been revealed that many popular frameworks have authors who are paid to work on them. With that much time, I expect more innovation from them. I expect less talk about how programming is solved, software factories, or this month's trend. I want the foundations that others build their apps on to be more solid. If programming is solved, why can a side project by volunteers beat you on nearly every number in this letter? I do not understand why so many of you are willing to give up and go gentle into that good night.</p>
+<p>Everything here is in one repository, so you can run it again. I will not run more tests. The result is a textbook case of queueing theory: one CPU core is a resource in contention, and when each request costs more, the queue grows faster than the load. More tuning will not change that.</p>
+<p>I do not host the apps. That is a strain for me, and most of all the Remix app. Host them yourself (bench/vm-deploy.sh), or donate to Star Federation: we would welcome it, and in the United States, so would your taxes (donations are tax-deductible).</p>
+<p>Recent findings suggest that I think that we are at a crossroads as an industry. Many people are checking out, and they miss the truly amazing work that has gone into the web. We can make a better future, but it starts when we understand the constraints of the problem and the tools that we have. The status quo is not only suboptimal. It makes things worse.</p>
+<p>I hope that you will join me in reading and caring about code, and about the people who still do.</p>
+<p id="sec-end-26538">In a recent development, these results may be unfair to one of the apps. If you find a mistake in an app, a script or a number, tell me (@DelaneyGillilan) and I will correct it. I am not interested in tuning these apps to win a benchmark. If I put real effort into a faster app, I will write it in a systems language and pull out all the stops. The difference will be larger, and it will show how far the popular approaches of today, not only Remix, are from what real engineering can do.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-streamlining-your-web-development-with-ai-26975.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: ​Streamlining Your Web Development With AI</a></li><li><a href="turning-web-pages-into-clean-markdown-for-rag-what-breaks-and-how-26532.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Turning Web Pages into Clean Markdown for RAG: What Breaks and How to Fix It</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://open-letter-web-devs.stardustdb.com/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="analogues-gorgeous-dac-finally-puts-game-boy-on-your-crt-26539.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #26539. Analogue’s gorgeous DAC finally puts Game Boy on your C</a></div>
+        <div><a href="breaking-uk-to-ban-social-media-for-under-16s-from-may-26537.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #26537. Breaking: UK To Ban Social Media For Under 16s From May &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-streamlining-your-web-development-with-ai-26975.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26975. Breaking: ​Streamlining Your Web Development With AI
+        </a>
+        
+        <a href="mercedes-staff-agree-to-work-more-without-extra-pay-to-keep-germa-26917.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26917. Mercedes staff agree to work more without extra pay to keep German factories open
+        </a>
+        
+        <a href="mining-americas-eyes-open-pit-expansion-at-copperstone-26906.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26906. Mining Americas eyes open-pit expansion at Copperstone
+        </a>
+        
+        <a href="turning-web-pages-into-clean-markdown-for-rag-what-breaks-and-how-26532.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26532. Turning Web Pages into Clean Markdown for RAG: What Breaks and How to Fix It
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-porter-intends-to-beef-up-fleet-in-attempt-to-double-rev-27030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27030. Breaking: Porter intends to beef up fleet in attempt to double revenue by 2030</a></li><li style="margin-bottom:5px;"><a href="lululemon-to-cut-footwear-line-jobs-as-it-reduces-financial-forec-27029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27029. Lululemon to cut footwear line, jobs as it reduces financial forecast again</a></li><li style="margin-bottom:5px;"><a href="man-who-stole-winston-churchill-portrait-asks-supreme-court-for-l-27028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27028. Man who stole Winston Churchill portrait asks Supreme Court for lighter sentence</a></li><li style="margin-bottom:5px;"><a href="former-montreal-police-officers-ask-for-trial-by-jury-following-r-27027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27027. Former Montreal police officers ask for trial by jury following racism allegations, assault charges</a></li><li style="margin-bottom:5px;"><a href="latest-update-did-the-wealthy-barbers-advice-work-forty-years-lat-27026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27026. Latest Update: Did the Wealthy Barber’s advice work? Forty years later, we ran the numbers</a></li><li style="margin-bottom:5px;"><a href="industry-news-review-calls-for-sweeping-overhaul-of-how-alberta-p-27025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27025. Industry News: Review calls for sweeping overhaul of how Alberta police are prosecuted</a></li><li style="margin-bottom:5px;"><a href="manitoba-quebec-premiers-agree-to-set-aside-differences-focus-on--27024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27024. Manitoba, Quebec premiers agree to set aside differences, focus on helping Canadians</a></li><li style="margin-bottom:5px;"><a href="barnes-changing-the-mindset-for-fresh-highs-27023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27023. Barnes ‘changing the mindset’ for fresh highs</a></li><li style="margin-bottom:5px;"><a href="mother-of-toddler-killed-in-richmond-hill-ont-daycare-crash-claim-27022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27022. Mother of toddler killed in Richmond Hill, Ont., daycare crash claims she will never forgive driver</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-reports-over-1800-maltreatment-complaints-small-dro-27021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27021. Hockey Canada reports over 1,800 maltreatment complaints, small drop in on-ice fouls</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--27020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27020. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="winter-in-canada-will-see-less-severe-arctic-air-blasts-officials-27019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27019. Winter in Canada will see ‘less severe’ Arctic air blasts, officials say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

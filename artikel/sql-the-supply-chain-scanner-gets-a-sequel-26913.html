@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL: The Supply Chain Scanner Gets a Sequel</title>
+    <meta name="description" content="It has been revealed that last time I wrote about building an npm malware scanner on AWS: a fetcher, a few queues, some Lambdas, an ECS fleet running stati">
+    <meta name="keywords" content="supply, chain, scanner, gets, sequel">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/sql-the-supply-chain-scanner-gets-a-sequel-26913.html">
+    <meta property="og:title" content="SQL: The Supply Chain Scanner Gets a Sequel">
+    <meta property="og:description" content="It has been revealed that last time I wrote about building an npm malware scanner on AWS: a fetcher, a few queues, some Lambdas, an ECS fleet running stati">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/cover.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/sql-the-supply-chain-scanner-gets-a-sequel-26913.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "SQL: The Supply Chain Scanner Gets a Sequel", "image": ["https://www.databricks.com/sites/default/files/2026-12/cover.png"], "datePublished": "Tue, 12/08/2026 - 20:34", "dateModified": "2026-12-09T03:43:26.235495", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/sql-the-supply-chain-scanner-gets-a-sequel-26913.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "SQL: The Supply Chain Scanner Gets a Sequel", "item": "https://railfansday.github.io/artikelsemuanew/artikel/sql-the-supply-chain-scanner-gets-a-sequel-26913.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding SQL: The Supply Chain Scanner Gets a Sequel?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that last time I wrote about building an npm malware scanner on AWS: a fetcher, a few queues, some Lambdas, an ECS fleet running static analysis, and an LLM at the end deciding what a human should look at. It scanned about 20,000 packages a day and funneled them down to roughly "}}, {"@type": "Question", "name": "What are the key details about SQL: The Supply Chain Scanner Gets a Sequel?", "acceptedAnswer": {"@type": "Answer", "text": "This post is about what happened when we moved that work onto a lakehouse and the scanner stopped being a pipeline. The latest project is called Malware Aquarium. The joke is that a zoo keeps animals separately and an aquarium is one connected body of water. The engineering version of the joke is th"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Tue, 12/08/2026 - 20:34">
+    <meta property="article:modified_time" content="2026-12-09T03:43:26.235495">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SQL: The Supply Chain Scanner Gets a Sequel">
+    <meta name="twitter:description" content="It has been revealed that last time I wrote about building an npm malware scanner on AWS: a fetcher, a few queues, some Lambdas, an ECS fleet running stati">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/cover.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>SQL: The Supply Chain Scanner Gets a Sequel</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Tue, 12/08 &bull; ⏱️ 14 min read (2796 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=SQL: The Supply Chain Scanner Gets a Sequel%20https://railfansday.github.io/artikelsemuanew/artikel/sql-the-supply-chain-scanner-gets-a-sequel-26913.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=SQL: The Supply Chain Scanner Gets a Sequel&url=https://railfansday.github.io/artikelsemuanew/artikel/sql-the-supply-chain-scanner-gets-a-sequel-26913.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that last time I wrote about building an npm malware scanner on AWS: a fetcher, a few queues, some Lambdas, an ECS fleet running static analysis, and an LLM at the end deciding what a human should look at.</li><li style='margin-bottom:6px;'>This post is about what happened when we moved that work onto a lakehouse and the scanner stopped being a pipeline.</li><li style='margin-bottom:6px;'>Four things changed, and they are the four sections of this post:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26913"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26913"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26913"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="SQL: The Supply Chain Scanner Gets a Sequel" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/cover.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26913">It has been revealed that last time I wrote about building an npm malware scanner on AWS: a fetcher, a few queues, some Lambdas, an ECS fleet running static analysis, and an LLM at the end deciding what a human should look at. It scanned about 20,000 packages a day and funneled them down to roughly 20 candidates. It worked. We called it malware-zoo, because that is what it was: a collection of cages, each one holding a single specimen, each specimen looked at once and then filed.</p>
+<p>This post is about what happened when we moved that work onto a lakehouse and the scanner stopped being a pipeline. The latest project is called Malware Aquarium. The joke is that a zoo keeps animals separately and an aquarium is one connected body of water. The engineering version of the joke is that a pipeline makes one decision per package and forgets, while a corpus lets you ask any question about everything you have ever collected, in SQL, today.</p>
+<p>Four things changed, and they are the four sections of this post:.</p>
+<p>The original post gave three reasons to build instead of buy: understanding the problem space, controlling what counts as malicious, and no black boxes. All three still hold. But the zoo had a structural limit that only highlighted up once it had been running for a while.</p>
+<p>Every stage filtered. The fetcher saw 20,000 packages, the enricher kept the 500 with install scripts, static analysis kept 200, the LLM kept 20. That funnel is exactly what you want for cost. It is exactly what you do not want for research. When a newly introduced campaign lands and you learn a new tell, the 19,500 packages the enricher dropped on day one are gone. You never stored the tarballs, you never stored the file inventory, and you certainly did not store the ones with no install script, which is where the campaign was hiding.</p>
+<p>In a recent development, A pipeline answers "is this package bad?" once, at ingest time, with the rules you had that day. A corpus answers "which packages, ever, match this hypothesis?" with the rules you have now. The second question is the one researchers actually ask, and the zoo could not answer it.</p>
+<p>The other limit was shape. Queue-connected stages are a line. Real supply-chain evidence is not a line. It is npm publish events, GitHub pushes, commit authorship, branch names, download counts, takedown holders, YARA matches, and LLM verdicts, all describing the same handful of operators from different angles. You cannot join across a line. You can join across tables.</p>
+<p>The AWS design was EventBridge, Fetcher Lambda, SQS, Enricher Lambda, SQS, ECS workers running GuardDog and YARA, SQS, Analyzer Lambda calling LLMs on Bedrock, S3. Each arrow was a queue and each box filtered the next.</p>
+<p>According to recent reports, the Aquarium keeps exactly one piece of that: capture. A small AWS service we call the firehose follows the npm changes feed, fetches every packument, downloads every tarball, and writes immutable manifests and content-addressed artifacts to S3. It never filters. Detection signals cannot delay or prevent collection, which is a deliberate inversion of the zoo, where the enricher decided what static analysis was allowed to see.</p>
+<p>Everything after capture lives in Delta tables in Unity Catalog, organized by data domain rather than by processing stage:.</p>
+<p>The crawlers that used to be queue consumers are now jobs that read a readiness predicate and write their own column. The translation from the old design to the newly introduced one is mechanical, and writing it down was the moment the design clicked:.</p>
+<p>Backfill, reprioritization, and audit stop being features you build. They are queries you run.</p>
+<p>In a recent development, the "heatmap" framing comes from what this does to coverage. In the zoo, coverage was a single number per stage: how many packages made it through. In the Aquarium, coverage is a matrix. One axis is the package version. The other is every producer that could have observed it: metadata snapshot, metadata diff, exploder, YARA ruleset version, deobfuscator, binary playbook, LLM, human. Each cell is either observed, pending, or not applicable, and each cell is a row in a table. The ingestion-health dashboard is literally that matrix rendered over time, and the factory's maintenance probes are SQL assertions over it.</p>
+<p>The one thing that still gets rationed is the LLM, because it is still the only genuinely expensive component. In the zoo, a hand-tuned filter decided what reached it. In the Aquarium, each producer writes a calibrated log-likelihood-ratio contribution to an append-only table, partitioned by producer so writers never collide, and the threat score is a GROUP BY sum that the LLM gate reads. Weights are estimated from the labeled corpus, not typed in. Common signals like "new package" and "low downloads" fire on over a third of everything and end up with a likelihood ratio near one, which is to say they stop outvoting the rare signals that matter.</p>
+<p>This is the unlock. Everything else in the post is in service of it.</p>
+<p>In the zoo, learning a latest campaign tell meant writing a rule and waiting for the next matching package to arrive. In the Aquarium, it means writing a query and running it against every package, push, and commit we have ever stored. We formalized the loop and called it GRID: Generalize an incident, Retrohunt history, Investigate matches, Detect new ones.</p>
+<p>It has been revealed that the research object is a versioned SQL hunt, not a score. Each hunt has a stable identity, a hypothesis written in words, and a sequence of SQL revisions that are never edited in place. A hit means "this evidence matches this hypothesis," not "this account is malicious." There is no composite risk score and no severity ladder. We tried that first and the named incident cohorts did not beat the control's background alert rate. Changing a normalization rule changed which historical campaigns were visible, which told us the interesting variable was the query, not the weights.</p>
+<p>Two recent retrohunts show the shape of the work.</p>
+<p>In a recent development, ghostAction. GitGuardian published a report on a GitHub Actions credential-harvesting campaign on October 7. Five days later we ran three revisions against the commit enrichment cache, pinned to a single Delta version so the comparison was honest. Revision one matched the report's exact commit subjects and found 236 commits in the window. Revision two generalized to "security or audit near workflow" and found 18,421. Revision three kept the latest subject family revision two had exposed and dropped the cleanup noise, landing at 11,072. On October 8 alone, revision three found 8,310 repositories carrying an "Add security audit workflow" commit, each its own commit object rather than one commit copied across forks. Revision one found zero that day. The campaign had changed its subject line and the seed signature was already stale.</p>
+<p>Industry observers note that the point is not the count. The point is that the comparison between revisions ran on the same source version, the same date range, and the same UTC session, so the delta is attributable to the SQL and nothing else. The rendered SQL, result exports, and source anchors are archived alongside the hunt. A view is not a historical record because it changes when the source changes. A pinned retrohunt is.</p>
+<p id="sec-mid-26913">The repo-spray gap. In early November we fixed a bug in the hourly push scorer: the daily per-actor rollup had been counting per batch-day rather than per-event day since the incremental path went live in August. Fixing it forward was an afternoon. The question that matters for a detection team is what the old logic missed. In the zoo that question was unanswerable. Here it was a read-only replay of the detector's own predicate against the stored pushes, compared to the gold table on the same keys. The recompute matched the fixed production logic exactly for the two post-fix weeks, which validated the method, and then indicated the scorer had missed 83 percent of repo-spray actor-days and 84 percent of coordination windows for the eleven weeks before. Two of those weeks had nothing stored at all, which is a pipeline question we would never have found without the replay.</p>
+<p>Sources indicate that we did not backfill those alerts. The missed population was dominated by CI robots without the [bot] suffix, mirror accounts, and the same large collaborative repositories triage already treats as noise. Writing 106,000 weeks-old alerts into an append-only ledger would have drowned the people reading it. Instead the replay became the baseline revision of a hunt, and the next revision dropped actors whose repositories all belong to one owner. That decision was only possible because we could see the entire missing population at once and judge it, rather than discover it one alert at a time.</p>
+<p>According to recent reports, the npm side has the same property. When npm takes a package down with a security holder, the corpus already has its files. A daily query lists every held package that no narrow YARA rule or metadata signal ever flagged. Each of those is a specimen the Aquarium would not have surfaced on its own, and each is a rule waiting to be written. The zoo discarded exactly these: no install script, no static hit, never reached the LLM, gone.</p>
+<p>If you have run a SIEM, you know the identity problem. The same human demonstrates up as an Okta user, an AWS principal, a Google Workspace email, a hostname, and a Slack handle. Detection logic that cannot map those identifiers to one entity either misses the lateral movement or alerts five times on it. Lakewatch, the Databricks security lakehouse, calls the fix actor profiles: correlate the identifiers of the same identity across systems so alerts match across key types.</p>
+<p>Supply-chain data has the identical problem with different nouns, and the Aquarium solves it the same way.</p>
+<p>An npm publisher is an email. A GitHub push is an actor login. A commit has a freely spoofable author name and email, and separately a linked GitHub account that GitHub resolved from that email, which is not spoofable. A malicious package declares a repository URL, which is usually the project it is impersonating rather than the attacker's. None of these keys match each other by string equality, and the ones that do often point at the victim.</p>
+<p>So we built the mappings as tables, with the same discipline a SIEM applies:.</p>
+<p>Recent findings suggest that canonicalize before joining. An npm operator who registers a.y.al, ayal, and ayal+wallet at Gmail has one inbox. We collapse those to one canonical operator key, but only at Gmail domains where dots are insignificant, because stripping dots at a corporate domain would fuse unrelated people. That single helper is the join key for operator clustering, the email match path, and the flagged-operator-in-repo fusion join, so every consumer agrees on who is who.</p>
+<p>Industry observers note that profile the hard-to-forge key. The per-account identity profile aggregates commit enrichment to the grain of the linked GitHub account, across every repo. One account committing under many distinct git names and emails is real evidence of impersonation tradecraft, because the account is resolved by GitHub and the author string is typed by the attacker. This is the pivot that ties the push-event world to the commit world, and the table you join against when a flagged repo needs to become a list of the humans behind it.</p>
+<p>Label what the match means, not just that it matched. The watchlist join cross-references scanner ground truth against GitHub activity through three paths: same declared repo, publisher email in commit authorship, npm username equal to GitHub login. Each hit carries a role. fork_of_upstream means the match is inherited history. victim_maintainer means an established maintainer of the declared repo published a malicious version, which is a compromised account, and their GitHub activity is the victim's ordinary work. impersonated_upstream means someone other than the publisher owns the declared repo. Only publisher_actor can point at attacker infrastructure. Without the role, the join produces a list of popular open-source projects and the analyst spends the day clearing false positives against MetaMask.</p>
+<p>It has been revealed that measure every scoring term against the whole population before keeping it. Three identity signals that sounded good were removed after being measured against the full enrichment cache. "Any unsigned commit" fired on 47 percent of repos, because unsigned is GitHub's default. "More than two distinct identities" fired on 20 percent, because that is collaboration. "One git email worn by several accounts" fired on exactly zero, because GitHub resolves an email to at most one account and the condition is structurally unreachable from this source. All three are still emitted as triage evidence. None contribute to a score. You can only do that audit when the whole population is a table.</p>
+<p>Recent findings suggest that the SIEM lesson transfers directly. Identity mapping is not a detector. It is the substrate that makes every detector's output mean something, and it has to be built once, canonically, and reused by every consumer.</p>
+<p>Once the corpus is queryable, the identity mappings are tables, and hunts are versioned SQL, the remaining bottleneck is a person sitting down to run the loop. So we started scheduling the loop.</p>
+<p>According to recent reports, the factory is a set of agent roles that run inside the Databricks workspace on Lakeflow Jobs, read the Aquarium's tables, and leave their results in a ledger, in GitHub issues, and in dated evidence documents. It is built in three layers, in a specific order: mechanical, then gated, then judgment.</p>
+<p>The fences matter more than the prompts. The jobs run as a dedicated service principal that can read both catalogs, write only to the factory schema, and touch nothing else. The agent's SQL tool is read-only with a syntactic guard. Its ledger tools are parameterized writes to the factory schema. It cannot reach GitHub or Slack directly; it queues rows in an outbox that a relay on the operator's host drains every fifteen minutes, deduplicating issue creation against the live tracker. It cannot close issues, open PRs, deploy, or fetch any host but the npm registry. Every rule the roles follow is the kind of rule a good junior analyst follows: every number comes from a query you ran this run, name the table and the window, distinguish a signal from a finding from a clean result, say "queued" never "posted," never execute package contents.</p>
+<p>Industry observers note that two roles are live. The maintenance checker runs daily and classifies failing probes as a known condition, a transient, or a real failure, filing one deduplicated problem per real failure. The takedown triager runs daily after the holder alert, pulls the held-and-unflagged packages from the query I described above, inspects each one's file inventory and metadata snapshot, and records a verdict: spam, dependency confusion, test package, real loader, or unknown. For a confident real loader it posts an authoring pack to the YARA queue: the version to diff, the files to read, what to anchor a rule on.</p>
+<p>Industry observers note that that last role closes the loop the zoo could never close. Package gets taken down. Corpus already has the bytes. Agent reads them through SQL, never executing anything. Verdict lands in a table. Rule gets written. Rule runs against every blob the corpus has ever stored, not just tomorrow's.</p>
+<p>The zoo had a good scanner. It found real malware and it taught us the problem space, which was the whole point of building instead of buying. What it could not do was remember or continuously reason. Every package got one look, with that day's rules, and then the evidence was gone.</p>
+<p>According to recent reports, the Aquarium changes this by persisting everything in standard tables, transforming supply-chain security into a modern detection engineering discipline. The same threat hunting practices used in Lakewatch and SIEM systems over CloudTrail or Okta logs now apply directly to developer ecosystems. A latest campaign report triggers a retrohunt query over historical commits. A detector bug becomes a read-only replay that quantifies missed activity across prior weeks. And instead of analysts burning out on manual review loops, the AI research factory continuously operates over this corpus on a schedule—triaging takedowns, authoring detection rules, and leaving clean execution logs for human review.</p>
+<p id="sec-end-26913">Recent findings suggest that loops were an anti-pattern in the first post because they meant brittle Python scripts endlessly polling APIs and hitting rate limits. The loop that actually breaks the anti-pattern is the autonomous AI research factory running on top of the Aquarium: telemetry streams sit still in the lakehouse, while structured AI agents continuously execute research, reasoning, and detection loops without manual overhead.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-where-robotics-can-deliver-real-value-in-the-food-s-22411.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Where Robotics Can Deliver Real Value In The Food Supply Chain</a></li><li><a href="star-treks-22-episode-sequel-series-just-complicated-kirks-timeli-25466.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">’Star Trek’s 22-Episode Sequel Series Just Complicated Kirk’s Timeline</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="white-house-communications-director-steven-cheung-to-step-down-26914.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #26914. White House communications director Steven Cheung to st</a></div>
+        <div><a href="breaking-the-fed-is-likely-to-raise-interest-rates-on-dec-9-heres-26912.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #26912. Breaking: The Fed is likely to raise interest rates on  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-where-robotics-can-deliver-real-value-in-the-food-s-22411.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22411. Latest Update: Where Robotics Can Deliver Real Value In The Food Supply Chain
+        </a>
+        
+        <a href="latest-update-ge-vernova-will-supply-aeroderivative-units-for-upc-26777.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26777. Latest Update: GE Vernova Will Supply Aeroderivative Units for Upcoming Canadian Power Plant
+        </a>
+        
+        <a href="securing-uranium-supply-to-support-future-nuclear-power-26775.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26775. Securing Uranium Supply to Support Future Nuclear Power
+        </a>
+        
+        <a href="industry-news-abolishing-stamp-duty-land-tax-would-boost-local-ho-26759.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26759. Industry News: Abolishing Stamp Duty Land Tax Would Boost Local Housing Supply and Transactions Across England
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-porter-intends-to-beef-up-fleet-in-attempt-to-double-rev-27030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27030. Breaking: Porter intends to beef up fleet in attempt to double revenue by 2030</a></li><li style="margin-bottom:5px;"><a href="lululemon-to-cut-footwear-line-jobs-as-it-reduces-financial-forec-27029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27029. Lululemon to cut footwear line, jobs as it reduces financial forecast again</a></li><li style="margin-bottom:5px;"><a href="man-who-stole-winston-churchill-portrait-asks-supreme-court-for-l-27028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27028. Man who stole Winston Churchill portrait asks Supreme Court for lighter sentence</a></li><li style="margin-bottom:5px;"><a href="former-montreal-police-officers-ask-for-trial-by-jury-following-r-27027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27027. Former Montreal police officers ask for trial by jury following racism allegations, assault charges</a></li><li style="margin-bottom:5px;"><a href="latest-update-did-the-wealthy-barbers-advice-work-forty-years-lat-27026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27026. Latest Update: Did the Wealthy Barber’s advice work? Forty years later, we ran the numbers</a></li><li style="margin-bottom:5px;"><a href="industry-news-review-calls-for-sweeping-overhaul-of-how-alberta-p-27025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27025. Industry News: Review calls for sweeping overhaul of how Alberta police are prosecuted</a></li><li style="margin-bottom:5px;"><a href="manitoba-quebec-premiers-agree-to-set-aside-differences-focus-on--27024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27024. Manitoba, Quebec premiers agree to set aside differences, focus on helping Canadians</a></li><li style="margin-bottom:5px;"><a href="barnes-changing-the-mindset-for-fresh-highs-27023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27023. Barnes ‘changing the mindset’ for fresh highs</a></li><li style="margin-bottom:5px;"><a href="mother-of-toddler-killed-in-richmond-hill-ont-daycare-crash-claim-27022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27022. Mother of toddler killed in Richmond Hill, Ont., daycare crash claims she will never forgive driver</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-reports-over-1800-maltreatment-complaints-small-dro-27021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27021. Hockey Canada reports over 1,800 maltreatment complaints, small drop in on-ice fouls</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--27020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27020. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="winter-in-canada-will-see-less-severe-arctic-air-blasts-officials-27019.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #27019. Winter in Canada will see ‘less severe’ Arctic air blasts, officials say</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

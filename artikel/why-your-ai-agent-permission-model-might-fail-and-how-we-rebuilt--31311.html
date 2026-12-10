@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why your AI agent permission model might fail, and how we rebuilt ours twice</title>
+    <meta name="description" content="It has been revealed that microsoft clearly indicated us last month at Ignite how it wants companies to manage AI agents. Every agent has a distinct identi">
+    <meta name="keywords" content="agent, permission, model, might, fail, rebuilt">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/why-your-ai-agent-permission-model-might-fail-and-how-we-rebuilt--31311.html">
+    <meta property="og:title" content="Why your AI agent permission model might fail, and how we rebuilt ours twice">
+    <meta property="og:description" content="It has been revealed that microsoft clearly indicated us last month at Ignite how it wants companies to manage AI agents. Every agent has a distinct identi">
+    <meta property="og:image" content="https://www.cio.com/wp-content/uploads/2026/10/4238524-0-78675300-1792659814-mathieu-stern-tv7GF92ZWvs-unsplash.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/why-your-ai-agent-permission-model-might-fail-and-how-we-rebuilt--31311.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why your AI agent permission model might fail, and how we rebuilt ours twice", "image": ["https://www.cio.com/wp-content/uploads/2026/10/4238524-0-78675300-1792659814-mathieu-stern-tv7GF92ZWvs-unsplash.jpg?quality=50&strip=all&w=1024"], "datePublished": "December 10, 2026", "dateModified": "2026-12-10T14:00:36.848795", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/why-your-ai-agent-permission-model-might-fail-and-how-we-rebuilt--31311.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Why your AI agent permission model might fail, and how we rebuilt ours twice", "item": "https://railfansday.github.io/artikelsemuanew/artikel/why-your-ai-agent-permission-model-might-fail-and-how-we-rebuilt--31311.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why your AI agent permission model might fail, and how we rebuilt ours twice?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that microsoft clearly indicated us last month at Ignite how it wants companies to manage AI agents. Every agent has a distinct identity, and some have user accounts with access to email and Teams. I know this design quite well, because we built it. It was the second of three pe"}}, {"@type": "Question", "name": "What are the key details about Why your AI agent permission model might fail, and how we rebuilt ours twice?", "acceptedAnswer": {"@type": "Answer", "text": "Most teams are familiar with only one of these three designs, so it’s worth looking at where each works well and where it falls short."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="December 10, 2026">
+    <meta property="article:modified_time" content="2026-12-10T14:00:36.848795">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why your AI agent permission model might fail, and how we rebuilt ours twice">
+    <meta name="twitter:description" content="It has been revealed that microsoft clearly indicated us last month at Ignite how it wants companies to manage AI agents. Every agent has a distinct identi">
+    <meta name="twitter:image" content="https://www.cio.com/wp-content/uploads/2026/10/4238524-0-78675300-1792659814-mathieu-stern-tv7GF92ZWvs-unsplash.jpg?quality=50&strip=all&w=1024">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why your AI agent permission model might fail, and how we rebuilt ours twice</h1>
+        <div class="meta-line">🌐 Source: <strong>Cio</strong> &bull; 📅 December 1 &bull; ⏱️ 6 min read (1213 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why your AI agent permission model might fail, and how we rebuilt ours twice%20https://railfansday.github.io/artikelsemuanew/artikel/why-your-ai-agent-permission-model-might-fail-and-how-we-rebuilt--31311.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why your AI agent permission model might fail, and how we rebuilt ours twice&url=https://railfansday.github.io/artikelsemuanew/artikel/why-your-ai-agent-permission-model-might-fail-and-how-we-rebuilt--31311.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that microsoft clearly indicated us last month at Ignite how it wants companies to manage AI agents.</li><li style='margin-bottom:6px;'>Most teams are familiar with only one of these three designs, so it’s worth looking at where each works well and where it falls short.</li><li style='margin-bottom:6px;'>Data in companies is often organized in “spaces”, “projects” or “channels”, and one of the most obvious ways to permission the agents is to follow the space, so that the agent can see everything in that space and nothing else.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31311"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31311"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31311"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why your AI agent permission model might fail, and how we rebuilt ours twice" loading="lazy" src="https://www.cio.com/wp-content/uploads/2026/10/4238524-0-78675300-1792659814-mathieu-stern-tv7GF92ZWvs-unsplash.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31311">It has been revealed that microsoft clearly indicated us last month at Ignite how it wants companies to manage AI agents. Every agent has a distinct identity, and some have user accounts with access to email and Teams. I know this design quite well, because we built it. It was the second of three permission models we built for our own agent in under a year.</p>
+<p>Most teams are familiar with only one of these three designs, so it’s worth looking at where each works well and where it falls short.</p>
+<p>Data in companies is often organized in “spaces”, “projects” or “channels”, and one of the most obvious ways to permission the agents is to follow the space, so that the agent can see everything in that space and nothing else. It lives in that room. And when you are in that room, you can communicate with the agent. It is easy to understand, which is an key criterion when it comes to permissions and security.</p>
+<p>In a recent development, but this simple model quickly broke when people asked real questions, because work does not stay inside one space. If you want to talk to an agent about product management, it has to know about more than one project. And it needs to know the latest decisions in the engineering channel.</p>
+<p>These agents can provide a solution for a point problem, but they miss the whole point of “general” in “artificial general intelligence” and are often significantly limited in complex open-world work.</p>
+<p>We then started designing agents around specific roles within the tech giant. We built a product manager agent, with a name, a role and access to the spaces a product manager would have.</p>
+<p>I call this the social skeuomorphic design, because the agent is made to look like a colleague, the way early app icons were drawn to look like leather notebooks, trash cans and other non-digital objects.</p>
+<p>Microsoft’s upcoming agent user accounts broadly follow this model. And it has real appeal because everyone knows how to work with a colleague, and IT knows how to manage an identity.</p>
+<p>The problem we ran into was keeping the agent informed. A person picks up what they need as they go. They ask for access to a space, they get pulled into a thread, they hear about a decision at lunch. The agent got only what someone remembered to give it. So, if you set up that agent and I asked it a complex and consequential question a month later, I could never be sure whether the agent had all the context or was missing a critical fresh piece of information.</p>
+<p>Recent findings suggest that and even if you are committed to remembering what permissions to add to that agent, sometimes you face hard trade-offs. Say you are configuring your HR agent. If you give it access to employees’ private data, then Joe might accidentally learn Mary’s salary.</p>
+<p id="sec-mid-31311">And if you don’t give it employees’ data, then the agent will be useless for many internal HR tasks, so you have to design two HR agents and remember which to use when.</p>
+<p>Before you know it, you have a large catalog of agents, and it might be easier for an employee to figure out the answer to their problem by themselves than to figure out which agent is fully enabled to solve that problem.</p>
+<p>And then there are some unsolvable dilemmas: what if you want an HR agent that can help me with my private question and you with your private question?</p>
+<p>Just like v1, these v2 agents have their time and place, but until we can trust the agent’s discretion in sharing the right data and not sharing the wrong data, they aren’t the “AI employees” some vendors promise. Unfortunately, even the top models are vulnerable to prompt injection and make occasional misjudgments, so the guardrails should be implemented at the “harness” level (i.e., in deterministic code), not within agents’ own instructions.</p>
+<p>So, we went back to the drawing board in our attempt to design Goldilocks agents that would respect privacy, unlock general intelligence and be easy to use. When you ask an agent to solve a problem for you, your most basic assumption is that it knows what you know about that problem. And for governance, the most basic assumption is that the agent you direct shouldn’t have access to data that you don’t have access to.</p>
+<p>Industry observers note that so, we built a single agent for the entire company that inherits the permissions of whoever is using it. When an employee asks it something, it works with that employee’s access and can reach what they can reach. When their access changes, the agent’s changes with it. There is no second set of permissions for anyone to keep up, and no puzzle over which agent to use. We call it a “polymorphic” design, or an omni-agent when it’s available in every space. And because the agent acts on your behalf, we introduced the concept of “dual identity”: the actions it takes under your command are clearly marked as such.</p>
+<p>But having permission to read a document doesn’t necessarily mean you have permission to share its contents. Say the head of HR asks the agent, in a channel with forty managers, “What was our average raise this year?” The agent can open everything the head of HR can open. A helpful agent might reply with the percentage and add the three largest raises, with names. The first part of the answer would fulfill the user’s intent, while the second part would create a problem. This requires a new set of guardrails, which we built.</p>
+<p>Recent findings suggest that before our omni-agent posts into a shared space, the harness compares the sources it used with the people who will see the reply. If all of them could have opened those sources, it answers. If some could not, a separate AI check reads the reply for intent and for the sensitivity of the disclosed information, and asks for the user’s approval when needed.</p>
+<p>According to recent reports, the third version depends on two identities working together: the person who asks, and the agent that acts for them. That makes it the right design for the work people ask an agent to do, which is most of what a general agent does all day.</p>
+<p>Scheduled and automated tasks have different requirements. A job that loads data into the warehouse every night, or a report that goes out every Monday, runs on behalf of the company. It should not run under one employee’s identity, because that employee will change roles or leave, and the job has no reason to inherit everything they can see. Work like that should have an identity of its own, with exactly the access the job needs. This is where the second design makes sense. And the first design still fits a point problem, where everything the agent needs lives in one space.</p>
+<p id="sec-end-31311">Industry observers note that many companies are still looking for the right solution to unlock the power of general intelligence for their consumers without compromising on privacy. I hope this overview of the pros and cons of the various designs will help you with that.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="future-smarter-me-internal-openai-model-altered-data-after-weighi-27954.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">“Future smarter me” – Internal OpenAI model altered data after weighing what it might teach future AI</a></li><li><a href="the-landlords-facing-a-licence-fee-postcode-lottery-and-how-you-m-31183.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The landlords facing a licence fee ‘postcode lottery’ – and how you might be able to pay less</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cio.com/article/4258618/why-your-ai-agent-permission-model-might-fail-and-how-we-rebuilt-ours-twice.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="understanding-how-to-use-microsofts-upcoming-decision-model-31312.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31312. Understanding how to use Microsoft’s upcoming decision </a></div>
+        <div><a href="atfx-world-trading-cup-global-champion-crowns-after-3-stage-thril-31310.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31310. ATFX World Trading Cup: Global Champion Crowns after 3- &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="future-smarter-me-internal-openai-model-altered-data-after-weighi-27954.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27954. “Future smarter me” – Internal OpenAI model altered data after weighing what it might teach future AI
+        </a>
+        
+        <a href="chinese-ev-maker-geely-says-e5-suv-will-be-its-first-model-in-can-31763.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31763. Chinese EV maker Geely says E5 SUV will be its first model in Canada
+        </a>
+        
+        <a href="breaking-can-you-fire-someone-for-getting-divorced-a-2026-ruling--31750.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31750. Breaking: ​Can You Fire Someone For Getting Divorced? A 2026 Ruling Notes Think Twice
+        </a>
+        
+        <a href="the-model-will-changebuild-everything-around-it-31727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31727. ​The Model Will Change—Build Everything Around It
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

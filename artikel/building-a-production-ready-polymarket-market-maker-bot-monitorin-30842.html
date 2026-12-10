@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability</title>
+    <meta name="description" content="Day 26 of 30 — Building a Production-Ready Polymarket Market Maker Bot with Python. A trading bot can execute orders, manage inventory, enforce risk limits">
+    <meta name="keywords" content="building, production, ready, polymarket, market, maker">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/building-a-production-ready-polymarket-market-maker-bot-monitorin-30842.html">
+    <meta property="og:title" content="Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability">
+    <meta property="og:description" content="Day 26 of 30 — Building a Production-Ready Polymarket Market Maker Bot with Python. A trading bot can execute orders, manage inventory, enforce risk limits">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf8gvf95qbfndl2713ug.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/building-a-production-ready-polymarket-market-maker-bot-monitorin-30842.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf8gvf95qbfndl2713ug.png"], "datePublished": "2026-12-10T13:41:02", "dateModified": "2026-12-10T13:51:19.339166", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/building-a-production-ready-polymarket-market-maker-bot-monitorin-30842.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "Business & Policy", "item": "https://railfansday.github.io/artikelsemuanew/category-business-policy.html"}, {"@type": "ListItem", "position": 3, "name": "Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability", "item": "https://railfansday.github.io/artikelsemuanew/artikel/building-a-production-ready-polymarket-market-maker-bot-monitorin-30842.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, an?", "acceptedAnswer": {"@type": "Answer", "text": "Day 26 of 30 — Building a Production-Ready Polymarket Market Maker Bot with Python."}}, {"@type": "Question", "name": "What are the key details about Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, an?", "acceptedAnswer": {"@type": "Answer", "text": "A trading bot can execute orders, manage inventory, enforce risk limits, and recover from unexpected restarts."}}]}</script>
+    <meta property="article:section" content="Business &amp; Policy">
+    <meta property="article:published_time" content="2026-12-10T13:41:02">
+    <meta property="article:modified_time" content="2026-12-10T13:51:19.339166">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability">
+    <meta name="twitter:description" content="Day 26 of 30 — Building a Production-Ready Polymarket Market Maker Bot with Python. A trading bot can execute orders, manage inventory, enforce risk limits">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf8gvf95qbfndl2713ug.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-business-policy.html" class="cat-badge">Business & Policy</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 7 min read (1444 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability%20https://railfansday.github.io/artikelsemuanew/artikel/building-a-production-ready-polymarket-market-maker-bot-monitorin-30842.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability&url=https://railfansday.github.io/artikelsemuanew/artikel/building-a-production-ready-polymarket-market-maker-bot-monitorin-30842.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Day 26 of 30 — Building a Production-Ready Polymarket Market Maker Bot with Python.</li><li style='margin-bottom:6px;'>A trading bot can execute orders, manage inventory, enforce risk limits, and recover from unexpected restarts.</li><li style='margin-bottom:6px;'>But how do you know what your bot is actually doing when nobody is watching it?</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30842"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30842"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30842"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Building a Production-Ready Polymarket Market Maker Bot: Monitoring, Logging, and Observability" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhf8gvf95qbfndl2713ug.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30842">Day 26 of 30 — Building a Production-Ready Polymarket Market Maker Bot with Python.</p>
+<p>A trading bot can execute orders, manage inventory, enforce risk limits, and recover from unexpected restarts.</p>
+<p>But how do you know what your bot is actually doing when nobody is watching it?</p>
+<p>Imagine running a Polymarket market maker on a VPS, continuously trading BTC 5-minute Up/Down markets.</p>
+<p>Everything appears normal until several problems start developing in the background:.</p>
+<p>According to recent reports, the process is still running. There are no obvious crashes. However, the trading state is becoming increasingly unreliable.</p>
+<p>This is where production observability becomes notable.</p>
+<p>In this article, I'll explain how I would implement structured logging, execution metrics, real-time monitoring, automated alerts, and operational health checks for a Python-based Polymarket market maker.</p>
+<p>Monitoring tells you whether something is wrong.</p>
+<p>Observability helps you understand why it happened.</p>
+<p>For example, a monitoring system might report that the bot has stopped submitting orders.</p>
+<p>An observable trading system should explain that:.</p>
+<p>Understanding this sequence is particularly vital when operating automated trading infrastructure remotely.</p>
+<p>A production monitoring system should cover the entire trading pipeline.</p>
+<p>Recent findings suggest that collecting logs is only the beginning. The objective is to understand the state of the system.</p>
+<p>The monitoring infrastructure should operate alongside the trading engine.</p>
+<p>Each component produces information that can be used to investigate failures, measure performance, and determine whether trading should continue.</p>
+<p>During early development, it is common to write something like this:.</p>
+<p>This becomes difficult to maintain when the bot processes thousands of events across multiple markets.</p>
+<p>Instead, I prefer structured JSON logging.</p>
+<p>Now an execution event can be recorded with additional context.</p>
+<p>This format allows us to search events by market, order, execution sequence, or error type.</p>
+<p>Private keys, API secrets, authentication tokens, and sensitive credentials should never appear in application logs.</p>
+<p>A market maker depends on reliable market information.</p>
+<p>If the local order book becomes outdated, the strategy may continue submitting quotes that no longer reflect current market conditions.</p>
+<p>The following metrics are particularly vital:.</p>
+<p>Here is a simplified market-data health monitor.</p>
+<p>The five-second threshold is illustrative.</p>
+<p>A quiet market does not necessarily indicate a broken connection. Production implementations should also use the exchange's documented heartbeat mechanism and synchronization rules.</p>
+<p>When market data becomes unreliable, the risk manager should prevent latest risk-increasing orders until the trading state has been verified.</p>
+<p>Execution latency is particularly crucial when trading short-duration prediction markets.</p>
+<p>A quote that was valid when calculated may become unattractive before the exchange acknowledges it.</p>
+<p>I would measure latency at several stages:.</p>
+<p>An illustrative latency breakdown:.</p>
+<p>These are example measurements, not actual Polymarket performance guarantees.</p>
+<p>A simple execution measurement function:.</p>
+<p>The exchange interface in this example is an abstraction, not a specific Polymarket SDK method signature.</p>
+<p>Suppose average execution latency is 80 ms.</p>
+<p>That number looks reasonable until you discover that a small percentage of requests take more than 800 ms.</p>
+<p>For a market maker, those slow requests can create significant problems.</p>
+<p>Tail latency often reveals problems that averages hide.</p>
+<p>Every important execution event should produce a measurable signal.</p>
+<p>In production, I would track the following events:.</p>
+<p>A growing difference between cancellation requests and cancellation confirmations should be investigated immediately.</p>
+<p>The bot must not assume that an order has been cancelled simply because it sent a cancellation request.</p>
+<p>Prometheus provides a practical way to collect numerical metrics from a trading application.</p>
+<p>Define the application metrics:.</p>
+<p>Prometheus can scrape these metrics through the /metrics endpoint.</p>
+<p>Example configuration for Prometheus running on the same host:.</p>
+<p>The metrics endpoint should remain private or be protected through appropriate network controls.</p>
+<p>Recent findings suggest that also, avoid using unique order IDs or transaction hashes as Prometheus labels. High-cardinality labels can create unnecessary storage and performance problems.</p>
+<p>Detailed identifiers belong in structured logs.</p>
+<p>For a binary prediction market, inventory imbalance can develop swiftly.</p>
+<p>Consider the following position:.</p>
+<p>A simple inventory calculation:.</p>
+<p>However, token quantities alone do not describe the complete financial exposure.</p>
+<p>A production position manager should also account for:.</p>
+<p>The monitoring system should reflect both existing positions and potential future exposure from outstanding orders.</p>
+<p>Reading application logs continuously is not a practical way to operate a live trading system.</p>
+<p id="sec-mid-30842">I would organize the Grafana dashboard into five sections.</p>
+<p>Example PromQL query for p95 execution latency:.</p>
+<p>The inventory query assumes a single monitored market or an appropriately scoped market-level calculation.</p>
+<p>The dashboard should help an operator answer three questions quickly:.</p>
+<p>A dashboard is useful only when someone is watching it.</p>
+<p>For a continuously operating market maker, important failures should trigger automated notifications.</p>
+<p>Example Prometheus alerting rules:.</p>
+<p>These thresholds are examples and should be adjusted to match the actual strategy and infrastructure.</p>
+<p>Prometheus evaluates the alerting rules. Alertmanager handles grouping, deduplication, and notification routing.</p>
+<p>Notifications can be delivered through Telegram, email, or another supported service.</p>
+<p>An alert should explain what happened, how serious it is, and what action the trading system has taken.</p>
+<p>Industry observers note that avoid sending notifications for every routine execution event. Too many notifications make important failures easier to miss.</p>
+<p>A trading bot should not interpret every account balance increase as realized profit.</p>
+<p>I would separate the following measurements:.</p>
+<p>These figures are illustrative.</p>
+<p>Execution costs should only be deducted separately if they have not already been incorporated into the realized P&amp;L calculation.</p>
+<p>For Polymarket, the accounting system must also handle:.</p>
+<p>I would additionally track performance by market, strategy, trading session, and order type.</p>
+<p>A strategy can generate positive gross trading results while losing money after fees and execution costs.</p>
+<p>Without proper accounting, a dashboard can give a misleading impression of performance.</p>
+<p>Even a well-designed trading strategy can fail because of infrastructure problems.</p>
+<p>For a VPS-based Python trading application, I would monitor:.</p>
+<p>Event-loop lag is particularly notable for Python applications using asyncio.</p>
+<p>Synchronous operations can block the event loop and delay WebSocket processing, execution requests, and fill handling.</p>
+<p>In production, I would export event-loop lag as a Prometheus metric instead of relying exclusively on warning logs.</p>
+<p>This makes it possible to correlate execution delays with infrastructure and application-level bottlenecks.</p>
+<p>A centralized health manager makes it easier to understand whether the trading system is operational.</p>
+<p>A production application should distinguish between three different states.</p>
+<p>Is the application process running?</p>
+<p>Has the application initialized its required dependencies and completed startup?</p>
+<p>Are all conditions required for safe order submission satisfied?</p>
+<p>A process can be alive and ready to receive requests while its trading state remains unsafe.</p>
+<p>These states should not be treated as equivalent.</p>
+<p>Monitoring should not operate independently from the risk manager.</p>
+<p>When the monitoring system detects an abnormal condition, the trading engine should be able to respond.</p>
+<p>This is a simplified example using abstract component interfaces.</p>
+<p>Clearing a health-related trading restriction must not override independent restrictions such as daily loss limits, exposure limits, or a manually activated kill switch.</p>
+<p>The 20% failure-rate threshold is also illustrative. A real implementation should consider the rolling measurement window, minimum request count, and explicit recovery conditions.</p>
+<p>A possible state transition model:.</p>
+<p>It has been revealed that disabling new orders is not always sufficient. Outstanding orders may still be active at the exchange.</p>
+<p>The recovery process should account for cancellation confirmations, late fills, unknown order outcomes, and position reconciliation.</p>
+<p>Observability infrastructure needs testing just like execution and risk management.</p>
+<p>I would simulate the following scenarios before deploying the bot.</p>
+<p>It is also notable to test the notification delivery system itself.</p>
+<p>Detecting a critical failure is not enough if the notification never reaches the operator.</p>
+<p>Before deploying a live Polymarket market maker, I would verify the following.</p>
+<p>One of the most vital lessons in building automated trading systems is that a running process does not necessarily mean a healthy trading system.</p>
+<p>A market maker can continue submitting orders while processing stale market data, accumulating unintended inventory, or failing to cancel outstanding quotes.</p>
+<p>These problems are difficult to diagnose without proper observability.</p>
+<p>For my Polymarket market maker project, the production monitoring stack consists of:.</p>
+<p>The objective is not simply to know whether the bot is running.</p>
+<p>It is to understand what the bot is doing, why it made a particular decision, whether its trading state is reliable, and whether it should continue submitting orders.</p>
+<p>Every vital execution, failure, position change, and risk decision should be observable.</p>
+<p>That is what I expect from a production-ready automated trading system.</p>
+<p>https://github.com/Benj4minCup/Polymarket-Trading-Bot-python.</p>
+<p>https://www.youtube.com/watch?v=UCF7MA1Kekk.</p>
+<p>https://telegram.me/BenjaminCup.</p>
+<p>Day 26/30 — Building a Production-Ready Polymarket Market Maker Bot.</p>
+<p id="sec-end-30842">Disclaimer: This article is intended for educational and technical purposes. Automated trading involves financial risk. The code, architecture, thresholds, and performance measurements are illustrative and require testing before production deployment. They do not guarantee execution quality or profitability.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-reuters-is-building-a-market-for-its-journalism-in-en-30589.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Reuters is building a market for its journalism in enterprise AI</a></li><li><a href="announcing-adk-for-kotlin-20-graph-based-workflows-and-production-28591.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/benjamin_cup/building-a-production-ready-polymarket-market-maker-bot-monitoring-logging-and-observability-333k" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="9-best-midwest-candy-brands-30843.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30843. 9 Best Midwest Candy Brands</a></div>
+        <div><a href="post-quantum-ssh-on-the-hub-30841.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30841. Post-quantum SSH on the Hub &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-reuters-is-building-a-market-for-its-journalism-in-en-30589.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30589. Tech Report: Reuters is building a market for its journalism in enterprise AI
+        </a>
+        
+        <a href="announcing-adk-for-kotlin-20-graph-based-workflows-and-production-28591.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28591. Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM
+        </a>
+        
+        <a href="breaking-how-canadian-weed-is-flooding-europes-black-market-throu-31780.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31780. Breaking: How Canadian weed is flooding Europe’s black market through Atlantic ports
+        </a>
+        
+        <a href="chinese-ev-maker-geely-says-e5-suv-will-be-its-first-model-in-can-31763.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31763. Chinese EV maker Geely says E5 SUV will be its first model in Canada
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

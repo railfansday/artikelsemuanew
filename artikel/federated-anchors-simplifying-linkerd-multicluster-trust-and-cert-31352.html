@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation</title>
+    <meta name="description" content="Posted on December 10, 2026 by Catherine Paganini, Linkerd and Buoyant. CNCF projects highlighted in this post. Trust is the beating heart of Linkerd. Rece">
+    <meta name="keywords" content="federated, anchors, simplifying, linkerd, multicluster, trust">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/federated-anchors-simplifying-linkerd-multicluster-trust-and-cert-31352.html">
+    <meta property="og:title" content="Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation">
+    <meta property="og:description" content="Posted on December 10, 2026 by Catherine Paganini, Linkerd and Buoyant. CNCF projects highlighted in this post. Trust is the beating heart of Linkerd. Rece">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-52.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/federated-anchors-simplifying-linkerd-multicluster-trust-and-cert-31352.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation", "image": ["https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-52.jpg"], "datePublished": "2026-12-10T12:00:00+00:00", "dateModified": "2026-12-10T14:00:41.320035", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/federated-anchors-simplifying-linkerd-multicluster-trust-and-cert-31352.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation", "item": "https://railfansday.github.io/artikelsemuanew/artikel/federated-anchors-simplifying-linkerd-multicluster-trust-and-cert-31352.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Federated anchors: Simplifying Linkerd multicluster trust and certificate rotati?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on December 10, 2026\n\t\tby Catherine Paganini, Linkerd and Buoyant."}}, {"@type": "Question", "name": "What are the key details about Federated anchors: Simplifying Linkerd multicluster trust and certificate rotati?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that OK, fine, we can be a little less dramatic about that. But one of the most important things that Linkerd does is set things up to allow microservices to communicate securely with one another, and a cornerstone of secure communication is trusting that you’re talking to wh"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T12:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-10T14:00:41.320035">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation">
+    <meta name="twitter:description" content="Posted on December 10, 2026 by Catherine Paganini, Linkerd and Buoyant. CNCF projects highlighted in this post. Trust is the beating heart of Linkerd. Rece">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-52.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 10 min read (2066 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation%20https://railfansday.github.io/artikelsemuanew/artikel/federated-anchors-simplifying-linkerd-multicluster-trust-and-cert-31352.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation&url=https://railfansday.github.io/artikelsemuanew/artikel/federated-anchors-simplifying-linkerd-multicluster-trust-and-cert-31352.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on December 10, 2026
+		by Catherine Paganini, Linkerd and Buoyant.</li><li style='margin-bottom:6px;'>Recent findings suggest that OK, fine, we can be a little less dramatic about that.</li><li style='margin-bottom:6px;'>We’re going to take a look at how to make multicluster trust less annoying to deal with, focusing on one of the trickiest bits of multicluster operations: certification rotation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31352"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31352"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31352"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-52.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31352">Posted on December 10, 2026
+		by Catherine Paganini, Linkerd and Buoyant.</p>
+<p>CNCF projects highlighted in this post.</p>
+<p>Trust is the beating heart of Linkerd.</p>
+<p>Recent findings suggest that OK, fine, we can be a little less dramatic about that. But one of the most important things that Linkerd does is set things up to allow microservices to communicate securely with one another, and a cornerstone of secure communication is trusting that you’re talking to who you think you are. Linkerd trust has the nice property that it works the same way for one cluster and for many clusters – but day 2 operations around multicluster trust can be quite a bit more painful than for single-cluster setups.</p>
+<p>We’re going to take a look at how to make multicluster trust less annoying to deal with, focusing on one of the trickiest bits of multicluster operations: certification rotation.</p>
+<p>As we’ve talked about in many different places, Linkerd trust is based on X.509, which relies on certificates. As described in the Linkerd documentation, Linkerd uses a chain of three certificates:.</p>
+<p>When one workload tries to talk to another, they exchange workload certificates, which are signed by the identity issuer, which is signed by the trust anchor. Each workload verifies the signing chain all the way up to the trust anchor, and everything has to line up for the connection to succeed.</p>
+<p>Sources indicate that in the multicluster world, trust is still based on verifying certificate signatures, but it now has to work across clusters! The way people usually get told how to set this up (including in our own multicluster documentation) is to have all the clusters share a single trust anchor, but give each cluster its own identity issuer:.</p>
+<p>Recent findings suggest that there are a lot of good reasons to do things this way: it lines up nicely with the single-cluster case, it’s easy to explain, and it works – all good things. On the other hand, you really should be rotating that shared trust anchor on a regular basis, and in this model, that’s a pretty complex operation.</p>
+<p>To see why, let’s start with a look at trust anchor rotation with just a single cluster.</p>
+<p>Recent findings suggest that the first thing to realize is that even though we often talk about a Linkerd cluster having a trust anchor, what it actually has is a trust bundle. The difference is that where the trust anchor is one certificate (by definition), the trust bundle can hold multiple certificates. When Linkerd traces the signature chain for a workload cert, any certificate in the trust bundle is as good as any other.</p>
+<p>According to recent reports, using a bundle is the reason that zero-downtime trust anchor rotation is possible at all. You can’t atomically swap the trust anchor across every meshed workload simultaneously – instead, there’s a multi-step process for rotating a trust anchor:.</p>
+<p>At this point, both blue and green are valid, but the identity issuer is still blue-id so all our workload certificates are still ultimately signed by blue.</p>
+<p>Newly-created pods will now get workload certificates ultimately signed by green, but there are still plenty of running pods with workload certificates signed by blue.</p>
+<p>According to recent reports, at this point everything in the system will be using a workload certificate ultimately signed by green. blue is no longer relevant. However, everything has a trust bundle declaring that blue is still valid.</p>
+<p>This, finally, gets everyone to a trust bundle in which only green is valid.</p>
+<p>This isn’t a particularly difficult process, but it’s time-consuming and requires paying careful attention to avoid mistakes like skipping steps or accidentally picking the wrong certificate – and if you do make mistakes, you probably take downtime.</p>
+<p>Industry observers note that in multicluster, you follow the same process, but there’s a twist: remember how we talked about every cluster sharing the same trust bundle? What that really means is that each cluster keeps its own copy of the trust bundle, and all the copies have to be kept in sync – so every time you modify a certificate or restart, you have to do that on every cluster at the same time.</p>
+<p>It has been revealed that so when you add green to the trust bundle, you have to add it to the trust bundle on every cluster. Then you have to restart the control plane on every cluster. Then you have to restart the meshed workloads on every cluster. This rapidly gets much more error-prone than the single-cluster case.</p>
+<p>It’s also potentially more subtle when things go wrong. Suppose you have clusters called east and west, and the workloads in east only call other workloads on east. One critical workload in west, though, makes heavy use of a workload in east. If the trust bundles on east and west get out of sync, it’s not hard to land in a situation where things look great in east, but west is totally down because it suddenly can’t talk to east.</p>
+<p>It has been revealed that I’ve gone through this myself for two or three clusters, and it’s manageable but annoying. We have users with many more clusters than that, though, and there needs to be a better way.</p>
+<p>Sources indicate that the better way is something I’ve been calling federated anchors (paralleling the way Linkerd has “federated services”). In the grand tradition of fixing problems in computing by throwing a layer of indirection at it, the federated-anchors concept works by sneaking an extra layer of certificates into the cluster.</p>
+<p>In this model, the trust anchor still spans all the clusters, but there’s an extra cluster anchor for each cluster. This setup has some interesting characteristics:.</p>
+<p>Federated anchors work by taking advantage of a little-known fact about Linkerd: the identity issuer is also actually a bundle. It’s not widely advertised (yet!) because it’s rarely useful in the single-cluster case, but including multiple certificates in the identity issuer Secret works just fine. You only get one private key (which is a feature in this case, not a bug), and it pretty much only makes sense if the multiple certificates form a signing chain – but some pretty fascinating use cases lie well within those boundaries.</p>
+<p>If we have clusters named “east” and “west”, and we want to use federated anchors:.</p>
+<p>Remember that each of these has a public half (e.g. anchor1.pem) and a private half (e.g. anchor1.key). So to configure Linkerd on the east cluster:.</p>
+<p id="sec-mid-31352">Multicluster Trust Chain with Federated Anchors.</p>
+<p>Sources indicate that read that very carefully: the trust bundle always contains the public half of anchor1, and the identity issuer Secret contains the private key of the cluster’s identity issuer along with the public halves of both the cluster anchor and the cluster’s identity issuer. The only private key you need on the cluster is the one for the identity issuer. Ideally, you’ll never store the private key of any anchor on the cluster.</p>
+<p>We’ll show all of this using the linkerd-x-trust extension, which you can find at https://github.com/kflynn/linkerd-x-trust. While everything we’re about to do can be done with shell commands and certificate tools like the step CLI from Smallstep, linkerd-x-trust is built to make Linkerd certificate handling a bit simpler. Check out the README for how to install it, and always remember that linkerd-x-trust is experimental: it’s not maintained by the Linkerd team, and unlike most Linkerd CLI commands, it will directly modify your cluster if you tell it to. So be careful out there.</p>
+<p>Sources indicate that creating a self-signed trust anchor with linkerd-x-trust is straightforward, with one caveat: we have to be careful about the X.509 path length. The path length for a given certificate is basically the maximum number of signing certificates that can be in the certificate chain below that one. In the typical case where the Linkerd trust anchor signs the identity issuer and the identity issuer signs workload certificates, the trust anchor has a path length of 1 and the identity issuer has a path length of 0.</p>
+<p>X.509 Path Lengths – Common Case.</p>
+<p>In a recent development, with the cluster anchor in the picture, though, the trust anchor needs a path length of 2 and the cluster anchor needs a path length of 1. (The identity issuer still has a path length of 0.).</p>
+<p>X.509 Path Lengths – Federated Anchors.</p>
+<p>So we’ll start by generating our shared trust anchor, making sure to set its path length to 2:.</p>
+<p>This will write anchor1.crt and anchor1.key, containing the trust anchor we’ll use.</p>
+<p>Next, we’ll create cluster anchors east-anchor1 and west-anchor1. Under the hood, cluster anchor certificates look exactly like identity issuer certificates except for the path length, so we can use linkerd x-trust issuer generate while overriding the path length for this. We’ll also override the DNS name contained in the certificate – Linkerd doesn’t use this name for anything, but it can make life easier when debugging if we choose unique values.</p>
+<p>Finally, we create east-id1 and west-id1. For this, we don’t really need to override anything (the normal identity issuer that linkerd x-trust creates will work fine) but we’ll override the DNS name to be unique again.</p>
+<p>Given all the certificates, we can then push them out for Linkerd to use them (which, of course, requires Linkerd to be running):.</p>
+<p>In a recent development, remove any leftover trust anchor from the trust bundles using linkerd x-trust bundle remove, then restart Linkerd and any meshed workloads with kubectl rollout restart. After that, you should be able to verify a four-certificate chain for each cluster:.</p>
+<p>According to recent reports, once you have all of that in place, rotating a cluster anchor only touches that single cluster. For example, to rotate the east cluster’s cluster anchor:.</p>
+<p>2. Revision the identity issuer bundle on the east cluster to have all four east certificates:.</p>
+<p>Note that we still passed east-id1.key here – we can’t change that yet.</p>
+<p>3. Restart the Linkerd control plane, then restart all meshed workloads. Again, this happens only in cluster 1. (Alternately, you can wait a day or so for all the workloads to get newly introduced workload certificates. We’ll assume that you don’t want to do this.).</p>
+<p>4. Switch the identity issuer to use east-id2's private key (all that changes here is the last parameter):.</p>
+<p>5. Restart the Linkerd control plane and meshed workloads again.</p>
+<p>6. Drop the original cluster anchor and identity issuer from the bundle:.</p>
+<p>Recent findings suggest that 7. Finally, restart one more time.</p>
+<p>It has been revealed that this is still a bit of a process, but it only involves a single cluster now, which makes life vastly better. The cluster-specific keys don’t need to get tangled up in all the other clusters.</p>
+<p>Sadly, federated anchors don’t help with the process of rotating the actual trust anchor: to do that still requires wrangling every cluster in lockstep. (In fact, you’ll also have to generate newly introduced cluster anchors as well, so arguably it’s slightly more annoying.).</p>
+<p>The important bit, though, is that you shouldn’t have to actually do that very often at all. The trust anchor’s private key is used only for signing the cluster anchors, which happens only when you rotate a cluster anchor. Since you’ll be using that key so infrequently and you don’t have to expose it to the cluster at all, it’s safe to give the trust anchor a very long lifespan. Federated anchors also make rotating cluster anchors sufficiently less painful that you can do that more often. (In fact, the.</p>
+<p>So while federated anchors don’t eliminate the need to handle keys safely, they do eliminate a painful operational headache, replacing it with one that’s much more tractable and, ultimately, much more in keeping with Linkerd’s goal of operational simplicity.</p>
+<p>Footnotes:1. Everything also works fine if every cluster has its own trust anchor and all the trust anchors appear in every cluster’s trust bundle. Unfortunately, it doesn’t make things any easier to do it that way: rotating any of the anchors still requires touching all the clusters. It’s actually worse than the single shared anchor setup, in fact: the straightforward way to rotate all the anchors means restarting every cluster multiple times for each cluster’s trust anchor.</p>
+<p id="sec-end-31352">2. You can read about X.509 path length in RFC 5280 §6.1 if you really really want to, but wow is it dry.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="de000be3tb99-cedola-in-rilevazione-fra-5-giorni-e-prezzo-sotto-la-28745.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">DE000BE3TB99: cedola in rilevazione fra 5 giorni e prezzo sotto la pari per il certificate di Vontobel che investe su titoli europei</a></li><li><a href="hyatt-category-4-free-night-certificate-card-perk-sweet-spot-28402.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Hyatt Category 4 Free Night Certificate — Card Perk Sweet Spot</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="miami-20-year-old-charged-over-5-million-fake-forex-fund-31353.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31353. Miami 20-Year-Old Charged Over $5 Million Fake Forex Fu</a></div>
+        <div><a href="tech-report-kubernetes-v138-sneak-peek-31351.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31351. Tech Report: Kubernetes v1.38 Sneak Peek &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-authenticity-in-high-trust-industries-why-leaders-n-31747.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31747. Latest Update: Authenticity In High-Trust Industries: Why Leaders Need To Be Seen
+        </a>
+        
+        <a href="insurance-ais-next-test-can-carriers-trust-the-data-31425.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31425. Insurance AI’s Next Test: Can Carriers Trust the Data?
+        </a>
+        
+        <a href="tech-report-zero-trust-telemetry-stopping-ai-powered-poisoning-at-31355.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31355. Tech Report: Zero-Trust Telemetry: Stopping AI-powered poisoning attacks on observability pipelines
+        </a>
+        
+        <a href="xage-security-raises-65-million-to-expand-zero-trust-platform-31343.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31343. Xage Security Raises $65 Million to Expand Zero Trust Platform
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

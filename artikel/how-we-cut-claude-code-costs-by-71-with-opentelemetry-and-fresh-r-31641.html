@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic</title>
+    <meta name="description" content="It has been revealed that about six months ago, our engineering organization went from experimenting with Claude Code to making it part of everyday work. J">
+    <meta name="keywords" content="claude, code, costs, opentelemetry, fresh, relic">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html">
+    <meta property="og:title" content="How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic">
+    <meta property="og:description" content="It has been revealed that about six months ago, our engineering organization went from experimenting with Claude Code to making it part of everyday work. J">
+    <meta property="og:image" content="https://newrelic.com/sites/default/files/styles/og_image/public/2026-12/Gemini_Generated_Image_kdgbt2kdgbt2kdgb.jpeg?h=a8c725ff&itok=bMP4iIjo">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic", "image": ["https://newrelic.com/sites/default/files/styles/og_image/public/2026-12/Gemini_Generated_Image_kdgbt2kdgbt2kdgb.jpeg?h=a8c725ff&itok=bMP4iIjo"], "datePublished": "2026-12-01T12:00:00", "dateModified": "2026-12-10T14:04:32.437031", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that about six months ago, our engineering organization went from experimenting with Claude Code to making it part of everyday work. Just over three months, our AI spend grew about 275%. But without proper observability, we had almost no idea where that spend was going. All we h"}}, {"@type": "Question", "name": "What are the key details about How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that so, we did what we do best. We made Claude Code observable. We instrumented it like any other production system and sent the telemetry to New Relic. That observability gave us what we needed to optimize. A few months later, we'd cut our cost per million tokens by 71% and"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-01T12:00:00">
+    <meta property="article:modified_time" content="2026-12-10T14:04:32.437031">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic">
+    <meta name="twitter:description" content="It has been revealed that about six months ago, our engineering organization went from experimenting with Claude Code to making it part of everyday work. J">
+    <meta name="twitter:image" content="https://newrelic.com/sites/default/files/styles/og_image/public/2026-12/Gemini_Generated_Image_kdgbt2kdgbt2kdgb.jpeg?h=a8c725ff&itok=bMP4iIjo">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic</h1>
+        <div class="meta-line">🌐 Source: <strong>Newrelic</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 12 min read (2460 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic%20https://railfansday.github.io/artikelsemuanew/artikel/how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic&url=https://railfansday.github.io/artikelsemuanew/artikel/how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that about six months ago, our engineering organization went from experimenting with Claude Code to making it part of everyday work.</li><li style='margin-bottom:6px;'>Industry observers note that so, we did what we do best.</li><li style='margin-bottom:6px;'>Cost per million tokens fell by more than half between May and November.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31641"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31641"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31641"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic" loading="lazy" src="https://newrelic.com/sites/default/files/styles/og_image/public/2026-12/Gemini_Generated_Image_kdgbt2kdgbt2kdgb.jpeg?h=a8c725ff&amp;itok=bMP4iIjo" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31641">It has been revealed that about six months ago, our engineering organization went from experimenting with Claude Code to making it part of everyday work. Just over three months, our AI spend grew about 275%. But without proper observability, we had almost no idea where that spend was going. All we had was a monthly cloud invoice. We couldn't attribute costs to a team, repository, model, or session. We couldn't show engineers their own usage. And we couldn't tell whether the money was going to something useful, something misconfigured, or an engineer's broken loop running overnight.</p>
+<p>Industry observers note that so, we did what we do best. We made Claude Code observable. We instrumented it like any other production system and sent the telemetry to New Relic. That observability gave us what we needed to optimize. A few months later, we'd cut our cost per million tokens by 71% and daily spend by 51%, all while token volume went up by 72%, with no measurable hit to output quality.</p>
+<p>Cost per million tokens fell by more than half between May and November.</p>
+<p>Monthly token volume kept climbing between May and November, with cache reads making up the bulk of it.</p>
+<p>The same telemetry that helped us cut costs also shows us which tools and skills engineers actually use. Our security team looks at a different part of it, the tool call events and their inputs and outputs, to spot signs of misuse. This post walks through how we set it all up, from instrumenting Claude Code to the alerts and changes that brought our costs down.</p>
+<p>In a recent development, claude Code natively supports OpenTelemetry and emits metrics, logs, and traces out of the box. If you don't already know about OpenTelemetry (OTel), it is a vendor-neutral open standard for instrumenting and exporting telemetry data, and Upcoming Relic offers first-class support for OpenTelemetry across the platform. That's what makes the setup so simple. You point Claude Code at our OTLP endpoint with a handful of environment variables, and the data starts flowing. We roll out a small configuration organization-wide through Claude Code's managed settings. It turns telemetry on, sends metrics, logs, and traces over OTLP to New Relic, and sets what gets recorded along the way. Here's the example config block:.</p>
+<p>Recent findings suggest that the top section handles basic OTLP setup exporting metrics, logs, and traces to Latest Relic over gRPC. OTEL_LOG_TOOL_DETAILS=1 adds the names of the tools, MCP servers, and skills engineers invoke, which is how we can tell the plugins people actually use from the ones that just sit idle. The same data is also shared with our security team, who use it to make sure AI is used safely and responsibly across the organization.</p>
+<p>In a recent development, claude Code's own telemetry is only half the picture though. Our internal gateway handles all Claude traffic at New Relic, so we instrument it directly, before requests reach the model provider. For every request, the gateway records an OpenAICompletion custom event through the New Relic Python agent. The event carries token usage from the provider's response and cache writes split by cache duration (5-minute vs. 1-hour). It also carries the cost of each cache component, priced from the same rate table that enforces user spend limits. Finally, it records two timings and attributes the request to the team, app, user, and budget key behind it. Prompts and model responses are stripped before the event leaves the gateway. This proxy-layer instrumentation gives us visibility into data standard OTLP doesn't capture, such as internal budget attribution and cache durations. And because the gateway measures time to first token (TTFT) itself, we can tell whether a latency increase that clients see comes from our gateway or from the LLM provider.</p>
+<p>Once the telemetry is flowing, we track it the same way on each of the three surfaces engineers use (the Claude Code CLI, Claude Code Desktop, and Claude Cowork). Every surface gets the same charts for active users, token usage, sessions, active time, lines of code, cost per user, requests by client version, and tool decisions. Keeping them identical means a number on one surface can always be compared like for like with another, and engineers can filter any of them down to their own email to check what they're spending. Most of what we track on each surface comes from six metrics that Claude Code exports over OTLP:.</p>
+<p>Together, these six metrics cover cost, token usage, active time, sessions, lines of code, and whether engineers accept or reject the edits Claude Code proposes. We use FACET to break a metric down by one of its attributes, for example splitting token usage by type and edit decisions by tool and outcome. From these six metrics, we can see how much Claude Code costs and how widely engineers use it.</p>
+<p>For cost, the metric we rely on most is token usage split into input, output, cache creation, and cache read. Total token count on its own tells you nearly nothing, because a session that reads ten million tokens from cache and a session that reprocesses ten million fresh look identical until you split them. However, they differ in price by roughly 10x. Cache hit rate falls out of that split:.</p>
+<p>We aim for a hit rate of around 95%, and anything below 90% tells us something is causing the cache to miss and is worth investigating. Ours now holds at about 97%.</p>
+<p>Sources indicate that to find setups where the cache isn't working, or where something else is driving up cost, we compare active hours, cache hit rate, cost, and cost per active hour across the org. We sort the results by cost per active hour rather than total cost, because heavy usage on its own isn't something we need to fix. A setup that costs far more per hour than the norm usually points to a misconfiguration, like caching turned off or too many MCP servers loaded, and that's what we reach out to help with.</p>
+<p>We track active customers, sessions, active time, lines of code, and requests by client version on every surface, which tells us how widely Claude Code has been adopted across the org and how much engineers rely on it day to day.</p>
+<p>In a recent development, cost and usage tell us how much engineers use Claude Code and how efficiently, but not whether the code it writes is any good. For that, we track claude_code.code_edit_tool.decision, which records whether the engineer accepted or rejected each edit Claude Code proposed. It's what we check when someone asks whether a change like a cheaper default model made the assistant worse. In the screenshots here, more than 98% of edits and writes were accepted on every surface.</p>
+<p>Sources indicate that since every MCP server an engineer loads adds tokens to each turn, we track which servers and skills are actually being used and which ones are just sitting in context. That data comes from OTLP logs rather than metrics, because Claude Code records each tool call and skill activation as a structured event. We query those events with NRQL, New Relic's query language, as follows:.</p>
+<p>According to recent reports, the first query above filters to tool_result events for MCP tools and, for each server and tool, counts the calls, the calls that failed, and the unique users behind them. The second filters to skill_activated events and counts how often each skill was activated, and both look back over the past seven days.</p>
+<p>This is what turns "your context is too massive" from an assertion into a ranked list of what's filling up the context window. Every MCP server you have installed costs tokens on every turn whether or not it gets called, so a ranked table of servers by call count next to the list of servers people have loaded is a direct readout of waste.. Our own New Relic MCP server tops it, and execute_nrql_query is the most-called tool (no surprises there). We also track error rates per MCP server and per tool, which caught more than one server that was failing half its calls and being retried.</p>
+<p id="sec-mid-31641">The same data helps us decide which tools are worth keeping. For every skill and MCP server, we track activations and unique consumers over time, the same way we'd track adoption of any internal product. If nobody is using a tool, we retire it. If a tool's adoption is growing but so is its error rate, we treat it as a bug and fix it before more people run into it.</p>
+<p>Alongside the skills in our internal marketplace, engineers write plenty of their own, and some of them end up being used across whole teams. To find those, we use the same skill activation events from the second query above, which also record the plugin each skill came from. When there's no plugin (plugin.name is null), the skill was installed from outside our internal marketplace. In the screenshot above, the user skills chart ranks these skills by usage, with code-review well ahead of the rest. A skill that spreads across teams this way has already proven useful, so we use this list to decide which skills to package and publish to the marketplace for everyone.</p>
+<p>It has been revealed that when we looked at how many MCP tools each session loads, we found that most sessions started with a large block of MCP tool definitions, which get resent on every turn of the conversation. Rather than ask everyone to audit their own setup, we updated our gateway to support Claude Code's tool search. Instead of loading every tool definition from every configured MCP server into context on turn one, the model searches for and loads a tool's definition only when it's about to call it. It needed a change on our side of the wire, not just a client update, and it cut the median fixed overhead per session by 57%.</p>
+<p>A dashboard only helps when someone is looking at it, so we set up alerts that tell us as soon as something goes wrong:.</p>
+<p>In a recent development, the latency and error alerts work best together. When P95 time to first token rises but error rates stay flat, the model provider is usually just slow. When error rates rise but time to first token stays flat, something upstream is usually failing. Faceting both by model and region tells us whether the problem is one model, one region, or everything, and because our gateway measures both, we usually know before a public status page does.</p>
+<p>Sources indicate that once we could see where the money was going, most of it traced back to two things, how well prompts were being cached and how much context each session carried. The five changes below target those two, and we rolled them all out centrally, so no engineer had to change anything themselves:.</p>
+<p>To check that the changes actually worked, we compared two matched windows of ten weekdays each, one before any of them and one after all five were in place. Between the two windows, cost per million tokens dropped by 71% and daily cost by 51%. Over the same stretch, the cache read rate rose from 79% to 97% and token volume went up by 72%. Because token volume rose while daily cost fell, we know the result is a real efficiency gain and not a chilling effect from people using Claude Code less. Active owners grew only 9% over the same period, so most of that extra volume comes from engineers doing more work with it. Commit and PR throughput also kept climbing, and we track the accept-versus-reject rate on code edits so that a change like a cheaper default model can be challenged with data rather than argued about.</p>
+<p>We set up this telemetry to understand cost, but it has also made a few operational decisions much easier, like retiring old models, catching bad client releases, and asking for more capacity.</p>
+<p>Industry observers note that our security team uses the same event stream to watch for a different set of risks. They look for prompt injection, where a tool result such as a fetched web page or a ticket description tries to steer the model into actions the engineer didn't ask for. They also watch for abuse, like unusual tool invocation patterns or a spike in usage from a single credential, and for PII or secrets showing up in tool inputs or outputs. If you're building this for your own AI features rather than for internal tool usage like ours, this is close to what Newly introduced Relic AI Monitoring is built to give you out of the box. You get cost, quality, and safety signals over your LLM traffic without hand-rolling every query above yourself.</p>
+<p>Claude Code's native OTLP export covers cost, usage, and quality across the org, but it doesn't show what happens inside a session. That's what we're adding next with Preflight, an open-source project from Newly introduced Relic that captures every tool call, scores how efficiently the assistant worked, and flags anti-patterns like re-reading files or getting stuck in a loop. If you want to try this yourself, everything in this post works with a free New Relic account. Point Claude Code at New Relic using the config above, and you can start building your own queries and alerts straight away.</p>
+<p>By Yicheng Shen, Lead Software Engineer.</p>
+<p>Sources indicate that yicheng Shen is a lead software engineer for New Relic, where he focuses on developing genAI and agentic solutions that transform how businesses understand their application performance and efficiency. When he’s not building intelligent systems, you’ll find him exploring the outdoors with his family.</p>
+<p>By Jerry Qi, Lead Software Engineer.</p>
+<p>In a recent development, jerry Qi has been at New Relic for almost four years, working on areas such as Kubernetes monitoring agents and AI infrastructure. He has broad interests in backend and distributed systems development in general.</p>
+<p>By Mehreen Tahir, Software Engineer.</p>
+<p>Mehreen Tahir is a software engineer and technical writer at Latest Relic.</p>
+<p>It has been revealed that the views expressed on this blog are those of the author and do not necessarily reflect the views of Newly introduced Relic. Any solutions offered by the author are environment-specific and not part of the commercial solutions or support offered by New Relic. Please join us exclusively at the Explorers Hub (support.newrelic.com) for questions and support related to this blog post. This blog may contain links to content on third-party sites. By providing such links, New Relic does not adopt, guarantee, approve or endorse the information, views or products available on such sites.</p>
+<p id="sec-end-31641">800+ integrations to start monitoring your stack for free.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-awesome-claude-code-whats-in-it-and-how-to-use-it-30845.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Awesome Claude Code: what’s in it and how to use it</a></li><li><a href="how-to-use-docker-sandboxes-with-zed-and-claude-code-28596.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to use Docker Sandboxes with Zed and Claude Code</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://newrelic.com/blog/observability/how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-newrelic" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="jim-cramer-says-the-feds-rate-hikes-are-worth-the-short-term-pain-31642.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31642. Jim Cramer says the Fed’s rate hikes are worth the shor</a></div>
+        <div><a href="running-real-time-analytics-directly-on-postgres-storage-31640.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31640. Running real-time analytics directly on Postgres storag &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-is-fresh-relic-compute-a-five-minute-guide-31664.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31664. What is Fresh Relic Compute? A Five-Minute Guide
+        </a>
+        
+        <a href="industry-news-awesome-claude-code-whats-in-it-and-how-to-use-it-30845.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30845. Industry News: Awesome Claude Code: what’s in it and how to use it
+        </a>
+        
+        <a href="latest-update-how-we-cut-our-coding-agent-costs-by-50-in-producti-29392.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29392. Latest Update: How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router
+        </a>
+        
+        <a href="how-to-use-docker-sandboxes-with-zed-and-claude-code-28596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28596. How to use Docker Sandboxes with Zed and Claude Code
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

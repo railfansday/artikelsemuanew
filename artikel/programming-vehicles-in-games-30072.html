@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Vehicles in Games</title>
+    <meta name="description" content="From my talk at the Better Software Conference on July the 13th, 2025. Watch the video of the talk here:. A Conceptual Model of Vehicle Simulation. Impleme">
+    <meta name="keywords" content="programming, vehicles, games">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/programming-vehicles-in-games-30072.html">
+    <meta property="og:title" content="Programming Vehicles in Games">
+    <meta property="og:description" content="From my talk at the Better Software Conference on July the 13th, 2025. Watch the video of the talk here:. A Conceptual Model of Vehicle Simulation. Impleme">
+    <meta property="og:image" content="https://wassimulator.com/media/legacy/bsc_talk_splash.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/programming-vehicles-in-games-30072.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Programming Vehicles in Games", "image": ["https://wassimulator.com/media/legacy/bsc_talk_splash.jpg"], "datePublished": "2026-12-10T12:48:51", "dateModified": "2026-12-10T13:46:18.319690", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/programming-vehicles-in-games-30072.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Programming Vehicles in Games", "item": "https://railfansday.github.io/artikelsemuanew/artikel/programming-vehicles-in-games-30072.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Programming Vehicles in Games?", "acceptedAnswer": {"@type": "Answer", "text": "From my talk at the Better Software Conference on July the 13th, 2025."}}, {"@type": "Question", "name": "What are the key details about Programming Vehicles in Games?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that cars are everywhere in games. They're a staple element of many genres, even in games that aren't strictly about cars. If a game world involves any sort of traversal, chances are there's a vehicle in it (unless you're deep in the realm of fantasy where you are riding a horse"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T12:48:51">
+    <meta property="article:modified_time" content="2026-12-10T13:46:18.319690">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Programming Vehicles in Games">
+    <meta name="twitter:description" content="From my talk at the Better Software Conference on July the 13th, 2025. Watch the video of the talk here:. A Conceptual Model of Vehicle Simulation. Impleme">
+    <meta name="twitter:image" content="https://wassimulator.com/media/legacy/bsc_talk_splash.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Programming Vehicles in Games</h1>
+        <div class="meta-line">🌐 Source: <strong>Wassimulator</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 35 min read (6965 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Programming Vehicles in Games%20https://railfansday.github.io/artikelsemuanew/artikel/programming-vehicles-in-games-30072.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Programming Vehicles in Games&url=https://railfansday.github.io/artikelsemuanew/artikel/programming-vehicles-in-games-30072.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>From my talk at the Better Software Conference on July the 13th, 2025.</li><li style='margin-bottom:6px;'>Implementing the engine and drivetrain: From Curve to Code.</li><li style='margin-bottom:6px;'>It has been revealed that cars are everywhere in games.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30072"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30072"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30072"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Programming Vehicles in Games" loading="lazy" src="https://wassimulator.com/media/legacy/bsc_talk_splash.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30072">From my talk at the Better Software Conference on July the 13th, 2025.</p>
+<p>Watch the video of the talk here:.</p>
+<p>A Conceptual Model of Vehicle Simulation.</p>
+<p>Implementing the engine and drivetrain: From Curve to Code.</p>
+<p>Combining the longitudinal and lateral components.</p>
+<p>It has been revealed that cars are everywhere in games. They're a staple element of many genres, even in games that aren't strictly about cars. If a game world involves any sort of traversal, chances are there's a vehicle in it (unless you're deep in the realm of fantasy where you are riding a horse. The following will not cover programming horses, I apologize).</p>
+<p>Industry observers note that the range of experiences that games offer through vehicles is massive. And that's what makes them fascinating to work with. Ever since I was a kid, I've played a variety of racing and vehicle games. I'd always chase the next racing title as soon as it hit the platform I had. But what struck me over time wasn't just the excitement of new cars or tracks; it was how different each experience felt, even though they all had cars at their core.</p>
+<p>And here's the key insight: games are not physics engines. They are experiences. And racing games, more than many others, deliberately manipulate reality to deliver those experiences. With shooting games, for example, we expect certain behavior; bullets flying in straight lines, recoil, reloads. If those expectations aren't met, the game feels “off.” But with vehicles? There's an incredible amount of wiggle room.</p>
+<p>Recent findings suggest that take Mario Kart. It's about as far from realistic driving as you can get; you're drifting on sand, tossing shells at your friends, and racing in a mushroom-powered go-kart that's all squashed proportions and cartoon physics. And yet it's beloved. It sells the fantasy of driving.</p>
+<p>Recent findings suggest that on the opposite end, you have full-blown simulators like iRacing or Assetto Corsa. Here, the experience is carefully crafted to reflect the nuance and challenge of real-life motorsport. People sink thousands of dollars into rigs just to replicate the feeling of being behind the wheel. And yet; both these games are programming cars at their core. They just prioritize different aspects of that experience.</p>
+<p>So why the variability? Why can games get away with such a broad spectrum of driving models?</p>
+<p>It's because when it comes to cars, we derive our expectations of them not just from first hand experience. Our understanding of what “driving fast” feels like is often built from second-hand sources; films, games, pop culture. We've all seen the hero of a movie shift gears a dozen times in a straight-line drag race. It's absurd, has nothing to do with reality, but it communicates something. It sells the feeling of acceleration, intensity, control. So kids get it; they want to “shift up” because it feels like doing something meaningful. It's the visceral feeling of controling something large and heavy at break-neck speeds.</p>
+<p>Recent findings suggest that so the key question for anyone implementing vehicles in a game isn't “what are the real physics I need to simulate?”, it's “what experience do I want to convey?”. From there you get to the question of “how do I implement that?”.</p>
+<p>Recent findings suggest that I've come to realize that the challenge of simulating vehicles in games lies in bridging two complex worlds: the experience and the machine. You need to understand both. Only then can you decide how and where to bend the rules; because game design isn't about simulating reality, it's about shaping it to fit your vision.</p>
+<p>Sources indicate that my first attempt at simulating a vehicle in a game was AV Racer, and it began as a simple top-down sprite using a basic Newtonian model. I controlled the car's movement with acceleration and braking, tied angular velocity to speed (so it wouldn't rotate on the spot), and called it a day.</p>
+<p>Did it look like a car? Sort of. Did it feel like one? Not at all. It was more like a robotic puck skating around on invisible rails. So, iterating on that, I started hacking in some nonlinear curves and smoothing functions to mimic a behavior of a sliding car, trying to push away from the rigid feel. I faked the trail, exaggerated the drift, tweaked the angular momentum. It was all hacks, but it worked, somewhat. At least until Casey Muratori tried it and pointed out it looked like a car on ice, a spaceship. And he was right. It floated rather than gripped.</p>
+<p>So I went back to the drawing board, already sunk in the hacky method, I added more magical numbers, created a parameter for “slidiness,” and kept tuning the system until it felt snappy, responsive, and fun. That final version is what I shipped on Steam. and you can read the technical breakdown of it in the devlog on my website here.</p>
+<p>Recent findings suggest that but here's the point: that car never really was a car. It was a clever trick, a cheat, an attempt to evoke the feeling of driving without simulating anything resembling the real thing. And that was okay, to a point, and it broke on edge cases. And if you give it to a racing driver or a sim driver they would immediately list all the things that are wrong with it.</p>
+<p>What I learned from AV Racer is this:.</p>
+<p>Sources indicate that if your goal is to capture the experience, you can get a long way without the real physics, but you'll always hit a wall. There will always be an edge case, an awkward moment, where your system breaks the illusion. But more importantly, you're left limited by your own lack of understanding. You can't convincingly bend reality until you know what you're bending it into.</p>
+<p>Sources indicate that so after AV Racer, I decided to take a different path. I wanted to try doing it “right”; or at least understand what “right” even looked like. That meant diving deeper. I started researching actual vehicle dynamics, reading up on how cars behave in motion, and just as importantly, how drivers experience that behavior.</p>
+<p>Sources indicate that that shift; from faking to understanding changed everything. It became the basis for my next project, and it's what this talk (and this article) is really about: the intersection between how things work and how things feel, and what things you should care about to get a car in your game.</p>
+<p>Throughout my journey trying to write this next engine, I was constantly stumped trying to tune out the noise between physics books and large repositories; what are the simplest high level concepts I need to understand and implement to get a simple vehicle on solid physical foundation? The goal of this talk, and article, is to help you, a developer interested in programming a car in their game, figure out where to start. And to give you the basic principles and list of things to care about while doing so.</p>
+<p>At the core of it, a car in a game (at least one that behaves like a car) can be broken down into three main conceptual components:.</p>
+<p>Recent findings suggest that this is the logical starting point. When most people think of what “moves” a car, they think of the engine. In our context, the engine also includes the gearbox, and together they form the unit that responds to player inputs like throttle and gear changes. At its simplest, the engine takes in throttle input and produces rotational speed and torque. That torque is then modified by the current gear ratio and passed on to the driven wheels. At the same time, the engine itself is also subject to feedback from the wheel speed, it doesn't spin in isolation. So there's a two-way sync happening here.</p>
+<p>In a recent development, this is where the physics gets juicy. The wheels receive torque from the engine. They also take in other inputs: brake input from the player, steering input, weight transfer from the chassis, and of course, friction with the road. This combination determines how much longitudinal (forward) and lateral (side) force the tires can generate. But this as well is not a one-way system. The tires also affect the engine, because the actual wheel speed determines the engine speed. There's a feedback loop. Now simulating the tire's interaction with the road is where tire models come into play. It's the tires that generate all the forces the car experiences. They are the only real contact point with the road, everything else is downstream from them.</p>
+<p>The chassis is the simplest part to describe. It isn't a special problem to car physics to solve. It's a rigid body that ties into the rest of your game's physics engine. It's the thing that actually moves. It responds to the forces from the tires, as well as external influences like drag, downforce, gravity, and collisions. And in turn, the chassis affects the tires by shifting the weight load across them as it moves and rotates. That, in turn, changes how much grip each tire has. Again, we're in feedback loop territory.</p>
+<p>This all sounds complex, and it is. But the truth is, no game simulates all of this at full fidelity. Not even the most advanced racing simulators. Why? Because it's just not practical. You'd need full CFD (computational fluid dynamics) for air and fuel intake, real-time thermodynamics of tire rubber compounds, suspension dynamics, etc. No one's doing that except maybe a handful of automotive engineers locked in a lab at Porsche in Stuttgart. So in game development, even with a physics driven model, we cut corners.</p>
+<p>Some parts of the system are treated as black boxes: formulas that spit out plausible outputs based on reasonable inputs. Even in high-end racing sims, there's abstraction going on under the hood. There has to be.</p>
+<p>So, ultimately there's no single “correct” way to implement vehicle physics. There is no Bible. No open-source silver bullet. Every game, every engine, every developer ends up carving their own path. So as a developer, you'll need to make choices, deliberate ones, about what to simulate, what to fake, and where to cheat. You won't get to say “I got the simulation right,” because there is no one right simulation. You'll have to design the system around what matters for your game.</p>
+<p>Here is the general algorithm of how you would go through this in a physics loop in pesudocode:.</p>
+<p>So let's zoom into the first and perhaps most conceptually overloaded part:.</p>
+<p>Recent findings suggest that interestingly, while the engine has the most moving parts in real life, in code, it's the simplest piece of the entire car simulation. Because at its core, the engine is just a torque calculator. It's concerned with producing a single output: rotational torque, from a set of inputs. It is essentially a blackbox.</p>
+<p>But to get this right, and to make it feel right, we have to understand the mechanics behind the numbers.</p>
+<p>Let's look at a simple example:.</p>
+<p>It has been revealed that suppose we have an engine producing a flat 100 kW of power at 5000 RPM. That translates to about 200 Nm of torque. But that speed is way too fast for the wheels to handle directly. So, enter the gearbox and differential, which scale down the speed while boosting the torque. By the time the force reaches the wheels, after a gear ratio of 4.2 and a differential ratio of 3.8, you would end up with something like 9500 N of linear force (after converting torque through wheel radius). That's a lot of grunt at the contact patch. Understanding this is essential because torque is not fixed. It changes based on the engine's RPM, and how that engine is connected to the drivetrain.</p>
+<p>Now if you're into tuning cars you will recognize this iconic image:.</p>
+<p>Sources indicate that A torque curve rising and falling next to a similarly shaped power curve. These two hills represent the output characteristics of an engine across its RPM range. Torque tells you how strong the engine is at any moment. Power is the result of torque times RPM (with some constants in between). Each engine has its own "personality": some peak early and drop off, others ramp up slowly and scream at high revs. These shapes affect how a car feels to drive. A snappy, torquey low-RPM engine feels wildly different from a peaky high-RPM screamer, even if both cars hit the same top speed.</p>
+<p>Key take is this: The engine's power output is variable at different speeds.</p>
+<p>Ok, good, now how do you simulate that? How do I put it into code? You don't need to simulate combustion cycles or real torque output. What you need is a curve that gives believable values based on RPM. So here's what I did: I opened up Desmos, sat there for an hour, and built an abomination:.</p>
+<p>\[y = (a - b) \cdot e^{\frac{-(c(x - d))^2}{f^2}} + b
+\].</p>
+<p>a: adjusts curve baseline y
+b: adjusts peak magnitude
+c: adjusts ends slope
+d: adjusts peak x position
+f: adjusts ends slope.</p>
+<p>It has been revealed that I reverse-engineered a torque curve formula; not from real data, but from visual tinkering. I created parameters I could play with. This gave me knobs to control. The goal wasn't 1:1 simulation, but realistic experience and tunability. The result was a black-box function that gets plugged into the engine simulation and makes your virtual motor come alive with character. With a few tweaks, you can simulate anything from a diesel truck to a screaming F1 car:.</p>
+<p>In a recent development, the gearbox is dead simple: it's a lookup-table of ratios. Each gear multiplies the engine's output torque and divides the RPM. The player shifts gears, and you look up the current ratio. That's it. But the result of this mechanic is huge in terms of how a car accelerates. It defines your acceleration profile, top speed, and how much freedom you give the player to manage the engine's sweet spot.</p>
+<p>According to recent reports, the gearbox is dead simple: it's a lookup-table of ratios. Each gear multiplies the engine's output torque and divides the RPM. The player shifts gears, and you look up the current ratio. That's it. But the result of this mechanic is huge in terms of how a car accelerates. It defines your acceleration profile, top speed, and how much freedom you give the player to manage the engine's sweet spot.</p>
+<p>There are two key state variables to manage, and they're codependant:.</p>
+<p>The engine and the wheels constantly push and pull each other toward equilibrium. It's a differential equation you'll need to solve in code.</p>
+<p>\[\frac{dR}{dt} = k_0 \cdot T + k_1 \cdot (R_{ex} - R_t) - k_2 \cdot R_t
+\].</p>
+<p>\[\frac{d\omega}{dt} = k_0 \cdot (\omega_{ex} - \omega_t) - k_1 \cdot B - k_2 \cdot \omega_t
+\].</p>
+<p>Sources indicate that one key aspect to solving the codependency between these two variables is observed in \((R_{ex} - R_t)\) and \((\omega_{ex} - \omega_t)\) respectively. It is a neat solution suggested to me by Demetri Spanos to deal with the differential equation. It basically turns the coupling into two “chase the target” terms. \((R_{ex} - R_t)\) says “how far is the engine RPM from what the wheels demand right now?”, and \((\omega_{ex} - \omega_t)\) says “how far are the wheels from what the engine is trying to spin them at?”. Each difference becomes a proportional drive term in its respective differential equation, so you can step them sequentially each frame without solving a fully coupled system. Because each step uses the most recently updated value of the other variable, the system converges toward consistency frame by frame. If you need tighter coupling, you can iterate the two updates a couple of times per frame, and so on. Stability-wise, just keep dt small relative to your gains (k) so you don't overshoot.</p>
+<p>Sources indicate that what makes this elegant is that you can scale complexity as needed. Keep it simple for arcade games, or layer on more realism if you're going for a sim. The foundation remains the same, engine rpm and wheel angular velocity are connected.</p>
+<p>It is notable to note, that this is the solution I have reached by the time I wrote this article. You might find a better way to do this, and if you do, I would be happy to learn about it, just shoot me an email!</p>
+<p>Putting it together, here is a demonstration from my engine (you need sound for this):.</p>
+<p>Once the torque curve system is in place, you can take advantage of its easy tweakability with cheap to introduce depth. In this demonstration from my current engine you could see familiar terms from the world of car engines: bore, displacement, camshaft profile, turbocharger. These don't exist in the physics model at all. Each of these terms was mapped to one of the parameters in my torque curve function. Changing the "cam profile" might shift the peak of the curve. Adjusting the "displacement" might increase baseline torque. These were essentially just control knobs with labels that made sense for the player. So while it's not a true simulation of engine mechanics, it creates a meaningful interaction: if you adjust a parameter, you see and hear a change in behavior. It gives the impression that you're tuning a real engine. The goal here isn't necessarily accuracy but rather to establish a clear cause and effect between what the player modifies in gameplay and what the car does. I also tied these parameters into the sound system, so changes to the engine affected not just performance, but also how the car sounds. That way, when someone upgrades the turbo in the shop, they get more than just numbers, they hear the result as well.</p>
+<p>Sources indicate that with the engine covered, we move to what I consider the most critical component of a racing simulation: the tire. It's where all inputs are translated into action. And in a racing game, if the tires aren't programmed right, nothing will feel right.</p>
+<p>Getting tires right is essential because they are the only part of the car that actually touches the road. All forces: acceleration, braking, turning, are transmitted through that small contact patch. It's the source of all feedback, control, and physical realism.</p>
+<p>It has been revealed that modern tires are a complex piece of engineering. We've come a long way from the invention of the wheel, particularly since the discovery and use of vulcanized rubber, which introduced controlled elasticity into the system. That elasticity is central to how tires generate force.</p>
+<p>Sources indicate that as the rubber contacts the asphalt, it deforms slightly under load. That deformation creates elastic forces within the tire. As the car moves or the tire rotates, that elasticity resists shear, which in turn creates the traction force that accelerates or turns the vehicle. To visualize this at a micro level, think of the tire tread “gearing” into the texture of the road; into the tiny peaks and valleys of the asphalt. When the tire is pressed down by the car's weight (normal force), it begins to grip the road surface through this deformation. As long as this interaction remains within the limits of the rubber's elasticity, the tire is in static friction, which is what gives the car control and grip.</p>
+<p>It has been revealed that but elasticity isn't infinite. Push the tire too far, by turning too sharply, accelerating too hard, or locking up the brakes, and the contact patch deforms past its elastic limit. At that point, the tire transitions to dynamic (or kinetic) friction, and starts sliding across the road. That's when grip is lost, and control becomes difficult.</p>
+<p>In a recent development, understanding this transition is key for simulating the tire's behavior during acceleration, braking, and turning. It's also what makes tire modeling one of the hardest parts to get right.</p>
+<p>It has been revealed that imperically there is a maximum force a tire can physically generate on a car under certain conditions, beyond that, and the tire's elasticity limits are reached and it starts sliding on the road. To understand this, we can break sum of the forces generated by tire friction with the road into longitudinal and lateral components. We can express this relationship as:.</p>
+<p>The first concept to understand here is static friction.</p>
+<p>Industry observers note that let's start with a basic example: a tire rolling down the road at a constant speed, with no throttle or braking. In this case, the angular velocity of the wheel hub matches the tangential velocity of the contact patch on the road. There's no sliding; just rolling. The tire deforms slightly through the weight it's carrying, and grips the road through static friction, and everything is in balance.</p>
+<p>But what happens when you press the throttle? When you apply power, the driven wheel starts rotating faster than the tire would on its own. That difference creates a twist in the rubber. The contact patch deforms: compression zones form toward the front, decompression zones at the rear. This deformation stores elastic energy and produces a force that pushes the car forward. As long as this remains within the tire's elastic limits, you're still in the realm of static friction.</p>
+<p>But push further (apply more power, or reduce grip) and eventually that deformation exceeds what the rubber can handle. At this point, the tire starts to slide, entering the domain of dynamic friction. This transition is crucial: it's where traction starts to fall off and control begins to degrade.</p>
+<p>Static friction: the tire is gripping the road. There's deformation, but no sliding.</p>
+<p>Dynamic friction: the grip has broken. The tire is now sliding across the road surface. Once that threshold is crossed, the available friction drops sharply.</p>
+<p>The transition between those two is where the interesting part happens. The difference between how fast the wheel wants to spin and how fast the car is actually moving along the ground is exactly what determines longitudinal tire force. That difference is captured in a value called the slip ratio.</p>
+<p>Sources indicate that now, personally, I find the term a bit misleading. It implies a measure of how much the tire is "slipping", when in reality it's more of a measure of deformation in the longitudinal component. But it's the accepted terminology in tire dynamics, so we'll stick with it.</p>
+<p id="sec-mid-30072">Slip ratio is a unitless value that quantifies the difference between the rotational speed of the wheel and the speed of the vehicle along the ground. If both are perfectly matched (no power applied, no braking) then the slip ratio is 0. As soon as the wheel starts rotating faster than the vehicle is moving (acceleration), or slower (braking), you get a non-zero slip ratio. This is where the tire begins to deform and generate usable force.</p>
+<p>The slip Ratio can be defined as:.</p>
+<p>\[SR = \frac{\omega - \omega_0}{\omega_0} = \frac{\omega}{\omega_0} - 1
+\].</p>
+<p>from Society of Automotive Engineers document SAE J670 “Vehicle Dynamics Terminology”.</p>
+<p>\[SR = \frac{\omega R_l}{V} - 1
+\].</p>
+<p>from Calspan Tire Research Facility.</p>
+<p>(there are many different ways to define it, they all map more or less to the same thing).</p>
+<p>Industry observers note that now if we plot the the slip ratio against the longitudinal force generated by the tire. The result is a curve:.</p>
+<p>At low slip ratios, traction increases with more deformation; this is the tire flexing and gripping the road. At a peak, the tire reaches its maximum traction. Beyond the peak, the tire begins to slide, and force drops off; this is dynamic friction. Even when fully slipping, the tire still generates some force (e.g., spinning out still moves the car forward slightly). In braking, the behavior is similar. Locking the wheels completely doesn't eliminate all stopping power; it just makes it much less effective. The curve tends to drop more gradually in braking, due to how rubber compresses under deceleration.</p>
+<p>It's notable to clarify something: a non-zero slip ratio does not mean the tire is sliding.</p>
+<p>According to recent reports, you can have a moderate amount of slip and still be in static friction; that's the sweet spot where real driving happens. This entire process is a spectrum, not a binary state. Grip transitions fluidly from perfect rolling contact to full slip, and the physics engine should reflect that. Good simulation happens in this middle ground, where the tire is deforming but not yet sliding. That's where control, feedback, and vehicle responsiveness come from.</p>
+<p>Once you understand the physical principles, the code is actually pretty manageable. You need:.</p>
+<p>It has been revealed that now to convert the slip ratio to a curve we use a similar apporach to the fucntion I mentioned earlier for the torque curve. For this one use a formula created by Hans B. Pacejka (1934-2017). He was a Dutch vehicle dynamics engineer who became legendary in the world of tire modeling. A professor at Delft University of Technology, he authored tire and Vehicle Dynamics, which remains a staple reference in automotive engineering. He has devised a "Magic Formula" also known as the “Pacejka tire model,” this empirical relationship captures complex tire behavior using a compact sine/arctangent function with enough knobs to give full control over its behavior:.</p>
+<p>\[y = D \cdot \sin\left( C \cdot \arctan\left( Bx - E \cdot (Bx - \arctan(Bx)) \right) \right)
+\].</p>
+<p>D: adjusts curve magnitude
+C: adjusts peak sharpness
+E: adjusts ends slope.</p>
+<p>If you calculate and adjust this behavior for each wheel, the results can be quite interesting:.</p>
+<p>In this case, the rear wheels spin significantly faster than the vehicle's forward speed. The slip ratio is high, and the traction force is low; classic loss of grip.</p>
+<p>In this case, there's mild, controlled slip as the player gently applies the throttle. The wheels and ground stay relatively synchronized, generating strong forward force. That's the ideal case when driving.</p>
+<p>In a recent development, these are the kinds of emergent behaviors you get from modeling slip ratio correctly. Even a simplified model, when done right, can give you the feedback and realism that make a car feel right.</p>
+<p>According to recent reports, so far we've looked at how tires behave in the longitudinal direction; accelerating and braking. Now we focus on lateral forces, what happens when a car turns, Or more precisely, when a tire turns away from where it's headed. When a wheel turns, the contact patch doesn't stay rigid. It deforms. That deformation, caused by lateral loads, is what generates the force that steers the car.</p>
+<p>You can see this clearly in this footage of a tire on a treadmill being steered while rolling: the more the angle increases, the more the bottom of the tire visibly distorts. Load also plays a role; the higher the vertical force pressing the tire into the road, the more pronounced the deformation.</p>
+<p>To simulate this behavior correctly, we need to understand a few angles:.</p>
+<p>According to recent reports, in this graph we're looking at the front-left tire of the car, from above. The car's body is pointing in one direction (Dc), the tire is physically steered in another (Dw), and the car's actual movement through space (its velocity vector V) might point somewhere else entirely; due to yaw, side forces, or rotation. From these vectors, we extract two key angles:.</p>
+<p>In a recent development, steering angle: The difference between the car's forward direction and the direction the wheel is pointing. Slip angle: The angle between the wheel's pointing direction and the velocity vector of the tire.</p>
+<p>Recent findings suggest that careful though: the Slip Angle is not to be confused with Slip Ratio, which refers to wheel spin in the longitudinal direction. The Slip Angle governs lateral force, The Slip Ratio governs longitudinal force. The terminology is very confusing, but unfortunately, it's standard.</p>
+<p>According to recent reports, when a tire is loaded laterally (i.e. when the car is turning) the rubber again deforms. The leading edge of the contact patch leads to an area in full static friction, fully gripping the road. But as you move across the contact patch toward the trailing edge, you enter a gradient of deformation that eventually exceeds the rubber's elastic limits. At the trailing edge, dynamic friction dominates, and the tire begins to slide.</p>
+<p>In a recent development, this diagram illustrates how lateral force builds and breaks down within a tire's contact patch during cornering. As the wheel is steered at a slip angle, the tread elements enter the patch slightly misaligned with the direction of travel. The black centerline of the tire's heading deviates from the path it's actually following — this difference is what generates lateral force.</p>
+<p>At the of the contact patch, the tread converges from dynamic into static friction. In the middle The rubber sticks to the road and deforms laterally, twisting the tire carcass and building up lateral shear force. This force rises progressively, as reflected in the lateral force distribution curve.</p>
+<p>Roughly two-thirds into the patch, the tread reaches its grip limit. Beyond this point, it can no longer maintain static contact and begins to slide, entering the dynamic friction again. As a result, the lateral force tapers off, and the tire starts to lose grip. Meanwhile, the lateral velocity graph at the bottom shows a sudden increase; the tread is now moving relative to the ground.</p>
+<p>In a recent development, the vertical force distribution in the center graph reveals another layer: the tire isn't pressing down evenly. Load builds near the front of the patch and decreases toward the rear, meaning the available grip is also uneven. This interplay between deformation and sliding explains the well-known shape of the lateral force vs. slip angle curve, a gradual rise, a peak, and then a falloff, all rooted in the physics of the contact patch.</p>
+<p>In a recent development, advanced tire models simulate this in detail, dividing the contact patch into many discrete zones, each with its own response curve. For example this is what research groups like Calspan and commercial projects like BeamNG drive do. But for most gameplay goals, you don't need this level of granularity and can get away with one simulated point per tire patch.</p>
+<p>The center of the patch is where static friction dominates. The edges are where deformation begins and the transition from dynamic friction to static friction happens. As slip angle increases, the effective size of the contact patch shrinks until it's almost entirely sliding.</p>
+<p>The real-world consequences of slip angle show up in familiar driving behavior:.</p>
+<p>According to recent reports, neutral steer: This is the balanced case where the slip angles are roughly equal at both the front and rear axles. As a result, the car turns precisely as the driver intends. This condition is often the design goal for race cars at mid-corner speeds.</p>
+<p>Understeer: The front tires develop larger slip angles than the rear. This means they reach their grip limit sooner and begin to slide, causing the car to follow a wider arc than what the steering input suggests. The vehicle resists turning, and the driver must either reduce speed or increase steering input to stay on course.</p>
+<p>Oversteer: voccurs when the rear tires generate more slip angle than the front, they lose grip earlier and start to slide outward, causing the rear end of the car to swing out. This can feel unstable or result in a drift, especially if not corrected with steering or throttle input.</p>
+<p>Sources indicate that what's key here is that you don't need to hard-code these behaviors into your simulation. If your tire model responds correctly to slip angle and load, these handling characteristics emerge naturally from the physics. In AV-Racer, I used hardcoded logic to fake understeer and oversteer transitions. But in this newer system, they arise organically as a result of tire forces, slip angles, and weight transfer, just like in the real world.</p>
+<p>Just like with slip ratio, lateral force also follows a curve:.</p>
+<p>As slip angle increases, lateral force increases. A peak is reached. Beyond the peak, force falls off as more of the patch transitions to dynamic friction.</p>
+<p>Sources indicate that this curve's shape is influenced by the vertical load on the tire. More load generally increases total available grip; but not linearly. This phenomenon, known as load sensitivity, is why tires perform differently under cornering, braking, and weight transfer. As with longitudinal forces, we can use a simplified function to approximate lateral behavior. Again, you can use Pacejka's Magic Formula for this. You calculate the slip angle, plug it into the formula, and get a scalar that defines how much lateral force to apply.</p>
+<p>You can notice that a lot of those parameters are very dynamic, and the emerging realization that comes from working on this is the following:.</p>
+<p>The more parameters you let change dynamically, and the more those parameters are rooted in real-world mechanics, the more believable your simulation will feel.</p>
+<p>Here is a demostration from my current game engine where I change the slip angle curve parameters on the fly which results in different emergent behavior to steering stability, from understeer to oversteer:.</p>
+<p>Now we come to what is, in my experience, the most conceptually difficult part of vehicle simulation: understanding the relationship between longitudinal and lateral tire forces, and how they limit each other.</p>
+<p>This is where many simplified models fall short, and where most realistic ones start to show their complexity. It's also where the tire starts to feel like a single, dynamic unit, not two separate force systems glued together. Throughout this article, we've been treating longitudinal force (acceleration and braking) and lateral force (cornering) as separate systems, each with its own inputs; slip ratio and slip angle, respectively. But in reality, each tire produces one combined force vector that is a function of both slip components.</p>
+<p>Sources indicate that these two graphs show how a tire's ability to generate grip changes when it's asked to handle both braking/acceleration and cornering at the same time, i.e. "combined slip". One could observer that a tire has a limited force budget, and using it in one direction reduces what's available in another.</p>
+<p>The left graph reveals how longitudinal force (traction or braking) changes with slip ratio at various slip angles. At 0° (no cornering), the tire can apply maximum braking or traction. But as slip angle increases (i.e. the tire is turning), the available longitudinal force drops. At +18°, the tire is so busy cornering it has little grip left for acceleration or braking. This is why hard braking mid-turn can cause instability.</p>
+<p>The right graph indicates the opposite: how lateral force (cornering) varies with slip ratio. Peak lateral grip happens when the tire isn't under heavy braking or acceleration. As slip ratio increases, lateral force drops off — at extreme slip ratios (like locked brakes), the tire can barely corner at all.</p>
+<p>According to recent reports, this illustrates a fundamental truth of vehicle and racing dynamics: you can't brake and turn at full force simultaneously. A good tire model needs to account for this tradeoff.</p>
+<p>Now plotting longitudinal forces and their corresponding slip ratio on one axis and lateral force and corresponding slip angles on the other and plotting the combined force we get this:.</p>
+<p>This less-than-intuitive diagram pulls the separate red curves you just saw into a single force-coordinate plot. The vertical axis is longitudinal force Fx (traction above, braking below) and is annotated with the corresponding slip-ratio values on a logarithmic scale. The horizontal axis is lateral force Fy (cornering to the right) with its matching slip-angle ticks, again on a log scale.</p>
+<p>The circle is the classic Coulomb friction circle: in a purely Coulomb model the vector sum \(F = \sqrt{F_x^2 + F_y^2}\) would trace an isotropic limit, independent of how the tire reached that load.</p>
+<p>Recent findings suggest that the boundarie sshow the measured peak envelope for this particular tire. Inside the envelope, the red “spaghetti” are iso-slip-angle (arched) and iso-slip-ratio (concave) loci generated from empirical test data. Moving along one of these lines you see that as soon as the tire begins doing work in one direction, the available grip in the other shrinks non-uniformly: the combined-force surface is neither a neat cone nor a smooth ellipse but an irregular, load-dependent manifold.</p>
+<p>The blue vector to point A is a snapshot operating point: the car is cornering hard (≈1,400 lb lateral) while still applying modest throttle (≈200 lb traction). The resultant sits close to the envelope; a small increase in either slip angle or slip ratio would push it outside, forcing one component of force to collapse, and for the driver to lose control.</p>
+<p>Mathematically we can write a “budget” inequality \(F_x^2 + F_y^2 \le (\mu F_z)^2\), but the shapes here show that real tires dispense that budget in a highly nonlinear, load- and direction-sensitive way. Capturing those bulges and dips is why models like Pacejka's Magic Formula expose 10-plus coefficients per force: they are curve-fit stand-ins for thousands of points of real-world data. The challenge isn't the vector addition; it's mimicking the non-uniform dynamics hiding in the red lines so that the simulated tire lets go, regains grip, and trades forces just as the physical one does.</p>
+<p>The good thing, however, is that you can come a long way by treating it like a simple circle and scaling things down to it.</p>
+<p>For my implemetation, I used a two-step strategy:.</p>
+<p>Recent findings suggest that calculate longitudinal and lateral forces separately, using the respective slip ratio and slip angle as inputs to the Pacejka formula. Normalize both forces to fit within an imaginary friction circle or ellipse. That is, if the vector sum of the forces exceeds the limit, scale them down proportionally. Additionally, I modify the Pacejka curve parameters themselves depending on the other slip component. For example, as slip angle increases, I reduce the peak of the longitudinal curve. This adds realism by making the curves interact naturally.</p>
+<p>Sources indicate that this relationship is the trickiest part to get right in any tire model. And there's no universal analytical formula that solves it perfectly. Many simulation developers use proprietary models, Tire manufacturers rely on test rigs and real-world data, Academic models like Pacejka-Sharp, Derated Fiala, Dugoff are some examples of models thatprovide approximations, each with trade-offs. If you're working without a physical test bench, you have to make educated approximations.</p>
+<p>I must also add that this is a problem I still am trying to find the best solutions for, and I would appreciate any input and suggestions about it!</p>
+<p>Recent findings suggest that racing telemetry often visualizes this relationship using a G-force circle, and it maps quite well to it. The boundary of this circle (or ellipse) represents the tire's total grip. A skilled driver stays near that edge without crossing it; going beyond it means the tire breaks into full slip, and control is lost. For example:.</p>
+<p>Heavy braking → high longitudinal G, low lateral G
+Mid-corner → high lateral G, almost no braking or throttle
+Corner exit → throttle applied gradually as steering is unwound
+This is also the logic behind trail braking, where braking is slowly reduced as turning input increases. The driver shifts their position on the traction circle smoothly, using the full potential of the tires without overloading them.</p>
+<p>\[\sum F = F_s + k_0 \cdot F_t + k_1 \cdot F_l
+\].</p>
+<p>This equation reperesents the sum of all forces generated by one tire in one frame, pushed onto the chassis at the tire's contact patch position. vertical suspension response comes from simulating a simple spring (not covered in this article, as it's not a unique problem to vehicle simulation), longitudinal traction from throttle/brake inputs, and lateral grip from cornering. The dynamic behavior of the tire is scaled using the slip ratio and slip angle, modulated by the coefficients \(k_0\) and \(k_1\), which capture how traction efficiency changes based on vehicle state. These forces are integrated per-frame in a simulation loop to compute acceleration and revision the chassis' velocity via Newton's second law.</p>
+<p>The rest of the car, the chassis, is just a box in your rigid body physics engine.You apply the forces you calculate on it and watch it move like a car.</p>
+<p>Now combine everything we mentioned so far, here is a demonstration from my current game engine:.</p>
+<p>Everything we've discussed so far covers the foundational systems behind vehicle simulation—engine behavior, tire dynamics, and chassis integration. But this only scratches the surface. There are many additional systems and concepts that, depending on your goals, may be worth exploring. These include suspension geometry (like camber, caster, toe), anti-roll bars and dampers, advanced tire dynamics (such as tire expansion, temperature, and wear), as well as aerodynamics, downforce and drag, dynamic aero surfaces, different differential layouts and drivetrain models, and control systems like ABS and ESP, or steering rate limitations.</p>
+<p>In a recent development, there's a lot of depth to dive into as your simulation demands more detail. That mentioned, what we've covered provides a solid holistic model of a car; one that behaves like a car and serves as a solid base to expand upon if greater fidelity is needed.</p>
+<p>Learning about and researching this was a very fun endavor, lots of it comes from personal experience through sheer interest in motorsports and sim racing, however a large chunk comes from two great books I would definitely recommend checking out: Race Car Vehicle Dynamics by Milliken &amp; Milliken, and Mechanics of Pneumatic Tires by S.K. Clark.</p>
+<p id="sec-end-30072">I hope this talk and article were helpful. If you have any questions, suggestions, or corrections, don't hesitate to reach out.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="pro-hockey-team-unveils-official-sonic-the-hedgehog-jerseys-for-u-30913.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Pro hockey team unveils official Sonic the Hedgehog jerseys for upcoming games</a></li><li><a href="cftc-sends-final-prediction-market-rule-to-white-house-with-pure--30896.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">CFTC sends final prediction market rule to White House, with pure-chance games in its sights</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://wassimulator.com/blog/programming-vehicles-in-games" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-the-best-travel-tech-gifts-of-2026-from-vpns-to-portable-30073.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30073. Breaking: The Best Travel Tech Gifts of 2026, From VPNs</a></div>
+        <div><a href="uks-royal-television-society-partners-with-sky-on-cambridge-conve-30071.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30071. UK’s Royal Television Society Partners With Sky On Camb &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-top-10-most-stolen-vehicles-in-canada-and-what-they-cost-to-i-31196.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31196. The top 10 most stolen vehicles in Canada and what they cost to insure
+        </a>
+        
+        <a href="pro-hockey-team-unveils-official-sonic-the-hedgehog-jerseys-for-u-30913.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30913. Pro hockey team unveils official Sonic the Hedgehog jerseys for upcoming games
+        </a>
+        
+        <a href="cftc-sends-final-prediction-market-rule-to-white-house-with-pure--30896.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30896. CFTC sends final prediction market rule to White House, with pure-chance games in its sights
+        </a>
+        
+        <a href="yale-scientists-develop-brain-computer-interface-that-lets-you-pl-30817.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30817. Yale scientists develop brain-computer interface that lets you play video games with your mind
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

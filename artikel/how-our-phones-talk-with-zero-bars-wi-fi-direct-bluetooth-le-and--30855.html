@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door</title>
+    <meta name="description" content="Industry observers note that I live in Indonesia. Earthquakes, floods and landslides are a normal part of the news here, and every time one hits, the same ">
+    <meta name="keywords" content="phones, talk, zero, bars, direct, bluetooth">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and--30855.html">
+    <meta property="og:title" content="How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door">
+    <meta property="og:description" content="Industry observers note that I live in Indonesia. Earthquakes, floods and landslides are a normal part of the news here, and every time one hits, the same ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcovatom.com%2Fblog-img%2Foffline-messaging.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and--30855.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcovatom.com%2Fblog-img%2Foffline-messaging.jpg"], "datePublished": "2026-12-10T13:38:29", "dateModified": "2026-12-10T13:51:20.985758", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and--30855.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and--30855.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side ?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that I live in Indonesia. Earthquakes, floods and landslides are a normal part of the news here, and every time one hits, the same thing happens: the cell towers lose power or get overloaded, and the people who most need to reach each other can't."}}, {"@type": "Question", "name": "What are the key details about How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side ?", "acceptedAnswer": {"@type": "Answer", "text": "So over the last few months I built Covatom, an app that lets phones talk to each other directly. Text, push-to-talk voice, calls, photos and SOS with your location, all without a SIM, a router or the internet. It's on Google Play and the App Store, and it's free for regular people."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T13:38:29">
+    <meta property="article:modified_time" content="2026-12-10T13:51:20.985758">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door">
+    <meta name="twitter:description" content="Industry observers note that I live in Indonesia. Earthquakes, floods and landslides are a normal part of the news here, and every time one hits, the same ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcovatom.com%2Fblog-img%2Foffline-messaging.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 4 min read (839 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door%20https://railfansday.github.io/artikelsemuanew/artikel/how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and--30855.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door&url=https://railfansday.github.io/artikelsemuanew/artikel/how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and--30855.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that I live in Indonesia.</li><li style='margin-bottom:6px;'>So over the last few months I built Covatom, an app that lets phones talk to each other directly.</li><li style='margin-bottom:6px;'>Sources indicate that this post is the "how it actually works" version.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How our phones talk with zero bars: Wi-Fi Direct, Bluetooth LE and a Nostr side door" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcovatom.com%2Fblog-img%2Foffline-messaging.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30855">Industry observers note that I live in Indonesia. Earthquakes, floods and landslides are a normal part of the news here, and every time one hits, the same thing happens: the cell towers lose power or get overloaded, and the people who most need to reach each other can't.</p>
+<p>So over the last few months I built Covatom, an app that lets phones talk to each other directly. Text, push-to-talk voice, calls, photos and SOS with your location, all without a SIM, a router or the internet. It's on Google Play and the App Store, and it's free for regular people.</p>
+<p>Sources indicate that this post is the "how it actually works" version. No magic, just three radios and a lot of small decisions.</p>
+<p>According to recent reports, A message from your phone to someone standing two metres away normally goes up to a tower, across the internet, through a company's servers and back down. Every link in that chain is a point of failure, and in a disaster several of them fail at once.</p>
+<p>It has been revealed that covatom skips the chain. Phones find each other and form a small network on the spot. There is no server and no account. Your identity is a key pair generated on the phone.</p>
+<p>According to recent reports, on Android, the main path is Wi-Fi Direct (WifiP2pManager, no third-party library). One phone becomes the group owner and the others join it like a hotspot with no internet behind it.</p>
+<p>The group owner runs a tiny TCP server on the Wi-Fi Direct interface and relays every frame to every member. The wire format is deliberately boring:.</p>
+<p>Types cover text, JPEG photos, 20 ms chunks of 16 kHz mono PCM for push-to-talk, presence (status, battery, location), announcements, roll calls, meeting points and so on. Each type has its own size limit, so one misbehaving phone can't crash the others with a huge frame.</p>
+<p>Industry observers note that every connection starts with a fresh P-256 ECDH exchange, then HKDF-SHA256, then AES-256-GCM with sequential nonces. On top of the WPA2 that Wi-Fi Direct already gives you, that means someone who learns the group's Wi-Fi password still can't read anything by listening, and a frame that is replayed, reordered or tampered with gets dropped.</p>
+<p>Range is roughly 50 to 100 metres in the open. Concrete walls and crowds cut that a lot. To go further, a phone can become a bridge: it owns its own Wi-Fi Direct group while also joining the first one as a normal Wi-Fi client, so A ↔ bridge ↔ C can talk. Bridges can chain. It works, but not every phone model supports being on both at once, which is the kind of thing you only learn by testing on a pile of cheap Androids.</p>
+<p id="sec-mid-30855">Wi-Fi Direct needs someone to set up a group. Bluetooth LE doesn't. With no group at all, Covatom phones still pass around:.</p>
+<p>According to recent reports, every phone keeps these messages for about six hours and hands them to any Covatom phone it meets. I call it the walking courier. If you walk from one evacuation point to another, the news from the first one walks with you.</p>
+<p>All paths share the same message IDs, so a message that arrives over Bluetooth and Wi-Fi at the same time demonstrates up once.</p>
+<p>It has been revealed that this is also how iPhones join in. iOS has no Wi-Fi Direct, so iPhone ↔ Android goes over Bluetooth LE or over a shared Wi-Fi network (a shelter's router, no internet needed). The iOS app is a full Swift rewrite, and its tests run against the real Java classes from the Android app to make sure both sides produce the same bytes.</p>
+<p>Phones can't cover a valley. Small LoRa radios running the open-source Meshtastic firmware can, at a few hundred bytes per message. Covatom pairs with a Meshtastic device over Bluetooth and forwards chat, SOS, status and meeting points between groups that each have one. Photos and voice stay local, because they simply don't fit.</p>
+<p>Here's the case that kept bugging me. Your family is in the disaster zone with no signal. You're in another city with perfectly good internet. Nearby-only messaging doesn't help you at all.</p>
+<p>So the newest piece is a bridge to Nostr relays:.</p>
+<p>What a relay learns: some mailbox got a message, and when. Not names, not text. The mailbox is still a stable pseudonym, so rotating it is on the list.</p>
+<p>The fastest way to understand it: install it on two phones, turn on airplane mode, switch Wi-Fi and Location back on, and connect one to the other. Send a message, then hold the talk button. Seeing it work with zero bars is the moment it clicks.</p>
+<p id="sec-end-30855">Industry observers note that covatom.com has the downloads and a 34-second demo. I'm building this mostly alone, so if you have opinions about mesh routing, BLE quirks on specific Android brands, or the Nostr design, I'd really like to hear them in the comments.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-best-motorola-phones-from-signature-27-to-razr-2026-27108.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Best Motorola Phones, From Signature 27 to Razr (2026)</a></li><li><a href="bofa-dollar-positioning-leaves-the-door-open-for-further-gains-31497.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">BofA: Dollar positioning leaves the door open for further gains</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/chalidade/how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and-a-nostr-side-door-1b73" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="gpui-has-its-own-repository-30856.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30856. GPUI Has Its Own Repository</a></div>
+        <div><a href="formal-verification-of-elixirs-set-theoretic-types-30854.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30854. Formal verification of Elixir&#x27;s set-theoretic types &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="letaido-review-10-jobs-our-marketing-team-hands-to-it-every-week-31598.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31598. Letaido Review: 10+ Jobs Our Marketing Team Hands to It Every Week
+        </a>
+        
+        <a href="snb-chair-schlegel-doesnt-seem-to-be-in-a-hurry-to-move-away-from-31547.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31547. SNB chair Schlegel doesn't seem to be in a hurry to move away from zero interest rates
+        </a>
+        
+        <a href="bofa-dollar-positioning-leaves-the-door-open-for-further-gains-31497.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31497. BofA: Dollar positioning leaves the door open for further gains
+        </a>
+        
+        <a href="tech-report-zero-trust-telemetry-stopping-ai-powered-poisoning-at-31355.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31355. Tech Report: Zero-Trust Telemetry: Stopping AI-powered poisoning attacks on observability pipelines
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

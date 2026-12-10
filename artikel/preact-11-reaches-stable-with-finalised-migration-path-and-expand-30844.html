@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface</title>
+    <meta name="description" content="InfoQ Homepage News Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface. Dec 10, 2026 3 min read. The Preact team ann">
+    <meta name="keywords" content="preact, reaches, stable, finalised, migration, path">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/preact-11-reaches-stable-with-finalised-migration-path-and-expand-30844.html">
+    <meta property="og:title" content="Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface">
+    <meta property="og:description" content="InfoQ Homepage News Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface. Dec 10, 2026 3 min read. The Preact team ann">
+    <meta property="og:image" content="https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/preact-11-reaches-stable-with-finalised-migration-path-and-expand-30844.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface", "image": ["https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg"], "datePublished": "2026-12-10T13:25:00", "dateModified": "2026-12-10T13:51:19.552285", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/preact-11-reaches-stable-with-finalised-migration-path-and-expand-30844.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface", "item": "https://railfansday.github.io/artikelsemuanew/artikel/preact-11-reaches-stable-with-finalised-migration-path-and-expand-30844.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compa?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nNews\nPreact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface."}}, {"@type": "Question", "name": "What are the key details about Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compa?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 10, 2026\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t3\n\t\t\t\t\t\t\t\t\tmin read."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T13:25:00">
+    <meta property="article:modified_time" content="2026-12-10T13:51:19.552285">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface">
+    <meta name="twitter:description" content="InfoQ Homepage News Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface. Dec 10, 2026 3 min read. The Preact team ann">
+    <meta name="twitter:image" content="https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 3 min read (693 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface%20https://railfansday.github.io/artikelsemuanew/artikel/preact-11-reaches-stable-with-finalised-migration-path-and-expand-30844.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface&url=https://railfansday.github.io/artikelsemuanew/artikel/preact-11-reaches-stable-with-finalised-migration-path-and-expand-30844.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+News
+Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface.</li><li style='margin-bottom:6px;'>Dec 10, 2026
+								
+								
+								
+									
+									3
+									min read.</li><li style='margin-bottom:6px;'>The Preact team announced the stable release of Preact 11 on 29 September 2026, with the 11.0.0 tag following on GitHub the next day, roughly a year after the beta that InfoQ covered last year.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30844"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30844"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30844"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface" loading="lazy" src="https://res.infoq.com/news/2026/12/preact-11-stable/en/headerimage/generatedHeaderImage-1796898947791.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30844">InfoQ Homepage
+News
+Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface.</p>
+<p>Dec 10, 2026
+								
+								
+								
+									
+									3
+									min read.</p>
+<p>The Preact team announced the stable release of Preact 11 on 29 September 2026, with the 11.0.0 tag following on GitHub the next day, roughly a year after the beta that InfoQ covered last year. The headline trio of Hydration 2.0, default ref forwarding, and ESM-only bundling has carried through to stable, and the release announcement and accompanying upgrade guide set out the migration surface for Preact 10 applications alongside an expanded React compatibility layer.</p>
+<p>For teams planning the upgrade, there are some breaking changes to be aware of. Preact 11 raises its no-polyfill browser baseline to Chrome 71+, Safari 12.1+, Firefox 69+ and Edge 79+ and sets TypeScript 5.1 as the new minimum. Starting with Preact 11.1.0, projects using @preact/signals or preact-render-to-string need at least versions 2.11.4 and 6.8.2 respectively, as older versions fail to recognise Preact 11's VNodes, which can lead to errors or empty output.</p>
+<p>The .module.js, CommonJS and UMD bundles from v10 are gone, though require('preact') still works on runtimes with require(esm) support, and a few preact/compat support entry points such as preact/compat/server keep CommonJS wrappers. The useRef type signature now requires an initial value, similar to the change made in React 19, and event names for custom events on Custom Elements are now derived differently (onTabChange listens for tabchange, not TabChange). On unmount, useEffect cleanup functions are now deferred until after the browser has painted rather than running synchronously, so tests which assert immediately after unmounting may need to flush effects first. The full checklist sits in the upgrade guide.</p>
+<p>Recent findings suggest that the preact/compat layer now includes use() for reading promises and context, useEffectEvent(), an optional getServerSnapshot for useSyncExternalStore(), and an optional context argument for Children.map() and Children.forEach(). Hook dependency checks now use Object.is instead of the strict inequality comparison used in Preact 10, which means NaN is now treated as equal to itself as a state value or as a dependency in useEffect, useMemo and useCallback, more closely matching React. Hydration 2.0 itself lets suspending components return zero or multiple DOM nodes per async boundary, where Preact 10 required exactly one.</p>
+<p id="sec-mid-30844">The streaming SSR coordination behind that behaviour, with stable comment markers so hydration can resume against the latest streamed DOM, is set out in RFC #4442 and RFC #5034.</p>
+<p>The release lands into an ecosystem that has sharpened around bundle budgets since the beta. Shopify recommends Preact for its 2025-10 checkout UI extensions, which are held to a 64 KB gzip bundle limit, although Shopify's engineering team notes that the underlying web component architecture also works with other frameworks or none at all.</p>
+<p>On reach, DevTools VS recorded around 63.0 million weekly npm downloads for Preact against 13.8 million for SolidJS as of early December 2026, alongside a gzipped size of 5.0 KB for Preact against 48.4 KB for SolidJS, though download counts include automated and repeat installs and bundle comparisons vary with version and build configuration.</p>
+<p>First-party packages including @preact/signals, preact-render-to-string, preact-iso, prefresh and @preact/preset-vite have supported Preact 11 since its prereleases. The road to Preact 11 opened as a GitHub issue in July 2020, and the Preact X line continued to ship improvements in the years that followed, reaching 10.29.8 before breaking changes were bundled into the new major version.</p>
+<p>Industry observers note that preact is an open-source, MIT-licensed JavaScript library that offers a lightweight alternative to React with the same modern API. Created by Jason Miller and now maintained by the Preact team and community, it is widely used where bundle size and performance matter, and its preact/compat layer allows many existing React libraries to run with little or no modification.</p>
+<p>In a recent development, microsoft Ignite 2026; Explore What's Next in AI and Software Engineering - Learn how to architect agentic systems, modernize cloud infrastructure, and tackle emerging engineering challenges. Get practical insights from Microsoft experts and industry leaders. Watch on demand.</p>
+<p id="sec-end-30844">A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="bitcoins-quantum-migration-why-the-last-04-supply-can-prove-costl-30325.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Bitcoin’s quantum migration: Why the last 0.4% supply can prove costly</a></li><li><a href="bedrock-datas-metadata-lake-ranks-services-for-post-quantum-migra-29134.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Bedrock Data’s Metadata Lake ranks services for post-quantum migration by data exposure</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/news/2026/12/preact-11-stable/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-awesome-claude-code-whats-in-it-and-how-to-use-it-30845.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30845. Industry News: Awesome Claude Code: what’s in it and ho</a></div>
+        <div><a href="9-best-midwest-candy-brands-30843.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30843. 9 Best Midwest Candy Brands &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="jess-jl-collins-walking-the-simple-path-to-wealth-31707.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31707. Jess & JL Collins – Walking the Simple Path to Wealth
+        </a>
+        
+        <a href="is-amazons-grocery-business-finally-ripe-same-day-delivery-reache-30381.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30381. Is Amazon’s grocery business finally ripe? Same-day delivery reaches more than 3,000 cities
+        </a>
+        
+        <a href="bitcoins-quantum-migration-why-the-last-04-supply-can-prove-costl-30325.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30325. Bitcoin’s quantum migration: Why the last 0.4% supply can prove costly
+        </a>
+        
+        <a href="latest-update-olivia-dean-copyright-battle-with-bill-withers-publ-30084.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30084. Latest Update: Olivia Dean Copyright Battle With Bill Withers Publisher Reaches Tentative Settlement
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-quantum SSH on the Hub</title>
+    <meta name="description" content="Industry observers note that edit (December 9, 2026): with OpenSSH older than 10.6, do not add the ssh-mldsa44-ed25519 lines to your known_hosts file: ssh-">
+    <meta name="keywords" content="post, quantum">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/post-quantum-ssh-on-the-hub-30841.html">
+    <meta property="og:title" content="Post-quantum SSH on the Hub">
+    <meta property="og:description" content="Industry observers note that edit (December 9, 2026): with OpenSSH older than 10.6, do not add the ssh-mldsa44-ed25519 lines to your known_hosts file: ssh-">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/post-quantum-ssh-on-the-hub-30841.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Post-quantum SSH on the Hub", "image": ["https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png"], "datePublished": "2026-12-08T00:00:00", "dateModified": "2026-12-10T13:51:19.233859", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/post-quantum-ssh-on-the-hub-30841.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Post-quantum SSH on the Hub", "item": "https://railfansday.github.io/artikelsemuanew/artikel/post-quantum-ssh-on-the-hub-30841.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Post-quantum SSH on the Hub?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that edit (December 9, 2026): with OpenSSH older than 10.6, do not add the ssh-mldsa44-ed25519 lines to your known_hosts file: ssh-keygen -R and ssh-keygen -H then refuse the whole file, for every host. We updated the commands below to skip these lines on older clients. If yo"}}, {"@type": "Question", "name": "What are the key details about Post-quantum SSH on the Hub?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, on Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each upcoming set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T00:00:00">
+    <meta property="article:modified_time" content="2026-12-10T13:51:19.233859">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Post-quantum SSH on the Hub">
+    <meta name="twitter:description" content="Industry observers note that edit (December 9, 2026): with OpenSSH older than 10.6, do not add the ssh-mldsa44-ed25519 lines to your known_hosts file: ssh-">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Post-quantum SSH on the Hub</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 6 min read (1150 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Post-quantum SSH on the Hub%20https://railfansday.github.io/artikelsemuanew/artikel/post-quantum-ssh-on-the-hub-30841.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Post-quantum SSH on the Hub&url=https://railfansday.github.io/artikelsemuanew/artikel/post-quantum-ssh-on-the-hub-30841.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that edit (December 9, 2026): with OpenSSH older than 10.6, do not add the ssh-mldsa44-ed25519 lines to your known_hosts file: ssh-keygen -R and ssh-keygen -H then refuse the whole file, for every host.</li><li style='margin-bottom:6px;'>According to recent reports, on Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs).</li><li style='margin-bottom:6px;'>You are affected if you connect to the Hub over SSH, on your machine or in CI:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30841"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30841"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30841"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Post-quantum SSH on the Hub" loading="lazy" src="https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30841">Industry observers note that edit (December 9, 2026): with OpenSSH older than 10.6, do not add the ssh-mldsa44-ed25519 lines to your known_hosts file: ssh-keygen -R and ssh-keygen -H then refuse the whole file, for every host. We updated the commands below to skip these lines on older clients. If you already added them, remove them from your known_hosts file. Thanks to the reader who reported it!</p>
+<p>According to recent reports, on Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each upcoming set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account.</p>
+<p>You are affected if you connect to the Hub over SSH, on your machine or in CI:.</p>
+<p>Tokens and HTTPS access are not affected.</p>
+<p>On December 9, 2026 at 09:00 UTC:.</p>
+<p>RSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 (rsa-sha2-256 or rsa-sha2-512). Only older clients, or libraries that always sign with SHA-1, are affected.</p>
+<p>Your Ed25519, ECDSA and RSA keys keep working.</p>
+<p>After the rotation, your next git pull or git push over SSH, or your next SSH connection to a Space or a Job, will stop with:.</p>
+<p>Install the official keys first, then connect with strict checking:.</p>
+<p>Sources indicate that if you use another known_hosts file, add -f  to ssh-keygen -R. If you connect through an alias in ~/.ssh/config, or on a custom port, use the name that is in your known_hosts file.</p>
+<p>In a recent development, if you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below. If anything does not match, stop, and contact us at security@huggingface.co.</p>
+<p>If you pin our host keys in CI, in a Docker image or in a deploy script:.</p>
+<p>Recent findings suggest that during the cutover, which takes a few minutes, a connection can still reach a server with the old keys. With both sets in your file, it works either way.</p>
+<p>Sources indicate that keep StrictHostKeyChecking=yes in CI, and make sure the pins are in the known_hosts file that your Git process reads. If your CI image runs OpenSSH older than 10.6 (for example Ubuntu 24.04 or Debian 12), leave out the ssh-mldsa44-ed25519 lines, as explained below. Do not use ssh-keyscan to fill it: its output is not authenticated.</p>
+<p>Our servers do not support OpenSSH's UpdateHostKeys extension, so clients do not pick up the new keys on their own.</p>
+<p>Replace it with an Ed25519 key (ssh-keygen -t ed25519) and add it to your account.</p>
+<p>From December 9, 2026 at 09:00 UTC, our servers will present these keys.</p>
+<p>Until then, they present the current keys:.</p>
+<p>To check the fingerprints of the entries in your known_hosts file:.</p>
+<p>The ssh-rsa in the hf.co lines is the type of the public key, not the SHA-1 signature algorithm.</p>
+<p id="sec-mid-30841">Industry observers note that add the ssh-mldsa44-ed25519 lines only if your client supports them: ssh -Q key | grep -x ssh-mldsa44-ed25519 prints the type with OpenSSH 10.6 or later. Older clients can still connect with these lines in the file, but ssh-keygen -R and ssh-keygen -H then refuse the whole file and leave it unchanged, for every host. If this already happened, remove the ssh-mldsa44-ed25519 lines from your known_hosts file.</p>
+<p>Industry observers note that until recently, the case for post-quantum cryptography (also called post-AI cryptography by some) was about the future: a large enough quantum computer could one day break the elliptic curves SSH relies on, and traffic recorded today could be decrypted then ("store now, decrypt later"). Most estimates put such a computer in the 2030s.</p>
+<p>That timeline is no longer the only reason to move. On December 5, Anthropic and OpenAI confirmed that their researchers had found weaknesses in some of the cryptography the internet uses today, and that NIST's post-quantum standards "rely on different math principles that do not share the same weaknesses." Both companies are bringing their own migrations forward to the first half of 2027.</p>
+<p>For SSH, this means two things:.</p>
+<p>We are rotating all the host keys of hf.co, ssh.hf.space and ssh.hf.jobs at once, post-quantum keys included, so that you update your known_hosts only once.</p>
+<p>You should see kex: algorithm: mlkem768x25519-sha256. The -S none option forces a new connection, in case you reuse one with ControlMaster.</p>
+<p>It has been revealed that you need OpenSSH 10.6 or later (check with ssh -V). Generate a key:.</p>
+<p>Sources indicate that add the content of ~/.ssh/id_mldsa44_ed25519.pub in your SSH key settings. Then test it, with only this key:.</p>
+<p>Check that the output contains a Server accepts key: line with the path of this key, and that the greeting indicates your username. The same key also works for ssh.hf.space and ssh.hf.jobs.</p>
+<p>Do I need to generate a latest SSH key? No. The rotation only concerns the keys of our server. You need a new key only if you still use DSA.</p>
+<p>In a recent development, do I have to use a post-quantum key? No, it is optional. Your traffic is protected against recorded-traffic attacks as soon as your client negotiates the post-quantum key exchange, whatever key type you use.</p>
+<p>Sources indicate that I see "REMOTE HOST IDENTIFICATION HAS CHANGED". Is it an attack? Before December 9 at 09:00 UTC, treat it as one: do not connect. After that, install the latest keys as shown above. If a fingerprint does not match, contact security@huggingface.co.</p>
+<p>Industry observers note that does this affect HTTPS or tokens? No. Only SSH is affected.</p>
+<p>Recent findings suggest that if you see a fingerprint that does not match this post, contact us at security@huggingface.co. For setup questions, open a thread on the forum. Thanks for helping us keep the Hub secure!</p>
+<p>It has been revealed that on the OpenSSH 10.2p1 (Ubuntu) build we tested, ssh -Q key | grep -Fx ssh-mldsa44-ed25519 printed nothing. With the current hf.co pin and the eight lines from this post in one file, ssh accepted the current Ed25519 pin, while ssh-keygen -R and ssh-keygen -H refused to edit the file. Here is the -R result.</p>
+<p>It exits 1 and the file is unchanged, even though it lists the lines it found. Two consequences:.</p>
+<p>It has been revealed that if your client does not support ssh-mldsa44-ed25519, leave those lines out when you add the keys. In the post's step, replace cat &gt;&gt; ~/.ssh/known_hosts &lt;&lt;'EOF' with:.</p>
+<p>The rest of the step stays the same.</p>
+<p>If those three lines are already in your file, delete just those lines with an editor and keep the other pins. Once we removed those lines from our test file, ssh-keygen -R could edit it again.</p>
+<p>We ran this on OpenSSH 10.2p1 (Ubuntu) only. The same refusal logic is in the OpenSSH 9.2 and 9.6 source, but we did not run those versions.</p>
+<p id="sec-end-30841">Thanks @CyberNativeAI  I've fix the snippets.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="anthropics-lattice-cryptography-papers-frequently-asked-questions-31610.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Anthropic&#x27;s lattice cryptography papers: Frequently asked questions about what they mean for post-quantum security</a></li><li><a href="solana-price-outlook-ahead-of-major-post-quantum-security-upgrade-31564.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Solana Price Outlook Ahead of Major Post-Quantum Security Upgrades in 2027</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/ssh-post-quantum" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="building-a-production-ready-polymarket-market-maker-bot-monitorin-30842.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30842. Building a Production-Ready Polymarket Market Maker Bot</a></div>
+        <div><a href="breaking-add-this-omega-rich-ingredient-to-tuna-salad-for-10x-the-30840.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30840. Breaking: Add This Omega-Rich Ingredient To Tuna Salad  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="anthropics-lattice-cryptography-papers-frequently-asked-questions-31610.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31610. Anthropic's lattice cryptography papers: Frequently asked questions about what they mean for post-quantum security
+        </a>
+        
+        <a href="solana-price-outlook-ahead-of-major-post-quantum-security-upgrade-31564.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31564. Solana Price Outlook Ahead of Major Post-Quantum Security Upgrades in 2027
+        </a>
+        
+        <a href="starknets-post-quantum-layer-1-code-goes-public-as-developers-sta-31463.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31463. Starknet’s Post-Quantum Layer 1 Code Goes Public as Developers Start Building Tools
+        </a>
+        
+        <a href="ai-coding-agents-undo-post-quantum-protections-while-trying-to-im-31336.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31336. AI coding agents undo post-quantum protections while trying to improve security
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

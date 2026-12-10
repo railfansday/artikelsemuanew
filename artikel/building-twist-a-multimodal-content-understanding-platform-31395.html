@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Twist, a multimodal content understanding platform</title>
+    <meta name="description" content="Head of Machine Learning, Bertelsmann AI Hub. VP, Technology & Bertelsmann AI Hub Lead. The front door to AI in the workplace. An editor needs the romantic">
+    <meta name="keywords" content="building, twist, multimodal, content, understanding, platform">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/building-twist-a-multimodal-content-understanding-platform-31395.html">
+    <meta property="og:title" content="Building Twist, a multimodal content understanding platform">
+    <meta property="og:description" content="Head of Machine Learning, Bertelsmann AI Hub. VP, Technology & Bertelsmann AI Hub Lead. The front door to AI in the workplace. An editor needs the romantic">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Twist_Google_Blog_Post_Cover_Image.max-2600x2600.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/building-twist-a-multimodal-content-understanding-platform-31395.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building Twist, a multimodal content understanding platform", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/Twist_Google_Blog_Post_Cover_Image.max-2600x2600.png"], "datePublished": "2026-12-09T02:00:00", "dateModified": "2026-12-10T14:00:51.735698", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/building-twist-a-multimodal-content-understanding-platform-31395.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Building Twist, a multimodal content understanding platform", "item": "https://railfansday.github.io/artikelsemuanew/artikel/building-twist-a-multimodal-content-understanding-platform-31395.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Building Twist, a multimodal content understanding platform?", "acceptedAnswer": {"@type": "Answer", "text": "An editor needs the romantic beat from a film's climax to cut a new trailer. A showrunner wants to recall a storyline between two characters from a few seasons ago before weaving a new one. An engineer needs good descriptions of the latest episodes to improve a recommendation system."}}, {"@type": "Question", "name": "What are the key details about Building Twist, a multimodal content understanding platform?", "acceptedAnswer": {"@type": "Answer", "text": "Three different teams with three different requirements, but with one shared dependency: Each of them needs a system that understands what happens inside a piece of video content in depth."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T02:00:00">
+    <meta property="article:modified_time" content="2026-12-10T14:00:51.735698">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building Twist, a multimodal content understanding platform">
+    <meta name="twitter:description" content="Head of Machine Learning, Bertelsmann AI Hub. VP, Technology & Bertelsmann AI Hub Lead. The front door to AI in the workplace. An editor needs the romantic">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Twist_Google_Blog_Post_Cover_Image.max-2600x2600.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building Twist, a multimodal content understanding platform</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 11 min read (2214 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Building Twist, a multimodal content understanding platform%20https://railfansday.github.io/artikelsemuanew/artikel/building-twist-a-multimodal-content-understanding-platform-31395.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Building Twist, a multimodal content understanding platform&url=https://railfansday.github.io/artikelsemuanew/artikel/building-twist-a-multimodal-content-understanding-platform-31395.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>An editor needs the romantic beat from a film's climax to cut a new trailer.</li><li style='margin-bottom:6px;'>Three different teams with three different requirements, but with one shared dependency: Each of them needs a system that understands what happens inside a piece of video content in depth.</li><li style='margin-bottom:6px;'>This shared dependency is the motivation for Twist, the internal video understanding platform developed by the Bertelsmann AI Hub together with internal business units.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31395"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31395"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31395"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Building Twist, a multimodal content understanding platform" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/Twist_Google_Blog_Post_Cover_Image.max-2600x2600.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31395">Head of Machine Learning, Bertelsmann AI Hub.</p>
+<p>VP, Technology &amp; Bertelsmann AI Hub Lead.</p>
+<p>The front door to AI in the workplace.</p>
+<p>An editor needs the romantic beat from a film's climax to cut a new trailer. A showrunner wants to recall a storyline between two characters from a few seasons ago before weaving a new one. An engineer needs good descriptions of the latest episodes to improve a recommendation system.</p>
+<p>Three different teams with three different requirements, but with one shared dependency: Each of them needs a system that understands what happens inside a piece of video content in depth.</p>
+<p>This shared dependency is the motivation for Twist, the internal video understanding platform developed by the Bertelsmann AI Hub together with internal business units. Twist analyzes a piece of video once, and once only, and produces a single, richly structured content representation.</p>
+<p>Everything downstream, such as search, chat, trailers, and agentic workflows, uses this single representation instead of going back to the video repeatedly. Twist supports teams across Bertelsmann as diverse as a television writers' room, a marketing team cutting promos, and a data department building recommendations.</p>
+<p>This post describes how we got there: why the obvious approaches do not scale, what Twist knows about a video, how the pipeline builds that knowledge, and how we evaluate whether any of it is actually reliable.</p>
+<p>Not too long ago, deep narrative video understanding still looked close to impossible at scale. What typically existed instead was an orchestrated assembly of specialized models: face recognition for character tracking across an episode, speech-to-text for transcripts, and shot detection for structure.</p>
+<p>According to recent reports, these approaches have been used across Bertelsmann for years, including for narrative understanding. But these methods have a ceiling: context. A face recognition model can tell you that a character is on-screen, but it doesn’t tell you that this is the scene in which the character decides to leave.</p>
+<p>At first sight, vision language models (VLMs) lift this ceiling: Give a video clip to a modern VLM such as Google Gemini and it will describe what is visible, identify objects, follow dialogue, and answer questions about what is happening, all in one go and all in context.</p>
+<p>Fig. 1: Twist architecture designed to serve numerous use cases from a single video analysis run.</p>
+<p>Industry observers note that steadily growing context windows suggest doing this across an entire episode or film. So, why not rerun the analysis every time someone has a new question? The reasons are twofold, and both get worse the more content you run through.</p>
+<p>It has been revealed that first, accuracy over long inputs. Even when a full episode fits inside the context window, we found that analyzing it in small batches and building up gives more reliable results. A single long pass makes it harder to:.</p>
+<p>keep track of details in the middle of the video.</p>
+<p>weigh each scene’s importance to the story correctly.</p>
+<p>detect when prior knowledge is being applied in the wrong way.</p>
+<p>The second reason is cost-efficiency. Working with text is far more economical than high-quality multimodal inference, and is likely to stay that way for some time. If every trailer request, every advertising tag, and every synopsis triggers a fresh pass, cost scales with the number of questions asked rather than with the amount of content you own. And while a content library is finite, the questions people want to ask about it are typically not.</p>
+<p>As a consequence, the key insight of Twist is simple: VLMs are essential to video understanding and many valuable downstream use cases, but you should only ever have to run a piece of content through them once.</p>
+<p>In a recent development, fig. 2: Twist captures a movie holistically, from lines of dialogue to season-wide storylines.</p>
+<p>At its core, Twist generates a dense, timestamped, and, most importantly, connected representation at several levels at once:.</p>
+<p>At the most granular level, Twist records shot boundaries, visual descriptions, camera information, visible characters and objects, and timestamped dialogue.</p>
+<p>Shots are grouped into scenes, each with its own summary, location, participants, actions, and narrative context.</p>
+<p>Twist maintains stable records for recurring characters, locations, and significant objects, and connects these to video-level information across the entire video: synopsis, plotlines, themes, tone, genre, key scenes, and character development.</p>
+<p>The overall result is a structured, connected content model. A character record points to every scene and shot in which that character appears. A line of dialogue is connected to its speaker, its scene, and the plotline it advances. A theme resolves downward into the specific moments that establish it.</p>
+<p>This content model can be queried in ways the results of a set of independent model calls never could be.</p>
+<p>One convenient aspect of Twist’s unified data representation is that it can be served to different teams in different ways depending on their particular needs.</p>
+<p id="sec-mid-31395">Fig. 3: Supported interaction modes range from a dedicated user interface to chat, semantic search, and an API.</p>
+<p>According to recent reports, the visual interface lets people move from an overall summary down to individual plotlines, characters, scenes, shots, and a timestamped transcript, and back out again. Creatives can inspect the generated metadata and jump straight to the corresponding moment in the video. This way, a writers' room can trace a storyline across an entire season, and a marketing editor can find a romantic scene and immediately see what surrounds it.</p>
+<p>Sources indicate that search and library combines structured filters, lexical search, and semantic retrieval. People can search for a specific line of dialogue or visual description, or a situation like “a tense conversation in a kitchen.” Results resolve to playable scenes and shots with their surrounding transcript and visual context intact.</p>
+<p>Chat lets people interrogate the material directly, which matters most for open-ended work: building a recap, tracing a character's history, or checking whether a storyline has already been used.</p>
+<p>Recent findings suggest that A comprehensive API makes the system headless, so other products or workflows can integrate Twist as their underlying content understanding layer. One example is archive metadata generation for streaming platforms.</p>
+<p>Agentic workflows can also be built on top of the structured data layer. For example, audience-specific previews, alternative synopses, or editorial copy would be relatively inexpensive to implement this way, given that they do not touch the video again and operate on text only.</p>
+<p>Industry observers note that the figure below reveals how this works in practice: An editor works with the Twist user interface to access shot- and scene-level highlights for a character. A writers’ room queries an entire season summary via chat. And an analytics team builds a pipeline around tags generated via the Twist API.</p>
+<p>Fig. 4: Twist metadata and interaction layers support numerous downstream use cases.</p>
+<p>Recent findings suggest that fig. 5: Gemini-based video processing pipeline in combination with classical video processing methods for comprehensive video content understanding.</p>
+<p>Twist is a hybrid system. It uses general-purpose VLMs where their flexibility and contextual reasoning are essential, and it uses specialized or classical models where those remain more accurate, faster, or cheaper. Most of the engineering went into the seams between them.</p>
+<p>Preparation. The pipeline opens with media preparation, classical machine vision models, and audio extraction running in parallel, drawing for example on canonical shot-detection and speech-to-text models and extracting representative frames for later inspection and display in the interface. These steps establish the coordinate system that every later observation attaches to and provide crucial visual information for those downstream use cases that need them.</p>
+<p>Bottom-up and top-down information collection. The sequenced shots are analyzed in small batches with VLMs, producing self-contained descriptions of what is visible, including shot type and camera movement. In parallel to these isolated descriptions, the pipeline also builds up an entity registry over the entire video: the  stable records for recurring characters, locations, and significant objects that later steps draw on. We observed that this two-pronged approach significantly reduces the risk of hallucinations when dealing with long videos.</p>
+<p>In a recent development, scene linking. First, the pipeline classifies the broad format of the content to inform any subsequent steps. For example, a scripted drama and a reality program don’t share a narrative grammar, so the rules for what constitutes a scene need to be set accordingly. Twist then groups shots using their visual descriptions together with the transcript, resolves boundaries between batches, and consolidates fragments and purely structural segments.</p>
+<p>Sources indicate that top-down information fusion. Once boundaries are established, the entity registry is filtered down to the context relevant to each scene, and detailed scene analysis runs in parallel over the scene's video segment, transcript, and known entities. This produces the grounded account of what happens: the summary, participating characters, significant actions, dialogue attribution, locations, objects, and other narrative signals. The pipeline then projects that context down onto individual shots, which is what makes precise retrieval possible. A final synthesis stage works across the enriched scenes to produce video-level plot, themes, tone, genre, key moments, and character development.</p>
+<p>The completed analysis is published into a normalized, search-ready catalog, where text fields can be queried directly and semantic representations allow retrieval by meaning rather than by exact wording.</p>
+<p>In a recent development, dissecting a movie into its atomic elements and structures, like shots and scenes, is a straightforward approach. Twist’s strength lies in how all that information is fused and distributed across the levels, and in how it harnesses the contextual understanding of VLMs and large language models (LLMs). For example, with the help of careful orchestration, characters are identified across an episode without relying on classical face recognition methods or pre-existing databases. This lets Twist tag thousands of hours of archive without any additional input.</p>
+<p>According to recent reports, the pipeline that produces Twist’s textual representations is built on an orchestration graph of dependent tasks. Work that does not share inputs runs concurrently, and later stages begin only once their evidence exists. Intermediate outputs are persisted, so an interrupted analysis resumes rather than starting over. Overall, this results in near real-time processing speeds, with a single pipeline run processing 60 minutes of a movie or episode within roughly one hour, and many of these individual pipelines running in parallel. Careful evaluation and model choices have kept Twist highly cost-efficient, which makes it economical to process large video archives.</p>
+<p>Fig. 6: Illustrative results from Twist’s evaluation suite, showing how it identifies a low-frame-rate configuration with degraded performance on several proprietary metrics.</p>
+<p>Every AI system requires an evaluation strategy and, due to the nature of the product, Twist requires a particularly layered one. There is no single number for story understanding. A transcript can contain the wrong words. A scene boundary can land in the wrong place. A character can be omitted or confused with someone else. A synopsis can be entirely accurate and still miss the storyline that mattered, or be comprehensive while being subtly wrong about an event. These failures are not interchangeable, and matter differently depending on what runs downstream. So, we evaluate layer by layer.</p>
+<p>It has been revealed that we have built an extensive evaluation suite both to measure overall capability and to enable rapid experimentation with newer and more efficient models, as well as constant regression testing for our platform. The foundation is a human-reviewed gold-standard dataset built from a deliberately diverse range of content. Upcoming pipeline versions run against the same source material and are compared with the gold standard stage by stage. Some layers admit familiar deterministic metrics such as word error rate for transcription, and standard accuracy, recall, and precision measures for scene boundaries, characters, locations, and objects.</p>
+<p>In a recent development, free-text narrative output needs something else. Exact wording is not the objective, so we assess summaries and scene descriptions along two dimensions that are deliberately kept apart: accuracy (whether the claims in an output are supported by the reference) and completeness (whether the key events and storylines are present at all).</p>
+<p>We use repeated model-based judgments and average them to damp the variance in any single evaluation call. These judgments are validated against human raters.</p>
+<p>One useful result of this evaluation work is that it allows us to make detailed statements about the system’s and model’s failure modes. For example, classifying failures by type revealed that a dominant failure mode in summarization is not hallucination but rather narrative weighting: a summary that is factually impeccable while quietly under-representing a B-plot, or that treats a setup scene as the payoff.</p>
+<p>Twist is being developed together with creatives around their actual content and workflow needs. Its applications span archive exploration, streaming metadata, creative development, marketing, content adaptation, and the reuse of existing material.</p>
+<p>In a recent development, each of those workflows needs its own interface and its own business logic, but all of them, across the group, depend on the same underlying understanding. A separate AI pipeline for every content workflow, each one re-deriving the same facts about the same films, is exactly the outcome we set out to avoid. The durable asset is the consistent, reusable understanding of the content itself. Every synopsis, search result, and generated trailer is built on it.</p>
+<p>By Aimee Catalano • 4-minute read.</p>
+<p>By Iñaki Berenguer • 5-minute read.</p>
+<p id="sec-end-31395">By Utkarsh Bhardwaj • 6-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-building-the-next-generation-of-multimodal-ai-exper-28672.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Building the next generation of multimodal AI experiences with fal in Microsoft Foundry</a></li><li><a href="latest-update-what-is-content-engineering-a-step-by-step-guide-31576.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: What is content engineering? A step-by-step guide</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/products/media-entertainment/building-twist-multi-modal-video-understanding-at-scale/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="building-a-bug-fixing-agent-that-proves-its-patches-and-gets-bett-31396.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31396. Building a bug-fixing agent that proves its patches and</a></div>
+        <div><a href="decision-models-in-adk-31394.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31394. Decision models in ADK &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-building-the-next-generation-of-multimodal-ai-exper-28672.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28672. Industry News: Building the next generation of multimodal AI experiences with fal in Microsoft Foundry
+        </a>
+        
+        <a href="why-hr-should-stop-launching-programs-and-start-building-products-31739.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31739. Why HR Should Stop Launching Programs And Start Building Products
+        </a>
+        
+        <a href="latest-update-what-is-content-engineering-a-step-by-step-guide-31576.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31576. Latest Update: What is content engineering? A step-by-step guide
+        </a>
+        
+        <a href="industry-news-can-search-engines-detect-ai-content-and-do-they-ca-31565.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31565. Industry News: Can search engines detect AI content? (And do they care?)
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

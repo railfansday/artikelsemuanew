@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniCPM-OCR Ships a Parser and a Model That Checks Its Work</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. According to recent reports, weekly. Free. One click to leave. Industry">
+    <meta name="keywords" content="minicpm, ships, parser, model, checks, work">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/minicpm-ocr-ships-a-parser-and-a-model-that-checks-its-work-30874.html">
+    <meta property="og:title" content="MiniCPM-OCR Ships a Parser and a Model That Checks Its Work">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. According to recent reports, weekly. Free. One click to leave. Industry">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_minicpm_ocr_correct_logo_72e9c2cb41.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/minicpm-ocr-ships-a-parser-and-a-model-that-checks-its-work-30874.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MiniCPM-OCR Ships a Parser and a Model That Checks Its Work", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_minicpm_ocr_correct_logo_72e9c2cb41.png"], "datePublished": "2026-12-10T07:33:20", "dateModified": "2026-12-10T13:51:24.630982", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/minicpm-ocr-ships-a-parser-and-a-model-that-checks-its-work-30874.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "MiniCPM-OCR Ships a Parser and a Model That Checks Its Work", "item": "https://railfansday.github.io/artikelsemuanew/artikel/minicpm-ocr-ships-a-parser-and-a-model-that-checks-its-work-30874.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding MiniCPM-OCR Ships a Parser and a Model That Checks Its Work?", "acceptedAnswer": {"@type": "Answer", "text": "Stay up to date with AI tools, model releases, and developer workflows that matter."}}, {"@type": "Question", "name": "What are the key details about MiniCPM-OCR Ships a Parser and a Model That Checks Its Work?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, weekly. Free. One click to leave."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T07:33:20">
+    <meta property="article:modified_time" content="2026-12-10T13:51:24.630982">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MiniCPM-OCR Ships a Parser and a Model That Checks Its Work">
+    <meta name="twitter:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. According to recent reports, weekly. Free. One click to leave. Industry">
+    <meta name="twitter:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_minicpm_ocr_correct_logo_72e9c2cb41.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>MiniCPM-OCR Ships a Parser and a Model That Checks Its Work</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 16 min read (3270 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=MiniCPM-OCR Ships a Parser and a Model That Checks Its Work%20https://railfansday.github.io/artikelsemuanew/artikel/minicpm-ocr-ships-a-parser-and-a-model-that-checks-its-work-30874.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=MiniCPM-OCR Ships a Parser and a Model That Checks Its Work&url=https://railfansday.github.io/artikelsemuanew/artikel/minicpm-ocr-ships-a-parser-and-a-model-that-checks-its-work-30874.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>According to recent reports, weekly.</li><li style='margin-bottom:6px;'>Industry observers note that 7 Day Free Trial.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30874"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30874"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30874"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="MiniCPM-OCR Ships a Parser and a Model That Checks Its Work" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_minicpm_ocr_correct_logo_72e9c2cb41.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30874">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>According to recent reports, weekly. Free. One click to leave.</p>
+<p>Industry observers note that 7 Day Free Trial. Cancel Anytime.</p>
+<p>ModelBest and OpenBMB released MiniCPM-OCR on October 27, 2026, as two models instead of one. MiniCPM-OCR 1.0 is the parser, at 1.3B parameters. It scores 93.68 on Real5-OmniDocBench, a benchmark for real-world document parsing, and comes first on four of the six public benchmarks ModelBest ran it on against 13 other open-source OCR models. It has also run fully offline on iOS phones since November 2, and on Android and HarmonyOS since November 12.</p>
+<p>According to recent reports, the second model, MiniCPM-OCR Jev, doesn't turn documents into text. Its job is to check another OCR model's work. You give it a piece of a page and the text that model pulled out of it, and Jev tells you how likely that text is to be correct. It works with any OCR model. At 2B parameters it scores an AUROC of 93.6 on JevOCRBench, where a 397B-parameter general model scores 93.8.</p>
+<p>Most people will talk about the parser. I think Jev is the more interesting release, because it goes after the problem document pipelines actually run into today: spotting the extraction that reads perfectly well and happens to be wrong.</p>
+<p>Industry observers note that document OCR models have shrunk fast. Over the past year the field went from MonkeyOCR at 3B parameters to MinerU at 1.2B, HunyuanOCR at 1.0B, PaddleOCR-VL and GLM-OCR at 0.9B, and MonkeyOCRv2 at 0.6B and 0.7B.</p>
+<p>Now that plenty of small open models read clean pages well, there isn't much left to compete on except how a model copes with badly captured pages and how cheap it is to run.</p>
+<p>It has been revealed that the architecture of course moved at the same time. Most new OCR models are vision-language models: they look at a page or region and write out its text directly, instead of passing it through a cascade of separate recognition stages.</p>
+<p>It has been revealed that that largely gets rid of the old problem where a mistake in one stage carried into the next. It also brings in a fresh one. A language model can produce text that reads fluently and is wrong, so a total amount of 128.00 comes out as 123.00 and nothing in the output tells you.</p>
+<p>That gets more serious as OCR moves from archiving to automation. Finance teams processing invoices and contracts, insurers handling claims and logistics companies reading waybills want extracted fields to go straight into downstream systems without anyone checking each page. Better recognition gets the text onto the screen. Whether to trust it is a different question and in most pipelines a person still answers it.</p>
+<p>MiniCPM-OCR 1.0 stands on its own in the top-left corner, with the highest average score and the shortest time per page. The line marks the frontier of the other models, from GLM-OCR through PaddleOCR-VL-1.6 to Xiaomi-OCR-0, and MiniCPM-OCR lands beyond it on both axes.</p>
+<p>In the underlying numbers, MiniCPM-OCR averages 90.96 and Xiaomi-OCR-0 averages 90.55, so the lead on score is 0.41 points. The speed gap is bigger: roughly 0.82 seconds per page against 1.38. On speed, GLM-OCR is the comparison I'd look at. It runs almost exactly as fast, at about 0.85 seconds per page, and averages 86.91, roughly four points lower.</p>
+<p>Recent findings suggest that those averages come from a bigger table covering 14 models across six benchmarks. The full table is a better reference than the individual charts, which use uneven or broken axes, per-spoke scaling and different comparison sets, so the numbers in this article come from the table.</p>
+<p>Recent findings suggest that miniCPM-OCR 1.0 comes first on four of the six: Real5-OmniDocBench at 93.68, Wild-OmniDocBench at 92.39, OCRBench v2 at 54.7 and CHAOS-Bench at 29.78. On the other two it's fourth. TeleOCR (96.91), Xiaomi-OCR-0 (96.83) and Ovis-OCR2 (96.58) all beat its 96.51 on OmniDocBench v1.6, and chandra-ocr-2 (85.8), LightOnOCR-3-1B (84.5) and Surya OCR 2 (83.3) beat its 82.7 on olmOCR-Bench.</p>
+<p>In a recent development, here's a more useful way to put it than "SOTA": it's the only model in the table that lands in the top four on all six benchmarks. Xiaomi-OCR-0, the next most consistent, slips to fifth on olmOCR-Bench.</p>
+<p>The six benchmarks test different things and they disagree with each other far more than one SOTA claim would suggest.</p>
+<p>OmniDocBench v1.6 and olmOCR-Bench test parsing on standard document pages. Real5-OmniDocBench and Wild-OmniDocBench take the same task to documents captured in real-world conditions, which is where the launch material pitches the model: scanned, curved, photographed, skewed and re-photographed pages. OCRBench v2 covers general OCR broadly, and CHAOS-Bench is hard enough that nobody in the table reaches 30.</p>
+<p>The rankings jump around a lot. chandra-ocr-2 leads olmOCR-Bench at 85.8, then scores 2.87 on CHAOS-Bench, the lowest result in the table. Nanonets-OCR-s is second on OCRBench v2 at 47.4 and last on OmniDocBench v1.6 at 83.61. Where a model ranks on one benchmark tells you very little about where it ranks on the next. The composite index taught the same lesson in the MiniCPM5-2B analysis: a single headline number hides a specialised profile.</p>
+<p>MiniCPM-OCR 1.0 holds up across all six and on two of them it pulls well clear.</p>
+<p>Sources indicate that its four wins come in two very different sizes. On Real5-OmniDocBench it beats PaddleOCR-VL-1.6 by 0.49 points, and on Wild-OmniDocBench it beats Xiaomi-OCR-0 by 0.33. ModelBest publishes no variance or error bars, so I'd call both of those a tie at the top. The other two wins are real. It leads Nanonets-OCR-s by 7.3 points on OCRBench v2 and TeleOCR by 8.5 on CHAOS-Bench, 29.78 to 21.28.</p>
+<p>The radar chart narrows the field to five of the other parsers. Against them, MiniCPM-OCR 1.0 reaches the outer edge on every spoke except OmniDocBench v1.6, where Xiaomi-OCR-0 edges past it by 0.32.</p>
+<p>ModelBest measured throughput on the full OmniDocBench v1.6 set of 1,651 images. Each system ran through its official SDK with acceleration on, one image at a time, on a single RTX 5090. MiniCPM-OCR 1.0 handles 1.217 pages per second, which is 1.49 times PaddleOCR-VL-1.6 (0.818) and 3.62 times MinerU2.5-Pro (0.336). Those are the two ratios in the launch material, and both match the chart. GLM-OCR, at 1.179 pages per second, is about 3% behind.</p>
+<p>Put the speed chart next to the accuracy table and things get more interesting. Every model that beats MiniCPM-OCR on any benchmark is slower, most of them by a lot:.</p>
+<p>In a recent development, at the measured throughput, MiniCPM-OCR 1.0 would get through the 1,651-image test set in about 23 minutes. chandra-ocr-2, the olmOCR-Bench leader, would need about 6.7 hours for the same images.</p>
+<p>It has been revealed that A few caveats. Concurrency was one image at a time, so this is closer to single-stream latency than to a loaded server, and systems that batch well could move up the order. The test also measures whole systems, including whatever pre- and post-processing each vendor's SDK performs. That's what you'd actually deploy, but it means SDK engineering counts alongside the model. And ModelBest ran the benchmark itself. The launch material also credits DSpark decoding acceleration with a 55% improvement in end-to-end processing efficiency without saying what it's compared against, so I'd treat that number as directional.</p>
+<p>Sources indicate that miniCPM-OCR Jev is a decision model. It doesn't parse documents and it doesn't generate text. Hand it a region of the original image and an OCR result for that region, and it returns the probability that the result is correct. The Jev API documentation calls it a classification scoring API, and every response reports zero completion tokens.</p>
+<p>How it decides is the reason it works with any OCR model. The service renders the candidate text back into an image, then gives the model three things at once: the original image, the rendered image and the text. The docs call this the ternary input form. Jev never has to know which model wrote the text, because it compares what the page reveals with what the extracted text looks like once it's drawn. It handles three categories: body text or Markdown, formulas as LaTeX, and tables as HTML.</p>
+<p>The metric is AUROC, which here measures how reliably a model ranks correct OCR results above wrong ones. A score of 50 is a coin flip, and 100 is perfect separation. Jev scores 93.6 overall with 2B parameters. That puts it ahead of Qwen3.5-35B-A3B (89.8), JEV-35B-A3B (90.1) and Gemma 4 31B (90.5), and just behind Qwen3.5-397B-A17B at 93.8.</p>
+<p id="sec-mid-30874">The row that caught my eye is the first one. Qwen3.5 at the same 2B size scores 50.6 overall, which is chance, and its 4B and 9B versions only get to 69.9 and 72.0. Small general models don't pick this skill up on their own, and Jev's 43-point lead over a general model of identical size is what dedicated training buys you at this scale. It's the capability-density argument from the MiniCPM5-2B piece, applied to a much narrower job.</p>
+<p>Five models still score higher overall: Qwen3.5-397B-A17B (93.8), JEV-VL at 27B (94.0), Qwen3.7-Plus (94.3), Kimi K3 (96.9) and Gemini 3.8 Flash (97.1). By category, formulas are Jev's strongest area, where its 93.1 trails only Gemini 3.8 Flash (98.0) and Kimi K3 (96.0). Tables are its weakest, at 91.1, behind all five of those models. ModelBest also reports that its AUROC stays between 91.9 and 93.4 across output from different parsers, including MiniCPM-OCR 1.0, GLM-OCR and PaddleOCR-VL-1.6. If you want to put it behind a parser you already run, that's the figure to care about.</p>
+<p>It has been revealed that the API gives you two ways to use it. score mode grades one result and returns prob_yes, with a default pass threshold of 0.5. score_best mode takes several candidate readings of the same region (from two different OCR engines, say) and picks the most likely one. The docs' own example compares two readings of a total amount, 128.00 and 123.00, which score 0.98 and 0.31. One request can carry up to 64 items.</p>
+<p>Be careful with the threshold. The Jev tutorial doesn't recommend a cutoff, and it notes that absolute scores can shift slightly with the rendering environment while the ranking holds steady. The project README says to set a threshold only after you've checked it on a small batch from your own application. My advice: use Jev to rank and route blocks first, and calibrate any hard cutoff on your own documents.</p>
+<p>According to recent reports, miniCPM-OCR 1.0 runs as a two-stage pipeline, not a single model call, and it helps to know the stages when you're sizing hardware or debugging output. Stage one is layout detection. ModelBest's SDK runs PP-DocLayoutV3, a layout model from the PaddlePaddle ecosystem, to find the blocks on a page, work out their reading order and crop each one. Stage two sends each crop to the vision-language model with a prompt for its region type (text, table or formula recognition, for example) and stitches the results back together.</p>
+<p>According to recent reports, output is Markdown in reading order, with tables as HTML and formulas as LaTeX, and the model handles charts and seals too. The document parsing API returns that Markdown along with block-level detail: every block gets a label, a bounding box, a reading-order position and a status. A page can finish successfully and still contain failed blocks, so check the statuses. Headers, footers, page numbers and footnotes are left out of the page Markdown but stay in the block list, and rotation correction is on by default.</p>
+<p>The 1.3B figure counts the model's vision side as well as its language model. The on-device app's README highlights the split: a 752M-parameter language model at about 529 MB in Q4_K_M, and a vision projector carrying the vision encoder weights at about 901 MB in F16. That projector is OCR-specific, and you can't swap it with the ones ModelBest's chat models use. Add roughly 142 MB for the layout detector and the full on-device pipeline comes to about 1.6 GB.</p>
+<p>DSpark, the acceleration behind the throughput numbers, is a speculative decoding method. The release ships it as separate DSpark Heads weights, MiniCPM-OCR-1.0-DSpark, which vLLM loads alongside the main model through its speculative decoding settings. The whole project is under Apache 2.0, including the code, the documentation and the weights for both models.</p>
+<p>Recent findings suggest that modelBest puts a lot of work into running models on devices, and the MiniCPM-V demo app is where you see what that means for OCR. The app runs the whole three-file pipeline locally, using llama.cpp-omni (the inference engine its iOS, Android and HarmonyOS builds share) for the model and ONNX Runtime for layout detection. Once the files are on the phone, it doesn't need a network connection. You can install it through TestFlight on iOS, as an APK on Android or as a HAP on HarmonyOS. The app pulls MiniCPM-OCR 1.0 from Hugging Face and ModelScope in parallel and keeps whichever responds first, so it works inside and outside mainland China, and it MD5-checks every file before using it.</p>
+<p>Sources indicate that the README recommends at least 6 GB of RAM, since OCR keeps the language model's context and the vision encoder in memory together. HarmonyOS needs API level 15 or later, because the OCR pipeline depends on ONNX Runtime for layout detection.</p>
+<p>Android gets an optional acceleration path. By default the OCR vision tower runs on the CPU, which the README describes as correct everywhere but slow. On Qualcomm chips, the same tower can run on the Hexagon NPU from a precompiled binary, for roughly 868 MB of extra download per chip architecture. The README puts this at about two orders of magnitude faster per crop, but that figure covers only the vision tower working on one cropped region, not a whole page.</p>
+<p>The app asks the driver which DSP generation the device has and loads a matching binary if there is one. If there isn't, it stays on the CPU and the output is identical. What the README doesn't give is an end-to-end speed for parsing a full page on any phone, so measure page speed on the devices you care about before you proposal around it.</p>
+<p>The OCR work is one part of a bigger on-device effort.</p>
+<p>In a recent development, the same app runs MiniCPM-V 4.7 35B-A3B, a mixture-of-experts vision model that streams its experts from the phone's storage on demand, and the MiniCPM series has passed 70 million cumulative downloads since it introduced in February 2024. ModelBest reports deployments with automotive, PC, smartphone and smart-home customers, including Lenovo, Geely, SAIC Volkswagen, GAC, Mazda and Hongqi, and the team's MiniCPM-V research appeared in Nature Communications in July 2025. OpenBMB, which co-releases the models with ModelBest, distributes the code and weights through GitHub, Hugging Face, ModelScope and Ollama.</p>
+<p>It has been revealed that the quickest way to try the parser is the online demo. It takes PDFs and images (PNG, JPEG, GIF, WebP and BMP), up to 500 pages or 500 images and 64 MB per upload. There's also a separate key information extraction playground that pulls named fields out of documents like receipts, and both models are available on ModelBest's free API.</p>
+<p>Industry observers note that for local deployment, start with the MiniCPM-OCR repository. MiniCPM-OCR 1.0 supports vLLM, SGLang, llama.cpp and Ollama, and ships GGUF, AWQ and GPTQ builds next to the BF16 weights. Ollama gets you output fastest:.</p>
+<p>For parsing whole documents, the documented route pairs a vLLM server running DSpark with ModelBest's pip SDK, which takes care of layout detection, cropping and assembly. Install the SDK first:.</p>
+<p>The MiniCPM-OCR tutorial builds vLLM from source, which took about 40 minutes on a 96-core machine, and then serves the model with DSpark switched on:.</p>
+<p>With the server up, the SDK turns a PDF into Markdown:.</p>
+<p>This route needs Linux x86_64 and an NVIDIA GPU. The tutorial was verified on an RTX 5090, expects driver 580 or newer and asks for at least 40 GB of disk. If you'd rather skip the build, the official Docker image, openbmbofficial/minicpm-ocr, bundles the weights, the SDK and vLLM. SDK 1.0.5 added parsing of multiple files in one run, after earlier updates brought automatic page-orientation correction and GIF input.</p>
+<p>Jev deploys separately, through Docker or its own SDK, and needs an NVIDIA GPU with at least 12 GB of VRAM. The Docker route pins the renderer, a fixed Chromium build with CJK fonts, so your local scores match the cloud API. Both models ship with a Skill for agent workflows, and both can be fine-tuned: MiniCPM-OCR 1.0 with LLaMA-Factory or Swift, and Jev with Swift.</p>
+<p>If you go with the hosted API, plan around its limits. Asynchronous jobs take PDFs of up to 500 pages, rendered at 144 DPI. Results are kept for 24 hours, and each user and project can run at most two jobs at a time. The key information extraction API accepts 1 to 20 field names per request and returns ### for any field it can't find. Its own documentation tells you to check amounts, dates and identification numbers against the source, which is the same kind of manual checking Jev is designed to reduce for parsed text.</p>
+<p>The 93.68 will get the attention. What I'd take from this release is the split between parsing and checking, because two separate models line up neatly with how a document pipeline should work. Parse with a small, fast model, score each block with a second small model, and send only the low-scoring blocks to a person. Both models fit on a single GPU, and the parser also runs on a phone.</p>
+<p>Recent findings suggest that that changes what you should optimise for when you pick a parser. Once a verifier is catching the doubtful blocks, an extra half-point on a standard-document benchmark matters less than throughput, how the model handles badly captured pages, and how often the verifier sends its output back for review. On speed and on handling badly captured pages, MiniCPM-OCR 1.0 has the strongest numbers of the 14 models ModelBest compared. How often the verifier flags its output is something you'll only find out on your own documents.</p>
+<p>The limits are easy to list. Every number here comes from ModelBest's own testing. The throughput test ran one image at a time on a single high-end GPU. Jev has no recommended threshold, so calibrate one on a sample of your own pages before you let it approve anything automatically. The demo app's README publishes no OCR speeds for phones. And on OmniDocBench v1.6 and olmOCR-Bench, MiniCPM-OCR 1.0 comes fourth, behind models that run between 1.7 and 18 times slower.</p>
+<p>When I looked at MiniCPM5-2B, a 2.6B model topping a real-world work-task leaderboard, the conclusion was that parameter count had stopped being a good proxy for whether a model would work.</p>
+<p>MiniCPM-OCR takes that into a narrower domain and adds a second idea. Small models now read most pages well, so the harder problem is knowing when a reading is wrong. Splitting the job into a parser and a separate checker, each small enough to run on a single GPU, is a design pattern worth building into any document pipeline, whichever OCR model sits at the front of it.</p>
+<p>I write about AI and software development from the angle that usually gets skipped: what a spec sheet or benchmark actually implies once you try to build with it. Find me on LinkedIn.</p>
+<p id="sec-end-30874">7 Day Free Trial. Cancel Anytime.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Time to make your pension allowance work harder for you?</a></li><li><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Beyond your working years, make your wealth work for you</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/minicpm-ocr-parser-and-verifier/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="broadcom-thinks-ai-labs-cant-afford-to-run-gpus-because-custom-ch-30875.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30875. Broadcom thinks AI labs can’t afford to run GPUs, becau</a></div>
+        <div><a href="latest-update-open-weight-models-have-caught-up-with-anthropic-my-30873.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30873. Latest Update: Open weight models have caught up with A &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31852. Time to make your pension allowance work harder for you?
+        </a>
+        
+        <a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31848. Beyond your working years, make your wealth work for you
+        </a>
+        
+        <a href="no-one-could-verify-whether-checks-done-before-a-4-year-old-died--31796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31796. 'No one could verify' whether checks done before a 4-year-old died, Manitoba child welfare director says
+        </a>
+        
+        <a href="chinese-ev-maker-geely-says-e5-suv-will-be-its-first-model-in-can-31763.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31763. Chinese EV maker Geely says E5 SUV will be its first model in Canada
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

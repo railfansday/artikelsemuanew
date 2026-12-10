@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formal verification of Elixir's set-theoretic types</title>
+    <meta name="description" content="Elixir v1.21.0-rc.0 shipped last week and, with it, we have formally verified that the implementation of Elixir’s type operations satisfies 150 laws. Durin">
+    <meta name="keywords" content="formal, verification, elixir, theoretic, types">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/formal-verification-of-elixirs-set-theoretic-types-30854.html">
+    <meta property="og:title" content="Formal verification of Elixir's set-theoretic types">
+    <meta property="og:description" content="Elixir v1.21.0-rc.0 shipped last week and, with it, we have formally verified that the implementation of Elixir’s type operations satisfies 150 laws. Durin">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/formal-verification-of-elixirs-set-theoretic-types-30854.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Formal verification of Elixir's set-theoretic types", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-10T12:14:16", "dateModified": "2026-12-10T13:51:20.782445", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/formal-verification-of-elixirs-set-theoretic-types-30854.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Formal verification of Elixir's set-theoretic types", "item": "https://railfansday.github.io/artikelsemuanew/artikel/formal-verification-of-elixirs-set-theoretic-types-30854.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Formal verification of Elixir's set-theoretic types?", "acceptedAnswer": {"@type": "Answer", "text": "Elixir v1.21.0-rc.0 shipped last week and, with it, we have\nformally verified that the implementation of Elixir’s type operations\nsatisfies 150 laws. During this process, we wrote more than 95k lines\nof code in Lean’s tactic language (used for proofs) and found more than\na dozen bugs along the way."}}, {"@type": "Question", "name": "What are the key details about Formal verification of Elixir's set-theoretic types?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the laws are written with Lynx,\na project we declared last week. Since then, it was used to find bugs in\nDecimal, the Erlang\ncompiler,\nand Hex’ dependency solver."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T12:14:16">
+    <meta property="article:modified_time" content="2026-12-10T13:51:20.782445">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Formal verification of Elixir's set-theoretic types">
+    <meta name="twitter:description" content="Elixir v1.21.0-rc.0 shipped last week and, with it, we have formally verified that the implementation of Elixir’s type operations satisfies 150 laws. Durin">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Formal verification of Elixir's set-theoretic types</h1>
+        <div class="meta-line">🌐 Source: <strong>Dashbit</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 9 min read (1799 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Formal verification of Elixir's set-theoretic types%20https://railfansday.github.io/artikelsemuanew/artikel/formal-verification-of-elixirs-set-theoretic-types-30854.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Formal verification of Elixir's set-theoretic types&url=https://railfansday.github.io/artikelsemuanew/artikel/formal-verification-of-elixirs-set-theoretic-types-30854.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Elixir v1.21.0-rc.0 shipped last week and, with it, we have
+formally verified that the implementation of Elixir’s type operations
+satisfies 150 laws.</li><li style='margin-bottom:6px;'>Sources indicate that the laws are written with Lynx,
+a project we declared last week.</li><li style='margin-bottom:6px;'>This article focus on the type system laws and the journey that brought them
+to life.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30854"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30854"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30854"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Formal verification of Elixir's set-theoretic types" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30854">Elixir v1.21.0-rc.0 shipped last week and, with it, we have
+formally verified that the implementation of Elixir’s type operations
+satisfies 150 laws. During this process, we wrote more than 95k lines
+of code in Lean’s tactic language (used for proofs) and found more than
+a dozen bugs along the way.</p>
+<p>Sources indicate that the laws are written with Lynx,
+a project we declared last week. Since then, it was used to find bugs in
+Decimal, the Erlang
+compiler,
+and Hex’ dependency solver.</p>
+<p>This article focus on the type system laws and the journey that brought them
+to life. The proofs are available on GitHub. We have also published a summary with all of the laws and their
+notation.</p>
+<p>At Dashbit, we help startups and enterprises adopt and grow their Elixir teams. We work with a limited number of clients and use our shared experiences to improve the Elixir ecosystem. Get in touch to learn how our team of experts can take your use of Elixir to the next level.</p>
+<p>Recent findings suggest that elixir has set-theoretic types, built on top of fundamental set
+operations such as unions, intersections, negations, and differences. Each type, such as binaries, atoms, maps, lists, and functions, denotes
+a set of values. If you are interested in the implementation details,
+you can watch my ElixirConf 2026
+keynote, where I livecode the basic building blocks of set-theoretic types.</p>
+<p>Since types are sets, the operations on them must obey the laws of sets. For example, assuming term() is the top type, none() is the bottom
+type, and == means both types denote the same set:.</p>
+<p>intersection(a, negation(a)) == none() - the intersection of
+a type a with its negation is the bottom type.</p>
+<p>union(a, negation(a)) == term() - the union of a type a with
+its negation is the top type.</p>
+<p>union(a, b) == union(b, a) - union is commutative.</p>
+<p>union(a, intersection(a, b)) == a - union absorbs intersection.</p>
+<p>negation(union(a, b)) == intersection(negation(a), negation(b)) -
+De Morgan’s law.</p>
+<p>It has been revealed that and 36 other set-theoretic laws. Some of them need adjusting for gradual
+types: dynamic() and not dynamic() is not none(), so for those we state
+the laws on their bounds.</p>
+<p>While our implementation is based on papers which have been peer reviewed
+and whose theory has been proven sound, how can we guarantee that the
+implementation itself satisfies the fundamental laws above?</p>
+<p>Lynx is a
+newly introduced open source project for formally verifying Erlang/Elixir code. The general idea is that you write laws in Erlang/Elixir, Lynx automatically
+translates both your source code and the laws to Lean, and you write the
+proofs in Lean. This allows us to reason about the actual implementation,
+instead of a separate model which can drift apart from the code.</p>
+<p>I started Lynx with the goal of verifying the type system implementation. Assuming there are no bugs in Lynx’s translation, in how it models the Erlang
+runtime, or in Lean’s kernel, the laws hold for the code running in production.</p>
+<p>Once the foundation of Lynx was in place, I began stating the simplest laws
+of our type system, such as the ones above, and had the coding agent write
+the proofs. The agent would often find limitations in Lynx, such as Erlang/OTP
+operations which we had not yet implemented, which we addressed as we went.</p>
+<p>In a recent development, over the course of two weeks, I stated increasingly complex laws, and the
+proofs uncovered several bugs in Elixir’s implementation along the way. Here are some examples:.</p>
+<p>Sources indicate that applying functions in negation form skipped the arity check:
+the type “all functions, except the unary ones which are not (integer() -&gt; integer())“
+includes every binary function, yet applying it to a single integer returned
+integer() instead of an arity error. This was a soundness bug: the type
+system would accept a call which fails at runtime.</p>
+<p>Putting a key into maps with negations dropped the key:
+putting b: binary() into %{..., b: atom()} and not %{..., a: integer()} returned
+a type which included the empty map, so the result no longer guaranteed the key :b
+was there at all.</p>
+<p>Sources indicate that nullary functions in negation form could not be called:
+not all bugs were soundness bugs. The type fun(0) and not (-&gt; integer()) holds every
+nullary function which does not always return an integer, all of which can be
+called without arguments, yet applying it reported a bad argument error.</p>
+<p>Along the way, I also augmented Lynx with profiling and the ability to
+check proofs with multiple kernels, which I used to speed up checking
+the proofs and to check them independently.</p>
+<p>In a recent development, the set-theoretic laws are only 41 of the 150 laws we have written. So what are the other ones about?</p>
+<p>Our composite types also define operations to project and update them. For example,
+if you have a tuple type, such as {:ok, integer()} or {:error, atom()}, we need
+a type operation to fetch an element of the tuple: elem(type, 1) must return
+integer() or atom(). Similarly, we have operations for fetching, putting, and
+deleting map keys, inserting and deleting tuple elements, applying functions,
+and more.</p>
+<p id="sec-mid-30854">The remaining 109 laws are about these operations (64 for maps, 36 for tuples,
+and 9 for functions), and they fall into a handful of categories:.</p>
+<p>Soundness: the result of an operation must include every value the
+corresponding runtime operation may return. This is the sense in which we use
+“sound” throughout the rest of this article.</p>
+<p>Recent findings suggest that algebraic laws: the operations must agree with each other. Fetching an element
+after replacing it returns the new value, deleting an element after inserting it
+gives the original tuples back, putting the same key twice is the same as
+putting it once, and so on.</p>
+<p>Monotonicity (a ⊆ b implies op(a) ⊆ op(b)): if type a is a subtype of type
+b, then updating a returns a subtype of updating b. For example, if
+map1 ⊆ map2 and value1 ⊆ value2, then Map.put(map1, key, value1) must be a
+subtype of Map.put(map2, key, value2). Without monotonicity, giving more precise
+types to the type checker could make it report upcoming errors.</p>
+<p>The gradual guarantee, introduced by Siek et al. (2015), which describes how
+changing the precision of type annotations should affect a program’s behavior. In our case, if an operation succeeds on a type, it must also succeed on any less
+precise type (for example, one with more dynamic() in it), returning a less
+precise result. We also prove that operations on gradual types agree with the same
+operations on their upper and lower bounds.</p>
+<p>In a recent development, most of our bugs were actually related to maps and to monotonicity, either with
+respect to subtyping or with respect to precision (i.e. the gradual guarantee). Elixir uses maps to represent both records/structs and dictionaries and our
+implementation uses several optimizations to ensure they remain efficient. These
+optimizations introduced many bugs which we have ironed out as part of this release.</p>
+<p>While this process has found bugs in Elixir’s type system, not all bugs were
+found the same way.</p>
+<p>Recent findings suggest that first of all, the community has been running different fuzzers on Elixir’s
+repository since July, which has found many bugs and low-hanging fruits. That work predates our proofs.</p>
+<p>Sources indicate that furthermore, before proving a law, we would first test it: the coding agent
+would fuzz the law against Elixir, looking for counterexamples, and that, by
+itself, has found several bugs, such as tuple_insert_at/3 crashing on
+unions with empty tuples! This should come as no surprise: giving your agent time and tools to find bugs
+is quite likely to uncover bugs indeed!</p>
+<p>However, there were also cases where, after all of the testing and fuzzing
+above, we still could not prove a law, and those turned out to be bugs too,
+uncovered by the failed proof attempts.</p>
+<p>Now with the laws in place, they yield several benefits:.</p>
+<p>The theory comes with proofs in the literature, and we now know the
+implementation of many of our type operations is sound and satisfies
+the laws from that literature too.</p>
+<p>Industry observers note that when there are new bug reports, we can ask ourselves “are we missing a
+law?”. If so, once we state and prove it, we know every instance of noted
+bug is fixed, not just the one reported.</p>
+<p>It has been revealed that we have a huge amount of confidence when optimizing code. In such cases,
+it is easy to overshoot and drop guarantees like monotonicity or, even
+worse, soundness. Now the laws stay the same, and we must update the proofs
+before merging.</p>
+<p>However, there are some limitations worth keeping in mind:.</p>
+<p>Recent findings suggest that implementation coupling: because the proofs are based on the implementation,
+any change to the implementation may require updating proofs, even when the
+laws stay the same. This is a fundamental limitation in Lynx and one worth
+keeping in mind, especially for those coming who rely on tests and property-
+based testing.</p>
+<p>Checking time: our test suite for set-theoretic types runs in less than 4 seconds,
+the proofs take roughly 4 minutes to check.</p>
+<p>It has been revealed that abundance of laws: stating the laws of Elixir’s type system was relatively
+straightforward due to the abundance of laws in the literature. For other systems, laws may not be as easy to come by, and experiments seem to
+point out that simply asking your agent to “write proofs” is not a blanket rule
+for better software.</p>
+<p>In a recent development, bugs still exist: even though we have written several laws, the proofs only
+cover what the laws state. The laws do not say anything about how the type
+checker uses the set-theoretic types, and bugs may still exist there.</p>
+<p>Elixir’s type system is now backed by 150 laws, proved on its actual
+implementation. Our proof attempts found bugs which the fuzzers had
+not, including soundness bugs, and those are fixed in v1.21.0-rc.0. Along the way, proofs helped us turn “we have not found a counterexample”
+into “there is no counterexample” for the laws we stated.</p>
+<p>Sources indicate that perhaps more importantly, the laws give us a safety net going forward. After v1.20.0-rc.0 was released, a user has reported performance regressions
+on the new version. We have merged several optimizations, such as checking
+disjointness of maps and tuples lazily, and we updated the proofs alongside
+them, to confirm our changes preserve the guarantees above.</p>
+<p>To our knowledge, few type systems used in production have had their core
+implementation formally verified against laws from the literature, and we
+are proud Elixir is now one of them.</p>
+<p id="sec-end-30854">If you want to verify your own Erlang/Elixir code, give Lynx a
+try.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="anneal-formal-verification-for-rust-programs-in-lean-4-27682.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Anneal – Formal verification for Rust programs in Lean 4</a></li><li><a href="formal-raises-35m-to-enforce-least-privilege-security-for-ai-agen-25816.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Formal raises $35M to enforce least-privilege security for AI agents at the network layer</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dashbit.co/blog/formal-verification-of-elixir-set-theoretic-types" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-our-phones-talk-with-zero-bars-wi-fi-direct-bluetooth-le-and--30855.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30855. How our phones talk with zero bars: Wi-Fi Direct, Bluet</a></div>
+        <div><a href="latest-update-cloudflare-lets-websites-expose-a-search-endpoint-f-30853.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30853. Latest Update: Cloudflare Lets Websites Expose a Search &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="anneal-formal-verification-for-rust-programs-in-lean-4-27682.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27682. Anneal – Formal verification for Rust programs in Lean 4
+        </a>
+        
+        <a href="frasers-set-for-record-annual-profits-amid-shift-to-luxury-31834.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31834. Frasers set for record annual profits amid shift to luxury
+        </a>
+        
+        <a href="alberta-where-pickup-trucks-dominate-set-a-record-for-ev-sales-in-31783.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31783. Alberta, where pickup trucks dominate, set a record for EV sales in September
+        </a>
+        
+        <a href="latest-update-earth-just-set-a-gobsmacking-latest-heat-record-31712.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31712. Latest Update: Earth Just Set a ‘Gobsmacking’ Latest Heat Record
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

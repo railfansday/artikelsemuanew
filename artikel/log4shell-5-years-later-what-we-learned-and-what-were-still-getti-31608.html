@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log4Shell 5 years later: What we learned, and what we’re still getting wrong</title>
+    <meta name="description" content="Five years after Log4Shell, PHP2Shell and HTTP2Shell show that attackers and tools have changed, but patching habits and visibility into shared components ">
+    <meta name="keywords" content="years, later, learned, still, getting, wrong">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/log4shell-5-years-later-what-we-learned-and-what-were-still-getti-31608.html">
+    <meta property="og:title" content="Log4Shell 5 years later: What we learned, and what we’re still getting wrong">
+    <meta property="og:description" content="Five years after Log4Shell, PHP2Shell and HTTP2Shell show that attackers and tools have changed, but patching habits and visibility into shared components ">
+    <meta property="og:image" content="https://www.tenable.com/sites/default/files/styles/640x360/public/images/articles/Log4Shell%205%20year%20anniversary.png?itok=XRfSXRT4">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/log4shell-5-years-later-what-we-learned-and-what-were-still-getti-31608.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Log4Shell 5 years later: What we learned, and what we’re still getting wrong", "image": ["https://www.tenable.com/sites/default/files/styles/640x360/public/images/articles/Log4Shell%205%20year%20anniversary.png?itok=XRfSXRT4"], "datePublished": "2026-12-10T09:00:00-05:00", "dateModified": "2026-12-10T14:04:10.161427", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/log4shell-5-years-later-what-we-learned-and-what-were-still-getti-31608.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Log4Shell 5 years later: What we learned, and what we’re still getting wrong", "item": "https://railfansday.github.io/artikelsemuanew/artikel/log4shell-5-years-later-what-we-learned-and-what-were-still-getti-31608.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Log4Shell 5 years later: What we learned, and what we’re still getting wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Five years after Log4Shell, PHP2Shell and HTTP2Shell show that attackers and tools have changed, but patching habits and visibility into shared components have not."}}, {"@type": "Question", "name": "What are the key details about Log4Shell 5 years later: What we learned, and what we’re still getting wrong?", "acceptedAnswer": {"@type": "Answer", "text": "In December 2021, I wrote that the hardest question in security that week was, “how do I know if I have this out there?” Log4j was inside code, and inside the software supply chain. But most vendors didn’t provide a software bill of materials (SBOM), leaving security leaders to call suppliers one by"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T09:00:00-05:00">
+    <meta property="article:modified_time" content="2026-12-10T14:04:10.161427">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Log4Shell 5 years later: What we learned, and what we’re still getting wrong">
+    <meta name="twitter:description" content="Five years after Log4Shell, PHP2Shell and HTTP2Shell show that attackers and tools have changed, but patching habits and visibility into shared components ">
+    <meta name="twitter:image" content="https://www.tenable.com/sites/default/files/styles/640x360/public/images/articles/Log4Shell%205%20year%20anniversary.png?itok=XRfSXRT4">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Log4Shell 5 years later: What we learned, and what we’re still getting wrong</h1>
+        <div class="meta-line">🌐 Source: <strong>Tenable</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 6 min read (1218 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Log4Shell 5 years later: What we learned, and what we’re still getting wrong%20https://railfansday.github.io/artikelsemuanew/artikel/log4shell-5-years-later-what-we-learned-and-what-were-still-getti-31608.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Log4Shell 5 years later: What we learned, and what we’re still getting wrong&url=https://railfansday.github.io/artikelsemuanew/artikel/log4shell-5-years-later-what-we-learned-and-what-were-still-getti-31608.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Five years after Log4Shell, PHP2Shell and HTTP2Shell show that attackers and tools have changed, but patching habits and visibility into shared components have not.</li><li style='margin-bottom:6px;'>In December 2021, I wrote that the hardest question in security that week was, “how do I know if I have this out there?” Log4j was inside code, and inside the software supply chain.</li><li style='margin-bottom:6px;'>According to recent reports, I also wrote that once the initial crisis passed, the temptation would be to declare “mission accomplished” and walk away, and that doing so would be a catastrophic mistake.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31608"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31608"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31608"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Log4Shell 5 years later: What we learned, and what we’re still getting wrong" loading="lazy" src="https://www.tenable.com/sites/default/files/styles/640x360/public/images/articles/Log4Shell%205%20year%20anniversary.png?itok=XRfSXRT4" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31608">Five years after Log4Shell, PHP2Shell and HTTP2Shell show that attackers and tools have changed, but patching habits and visibility into shared components have not.</p>
+<p>In December 2021, I wrote that the hardest question in security that week was, “how do I know if I have this out there?” Log4j was inside code, and inside the software supply chain. But most vendors didn’t provide a software bill of materials (SBOM), leaving security leaders to call suppliers one by one while attackers moved.</p>
+<p>According to recent reports, I also wrote that once the initial crisis passed, the temptation would be to declare “mission accomplished” and walk away, and that doing so would be a catastrophic mistake. Five years later, I wish I could say you proved me wrong.</p>
+<p>Sources indicate that some things are better. For instance, AI is now speeding up how flaws are found and chained together (although that cuts both ways). In addition, CISA now adds exploited flaws to its Known Exploited Vulnerabilities (KEV) catalog within days: PHP2Shell on Oct. 26 and HTTP2Shell on Oct. 27, each less than a week after patches shipped.</p>
+<p>And the share of Log4j downloads that were still vulnerable fell from 65% in 2021 to about 13% in 2025, according to Sonatype.</p>
+<p>Sources indicate that tenable’s own response to PHP2Shell was prompt and thorough. We opened incident command at 9:18 a.m. ET, about 90 minutes before vendor patches landed. Within nine hours, we had mapped our global PHP footprint, shielded internet-facing assets, hunted for active threats, and closed the vast majority of our exposure. By the end of day one, Tenable had patched, decommissioned or shielded every internet-facing PHP asset under our control, with no evidence of compromise.</p>
+<p>Recent findings suggest that tenable researchers also determined that the two 2026 flaws are harder to exploit than Log4Shell was. A Log4Shell attack worked almost anywhere without adjustment, while attacks on the 2026 flaws have to be tailored to each target and usually gave only limited access. However, that fact doesn’t change the cleanup problem described below.</p>
+<p>Attackers still arrive first. Amazon Threat Intelligence saw a PHP2Shell exploitation attempt on Oct. 17, four days before the patches. Our own web application firewall logged more than 5,000 malicious probes aimed at PHP paths in the week before disclosure.</p>
+<p>Fixes still go unused. Roughly 40 million Log4j downloads in 2025 still contained Log4Shell, even though safe versions had existed for almost four years. Tenable Research data points the same way.</p>
+<p>In November 2026, Tenable solutions still detected at least one open Log4Shell finding on nearly 250,000 assets, about one in 770 assets we scan. (“Detected” means a scanner currently reports the flaw on that asset, not that an attacker could break in.).</p>
+<p>According to recent reports, detections aren’t trending down. On a typical day, our scanners recorded about 80,000 Log4Shell detections in July 2023 and about 80,000 again in October 2026 (raw counts, not adjusted for how many assets we scan, and one asset can account for several detections). The detected assets sit across roughly 5,600 customer environments, about 17% of the environments that have any active findings, and about 6,800 of them were first detected before 2023.</p>
+<p>According to recent reports, the last mile is still the slowest. Google committed the fix for the Brotli flaw behind HTTP2Shell on Feb. 27. Node.js disclosed it on Oct. 21, almost eight months later. Brotli is bundled inside Node.js, .NET, Envoy, Istio, Python clients, and PHP for Windows, and every application that carries its own copy needs its own fix.</p>
+<p>Sources indicate that in fact, PHP had to ship a second set of Windows builds on Oct. 26 for the same Brotli flaw, days after the PHP2Shell patches. Tenable scanners already detect HTTP2Shell on about 2.9 million assets, though part of that count may come from scanner checks being added over time rather than latest exposure.</p>
+<p id="sec-mid-31608">Tenable Research data from December 2026 reveals how slowly fixes follow:.</p>
+<p>New Log4Shell findings observed since Oct. 21 show a similar pattern, with an estimated 46% fixed after 30 days. Newly detected Log4Shell assets cleared faster in the first week (an estimated 32% by day 7, against 18% for PHP2Shell and 17% for HTTP2Shell), and neither 2026 flaw is clearly faster than the other.</p>
+<p>All of these figures count assets that a later scan no longer detected, which is not proof they were upgraded, and most have not yet been confirmed by a second scan, so some may not persist.</p>
+<p>According to recent reports, patched is not the same as fixed. Installing an update doesn’t change a process already running. Services need restarting, and containers need rebuilding.</p>
+<p>It has been revealed that in 2022, Tenable found that up to a third of the machines still vulnerable to Log4Shell had been fixed before and were reinfected. Tenable’s 2026 data shows a similar return. Among about 143,000 assets whose most recent Log4Shell finding was cleared in 2026, at least 14% were detected again within a week and 24% (nearly one in four) within six months.</p>
+<p>These are minimums. Tenable scan records keep only each asset’s latest results, and half of these assets have not been scanned since. Many returns come within days, which can mean a scan missed the flaw in the initial scan, and our data cannot distinguish a missed scan from a true negative return.</p>
+<p>In a recent development, end-of-life software has no way out. PHP has no official fix for versions 5.4 through 7.3, and only sources backports for 7.4 through 8.1. Those systems need a initiative to reduce the risk, not a patch.</p>
+<p>Tenable data from November 2026 indicates how many assets are in that position. PHP2Shell is detected on about 70,000 assets, and we could identify the PHP version on about half of them. Of those, 84% run a version past the PHP project’s end-of-support date, and that rises to nearly 90% on Jan. 1, 2027, when support for PHP 8.2 ends.</p>
+<p>According to recent reports, for the other half, we cannot determine the version, so across all detected assets, the true share could be anywhere from 42% to 92%. Some Linux vendors still fix older PHP in their own packages, in ways that scan results cannot see, so “past its support date” does not always mean “gets no fixes.”.</p>
+<p>Our response taught us three things I would tell any security leader.</p>
+<p>Industry observers note that it’s easier than ever before to find these assets. Tenable Hexa AI, the agentic engine within Tenable One, can find vulnerable assets and create remediation tickets from a plain-language prompt.</p>
+<p>Log4Shell was never going to be the last flaw in a widely used component. In 2027, we'll either be ready for the next one, or we'll be writing a post like this again.</p>
+<p id="sec-end-31608">Recent findings suggest that about the data. Figures come from Tenable Research analysis of scan records from 17 regions. Not every customer shares data with Tenable, so totals may understate the actual numbers. Remediation rates are estimates that allow for assets not yet watched for a full month. The share of scanned assets detected for Log4Shell ranges from 0.003% in one region to 0.43% in another. Our complete records start in 2023, so we cannot say whether today's response is faster or slower than in 2021.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="39-years-later-dirty-dancings-most-famous-line-is-still-the-great-30100.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">39 Years Later, Dirty Dancing&#x27;s Most Famous Line Is Still The Greatest Romantic Movie Quote</a></li><li><a href="latest-update-43-years-later-clint-eastwoods-dirty-harry-line-is--27714.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: 43 Years Later, Clint Eastwood&#x27;s Dirty Harry Line Is Still The Coolest Movie Quote Ever</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-much-water-and-electricity-does-ai-use-31609.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31609. How much water and electricity does AI use?</a></div>
+        <div><a href="try-your-google-ai-ultra-plan-in-eligible-coding-agents-31607.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31607. Try your Google AI Ultra plan in eligible coding agents &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="39-years-later-dirty-dancings-most-famous-line-is-still-the-great-30100.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30100. 39 Years Later, Dirty Dancing's Most Famous Line Is Still The Greatest Romantic Movie Quote
+        </a>
+        
+        <a href="latest-update-43-years-later-clint-eastwoods-dirty-harry-line-is--27714.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27714. Latest Update: 43 Years Later, Clint Eastwood's Dirty Harry Line Is Still The Coolest Movie Quote Ever
+        </a>
+        
+        <a href="iemgleeemi-is-getting-a-reboot-series-11-years-later-everything-w-26121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26121. <i><em>Glee</em></i> Is Getting a Reboot Series 11 Years Later: Everything We Know So Far
+        </a>
+        
+        <a href="over-30-years-later-i-finally-know-what-the-heck-is-on-that-heate-30158.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30158. Over 30 Years Later, I Finally Know What The Heck Is On That Heated Doorknob In Home Alone
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

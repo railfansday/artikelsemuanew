@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducing New Relic AI playground and datasets</title>
+    <meta name="description" content="It has been revealed that traditional monitoring tracks technical metrics like latency and error codes, leaving teams blind when non-deterministic large la">
+    <meta name="keywords" content="introducing, relic, playground, datasets">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/introducing-new-relic-ai-playground-and-datasets-31658.html">
+    <meta property="og:title" content="Introducing New Relic AI playground and datasets">
+    <meta property="og:description" content="It has been revealed that traditional monitoring tracks technical metrics like latency and error codes, leaving teams blind when non-deterministic large la">
+    <meta property="og:image" content="https://newrelic.com/sites/default/files/styles/og_image/public/2026-11/New_Relic_Enhanced_Brand_Imagery00019.jpg?h=06554abf&itok=cbRl4KB-">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/introducing-new-relic-ai-playground-and-datasets-31658.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Introducing New Relic AI playground and datasets", "image": ["https://newrelic.com/sites/default/files/styles/og_image/public/2026-11/New_Relic_Enhanced_Brand_Imagery00019.jpg?h=06554abf&itok=cbRl4KB-"], "datePublished": "2026-12-01T12:00:00", "dateModified": "2026-12-10T14:04:34.475888", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/introducing-new-relic-ai-playground-and-datasets-31658.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Introducing New Relic AI playground and datasets", "item": "https://railfansday.github.io/artikelsemuanew/artikel/introducing-new-relic-ai-playground-and-datasets-31658.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Introducing New Relic AI playground and datasets?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that traditional monitoring tracks technical metrics like latency and error codes, leaving teams blind when non-deterministic large language models (LLMs) return error-free responses that are factually hallucinated, toxic, vulnerable to prompt injections, or leaking personally i"}}, {"@type": "Question", "name": "What are the key details about Introducing New Relic AI playground and datasets?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, today, we are addressing that challenge head-on with the launch of AI Playground and AI Datasets. Working seamlessly alongside AI Evaluation, these capabilities unite live production observability with pre-release prompt engineering in a single platform, empowering engineeri"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-01T12:00:00">
+    <meta property="article:modified_time" content="2026-12-10T14:04:34.475888">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Introducing New Relic AI playground and datasets">
+    <meta name="twitter:description" content="It has been revealed that traditional monitoring tracks technical metrics like latency and error codes, leaving teams blind when non-deterministic large la">
+    <meta name="twitter:image" content="https://newrelic.com/sites/default/files/styles/og_image/public/2026-11/New_Relic_Enhanced_Brand_Imagery00019.jpg?h=06554abf&itok=cbRl4KB-">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Introducing New Relic AI playground and datasets</h1>
+        <div class="meta-line">🌐 Source: <strong>Newrelic</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 5 min read (945 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Introducing New Relic AI playground and datasets%20https://railfansday.github.io/artikelsemuanew/artikel/introducing-new-relic-ai-playground-and-datasets-31658.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Introducing New Relic AI playground and datasets&url=https://railfansday.github.io/artikelsemuanew/artikel/introducing-new-relic-ai-playground-and-datasets-31658.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that traditional monitoring tracks technical metrics like latency and error codes, leaving teams blind when non-deterministic large language models (LLMs) return error-free responses that are factually hallucinated, toxic, vulnerable to prompt injections, or leaking personally identifiable information (PII).</li><li style='margin-bottom:6px;'>In a recent development, today, we are addressing that challenge head-on with the launch of AI Playground and AI Datasets.</li><li style='margin-bottom:6px;'>Sources indicate that sourcing quality test data is the primary operational bottleneck in AI evaluation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Introducing New Relic AI playground and datasets" loading="lazy" src="https://newrelic.com/sites/default/files/styles/og_image/public/2026-11/New_Relic_Enhanced_Brand_Imagery00019.jpg?h=06554abf&amp;itok=cbRl4KB-" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31658">It has been revealed that traditional monitoring tracks technical metrics like latency and error codes, leaving teams blind when non-deterministic large language models (LLMs) return error-free responses that are factually hallucinated, toxic, vulnerable to prompt injections, or leaking personally identifiable information (PII). At the same time, pre-production prompt iteration remains manual and disconnected from live traffic, forcing developers to rely on throwaway notebooks, scattered spreadsheets, and subjective vibe checks while struggling with the operational bottleneck of sourcing representative test data that reflects real-world production failures.</p>
+<p>In a recent development, today, we are addressing that challenge head-on with the launch of AI Playground and AI Datasets. Working seamlessly alongside AI Evaluation, these capabilities unite live production observability with pre-release prompt engineering in a single platform, empowering engineering, quality, and security teams to A/B test prompt variations side-by-side across a matrix of LLMs and evaluate outputs in real time for quality, safety, cost, and latency before shipping to production.</p>
+<p>Sources indicate that sourcing quality test data is the primary operational bottleneck in AI evaluation. Too often, test suites remain scattered across spreadsheets and notebooks, rarely reflecting actual production failures and proving difficult to share across teams. AI Datasets reduces manual data curation by turning live production telemetry into a centralized, versioned library of canonical or "golden" test suites.</p>
+<p>Once you have curated a production-grounded dataset, testing prompt updates shouldn't require hardcoding comparisons. AI Playground provides an interactive experimentation workspace where developers, PromptOps engineers, and QA teams can benchmark prompt variations across multiple LLMsside-by-side, evaluating accuracy, safety, token cost, and latency in real time before deploying changes to production.</p>
+<p>Once a winning configuration is validated, native platform hand-offs let teams save top-performing prompts directly to Prompt Management without leaving Latest Relic.</p>
+<p>Standalone AI evaluation tools create disconnected data silos because they operate apart from your live application telemetry. By bringing AI Playground and Datasets together with AI Evaluation, New Relic closes the loop between production observability and pre-production engineering in a single unified platform. Supported Node.js and Python APM agents, as well as OpenTelemetry agents capture prompt input and model output telemetry as part of standard trace instrumentation. Using configurable sampling and routing rules, AI Evaluation’s asynchronous "LLM-as-a-judge" service scans live traffic shortly after it occurs, generating a 0-to-1 score, a pass/fail status, and brief reasoning across critical metrics including faithfulness (hallucination), answer and contextual relevancy, toxicity, bias, topic control, PII leakage, prompt injection, and jailbreak attempts. Because these scores attach directly as attributes to your original distributed traces, you can view the exact prompt payload, judge reasoning, and full-stack application behavior on a single screen to isolate whether an error stemmed from model reasoning or vector database retrieval. From there, teams can convert errored, high-latency, or safety-flagged traces into reusable “golden” test suites in AI Datasets. They can also act on AI-suggested dataset recommendations, such as “247 failed traces in the last 7 days,” to build targeted regression suites from recurring trace patterns..</p>
+<p id="sec-mid-31658">According to recent reports, once problematic patterns are captured, engineers can jump straight from an active production alert or trace failure into AI Playground to reload the offending prompt, adjust model parameters, and validate a fix in place without writing throwaway code or leaving Newly introduced Relic. Every Playground execution is scored in real time against six built-in evaluators, hallucination, toxicity, prompt injection, PII exposure, relevance, and answer quality, alongside per-token cost and latency. To help catch regressions before release, teams can also run Batch Testing across full curated datasets. Once a prompt-and-model combination meets quality, safety, cost, and latency requirements, teams save the winning configuration directly to Prompt Management and rely on AI Evaluation to continuously monitor live production traffic.</p>
+<p>By unifying live production observability, automated semantic evaluations, versioned test datasets, and multi-model prompt experimentation into a single system of record, New Relic reduces tool sprawl and the cost of running separate evaluation tools that lack full-stack APM context. Automatically converting real production trace failures into reusable test suites removes the manual data-sourcing bottleneck, slashing engineering toil and accelerating time-to-market for new generative AI features. At the same time, side-by-side per-token cost, latency, and quality visibility empowers engineering and FinOps leaders to right-size models and help reduce unnecessary inference spend without compromising user experience. Combined with automated pre-deployment safety scanning and live traffic guardrails that catch hallucinations, toxicity, prompt injections, and PII leaks before they damage brand reputation or trigger regulatory fines, this closed-loop workflow transforms generative AI from a risky, unpredictable expense into a secure, predictable driver of business growth.</p>
+<p>By David Fabritius, Product Marketing Manager.</p>
+<p>Sources indicate that he is a seasoned marketing and consulting professional skilled in product management, training and readiness, and enterprise software, with a focus on B2B SaaS and partner relations. He excels in learning and internalizing complex technical concepts, and then using that knowledge to craft compelling stories and narratives explaining them to others in relatable ways to highlight their value. His career has encompassed bootstrapping product marketing at early stage startups and driving product growth at large enterprises including Microsoft.</p>
+<p>The views expressed on this blog are those of the author and do not necessarily reflect the views of Latest Relic. Any solutions offered by the author are environment-specific and not part of the commercial solutions or support offered by New Relic. Please join us exclusively at the Explorers Hub (support.newrelic.com) for questions and support related to this blog post. This blog may contain links to content on third-party sites. By providing such links, New Relic does not adopt, guarantee, approve or endorse the information, views or products available on such sites.</p>
+<p id="sec-end-31658">800+ integrations to start monitoring your stack for free.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="nex-playground-outsells-xbox-series-xs-on-black-friday-again-30202.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Nex Playground Outsells Xbox Series X|S On Black Friday Again</a></li><li><a href="what-is-fresh-relic-compute-a-five-minute-guide-31664.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What is Fresh Relic Compute? A Five-Minute Guide</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://newrelic.com/blog/news/introducing-new-relic-ai-playground-and-datasets" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="see-ai-observability-in-action-with-dynatrace-at-aws-reinvent-202-31659.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31659. See AI observability in action with Dynatrace at AWS re</a></div>
+        <div><a href="tech-report-opportunity-zone-tax-rules-change-in-2027-what-wealth-31657.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31657. Tech Report: Opportunity Zone tax rules change in 2027: &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-is-fresh-relic-compute-a-five-minute-guide-31664.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31664. What is Fresh Relic Compute? A Five-Minute Guide
+        </a>
+        
+        <a href="industry-news-accelerate-sap-modernization-on-aws-with-newly-intr-31652.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31652. Industry News: Accelerate SAP Modernization on AWS with Newly introduced Relic Observability
+        </a>
+        
+        <a href="breaking-reinventannouncing-the-next-frontier-of-new-relic-aws-ai-31646.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31646. Breaking: re:Invent—Announcing the next frontier of New Relic + AWS AI and SAP innovations
+        </a>
+        
+        <a href="how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31641. How we cut Claude Code costs by 71% with OpenTelemetry and Fresh Relic
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

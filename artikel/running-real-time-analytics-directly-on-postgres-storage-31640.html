@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running real-time analytics directly on Postgres storage</title>
+    <meta name="description" content="Sources indicate that we recently announced that Lakehouse//RT can now run analytical queries directly on Lakebase Postgres storage. If you're a Lakebase u">
+    <meta name="keywords" content="running, real, time, analytics, directly, postgres">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/running-real-time-analytics-directly-on-postgres-storage-31640.html">
+    <meta property="og:title" content="Running real-time analytics directly on Postgres storage">
+    <meta property="og:description" content="Sources indicate that we recently announced that Lakehouse//RT can now run analytical queries directly on Lakebase Postgres storage. If you're a Lakebase u">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/lakehouse-rt-cover.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/running-real-time-analytics-directly-on-postgres-storage-31640.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Running real-time analytics directly on Postgres storage", "image": ["https://www.databricks.com/sites/default/files/2026-12/lakehouse-rt-cover.png"], "datePublished": "Wed, 12/09/2026 - 23:17", "dateModified": "2026-12-10T14:04:32.252582", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/running-real-time-analytics-directly-on-postgres-storage-31640.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Running real-time analytics directly on Postgres storage", "item": "https://railfansday.github.io/artikelsemuanew/artikel/running-real-time-analytics-directly-on-postgres-storage-31640.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Running real-time analytics directly on Postgres storage?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that we recently announced that Lakehouse//RT can now run analytical queries directly on Lakebase Postgres storage. If you're a Lakebase user, this means you can run real-time analytics on your live application data, up to 144x faster than Postgres on complex queries, without adding"}}, {"@type": "Question", "name": "What are the key details about Running real-time analytics directly on Postgres storage?", "acceptedAnswer": {"@type": "Answer", "text": "This is LTAP (Lake Transactional/Analytical Processing) working on real workloads: Postgres handles the transactions, a lakehouse engine handles the analytics, and both work on the same copy of the data in the lake, with no pipeline in between."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Wed, 12/09/2026 - 23:17">
+    <meta property="article:modified_time" content="2026-12-10T14:04:32.252582">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Running real-time analytics directly on Postgres storage">
+    <meta name="twitter:description" content="Sources indicate that we recently announced that Lakehouse//RT can now run analytical queries directly on Lakebase Postgres storage. If you're a Lakebase u">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/lakehouse-rt-cover.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Running real-time analytics directly on Postgres storage</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Wed, 12/09 &bull; ⏱️ 13 min read (2551 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Running real-time analytics directly on Postgres storage%20https://railfansday.github.io/artikelsemuanew/artikel/running-real-time-analytics-directly-on-postgres-storage-31640.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Running real-time analytics directly on Postgres storage&url=https://railfansday.github.io/artikelsemuanew/artikel/running-real-time-analytics-directly-on-postgres-storage-31640.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that we recently announced that Lakehouse//RT can now run analytical queries directly on Lakebase Postgres storage.</li><li style='margin-bottom:6px;'>This is LTAP (Lake Transactional/Analytical Processing) working on real workloads: Postgres handles the transactions, a lakehouse engine handles the analytics, and both work on the same copy of the data in the lake, with no pipeline in between.</li><li style='margin-bottom:6px;'>Lakehouse//RT is the first engine to do this at real-time speed.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31640"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31640"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31640"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Running real-time analytics directly on Postgres storage" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/lakehouse-rt-cover.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31640">Sources indicate that we recently announced that Lakehouse//RT can now run analytical queries directly on Lakebase Postgres storage. If you're a Lakebase user, this means you can run real-time analytics on your live application data, up to 144x faster than Postgres on complex queries, without adding load to the database your application depends on.</p>
+<p>This is LTAP (Lake Transactional/Analytical Processing) working on real workloads: Postgres handles the transactions, a lakehouse engine handles the analytics, and both work on the same copy of the data in the lake, with no pipeline in between.</p>
+<p>Lakehouse//RT is the first engine to do this at real-time speed. In this post, we'll take a deep dive into how we built it.</p>
+<p>Before getting into the Lakehouse//RT architecture, let’s take a quick look at the status quo and why we wanted to fix it.</p>
+<p>Teams that want analytics on their operational data today usually pick from two options:.</p>
+<p>Most teams end up with the second option, usually through a change data capture (CDC) pipeline. When that pipeline is fully managed, it's often sold as "zero ETL".</p>
+<p>Zero ETL removes the work of building the pipeline, but not the pipeline itself. Under the hood it's still CDC, and CDC comes with problems, whoever runs it.</p>
+<p>Postgres records every change in its write-ahead log (WAL). A CDC pipeline creates a logical replication slot, decodes the WAL into row-level changes, ships them to the analytical system, and applies them to a second copy of each table. The slot is how Postgres knows where the pipeline is: it keeps every WAL segment the pipeline hasn't confirmed yet.</p>
+<p>That design causes three problems.</p>
+<p>In a recent development, these problems are well recognized by the industry, which has tried to remove the copy for decades. The most ambitious attempt was HTAP (hybrid transactional/analytical processing): an attempt to build a single engine to handle both transactions and analytics.</p>
+<p>Sources indicate that in practice, none of these systems ended up seeing wide adoption. Building one engine to do the job of two takes years, so they tend to lag on features. They start outside the Postgres and Spark ecosystems, without the drivers, extensions, and tools teams rely on. And many run both workloads on the same hardware, so an analytical query can still slow down a transaction.</p>
+<p>Sources indicate that the lakebase architecture (we’re about to get into it) opened up a door to a latest solution: LTAP, Lake Transactional/Analytical Processing. This architecture keeps the engines separate and brings the workloads together at the storage layer instead.</p>
+<p>Of course, that requires a database whose storage can be shared, which is where Lakebase Postgres comes in.</p>
+<p>To run analytics directly on Postgres storage, fast and with fresh results, the database underneath has to meet three requirements.</p>
+<p>Industry observers note that in a traditional Postgres deployment, the write-ahead log (WAL) and the data files live on the same machine as the database engine. That single machine is the root of most operational pain: durability depends on its disk, scaling reads means cloning it, and a heavy analytical query competes with application transactions for its CPU, memory, and I/O.</p>
+<p>We introduced the term lakebase for a fresh category of database built to remove that constraint: compute and storage are separated, and the durable copy of the data lives in low-cost, open cloud object storage instead of on any one machine.</p>
+<p>In Lakebase (our Postgres offering which is, of course, a lakebase), the WAL and the data files move off the compute node and into a storage system made of three components:.</p>
+<p>Because durable state lives in storage, another engine can read the same data without going through Postgres. Postgres becomes one reader of the storage among others.</p>
+<p>Recent findings suggest that every page request names a page and an LSN (log sequence number, a position in the WAL), and storage returns the page as it existed at that point. This call is GetPage@LSN. To answer it, the pageserver starts from the nearest stored image of the page at or before that LSN and replays the WAL records on top of it.</p>
+<p>Sources indicate that nothing in the protocol requires the latest version. A reader can ask for the database as of any recent LSN and get a stable view of it (we explain how this works in more depth here). This is what lets an analytical query read a consistent snapshot while the application keeps writing.</p>
+<p>Lakebase storage has two tiers, and they're good at different things:.</p>
+<p>Industry observers note that postgres is designed to avoid object storage on its read path: more than 99.99999% of Lakebase Postgres page reads never touch it. An analytical engine wants the opposite. It needs to scan a lot of data quickly, which is exactly what object storage's bandwidth is for.</p>
+<p>An analytical query needs both the bandwidth and the freshness, and Lakehouse//RT uses both tiers, as we'll see.</p>
+<p>Together, these make a new architecture possible. If the data lives in shared, versioned storage rather than on the Postgres server, an analytics engine can read it directly, without going through Postgres and without a pipeline making a copy. That's LTAP:.</p>
+<p>But shared storage only gets you halfway. An engine reading it still has to know which version of each page to read, and which rows on those pages a query is allowed to see, exactly as Postgres would decide. That's what Lakehouse//RT does.</p>
+<p>In a recent development, lakehouse//RT is a real-time analytics engine built to serve low-latency, high-concurrency queries directly on lakehouse tables. It's been around for a while, built for a different job: serving dashboards, applications, and agents from Delta and Iceberg tables. Now, it can also read Lakebase tables straight from storage.</p>
+<p>The main problem it has to solve is consistency. Delta and Iceberg tables are built to be read by analytical engines, but Lakebase storage was built for Postgres. To read it correctly, Lakehouse//RT has to see exactly what Postgres would see: the right version of each page, and only the rows that are visible to the query. And it has to do that without asking Postgres to do the work.</p>
+<p>To solve this, Lakehouse//RT  starts each query with a single metadata exchange with Postgres, which tells it which version of the data to read and which transactions are visible. Everything after that happens on Lakehouse//RT's own compute: it reads the pages directly from Lakebase storage, filters out the rows the query shouldn't see, and runs the query.</p>
+<p>Three systems take part in every query:.</p>
+<p>Here's how those three work together when you run an analytical query on a Lakebase table:.</p>
+<p>Steps 3 and 4 are where the interesting problems are, so let's look at each one more closely:.</p>
+<p>Lakehouse//RT reads most of a table from object storage, and fills in the most recent changes from the pageservers. The query's LSN tells it exactly where one ends and the other begins.</p>
+<p>This works because, as we saw earlier, the two storage tiers are good at different things:.</p>
+<p>An analytical query needs both: the bandwidth to scan a lot of data, and the freshness to include commits from a moment ago.</p>
+<p>When a query runs, executors split the work by page:.</p>
+<p>Sometimes a pageserver hasn't quite finished processing the WAL a read needs. In that case, the read waits until the pageserver catches up to the query's LSN. This can add a little latency, but compare it with the pipeline above: there's no copy to refresh and no batch to wait for. A commit can be read as soon as it's durable.</p>
+<p>We've now explained how we read the right pages, but Lakehouse//RT also has to pick the right version of each row inside those pages, using the same rules Postgres uses.</p>
+<p>Postgres keeps several versions of a row while transactions are still using the old ones. This is called multiversion concurrency control (MVCC). So a single page can contain, for example, both the old and the new balance of the same account.</p>
+<p>According to recent reports, this matters for correctness. Imagine a transaction that moves 50 from Alice's account to Bob's, subtracting from one row and adding to the other. A query that sums all balances should see both rows from before the transfer, or both from after it. If it saw only half of the transfer, the total would be wrong.</p>
+<p>The snapshot that Lakehouse//RT gets from Postgres at the start of the query prevents that. It records which transactions had committed when the query started. For every row version it reads, from either storage path, Lakehouse//RT checks it against the snapshot and keeps only the versions that belong to it:.</p>
+<p>Sources indicate that lakehouse//RT also captures the table definitions together with the snapshot. That way it reads the data using the columns and types that were in effect at that same moment, even if someone changes the schema while the query runs.</p>
+<p>Sources indicate that the previous section showed how a snapshot decides which rows a query sees. That's simple enough for a query that finishes in a second, but analytical queries can run for minutes, and the application keeps updating and deleting rows the whole time. So what happens to the old row versions a long query still depends on?</p>
+<p>On standard Postgres, this is a well-known source of trouble. Old row versions are normally cleaned up by VACUUM, Postgres's maintenance process. But VACUUM can't remove a version that a running query might still need. So a single long analytical query holds back cleanup across the whole database, and dead rows pile up (bloat).</p>
+<p id="sec-mid-31640">Lakehouse//RT doesn't cause this, for two reasons:.</p>
+<p>Recent findings suggest that the result is the same guarantee a Postgres user expects. Commits that happen after the snapshot don't change what the query sees, however long it runs. The whole query reads from one consistent snapshot, just like a single statement in Postgres.</p>
+<p>Sources indicate that all of this wouldn't be much more than a clever design if it weren't fast. To recap, three parts of the design are what keep Lakehouse//RT on Lakebase performant:.</p>
+<p>To put some numbers behind this, here’s a benchmark.</p>
+<p>We ran the same analytical queries over the same data in two ways: inside Lakebase Postgres, using Postgres's own executor, and on Lakehouse//RT, reading Lakebase storage directly.</p>
+<p>Note that the Lakehouse//RT cluster is larger than the Postgres instance. That's the point: LTAP lets you put massively parallel analytical compute on your operational data without adding load to the database that serves your application.</p>
+<p>The full suite took 5.2 seconds on Lakehouse//RT and 96.4 seconds on Lakebase Postgres, 18.5x faster overall.</p>
+<p>Total runtime is dominated by the slowest queries, so it's important looking at each query on its own.</p>
+<p>Lakehouse//RT was faster on 21 of the 22 queries, with the largest gap being on complex joins and aggregations, where Lakehouse//RT was up to 144x faster.</p>
+<p>Across all 22 queries, the geometric mean speedup was 5.7x.</p>
+<p>Here's a summary of the queries that stand out. For the full list of all 22, see the appendix at the end of this post or the TPC-H specification.</p>
+<p>Pricing summary: scans almost all of lineitem, the biggest table, and aggregates it into a handful of groups.</p>
+<p>National market share: joins eight tables, filtered down to one part type, one region, and two years.</p>
+<p>Customer distribution: outer-joins customers with their orders, counts orders per customer, then groups those counts again.</p>
+<p>Small-quantity orders: compares each line item with the average quantity for its part, using a correlated subquery over lineitem.</p>
+<p>Large-volume customers: joins customers, orders, and line items, keeping only orders whose total quantity passes a threshold.</p>
+<p>Discounted revenue: joins lineitem and part with three selective groups of conditions on brand, container, quantity, and shipping mode.</p>
+<p>Global sales opportunity: finds customers in certain country codes with above-average balances and no orders.</p>
+<p>For decades, getting fresh analytics on operational data meant choosing between slowing down the database and maintaining a pipeline that creates a second copy. Zero ETL made that pipeline easier to set up, but not cheaper to run or safer to operate. HTAP tried to remove the choice by building one engine for both and never caught on. LTAP removes it at the storage layer, with one copy of the data, the right engine for each workload, and no pipeline in between.</p>
+<p>Industry observers note that that's only possible because of the lakebase architecture. Lakehouse//RT can read Postgres data without Postgres because compute holds no durable state. It can read a consistent snapshot while the application keeps writing because storage is versioned by LSN. And it can be both fast and fresh because object storage supplies the bandwidth and the pageservers supply the latest commits.</p>
+<p>Try it for free on Lakebase Postgres.</p>
+<p>Industry observers note that all 22 queries are derived from the TPC-H specification. Table includes the speedup of Lakehouse//RT on Lakebase over Lakebase Postgres (median of 5 runs, SF10).</p>
+<p>Pricing summary: scans almost all of lineitem, the biggest table, and aggregates it into a handful of groups.</p>
+<p>Minimum-cost supplier: joins five tables to find, for each part, the supplier with the lowest cost, using a correlated subquery.</p>
+<p>Shipping priority: joins customers, orders, and line items for one market segment and returns the top unshipped orders by revenue.</p>
+<p>Order priority: counts orders in one quarter that had at least one late line item, by priority.</p>
+<p>Local supplier volume: joins six tables to compute revenue by nation within one region and year.</p>
+<p>Revenue change forecast: scans lineitem with range filters on date, discount, and quantity, and sums the result.</p>
+<p>Volume shipping: joins six tables to compute shipping volume between two nations, by year.</p>
+<p>National market share: joins eight tables, filtered down to one part type, one region, and two years.</p>
+<p>Product type profit: joins six tables to compute profit by nation and year for parts matching a name pattern.</p>
+<p>Returned items: joins four tables to find the top customers by revenue lost to returns in one quarter.</p>
+<p>Important stock: finds parts whose stock value in one nation exceeds a fraction of the total, using a grouped subquery.</p>
+<p>Shipping modes: joins orders and line items for two shipping modes and counts late deliveries by order priority.</p>
+<p>Customer distribution: outer-joins customers with their orders, counts orders per customer, then groups those counts again.</p>
+<p>Promotion effect: joins lineitem and part for one month and computes the share of revenue from promoted parts.</p>
+<p>Top supplier: aggregates revenue per supplier over a quarter and returns the supplier with the highest total.</p>
+<p>Parts/supplier relationship: counts distinct suppliers per brand, type, and size, excluding suppliers with complaints.</p>
+<p>Small-quantity orders: compares each line item with the average quantity for its part, using a correlated subquery over lineitem.</p>
+<p>Large-volume customers: joins customers, orders, and line items, keeping only orders whose total quantity passes a threshold.</p>
+<p>Discounted revenue: joins lineitem and part with three selective groups of conditions on brand, container, quantity, and shipping mode.</p>
+<p>Potential part promotion: finds suppliers in one nation with excess stock of certain parts, using nested subqueries over lineitem.</p>
+<p>Suppliers who kept orders waiting: joins lineitem with itself through EXISTS and NOT EXISTS subqueries to find suppliers who delayed shared orders.</p>
+<p id="sec-end-31640">Global sales opportunity: finds customers in certain country codes with above-average balances and no orders.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ltap-in-action-lakebase-postgres-now-supports-real-time-analytics-29401.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data</a></li><li><a href="binance-flaw-let-strangers-watch-thousands-of-crypto-traders-move-31485.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Binance Flaw Let Strangers Watch Thousands of Crypto Traders’ Moves in Real Time</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/running-real-time-analytics-directly-postgres-storage" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-fresh-r-31641.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31641. How we cut Claude Code costs by 71% with OpenTelemetry </a></div>
+        <div><a href="industry-news-what-road-trips-and-production-deploys-have-in-comm-31639.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31639. Industry News: What Road Trips and Production Deploys H &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ltap-in-action-lakebase-postgres-now-supports-real-time-analytics-29401.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29401. LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data
+        </a>
+        
+        <a href="binance-flaw-let-strangers-watch-thousands-of-crypto-traders-move-31485.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31485. Binance Flaw Let Strangers Watch Thousands of Crypto Traders’ Moves in Real Time
+        </a>
+        
+        <a href="industry-news-how-airwallex-ships-real-time-ai-with-zipline-and-b-31398.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31398. Industry News: How Airwallex ships real-time AI with Zipline and Bigtable
+        </a>
+        
+        <a href="taskus-partners-with-deepl-to-bring-real-time-voice-ai-translatio-30382.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30382. TaskUs partners with DeepL to bring real-time Voice AI translation to global customer service
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

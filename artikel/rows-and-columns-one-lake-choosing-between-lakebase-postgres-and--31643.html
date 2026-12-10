@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</title>
+    <meta name="description" content="Picture a typical e-commerce company. The product catalog and order system run on a managed relational database. A separate real-time engine powers the ops">
+    <meta name="keywords" content="rows, columns, lake, choosing, between, lakebase">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--31643.html">
+    <meta property="og:title" content="Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse">
+    <meta property="og:description" content="Picture a typical e-commerce company. The product catalog and order system run on a managed relational database. A separate real-time engine powers the ops">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/image1.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--31643.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse", "image": ["https://www.databricks.com/sites/default/files/2026-12/image1.png"], "datePublished": "Wed, 12/09/2026 - 21:06", "dateModified": "2026-12-10T14:04:32.640676", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--31643.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse", "item": "https://railfansday.github.io/artikelsemuanew/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--31643.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse?", "acceptedAnswer": {"@type": "Answer", "text": "Picture a typical e-commerce company. The product catalog and order system run on a managed relational database. A separate real-time engine powers the ops dashboard that reveals order volume, cart abandonment, and delivery SLAs. And a cloud data warehouse handles the weekly revenue reports, marketi"}}, {"@type": "Question", "name": "What are the key details about Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse?", "acceptedAnswer": {"@type": "Answer", "text": "That's three systems, three copies of the same data, and three security models. A CDC pipeline replicates orders from the operational database into the warehouse every few minutes. A second pipeline feeds the fraud detection system. When that second pipeline fails at 2 a.m. (and it will), the fraud "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Wed, 12/09/2026 - 21:06">
+    <meta property="article:modified_time" content="2026-12-10T14:04:32.640676">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse">
+    <meta name="twitter:description" content="Picture a typical e-commerce company. The product catalog and order system run on a managed relational database. A separate real-time engine powers the ops">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/image1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Wed, 12/09 &bull; ⏱️ 7 min read (1332 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse%20https://railfansday.github.io/artikelsemuanew/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--31643.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse&url=https://railfansday.github.io/artikelsemuanew/artikel/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and--31643.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Picture a typical e-commerce company.</li><li style='margin-bottom:6px;'>That's three systems, three copies of the same data, and three security models.</li><li style='margin-bottom:6px;'>The problem here isn't the number of engines; they're genuinely needed for different workloads.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31643"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31643"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31643"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/image1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31643">Picture a typical e-commerce company. The product catalog and order system run on a managed relational database. A separate real-time engine powers the ops dashboard that reveals order volume, cart abandonment, and delivery SLAs. And a cloud data warehouse handles the weekly revenue reports, marketing attribution models, and inventory forecasting.</p>
+<p>That's three systems, three copies of the same data, and three security models. A CDC pipeline replicates orders from the operational database into the warehouse every few minutes. A second pipeline feeds the fraud detection system. When that second pipeline fails at 2 a.m. (and it will), the fraud models keep scoring against stale data, fraudulent orders slip through, the finance team's numbers don't match the product team's, and an engineer spends the morning debugging a schema drift nobody noticed.</p>
+<p>The problem here isn't the number of engines; they're genuinely needed for different workloads. The problem is that each engine has its own copy of the data, its own governance model, and a brittle pipeline stitching them together.</p>
+<p>In a recent development, it doesn't have to be this way. But before we get to the solution, it helps to understand why these systems ended up separate in the first place.</p>
+<p>These two acronyms describe fundamentally different workload shapes.</p>
+<p>OLTP (Online Transaction Processing) runs the business: insert an order, decrement inventory, look up a shipping address. Fast, one row at a time, optimized by row-based storage that keeps all columns of a record together on disk.</p>
+<p>OLAP (Online Analytical Processing) analyzes it: total revenue by region last quarter, scanning millions of rows across a few columns, optimized by columnar storage that skips what it doesn't need.</p>
+<p>These workloads need fundamentally different storage layouts, and that's fine. A database optimized for fast single-row writes is terrible at scanning millions of rows for a report, and vice versa.</p>
+<p>The problem is in how we copy data between these two systems: to analyze operational data, you have to copy it. CDC pipelines, sync jobs, streaming layers — each copy brings its own governance model, its own staleness window, its own failure modes. The result: data inconsistencies, governance gaps, and a growing tax on every fresh workload.</p>
+<p>Databricks solves this, not by collapsing everything into one engine, but by eliminating the copies.</p>
+<p>We built two purpose-built engines: Lakebase Postgres, a fully managed, serverless Postgres database for transactions, and Lakehouse, the leading data lakehouse for batch and real-time analytics.</p>
+<p>Because Lakebase is fully managed Postgres, it handles transactional reads and writes at single-digit-millisecond latency. Use it when your application writes and reads individual rows:.</p>
+<p>Lakehouse is the serverless data lakehouse: full ANSI SQL on Delta and Iceberg, powered by Photon. For analytical workloads that need sub-second response times or thousands of concurrent users, deploy a Lakehouse//RT warehouse — a mode of Lakehouse purpose-built for real-time reads.</p>
+<p>Use it when your workload scans and aggregates many rows:.</p>
+<p>Fully managed, serverless Postgres built into Databricks.</p>
+<p>Serverless data lakehouse — full ANSI SQL on Delta and Iceberg.</p>
+<p>Transactional reads and writes at single-digit-millisecond latency.</p>
+<p>Analytical queries, ETL, and data modeling — from seconds-level latency to milliseconds with Lakehouse//RT.</p>
+<p>App backends, AI agent state, feature serving, session/config management.</p>
+<p>Enterprise BI, ad hoc exploration, ETL/data modeling, ML feature engineering.</p>
+<p>Real-time dashboards, operational monitoring, log/trace search.</p>
+<p id="sec-mid-31643">Your application writes and reads individual rows by primary key.</p>
+<p>Your workload scans and aggregates many rows.</p>
+<p>Both Lakebase and Lakehouse share the same governed copy of data in Unity Catalog. What makes this possible is the architecture behind Lakebase, which decouples compute from storage and puts storage on the lake. Because of the efficiency of this approach, transactions can be transcoded as they happen, written directly into Parquet’s columnar layout, readable by open table formats like Delta and Apache Iceberg. This Lake Transactional/Analytical Processing (LTAP) architecture removes the need for sync jobs, CDC pipelines, and multiple copies of data. For the deep dive on how this works, read From monolith to Lakebase to LTAP: rethinking the database from storage up.</p>
+<p>Sources indicate that LTAP isn't just an architecture diagram. Lakehouse//RT can now run analytical queries directly on Lakebase Postgres storage. Postgres supplies the metadata for a consistent snapshot, and Lakehouse//RT does the heavy reading on its own compute. Your analytics never compete with your transactions for resources. Queries see committed data the moment it's written, with no sync interval, no CDC pipeline, and no second copy.</p>
+<p>According to recent reports, you can also join live transactional data with historical lakehouse data in a single query, governed by the same Unity Catalog permissions, lineage, and audit. In a TPC-H benchmark, Lakehouse//RT ran queries on Lakebase data more than 18x faster than Postgres on average. It also came in at about 60% lower TCO than an equivalent medallion pipeline. For the full results, read LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data.</p>
+<p>The data layer is unified, so that is a good start. But fundamentally these are still two different engines – when do we use which? Start from what you're building, not from the engine.</p>
+<p>Industry observers note that 1. Is your workload transactional? Does it power an application that writes and reads individual records?</p>
+<p>If yes: your app inserts orders, stores agent state, serves features by key, or manages user sessions. These are point reads and writes: one or a few rows at a time, with consistency guarantees. Go with Lakebase.</p>
+<p>2. Is your workload analytical? Does it scan, aggregate, or transform large volumes of data?</p>
+<p>Recent findings suggest that 3. Most organizations use both, and that's expected.</p>
+<p>In a recent development, your app writes transactions to Lakebase while the ops team analyzes them in Lakehouse. You may even have apps that embed analytics and transactions. Because both engines sit on one governed copy of data, using both doesn't mean another pipeline, another copy, or another security model.</p>
+<p>You don't just choose one engine — you use both, and the data stays in one place.</p>
+<p>"I need to serve data fast, so I should use Lakebase." Not so fast.</p>
+<p>This is the most common misconception we see. "Serving" is doing a lot of heavy lifting, and it means two very different things depending on the workload. Go back to our e-commerce company.</p>
+<p>Industry observers note that scenario A: storefront app. A shopper opens the app and sees their saved cart, shipping address, and recent orders. At checkout, the app places the order and updates inventory. Every interaction is a write or a low-latency point lookup: fetch this customer's cart, record this order, decrement this item's stock. The app needs it in milliseconds, every time, with transactional guarantees. This is Lakebase.</p>
+<p>Scenario B: the ops dashboard. The operations team watches live order volume by region, cart abandonment trends, and delivery SLA performance by carrier. Every panel scans, joins, and aggregates large volumes of data across orders, products, and shipments. Furthermore, it refreshes constantly, and hundreds of people depend on it to be up to date in near real time. This is Lakehouse, and because it needs sub-second responses, it runs on Lakehouse//RT.</p>
+<p>In a recent development, both scenarios "serve data to an application," but they're different types of workloads. So the test isn't "do I need to serve data fast?" It's "what does the workload actually do?".</p>
+<p>Sources indicate that you don't need three separate systems. You don't need to choose between transactional speed and analytical depth. And you don't need to build pipelines to keep them in sync.</p>
+<p>Industry observers note that one platform. One governed copy of data. One governance model. Two engines; pick the one that fits the job.</p>
+<p>Talk to an expert. If you're evaluating architecture options or planning a consolidation, contact our team to discuss which engines fit your use cases.</p>
+<p id="sec-end-31643">According to recent reports, take the quiz. Paste the file below into Genie or your AI assistant of choice (e.g., Claude, ChatGPT, Gemini) and find out which engine is best for your workload.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="synchronizing-data-between-delta-lake-and-borderless-lakehouse-us-29167.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Synchronizing Data between Delta Lake and Borderless Lakehouse using Cloud Dataflow</a></li><li><a href="ltap-in-action-lakebase-postgres-now-supports-real-time-analytics-29401.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and-lakehouse" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="us-consumer-prices-dip-in-november-but-annual-rate-still-37-31644.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31644. U.S. consumer prices dip in November, but annual rate s</a></div>
+        <div><a href="jim-cramer-says-the-feds-rate-hikes-are-worth-the-short-term-pain-31642.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31642. Jim Cramer says the Fed’s rate hikes are worth the shor &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="synchronizing-data-between-delta-lake-and-borderless-lakehouse-us-29167.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29167. Synchronizing Data between Delta Lake and Borderless Lakehouse using Cloud Dataflow
+        </a>
+        
+        <a href="ltap-in-action-lakebase-postgres-now-supports-real-time-analytics-29401.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29401. LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data
+        </a>
+        
+        <a href="wds-trackflex-hard-drives-switch-between-performance-killing-smr--28660.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28660. WD's TrackFlex hard drives switch between performance-killing SMR or faster CMR recording with just one command
+        </a>
+        
+        <a href="no-one-could-verify-whether-checks-done-before-a-4-year-old-died--31796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31796. 'No one could verify' whether checks done before a 4-year-old died, Manitoba child welfare director says
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

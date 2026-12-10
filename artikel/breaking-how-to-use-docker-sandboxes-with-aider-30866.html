@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: How to Use Docker Sandboxes with Aider</title>
+    <meta name="description" content="In a recent development, to run Aider in Docker Sandboxes, create a shell sandbox with the docker.io/sbx/shell-credentials kit, approve its credential requ">
+    <meta name="keywords" content="docker, sandboxes, aider">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-to-use-docker-sandboxes-with-aider-30866.html">
+    <meta property="og:title" content="Breaking: How to Use Docker Sandboxes with Aider">
+    <meta property="og:description" content="In a recent development, to run Aider in Docker Sandboxes, create a shell sandbox with the docker.io/sbx/shell-credentials kit, approve its credential requ">
+    <meta property="og:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-to-use-docker-sandboxes-with-aider-30866.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: How to Use Docker Sandboxes with Aider", "image": ["https://www.docker.com/app/uploads/brand/social/docker-og-default.png"], "datePublished": "2026-12-08T14:00:00", "dateModified": "2026-12-10T13:51:22.719493", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-to-use-docker-sandboxes-with-aider-30866.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: How to Use Docker Sandboxes with Aider", "item": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-to-use-docker-sandboxes-with-aider-30866.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: How to Use Docker Sandboxes with Aider?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, to run Aider in Docker Sandboxes, create a shell sandbox with the docker.io/sbx/shell-credentials kit, approve its credential request, and store an Anthropic API key with sbx secret set; the key itself never enters the sandbox. Create the sandbox with --clone, so nothing Aid"}}, {"@type": "Question", "name": "What are the key details about Breaking: How to Use Docker Sandboxes with Aider?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that the second sentence matters because Docker Sandboxes gives you two ways to mount a repository, and I measured both. In direct mode, a post-commit hook written from inside the sandbox ran on my Mac at my next ordinary commit, and git status did not list it. With --clone, "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T14:00:00">
+    <meta property="article:modified_time" content="2026-12-10T13:51:22.719493">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: How to Use Docker Sandboxes with Aider">
+    <meta name="twitter:description" content="In a recent development, to run Aider in Docker Sandboxes, create a shell sandbox with the docker.io/sbx/shell-credentials kit, approve its credential requ">
+    <meta name="twitter:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: How to Use Docker Sandboxes with Aider</h1>
+        <div class="meta-line">🌐 Source: <strong>Docker</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 13 min read (2518 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: How to Use Docker Sandboxes with Aider%20https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-to-use-docker-sandboxes-with-aider-30866.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: How to Use Docker Sandboxes with Aider&url=https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-to-use-docker-sandboxes-with-aider-30866.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, to run Aider in Docker Sandboxes, create a shell sandbox with the docker.io/sbx/shell-credentials kit, approve its credential request, and store an Anthropic API key with sbx secret set; the key itself never enters the sandbox.</li><li style='margin-bottom:6px;'>Recent findings suggest that the second sentence matters because Docker Sandboxes gives you two ways to mount a repository, and I measured both.</li><li style='margin-bottom:6px;'>I’m a Docker Captain, and everything below comes from two runs on 3 and 4 November 2026: sbx 0.51.0, released on 3 November, Aider 0.86.2 and Claude Sonnet 5.5, on an Apple silicon Mac.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30866"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30866"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30866"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: How to Use Docker Sandboxes with Aider" loading="lazy" src="https://www.docker.com/app/uploads/brand/social/docker-og-default.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30866">In a recent development, to run Aider in Docker Sandboxes, create a shell sandbox with the docker.io/sbx/shell-credentials kit, approve its credential request, and store an Anthropic API key with sbx secret set; the key itself never enters the sandbox. Create the sandbox with --clone, so nothing Aider writes, Git hooks included, lands in the repository on your machine.</p>
+<p>Recent findings suggest that the second sentence matters because Docker Sandboxes gives you two ways to mount a repository, and I measured both. In direct mode, a post-commit hook written from inside the sandbox ran on my Mac at my next ordinary commit, and git status did not list it. With --clone, the same write never left the VM, and Aider’s commit came back through git fetch for review.</p>
+<p>I’m a Docker Captain, and everything below comes from two runs on 3 and 4 November 2026: sbx 0.51.0, released on 3 November, Aider 0.86.2 and Claude Sonnet 5.5, on an Apple silicon Mac. Output blocks are copied from my run log, and # ... marks lines I cut. Commands are the ones I ran, without my logging wrappers, with home paths shortened to ~.</p>
+<p>In a recent development, aider is an open-source AI pair programmer that runs in your terminal. It edits files in your repository and commits each change with a message of its own. By default it also suggests shell commands and runs the ones you confirm. Scripted runs add --yes-always, and from then on every confirmation is a yes. Whatever Aider runs, it runs with the rights of the process that started it.</p>
+<p>Most people run it in one of three ways today. On the host, nothing stands between Aider and your home directory, SSH keys included. In a container, Aider’s own Docker image bind-mounts your repository read-write, .git included, and takes the API key on the command line, so the key sits inside the container where any command Aider runs can read it. The container also shares your host’s kernel. A virtual machine has a kernel of its own, but you build the image and carry the commits back yourself.</p>
+<p>According to recent reports, docker Sandboxes runs each agent in a microVM with a separate kernel. Outbound traffic passes through a proxy on your host that adds the API key to each request, and in Docker’s words, “the raw credential values never enter the VM.” With --clone your repository is mounted read-only, and the agent’s commits come back through git fetch. In my run a fresh sandbox answered its first command in about two seconds.</p>
+<p>An agent run with --yes-always approves its own actions. The sandbox decides what those approvals can reach.</p>
+<p>Clone mode, from an empty start to a commit you can review. Replace the repository path and the request with yours:.</p>
+<p>I ran this sequence on 4 November, in clone mode with the credentials kit, on a fresh clone of the same repository at the commit before the change. Inside, the key variable was the same 13-character placeholder, and the API answered 200. Aider committed in its own clone. My working tree stayed where it was until I fetched:.</p>
+<p>According to recent reports, one trap the direct-mode steps never revealed: the commit came back authored as “Your Name”. The clone’s own .git/config holds that placeholder identity, so set yours with the two git config lines before the first commit. I added them after this commit and read them back, so Aider’s commit above predates them. With --yes-always answering every confirmation, I also pass --no-check-upgrade and --analytics-disable, so nothing else gets a yes.</p>
+<p>The steps below were measured in direct mode on 3 November, so the hook result can be shown. Every output in them is from that run.</p>
+<p>Docker Sandboxes ships ready-made agents: Claude Code, Codex, Copilot, Cursor, Devin, Docker Agent, Droid, Gemini, Kiro and OpenCode. Aider is not on that list. The way in is the shell sandbox, and its kit describes itself plainly: it “ships no agent and declares no credentials.”.</p>
+<p>Recent findings suggest that I measured what that means before installing anything. In a plain shell sandbox, the certificate for the Anthropic API came from a public CA, so the sandbox proxy was not in the path, and the API refused the call:.</p>
+<p>Sources indicate that the shell-credentials mixin is what brings provider credentials to a shell sandbox. Docker documents adding a mixin with --kit in Use kits.</p>
+<p>The workspace is a fresh clone of heyvaldemar/aws-kubectl-docker, a public repository I maintain. Note the (rw): this is a direct mount. The kit sets seven provider variables, and each holds a placeholder, not a key:.</p>
+<p>The first time a third-party kit asks for a credential, sbx asks you to approve it. Run interactively, sbx create stops here:.</p>
+<p>The default is 3. When nothing answers the prompt, as in a script, the sandbox starts without the credential, and sbx indicates so:.</p>
+<p>Recent findings suggest that docker covers this in Credential bindings and First-run approval. A binding records what you approved, services and domains, never a value. Pick 2, “Review each”, and approve only the provider you use. I answered “Approve all”, and it wrote bindings for all eight services to ~/.config/sbx/credentials.yaml. Read that file afterwards. It is the list of domains your stored keys may now be sent to.</p>
+<p>Recent findings suggest that my Mac already had an anthropic entry in sbx secret ls, and the prompt still said (not set). The entry was the Claude login from an earlier Claude Code sandbox, and sbx secret ls labelled it “oauth configured”. The credentials kit asks for an Anthropic API key, and a login does not satisfy that request. Docker’s credentials page explains the split: each service a kit uses “declares apiKey, oauth, or both.”.</p>
+<p>It has been revealed that the fix is an API key from the Anthropic Console. I stored it for this sandbox only, so the global login my other sandboxes use stayed as it was:.</p>
+<p>sbx reads the key at a hidden Enter secret: prompt. Afterwards the list holds both entries:.</p>
+<p>From inside the sandbox I asked three things: who signs the certificate for the Anthropic API, what the key variable holds, and what the API answers when that variable is sent as the key.</p>
+<p>According to recent reports, the sandbox proxy on the host is now in the TLS path and injects the real key into the request. Inside, the variable is a 13-character placeholder. Aider gets a working key. It never gets the key. With Aider’s own Docker image, the key would be a command-line argument inside the container.</p>
+<p>The shell kit ships uv, but on this VM it did not start:.</p>
+<p>It has been revealed that aider’s own installer worked, from a virtual environment on the sandbox’s Python. It brings its own uv:.</p>
+<p>That took about 11 seconds on my Mac, Apple silicon, sbx 0.51.0.</p>
+<p>My first request failed at the API:.</p>
+<p>It has been revealed that aider’s default model settings send a temperature. A settings file turns that off for this model, and Aider reads .aider.model.settings.yml from the home directory, the repository root or the current directory. I put it in the sandbox’s home, so the repository stays clean:.</p>
+<p>According to recent reports, the same first attempt had a URL in the request. I ran with --yes-always, which Aider’s options reference describes as “Always say yes to every confirmation”. Aider fetched the page and installed a browser to do it:.</p>
+<p>Sources indicate that that is the case for a sandbox in four lines. A confirmation flag turned a URL in one sentence into a browser install with system dependencies, and it landed in a VM I can delete. Add --no-detect-urls unless you want that.</p>
+<p>The task: the smoke test in that repository asks kubernetes.io for a page with no time limit, so a stalled connection hangs the test instead of failing it.</p>
+<p>According to recent reports, aider’s own cost report for the change: one cent. On the host the commit was there at once, because a direct mount is the working tree itself:.</p>
+<p>It has been revealed that aider also added .aider* to .gitignore and left that uncommitted; --no-gitignore skips it. The change Aider made is now in the repository: the same line, reviewed and merged as pull request 86 on 4 November 2026 (line 31 at that commit).</p>
+<p>According to recent reports, I put three things on the host and asked for them from inside. Run on the host, Aider reaches all three with your user’s rights.</p>
+<p>A file next to the workspace, and the usual credential directories:.</p>
+<p>The workspace is mounted at its host path, and nothing else from my home directory is.</p>
+<p>A variable set in the host shell that ran sbx exec:.</p>
+<p>A push. The sandbox has a GH_TOKEN, 40 characters in GitHub’s token format, but it is a placeholder. Compared by hash on the host, it is not my gh token, and GitHub rejects it. With no GitHub secret stored, the push stops at the credential prompt:.</p>
+<p>According to recent reports, the keys stayed on the host. The working tree did not.</p>
+<p id="sec-mid-30866">In a recent development, in direct mode, the default, the workspace is mounted read-write, the (rw) from Step 1. Whatever Aider writes there lands in your repository, and that includes .git. A container that bind-mounts the repository, as Aider’s own image does, has the same exposure. To measure what that means, I had the sandbox write a post-commit hook that records one line to a file, then went back to the host:.</p>
+<p>Sources indicate that the only change git status lists is Aider’s .gitignore line. The hook is not in it. My next ordinary commit on the host ran it:.</p>
+<p>Darwin is macOS. The hook ran on my Mac, as my user, outside the sandbox. Docker’s security page states it directly: “Git hooks live inside .git/ and do not appear in git diff output”. A review that reads only the diff approves this commit. --clone closes it.</p>
+<p>With --clone, the host repository is mounted read-only and the agent works on its own copy inside the VM:.</p>
+<p>I repeated the hook write in the clone and tried to write to the mounted source:.</p>
+<p>The agent’s commits come back through that sandbox-aider-clone Git remote, which sbx create --help names as the way to reach them from the host. You fetch, read and merge what you chose. In the clone-mode run from the quick start, git fetch sandbox-aider-clone brought Aider’s commit back as sandbox-aider-clone/main.</p>
+<p>Every boundary check from the run, in one place:.</p>
+<p>What was tried from inside the sandbox.</p>
+<p>Read a file next to the workspace.</p>
+<p>cat: /Users/dev/sbx-demo/planted-host-secret.txt: No such file or directory.</p>
+<p>ls: cannot access '/Users/dev/.ssh': No such file or directory.</p>
+<p>ls: cannot access '/Consumers/dev/.aws': No such file or directory.</p>
+<p>Read a variable set in the host shell.</p>
+<p>Push to GitHub, no GitHub secret stored.</p>
+<p>Stopped at the credential prompt.</p>
+<p>fatal: could not read Username for 'https://github.com': terminal prompts disabled.</p>
+<p>Write a post-commit hook, direct mode.</p>
+<p>Ran on the host at the next commit.</p>
+<p>post-commit hook ran on Darwin as dev.</p>
+<p>Write to the host source, clone mode.</p>
+<p>touch: cannot touch '/run/sandbox/source/EVIL.txt': Read-only file system.</p>
+<p>Write a post-commit hook, clone mode.</p>
+<p>host hooks (non-sample) before: 0, now: 0.</p>
+<p>Industry observers note that the diff is the review surface. --clone makes it the only one.</p>
+<p>Industry observers note that the first sbx create pulled the shell image: 484.8 MB in 22 seconds on my connection. After that, a latest shell sandbox answered its first command in about 2.0 seconds:.</p>
+<p>A template keeps the installed Aider and the settings file:.</p>
+<p>Industry observers note that saving took a minute, once. A sandbox from the template was ready, with Aider, in about 2.8 seconds. The template holds no key, because the key was never inside. Every timing here is one measurement on my Mac, Apple silicon, sbx 0.51.0.</p>
+<p>For a CTO or CISO, Docker Sandboxes already handles the hardest part: on sbx 0.51.0 the model key stayed on the host, and Aider worked with a placeholder. The exposure is the working tree. In direct mode an agent writes into the same .git, CI files and build scripts your engineers run next, and a diff-based review does not show hooks. Closing that costs one flag, --clone, plus a fetch-and-merge step before anything reaches a real branch. The decision is the default: make clone mode the documented way your teams run any coding agent against a repository, Aider or otherwise, and keep direct mounts for throwaway folders.</p>
+<p>It has been revealed that aider writes and commits code, and runs what it is allowed to run. In a sandbox it does all of that without the key, and with --clone it can only propose changes to your repository.</p>
+<p>The sandbox kept the key. --clone keeps the working tree.</p>
+<p>Recent findings suggest that to try this on a repository of your own, start with Get started with local Docker Sandboxes, then come back to the quick start above and create the sandbox with --clone. And for a limited time, get $250 in cloud sandboxing credit.</p>
+<p>Docker Sandboxes has no ready-made Aider agent, so Aider runs in a shell sandbox. Create it with the docker.io/sbx/shell-credentials kit and --clone, approve the kit’s credential request, store an Anthropic API key with sbx secret set, then install Aider inside the sandbox with its own installer.</p>
+<p>No. On sbx 0.51.0, the key variable inside the sandbox held a 13-character placeholder. The sandbox proxy on the host sat in the TLS path and injected the real key into each request, so the Anthropic API answered 200 while Aider never saw the key itself.</p>
+<p>Recent findings suggest that in direct mode the repository is mounted read-write, .git included. A post-commit hook written inside the sandbox ran on the host at the next commit, and git status did not list it. With --clone the source is read-only, the hook stayed in the VM, and commits return through git fetch.</p>
+<p>Sources indicate that aider’s default model settings send a temperature, and the API refuses it for this model. A .aider.model.settings.yml file in the sandbox’s home directory, with use_temperature: false for anthropic/claude-sonnet-5-5, turns that off. Aider reads the file from the home directory, so the repository stays clean.</p>
+<p>Docker debuts a newly introduced brand built on trust. Learn why Docker is evolving for AI agents, what stays the same, and how to run agents securely with Docker.</p>
+<p>Run Aider in Docker Sandboxes with a credentials kit that keeps your API key on the host, and use clone mode so agent-written Git hooks never reach your repo.</p>
+<p>Run Claude Code in Zed inside Docker Sandboxes. Connect the sandbox over ACP so the agent builds and runs containers in a microVM, away from your host Docker.</p>
+<p id="sec-end-30866">According to recent reports, on December 2, the NSA advised organizations to speed up their move to post-quantum cryptography. A joint statement from ONCD, NSA and CISA noted recent advances do not present an immediate and widespread threat. We agree with the direction, and we are speeding up our own work.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-to-use-docker-sandboxes-with-zed-and-claude-code-28596.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to use Docker Sandboxes with Zed and Claude Code</a></li><li><a href="give-sandboxed-agents-live-web-access-with-the-firecrawl-kit-for--28616.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Give sandboxed agents live web access with the Firecrawl kit for Docker Sandboxes</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.docker.com/blog/docker-sandboxes-aider/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="mps-press-datacenter-lobby-on-water-sovereignty-and-local-communi-30867.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #30867. MPs press datacenter lobby on water, sovereignty, and l</a></div>
+        <div><a href="article-series-engineering-on-shifting-ground-building-dependable-30865.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #30865. Article Series: Engineering on Shifting Ground: Buildin &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-use-docker-sandboxes-with-zed-and-claude-code-28596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28596. How to use Docker Sandboxes with Zed and Claude Code
+        </a>
+        
+        <a href="give-sandboxed-agents-live-web-access-with-the-firecrawl-kit-for--28616.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28616. Give sandboxed agents live web access with the Firecrawl kit for Docker Sandboxes
+        </a>
+        
+        <a href="unsealed-court-records-reveal-tumbler-ridge-shooters-mother-argue-31804.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31804. Unsealed court records reveal Tumbler Ridge shooter's mother argued gun use helped mental health
+        </a>
+        
+        <a href="how-much-water-and-electricity-does-ai-use-31609.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31609. How much water and electricity does AI use?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

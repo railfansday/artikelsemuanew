@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: How Airwallex ships real-time AI with Zipline and Bigtable</title>
+    <meta name="description" content="Staff Software Engineer, Airwallex. The front door to AI in the workplace. According to recent reports, for many companies, the hardest part of deploying r">
+    <meta name="keywords" content="industry, airwallex, ships, real, time, zipline">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-airwallex-ships-real-time-ai-with-zipline-and-b-31398.html">
+    <meta property="og:title" content="Industry News: How Airwallex ships real-time AI with Zipline and Bigtable">
+    <meta property="og:description" content="Staff Software Engineer, Airwallex. The front door to AI in the workplace. According to recent reports, for many companies, the hardest part of deploying r">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Airwallex-zipline-bigtable-real-time-ai-he.max-2500x2500.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-airwallex-ships-real-time-ai-with-zipline-and-b-31398.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: How Airwallex ships real-time AI with Zipline and Bigtable", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/Airwallex-zipline-bigtable-real-time-ai-he.max-2500x2500.png"], "datePublished": "2026-12-08T17:00:00", "dateModified": "2026-12-10T14:00:52.594044", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-airwallex-ships-real-time-ai-with-zipline-and-b-31398.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: How Airwallex ships real-time AI with Zipline and Bigtable", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-airwallex-ships-real-time-ai-with-zipline-and-b-31398.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: How Airwallex ships real-time AI with Zipline and Bigtable?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, for many companies, the hardest part of deploying real-time AI is often feeding fresh, accurate data into their models rather than designing the models themselves. That’s because historical training data, live streaming updates, and low-latency online serving must all wo"}}, {"@type": "Question", "name": "What are the key details about Industry News: How Airwallex ships real-time AI with Zipline and Bigtable?", "acceptedAnswer": {"@type": "Answer", "text": "For the global financial and payments platform Airwallex, coming up with solutions to this data bottleneck has been critical to running its real-time fraud and risk models across numerous global regions. That’s why it turned to Zipline AI, a managed real-time ML data platform built on the open-sourc"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-08T17:00:00">
+    <meta property="article:modified_time" content="2026-12-10T14:00:52.594044">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: How Airwallex ships real-time AI with Zipline and Bigtable">
+    <meta name="twitter:description" content="Staff Software Engineer, Airwallex. The front door to AI in the workplace. According to recent reports, for many companies, the hardest part of deploying r">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Airwallex-zipline-bigtable-real-time-ai-he.max-2500x2500.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: How Airwallex ships real-time AI with Zipline and Bigtable</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 6 min read (1293 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: How Airwallex ships real-time AI with Zipline and Bigtable%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-airwallex-ships-real-time-ai-with-zipline-and-b-31398.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: How Airwallex ships real-time AI with Zipline and Bigtable&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-airwallex-ships-real-time-ai-with-zipline-and-b-31398.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, for many companies, the hardest part of deploying real-time AI is often feeding fresh, accurate data into their models rather than designing the models themselves.</li><li style='margin-bottom:6px;'>For the global financial and payments platform Airwallex, coming up with solutions to this data bottleneck has been critical to running its real-time fraud and risk models across numerous global regions.</li><li style='margin-bottom:6px;'>According to recent reports, now, Airwallex teams can define their model features once, and Zipline coordinates the computation and deployment needed to both train and serve them.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31398"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31398"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31398"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: How Airwallex ships real-time AI with Zipline and Bigtable" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/Airwallex-zipline-bigtable-real-time-ai-he.max-2500x2500.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31398">Staff Software Engineer, Airwallex.</p>
+<p>The front door to AI in the workplace.</p>
+<p>According to recent reports, for many companies, the hardest part of deploying real-time AI is often feeding fresh, accurate data into their models rather than designing the models themselves. That’s because historical training data, live streaming updates, and low-latency online serving must all work together and stay consistent, even as model logic changes.</p>
+<p>For the global financial and payments platform Airwallex, coming up with solutions to this data bottleneck has been critical to running its real-time fraud and risk models across numerous global regions. That’s why it turned to Zipline AI, a managed real-time ML data platform built on the open-source Chronon engine, to automate that work.</p>
+<p>According to recent reports, now, Airwallex teams can define their model features once, and Zipline coordinates the computation and deployment needed to both train and serve them. While Bigtable, Google’s low-latency, horizontally scalable NoSQL database, supplies the scalable online foundation, Zipline gives Airwallex’s ML teams a path from a fresh signal to a production model.</p>
+<p>According to recent reports, in payment and risk decisioning, fraud models need long-running account histories alongside activity from just seconds earlier. One example could be a comparison of a seconds-old purchase to an account’s normal monthly spending. The training needs to reconstruct that same context at past decision times.</p>
+<p>It has been revealed that chronon connects those requirements through a single definition of the source data, entity keys, aggregations, and time windows. That definition is able to drive historical backfills, scheduled computation, streaming updates, and online retrieval, and with that, teams can revise model logic without maintaining separate implementations for training and production.</p>
+<p>It has been revealed that at the same time, applications retrieve model inputs from Bigtable through Chronon’s Python API. The Chronon engine handles the lookups, windowing, and aggregation, so teams can get the context they need without having to build that logic into their applications.</p>
+<p>Zipline brings all those pieces together by providing the orchestration and developer workflow around Chronon and Bigtable. It schedules computation, tracks dependencies, publishes results, and coordinates backfills, retries, and recovery.</p>
+<p>This provides ML teams with a repeatable way to introduce upcoming signals without assembling yet another set of pipelines and serving clients. Monitoring connects computation, freshness, data quality, and storage health so teams can trace problems from source data to online retrieval. Because Zipline deploys directly inside customers’ cloud projects, Airwallex has been able to retain its models, data, and application logic in its Google Cloud environment.</p>
+<p>As Airwallex’s traffic and candidate counts grew, the serving path had to deliver more context within the same decision budget. As a result, Zipline’s Chronon engine pre-aggregated each entity’s events into time buckets at configurable granularities. These partial aggregates, called tiles, reduced the work each request had to perform when retrieving model inputs from Bigtable. Then, Bigtable’s wide-column model stored those aggregates in a layout built for targeted retrieval.</p>
+<p>Daily batch jobs established the historical baseline, while streaming jobs continuously updated recent time-bucketed tiles in Bigtable, which stored the baseline and streaming state in separate shared tables.</p>
+<p>Sources indicate that this kept related data together and let Chronon select the time range a decision needed. Newly introduced events updated a small piece of state without having to rewrite the full history.</p>
+<p>Bigtable was built to give teams controls for managing continuous streaming writes, daily batch updates, and latency-sensitive serving together.</p>
+<p>App profiles provide separate routing policies and metrics for each workload.</p>
+<p>Dedicated clusters or Bigtable Data Boost (serverless batch compute) can isolate heavy read workloads from serving compute.</p>
+<p id="sec-mid-31398">Garbage-collection policies remove expired tiles in the background, while native timestamp filters enforce the requested window at read time.</p>
+<p>Bigtable’s Key Visualizer diagnostic tool exposes hot rows and uneven access patterns so teams can tune the layout as traffic grows.</p>
+<p>These capabilities let Airwallex’s teams build on Bigtable’s production controls while Zipline coordinated the computation and data delivery around them.</p>
+<p>Recent findings suggest that because Airwallex powers cross-border transactions, payouts, and merchant acceptance, its risk platform runs a fleet of fraud and risk models on tens of thousands of features, served in real time across all of its serving regions. Scaling that presents four simultaneous problems:.</p>
+<p>Throughput: Traffic is bursty by nature with merchant-initiated transactions arriving in batches as subscriptions and retries clear, and flash sales potentially compressing a merchant's month into minutes, or fraud attacks coming without warning.</p>
+<p>Freshness and Latency:  An event has to show up in online features almost as soon as it happens, and every decision has to read its full feature vector back within a tight p99 budget (within milliseconds).</p>
+<p>Cost: The naive way to serve a long window is to replay the events inside it, which gets more expensive every time traffic or feature count grows.</p>
+<p>Iteration speed: Every feature has to be reconstructible as of past decision times before a model can be trained on it.</p>
+<p>Airwallex's ML platform team addressed these challenges with Chronon, which answers all four. Tiling pre-aggregates events into time-bucketed tiles before they reach Bigtable, so a burst updates a small piece of state instead of making every later read more expensive. That means throughput scales with tiles written, not with events replayed. Batch snapshots cover the bulk of each window and streaming tiles cover the rest, so read latency follows just the tiles a read touches rather than all the events behind them.</p>
+<p>It has been revealed that similarly, long windows land close to short ones. In production measurements, Bigtable reads for Chronon’s batch snapshots and Airwallex’s streaming tiles had client-side p99 latency of roughly 8–12 ms across its serving regions. The same property held the cost down. The compute behind a feature is paid once when a tile is written and amortized across every read that touches it, so the model fleet, the traffic and the busiest keys can all keep growing without infrastructure cost growing in step.</p>
+<p>According to recent reports, the fourth kind of scaling is the one Airwallex’s team felt the most. A data scientist defined a feature once, Chronon backfilled its history systematically and point-in-time correct at past decision times, then served the same definition online, so online/offline consistency was guaranteed by construction rather than checked after the fact.</p>
+<p>According to recent reports, the result was that a new signal went from idea to trained model without a second engineering project behind it, even as the number of features in production grew with the modelling roadmap rather than with platform headcount, and the model release timeline became multiple weeks shorter than it was. Today the platform serves the features behind Airwallex's real-time risk decisions with sub-second freshness: events are reflected in online features in under a second.</p>
+<p>Before Airwallex began using Chronon, every new feature was a second engineering project: backfill the history, rebuild it for serving, then check if the two matched. Now, a data scientist defines it once and it’s consistent by construction, and that’s reduced its model release cycle by weeks.</p>
+<p>In a recent development, for Airwallex, Zipline has enabled a reusable pattern for real-time ML on top of Bigtable. The company’s teams can define model inputs once, compute them from historical data and live events, and serve them through a shared online path. Now, Airwallex is able to apply this pattern to risk. For other Google Cloud teams, it offers a starting point for applications that need both historical context and fresh activity, with Bigtable as the online foundation and Zipline coordinating computation and serving. To learn more about launching and scaling real-time AI on Google Cloud, explore Bigtable and Zipline AI.</p>
+<p>By Anton Gething • 12-minute read.</p>
+<p id="sec-end-31398">By The Google Cloud Data Analytics, BI, and Database teams  • 36-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="running-real-time-analytics-directly-on-postgres-storage-31640.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Running real-time analytics directly on Postgres storage</a></li><li><a href="binance-flaw-let-strangers-watch-thousands-of-crypto-traders-move-31485.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Binance Flaw Let Strangers Watch Thousands of Crypto Traders’ Moves in Real Time</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/products/databases/how-airwallex-ships-real-time-ai-with-zipline-and-bigtable/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="introducing-nano-banana-3-precision-and-control-over-every-image--31399.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31399. Introducing Nano Banana 3: Precision and control over e</a></div>
+        <div><a href="developers-guide-to-nano-banana-3-31397.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31397. Developer&#x27;s guide to Nano Banana 3 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="running-real-time-analytics-directly-on-postgres-storage-31640.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31640. Running real-time analytics directly on Postgres storage
+        </a>
+        
+        <a href="industry-news-nab-shares-dip-as-bank-confirms-cyberattack-whats-t-31510.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31510. Industry News: NAB shares dip as bank confirms cyberattack. What's the real cost?
+        </a>
+        
+        <a href="binance-flaw-let-strangers-watch-thousands-of-crypto-traders-move-31485.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31485. Binance Flaw Let Strangers Watch Thousands of Crypto Traders’ Moves in Real Time
+        </a>
+        
+        <a href="industry-news-more-time-on-the-building-less-on-the-drawings-30773.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30773. Industry News: More Time on the Building, Less on the Drawings
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

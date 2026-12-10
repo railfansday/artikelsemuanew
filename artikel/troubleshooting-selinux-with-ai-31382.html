@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting SELinux with AI</title>
+    <meta name="description" content="You know the situation: you deploy an application, change a few configuration options, and start troubleshooting. Why isn’t it working? It has been reveale">
+    <meta name="keywords" content="troubleshooting, selinux">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/troubleshooting-selinux-with-ai-31382.html">
+    <meta property="og:title" content="Troubleshooting SELinux with AI">
+    <meta property="og:description" content="You know the situation: you deploy an application, change a few configuration options, and start troubleshooting. Why isn’t it working? It has been reveale">
+    <meta property="og:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/troubleshooting-selinux-with-ai-31382.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Troubleshooting SELinux with AI", "image": ["https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg"], "datePublished": "2026-12-10T00:00:00", "dateModified": "2026-12-10T14:00:44.600576", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/troubleshooting-selinux-with-ai-31382.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting SELinux with AI", "item": "https://railfansday.github.io/artikelsemuanew/artikel/troubleshooting-selinux-with-ai-31382.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Troubleshooting SELinux with AI?", "acceptedAnswer": {"@type": "Answer", "text": "You know the situation: you deploy an application, change a few configuration options, and start troubleshooting. Why isn’t it working?"}}, {"@type": "Question", "name": "What are the key details about Troubleshooting SELinux with AI?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that an application can’t read a file, or a service fails to start. You check the audit log and discover that Security-Enhanced Linux (SELinux) is blocking the operation. Finding the SELinux denial logged as an Access Vector Cache (AVC) is straightforward. But reading through th"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-10T00:00:00">
+    <meta property="article:modified_time" content="2026-12-10T14:00:44.600576">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Troubleshooting SELinux with AI">
+    <meta name="twitter:description" content="You know the situation: you deploy an application, change a few configuration options, and start troubleshooting. Why isn’t it working? It has been reveale">
+    <meta name="twitter:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Troubleshooting SELinux with AI</h1>
+        <div class="meta-line">🌐 Source: <strong>Redhat</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 5 min read (1032 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Troubleshooting SELinux with AI%20https://railfansday.github.io/artikelsemuanew/artikel/troubleshooting-selinux-with-ai-31382.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Troubleshooting SELinux with AI&url=https://railfansday.github.io/artikelsemuanew/artikel/troubleshooting-selinux-with-ai-31382.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>You know the situation: you deploy an application, change a few configuration options, and start troubleshooting.</li><li style='margin-bottom:6px;'>It has been revealed that an application can’t read a file, or a service fails to start.</li><li style='margin-bottom:6px;'>You can use generative AI in your command line to parse these denials and recommend exact policy adjustments.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-31382"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-31382"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-31382"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Troubleshooting SELinux with AI" loading="lazy" src="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-31382">You know the situation: you deploy an application, change a few configuration options, and start troubleshooting. Why isn’t it working?</p>
+<p>It has been revealed that an application can’t read a file, or a service fails to start. You check the audit log and discover that Security-Enhanced Linux (SELinux) is blocking the operation. Finding the SELinux denial logged as an Access Vector Cache (AVC) is straightforward. But reading through the logs and understanding what’s going on? That can be time-consuming and challenging.</p>
+<p>You can use generative AI in your command line to parse these denials and recommend exact policy adjustments.</p>
+<p>It has been revealed that working on SELinux at Red Hat, our goal is to take the dread out of audit logs. When administrators feel confident troubleshooting denials, they don’t have to resort to disabling enforcing mode. Instead of manually decoding raw audit records, an assistant maps specific vector fields directly to the relevant SELinux policy rules. Compared with traditional troubleshooting tools, an AI assistant lets you ask follow-up questions to better understand why SELinux denied an operation, without having to piece together all the clues in the logs yourself.</p>
+<p>To see how targeted system knowledge sharpens model accuracy, read our companion post on how RHEL-specific knowledge can improve AI guidance. Let’s look at a related practical use case: troubleshooting SELinux denials directly from the terminal.</p>
+<p>Goose, installed through goose-redhat, lets you troubleshoot RHEL in natural language. With the Model Context Protocol (MCP) server for RHEL connected, it can inspect system information and logs to help explain SELinux denials.</p>
+<p>View this blog for installation and configuration of goose and the MCP server for RHEL.</p>
+<p>Once configured, open a new terminal and start an interactive session:.</p>
+<p>It has been revealed that review logs for sensitive information before sharing them. Goose sends your input and retrieved tool results to the Red Hat back end.</p>
+<p>It has been revealed that for the following examples, we’ll use 2 common AVC denials and ask goose to explain each one and suggest a fix while keeping SELinux enforcing. Install policycoreutils-python-utils if semanage isn't already available.</p>
+<p>The 1st example involves Apache configured to listen on TCP port 3131 instead of port 80. The AVC records a denied attempt to bind to that port. Here are the relevant fields:.</p>
+<p>If you want Goose to inspect the environment directly, ask: Check /var/log/audit/audit.log for recent httpd denials and explain what failed.</p>
+<p>Alternatively, if you want full control over the context sent to the back end, paste the exact AVC fields manually into the Goose session along with this prompt:.</p>
+<p>In a recent development, “I configured Apache on RHEL to listen on TCP port 3131 instead of port 80. Explain this SELinux denial and suggest how to diagnose and fix it while keeping SELinux enforcing.”.</p>
+<p>Industry observers note that the mismatch is that Apache runs in the httpd_t domain, while the port has the type unreserved_port_t. The expected fix is to check the existing HTTP port mappings, then assign port 3131 to http_port_t:.</p>
+<p>After reviewing and applying the port mapping, restart Apache so the service can retry binding:.</p>
+<p>Industry observers note that use the existing SELinux port configuration mechanism without creating a custom policy module. If port 3131 already has an explicit mapping, review it before changing it rather than blindly adding a fresh entry.</p>
+<p>According to recent reports, the second example involves moving Apache’s document root to /var/test_www/html. Apache encounters a denial when reading index.html:.</p>
+<p>In the goose session, paste this question together with the AVC fields above:.</p>
+<p id="sec-mid-31382">Sources indicate that “I changed Apache’s DocumentRoot on RHEL to /var/test_www/html. Apache cannot serve index.html. Explain this SELinux denial and suggest a persistent fix while keeping SELinux enforcing.”.</p>
+<p>The file has the generic var_t type. The expected fix is to label the web content with httpd_sys_content_t using these commands:.</p>
+<p>The first command defines a persistent file-context mapping for the custom directory and its contents. The second applies that mapping.</p>
+<p>Ask goose follow-up questions about both the cause of the denial and the purpose of the commands.</p>
+<p>Recent findings suggest that in both examples, goose can help connect an AVC message to a relevant SELinux configuration change. Querying the assistant bridges the gap between an obscure AVC denial and the exact`semanage` or `restorecon` command needed to fix it.</p>
+<p>Always review the recommendation against your system’s configuration. After applying a change, repeat the failed operation, check for related denials, and confirm that SELinux remains enforcing:.</p>
+<p>The next time an unexpected denial halts your deployment, fire up goose before reaching for permissive mode. If you want to dive deeper into custom policy rules, check out Red Hat’s SELinux troubleshooting guide.</p>
+<p>Senior Principal Software Engineer &amp; Product Owner.</p>
+<p>In a recent development, lukas is a Senior Principal Software Engineer and Security Expert at Red Hat, where he also serves as a Product Owner for Security Engineering. In this role, he leads the strategic development of key subsystems, focusing on process and user/container separation, attestation and application allow-listing. Lukas is dedicated to implementing robust security features across Red Hat’s product offerings, overseeing the SELinux and Security Special Projects engineering teams. He collaborates closely with Product Marketing, Product Management, and Sales to enhance the business value and customer experience of security technologies.</p>
+<p>Principal Product Manager for Red Hat Enterprise Linux.</p>
+<p>As a Principal Product Manager for Red Hat Enterprise Linux (RHEL), Amy Ralph specializes in identity, security, and compliance strategy. She is responsible for guiding the development of these products, ensuring they align with evolving market demands and customer needs. Amy's expertise in information security and authentication workflows is instrumental in shaping the vision for Red Hat's authentication processes across its entire product portfolio.</p>
+<p>The latest on IT automation for tech, teams, and environments.</p>
+<p>Updates on the platforms that free customers to run AI workloads anywhere.</p>
+<p>Explore how we build a more flexible future with hybrid cloud.</p>
+<p>The latest on how we reduce risks across environments and technologies.</p>
+<p>Updates on the platforms that simplify operations at the edge.</p>
+<p>The latest on the world’s leading enterprise Linux platform.</p>
+<p>Inside our solutions to the toughest application challenges.</p>
+<p id="sec-end-31382">The future of enterprise virtualization for your workloads on-premise or across clouds.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.redhat.com/en/blog/troubleshooting-selinux-ai" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="product-showcase-tenzir-gives-analysts-and-ai-agents-clean-comple-31383.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #31383. Product showcase: Tenzir gives analysts and AI agents c</a></div>
+        <div><a href="what-a-ppvox-coalition-government-could-mean-for-spanish-tax-poli-31381.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #31381. What a PP–Vox Coalition Government Could Mean for Spani &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-can-you-build-financial-freedom-together-31856.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31856. How can you build financial freedom together?
+        </a>
+        
+        <a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31855. Latest Update: 2027 pension tax changes and your legacy
+        </a>
+        
+        <a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31854. Are your finances as secure as you think in your 50s?
+        </a>
+        
+        <a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31853. Could changes to the triple lock affect your retirement from 2030?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-31856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31856. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="latest-update-2027-pension-tax-changes-and-your-legacy-31855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31855. Latest Update: 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-31854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31854. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-31853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31853. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-31852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31852. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-31851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31851. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-31850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31850. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-new-mortgage-make-sure-you-dont-overlook-this-vital-s-31849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31849. Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-31848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31848. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-31847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31847. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="anthem-singer-apologizes-for-botched-o-canada-lyrics-at-leafs-gam-31846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31846. Anthem singer apologizes for botched O Canada lyrics at Leafs game against Islanders</a></li><li style="margin-bottom:5px;"><a href="business-brief-true-north-strong-and-variable-31845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #31845. Business Brief: True north, strong and variable</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

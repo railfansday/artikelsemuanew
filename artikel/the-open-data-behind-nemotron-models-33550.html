@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Open Data Behind Nemotron Models</title>
+    <meta name="description" content="Explore the released training data behind Nemotron 3 and 3.5 models, how it was built, and where to find it on Hugging Face. Figure 1. A high-level view of">
+    <meta name="keywords" content="open, data, behind, nemotron, models">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/the-open-data-behind-nemotron-models-33550.html">
+    <meta property="og:title" content="The Open Data Behind Nemotron Models">
+    <meta property="og:description" content="Explore the released training data behind Nemotron 3 and 3.5 models, how it was built, and where to find it on Hugging Face. Figure 1. A high-level view of">
+    <meta property="og:image" content="https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/bYDLlZ7wNENkPPLdi-NfX.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/the-open-data-behind-nemotron-models-33550.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The Open Data Behind Nemotron Models", "image": ["https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/bYDLlZ7wNENkPPLdi-NfX.png"], "datePublished": "2026-12-10T19:15:09", "dateModified": "2026-12-11T09:08:00.201188", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/the-open-data-behind-nemotron-models-33550.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "The Open Data Behind Nemotron Models", "item": "https://railfansday.github.io/artikelsemuanew/artikel/the-open-data-behind-nemotron-models-33550.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding The Open Data Behind Nemotron Models?", "acceptedAnswer": {"@type": "Answer", "text": "Explore the released training data behind Nemotron 3 and 3.5 models, how it was built, and where to find it on Hugging Face."}}, {"@type": "Question", "name": "What are the key details about The Open Data Behind Nemotron Models?", "acceptedAnswer": {"@type": "Answer", "text": "Figure 1. A high-level view of Nemotron Open Data across the lifecycle."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T19:15:09">
+    <meta property="article:modified_time" content="2026-12-11T09:08:00.201188">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Open Data Behind Nemotron Models">
+    <meta name="twitter:description" content="Explore the released training data behind Nemotron 3 and 3.5 models, how it was built, and where to find it on Hugging Face. Figure 1. A high-level view of">
+    <meta name="twitter:image" content="https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/bYDLlZ7wNENkPPLdi-NfX.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>The Open Data Behind Nemotron Models</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 5 min read (1049 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=The Open Data Behind Nemotron Models%20https://railfansday.github.io/artikelsemuanew/artikel/the-open-data-behind-nemotron-models-33550.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=The Open Data Behind Nemotron Models&url=https://railfansday.github.io/artikelsemuanew/artikel/the-open-data-behind-nemotron-models-33550.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Explore the released training data behind Nemotron 3 and 3.5 models, how it was built, and where to find it on Hugging Face.</li><li style='margin-bottom:6px;'>A high-level view of Nemotron Open Data across the lifecycle.</li><li style='margin-bottom:6px;'>Nemotron builds on years of contributions from the open-source community, from web corpora like Common Crawl and open-source code to models that help generate synthetic training data.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-33550"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-33550"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-33550"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="The Open Data Behind Nemotron Models" loading="lazy" src="https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/bYDLlZ7wNENkPPLdi-NfX.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-33550">Explore the released training data behind Nemotron 3 and 3.5 models, how it was built, and where to find it on Hugging Face.</p>
+<p>Figure 1. A high-level view of Nemotron Open Data across the lifecycle.</p>
+<p>Nemotron builds on years of contributions from the open-source community, from web corpora like Common Crawl and open-source code to models that help generate synthetic training data. We curate, enrich and verify this data and release many of the resulting datasets alongside our models and training recipes, so others can build on our work.</p>
+<p>In a recent development, independent assessments reflect our commitment to openness. Nemotron 3 Nano, 3 Super, 3 Ultra and 3.5 Super VL each score 83 out of 100 on the Artificial Analysis Openness Index, which evaluates model availability, training data access and transparency into how models are built.</p>
+<p>Training data is a particularly important differentiator. In its September 2026 State of Open Source AI report, Mozilla reviewed 16 notable open model releases and identified Nemotron as the only model family making any training data available.</p>
+<p>Figure 2. Mozilla, The State of Open Source AI (Sept. 2026). Light green means partial or gated.</p>
+<p>Industry observers note that the datasets we release represent a subset of the data used to train Nemotron models. For image data, we release annotations and pointers to the source images. As the family has grown from Nemotron 3 Nano, 3 Super and 3 Ultra to the Nemotron 3.5 models, we have made released data easier to navigate.</p>
+<p>In a recent development, we plan to invest $26 billion over five years, the majority of which will support open model development. As the Nemotron family grows, we aim to make more of the underlying training data available to the community.</p>
+<p>Across the seven Nemotron 3 and 3.5 models covered in this post, 72 Hugging Face datasets used in training are publicly available.</p>
+<p>In a recent development, pretraining teaches a model language, code and world knowledge. Nemotron 3 Nano and 3 Super trained on about 25 trillion tokens and 3 Ultra on about 20 trillion. The released corpora include Nemotron-CC, English web text filtered from Common Crawl, which makes up 9.1 trillion tokens of 3 Ultra’s mix. They also include Nemotron-Pretraining-Code (curated GitHub code plus synthetic code), Nemotron-CC-Math and specialized sets for STEM reasoning, scientific coding and law. Some of this data is synthetic, such as web pages rephrased or translated and domain material like math solutions and legal text.</p>
+<p>Post-training builds on a model’s foundational knowledge to develop specific capabilities and behaviors. Two principal techniques we use are supervised fine-tuning (SFT) and reinforcement learning (RL).</p>
+<p>According to recent reports, SFT teaches a pretrained model to follow instructions, reason step by step and use tools, using example conversations and solutions. NVIDIA has released SFT datasets for chat and instruction following, math, science, code and software engineering, agentic tool use, safety and multilingual use, gathered in the Nemotron-Post-Training collection on Hugging Face. Much of this data is synthetic, built from prompts from curated sources with answers written by strong open teacher models, then filtered and verified.</p>
+<p id="sec-mid-33550">In RL, the model practices on tasks that can be checked automatically, such as unit tests for code, known answers for math and schema checks for tool calls, and learns from the scores. The model generates responses or takes actions that are scored during RL, so the released data is the set of prompts and environments.</p>
+<p>For Nemotron 3 Nano, 3 Super, 3 Ultra and 3.5 Lightning, NVIDIA publishes each model’s RL training blends, built on NeMo Gym, with the mix of released datasets. The seven public blends for 3 Ultra alone hold about 338,000 prompts, and about a quarter of them train instruction following, with most of the rest covering tool use, software engineering, math and coding.</p>
+<p>Our ability to generate high-quality synthetic data at scale is one of the reasons we’re able to share so much training data.</p>
+<p>Synthetic data generation enables us to create targeted training examples, such as step-by-step math solutions or multi-turn tool use, without relying exclusively on manually collected and annotated data. It also creates opportunities for organizations to share useful training data without exposing sensitive or proprietary source records.</p>
+<p>In a recent development, we generate synthetic training data using a range of open models, including DeepSeek, GLM, gpt-oss, Kimi, Mistral, phi-4, Qwen and our own Nemotron models. No Nemotron model starts from the weights of these generating models. Nemotron 3.5 Bolt E4B builds on Google’s Gemma model. The generating models are documented in dataset cards, model cards and technical reports.</p>
+<p>Before generated examples are used for training, they go through three kinds of checks.</p>
+<p>According to recent reports, these checks also run on chat data. Dataset cards name the model that generated each chat dataset, so anyone can inspect the data and tell us what they find.</p>
+<p>It has been revealed that open datasets are also educational resources. By sharing our training data and documenting how we create it, we give developers practical examples to learn from, experiment with and build upon. We hope this helps more organizations develop their own synthetic data capabilities and contribute to the growing commons of open training data.</p>
+<p>Explore the open Nemotron models, pretraining and post-training datasets, and training recipes on Hugging Face. Each NVIDIA dataset card identifies the Nemotron models it helped train, alongside information about its creation and license.</p>
+<p>Use NVIDIA NeMo Data Designer to generate your own synthetic training data and NeMo Gym to build reinforcement learning environments.</p>
+<p>Visit the Nemotron developer page for technical resources and connect with the developer community on the NVIDIA Developer Forum and Discord.</p>
+<p>Naming the teacher models doesn't solve provenance, it just pushes it one step back. gpt-oss, phi-4, Mistral, Qwen, DeepSeek, Kimi, and NVIDIA's own earlier Nemotron models were all trained on data that was never fully disclosed, so this "open" synthetic data inherits an opaque origin. It's derivative output of others' data, not clean or original data.</p>
+<p id="sec-end-33550">Recent findings suggest that releasing data is better than not releasing it, but calling this "open data" without a verifiable chain of origin is mostly marketing: generate it through third-party models and wash your hands of where it came from. So nice try on what looks more marketing than anything.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="bipartisan-trace-act-would-require-kyc-identity-checks-for-users--33962.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Bipartisan TRACE Act Would Require KYC Identity Checks for Users of Open-Weight AI Models and Hacking Tools</a></li><li><a href="breaking-accelerating-colors-beta-development-with-open-models-33562.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Accelerating Color’s beta development with open models</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-lawmakers-probe-data-security-at-id-verification-firm-33551.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #33551. Tech Report: Lawmakers Probe Data Security at ID Verifi</a></div>
+        <div><a href="microsoft-patches-1300-flaws-warns-of-exchange-zero-day-33549.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #33549. Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero- &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="bipartisan-trace-act-would-require-kyc-identity-checks-for-users--33962.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33962. Bipartisan TRACE Act Would Require KYC Identity Checks for Users of Open-Weight AI Models and Hacking Tools
+        </a>
+        
+        <a href="breaking-accelerating-colors-beta-development-with-open-models-33562.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33562. Breaking: Accelerating Color’s beta development with open models
+        </a>
+        
+        <a href="aws-lets-ai-agents-search-sagemaker-models-alongside-firm-data-32480.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32480. AWS lets AI agents search SageMaker models alongside firm data
+        </a>
+        
+        <a href="latest-update-open-weight-models-have-caught-up-with-anthropic-my-30873.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30873. Latest Update: Open weight models have caught up with Anthropic Mythos, which was supposed to be the end of cybersecurity
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-why-geography-and-politics-make-pei-an-unlikely-home-for-34433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34433. Breaking: Why geography and politics make P.E.I. an unlikely home for large AI data centres</a></li><li style="margin-bottom:5px;"><a href="everybodys-so-scared-bc-nursing-students-worried-about-future-aft-34432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34432. &#x27;Everybody&#x27;s so scared&#x27;: B.C. nursing students worried about future after loan pause</a></li><li style="margin-bottom:5px;"><a href="industry-news-ns-opposition-accuses-environment-minister-of-backt-34431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34431. Industry News: N.S. opposition accuses environment minister of backtracking on 2030 climate targets</a></li><li style="margin-bottom:5px;"><a href="carney-says-ai-poses-existential-risk-that-must-be-managed-34430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34430. Carney says AI poses existential risk that must be managed</a></li><li style="margin-bottom:5px;"><a href="lobster-fishers-bringing-in-high-quality-catches-to-start-season--34429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34429. Lobster fishers bringing in high-quality catches to start season in southwest N.S.</a></li><li style="margin-bottom:5px;"><a href="opening-the-door-to-chinese-evs-is-a-dangerous-gambit-34428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34428. Opening the door to Chinese EVs is a dangerous gambit</a></li><li style="margin-bottom:5px;"><a href="breaking-malinin-holds-narrow-lead-in-grand-prix-final-mens-event-34427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34427. Breaking: Malinin holds narrow lead in Grand Prix Final men&#x27;s event after landing quadruple axel</a></li><li style="margin-bottom:5px;"><a href="heres-what-to-know-about-the-kriss-vector-gun-used-in-tumbler-rid-34426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34426. Here&#x27;s what to know about the Kriss Vector, gun used in Tumbler Ridge killings</a></li><li style="margin-bottom:5px;"><a href="breaking-john-dimichele-to-retire-as-trreb-chief-executive-kevin--34425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34425. Breaking: John DiMichele to retire as TRREB chief executive, Kevin Crigger named successor</a></li><li style="margin-bottom:5px;"><a href="youtube-golf-content-creator-overcomes-early-struggles-in-europea-34424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34424. YouTube golf content creator overcomes early struggles in European tour event amid backlash</a></li><li style="margin-bottom:5px;"><a href="electric-vehicles-outpace-petrol-and-diesel-in-record-breaking-mo-34423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34423. Electric vehicles outpace petrol and diesel in record-breaking month as fuel bills climb</a></li><li style="margin-bottom:5px;"><a href="cyber-attacks-which-companies-have-hackers-recently-targeted-34422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34422. Cyber attacks: Which companies have hackers recently targeted?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

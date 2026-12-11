@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A 10x faster Hebrew Date algorithm</title>
+    <meta name="description" content="See also: Fast Easter. Coming soon: Fast Tabular Islamic & Persian Calendars. Note: You do not need prior knowledge of the Hebrew Calendar to follow this a">
+    <meta name="keywords" content="faster, hebrew, date, algorithm">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/a-10x-faster-hebrew-date-algorithm-33573.html">
+    <meta property="og:title" content="A 10x faster Hebrew Date algorithm">
+    <meta property="og:description" content="See also: Fast Easter. Coming soon: Fast Tabular Islamic & Persian Calendars. Note: You do not need prior knowledge of the Hebrew Calendar to follow this a">
+    <meta property="og:image" content="https://www.benjoffe.com/manual-assets/fast-hebrew-socialthumb.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/a-10x-faster-hebrew-date-algorithm-33573.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A 10x faster Hebrew Date algorithm", "image": ["https://www.benjoffe.com/manual-assets/fast-hebrew-socialthumb.png"], "datePublished": "2026-12-10T21:14:46", "dateModified": "2026-12-11T09:08:02.651941", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/a-10x-faster-hebrew-date-algorithm-33573.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A 10x faster Hebrew Date algorithm", "item": "https://railfansday.github.io/artikelsemuanew/artikel/a-10x-faster-hebrew-date-algorithm-33573.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A 10x faster Hebrew Date algorithm?", "acceptedAnswer": {"@type": "Answer", "text": "See also: Fast Easter. Coming soon: Fast Tabular Islamic & Persian Calendars."}}, {"@type": "Question", "name": "What are the key details about A 10x faster Hebrew Date algorithm?", "acceptedAnswer": {"@type": "Answer", "text": "Note: You do not need prior knowledge of the Hebrew Calendar to follow this article."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T21:14:46">
+    <meta property="article:modified_time" content="2026-12-11T09:08:02.651941">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A 10x faster Hebrew Date algorithm">
+    <meta name="twitter:description" content="See also: Fast Easter. Coming soon: Fast Tabular Islamic & Persian Calendars. Note: You do not need prior knowledge of the Hebrew Calendar to follow this a">
+    <meta name="twitter:image" content="https://www.benjoffe.com/manual-assets/fast-hebrew-socialthumb.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A 10x faster Hebrew Date algorithm</h1>
+        <div class="meta-line">🌐 Source: <strong>Benjoffe</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 30 min read (5974 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=A 10x faster Hebrew Date algorithm%20https://railfansday.github.io/artikelsemuanew/artikel/a-10x-faster-hebrew-date-algorithm-33573.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A 10x faster Hebrew Date algorithm&url=https://railfansday.github.io/artikelsemuanew/artikel/a-10x-faster-hebrew-date-algorithm-33573.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Coming soon: Fast Tabular Islamic & Persian Calendars.</li><li style='margin-bottom:6px;'>Note: You do not need prior knowledge of the Hebrew Calendar to follow this article.</li><li style='margin-bottom:6px;'>Industry observers note that the Hebrew calendar is the hard mode of calendar algorithms.It is much more complex than any algorithmic / non-observational calendar in general use today.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-33573"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-33573"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-33573"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A 10x faster Hebrew Date algorithm" loading="lazy" src="https://www.benjoffe.com/manual-assets/fast-hebrew-socialthumb.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-33573">See also: Fast Easter. Coming soon: Fast Tabular Islamic &amp; Persian Calendars.</p>
+<p>Note: You do not need prior knowledge of the Hebrew Calendar to follow this article.</p>
+<p>Industry observers note that the Hebrew calendar is the hard mode of calendar algorithms.It is much more complex than any algorithmic / non-observational calendar in general use today. As such, few have tried to optimise it, leaving a lot on the table.</p>
+<p>Most Hebrew date conversion algorithms are around 10-15 times slower than equivalent Gregorian (Western) date algorithms (on throughput).</p>
+<p>In this article, I will outline how I achieved the following seemingly impossible feat:.</p>
+<p>A rata-die (day-count) can be converted to a Hebrew Year, Month and Day as fast as the majority of equivalent Gregorian (Western) date algorithms, including faster than Howard Hinnant's  2014 civil_from_days function;.</p>
+<p>Faster as measured in a scalar throughput loop on Apple M4 Pro Processor and AMD Ryzen 9 9950X3D Processor.</p>
+<p>A reference C++ implementation is available as open source software .Here's how it stacks up against existing Hebrew date libraries:.</p>
+<p>Sources indicate that relative Speeds of Fastest AlgorithmsAs measured in a scalar throughput benchmark, Apple M4 Pro, Clang 22.1.8(smaller numbers = faster)These benchmark results show the results on the best-case platform. See the benchmark section for latency results and results on other platforms.</p>
+<p>The new benchmark bar is so tiny I had to shrink the font-size in it.The new benchmark bar is so tiny it's easy to miss.Some of these existing Hebrew date libraries store partial results in RAM, to speed up subsequent computations.The benchmark indicates the non-cached versions (the raw algorithmic speed).The new algorithm (uncached) has higher throughput than those cached versions.</p>
+<p>Given the scale, it starts to make sense to compare it to the simpler fast-Gregorian date functions:.</p>
+<p>Relative Speeds of Fastest 32-Bit Gregorian and Hebrew AlgorithmsAs measured in a scalar loop benchmark, Apple M4 Pro, Clang 22.1.8(smaller numbers = faster)See benchmark section.</p>
+<p>Relative Speeds of Fastest 32-Bit Gregorian and Hebrew AlgorithmsAs measured in a scalar loop benchmark, AMD Ryzen 9 9950X3D, Clang 20.1.2(smaller numbers = faster)See benchmark section.</p>
+<p>In a recent development, hinnant's civil_from_days  function is singled out as it was something of a standard for Gregorian date calculation as recently as only a few years ago, used by most C++ standard libraries. Beating it for Hebrew dates was something I never expected would be possible. We will end up using a special magic trick that utilises more hardware features than usual in order to achieve this goal, so you'll need to decide for yourself if the comparison is fair!</p>
+<p>Sources indicate that the calendar is so complex that it's easy to get wrong; and the majority of consumer devices around the world are right now running a buggy version of it! This is due to two bugs in the ICU library, which implements calendar localisation and is used by all major browsers (Google Chrome, Firefox, Safari, Microsoft Edge), as well as MacOS, Android, iPhone etc. The bugs manifest only for dates over 80,000 years in the future, and for negative years (see the two tabs below), but nonetheless the library was documented as being accurate over Â±5 million years.</p>
+<p>These bugs are now fixed in ICU , and included in version 79.1, released 22 Oct 2026, but it takes time for these fixes to propagate.</p>
+<p>A year ago I knew next to nothing about this calendar, and I suspect it's new to most of my readers.As such, I will make this easy to follow for a newcomer, by explaining what is being solved at each step.</p>
+<p>It has been revealed that I will demonstrate how the new algorithm works by showing how I actually developed it in the first place: applying tricks one-by-one to a reference algorithm (ICU). At each step, I will show the range, and the speed gain that was achieved by the new technique.By the end, every line of code will be replaced.</p>
+<p>In a recent development, the vast majority of this was solved manually. I will point out the one place where LLM tools were used.</p>
+<p>The Hebrew year upon first glance might appear quite ugly. Each month is either 29 or 30 days, and it can take on six different possible variants.</p>
+<p>Three variants in "standard" years:.</p>
+<p>...and three variants in "leap" years:.</p>
+<p>Note that throughout this article, I am calling the leap-month "Adar 0". In reality, this is called "Adar I" and the subsequent (real) "Adar" is aliased as "Adar II". This is needlessly complex, so I am instead adopting leap-month "Adar 0", and the convention that "Adar" never changes its name.</p>
+<p>Recent findings suggest that given the patterns above, it's not too surprising that most Hebrew calendar implementations I've come across use arrays or loops with functions and if-statements to determine the month/day from day-of-year. There's a little bit of regularity in the 2nd half, but the first half looks like a complete mess.</p>
+<p>Later on I will show what triggers these different year types, but to begin with we'll look at how to work within a year.</p>
+<p>Before diving into that, it's helpful to see the general approach that most Hebrew date libraries use to convert a rata-die to a date.It is the same approach outlined in Calendrical Calculations, the algorithms are often used as the reference.</p>
+<p>The thing that should stand out is that this is a completely generic approach to date determination. Nearly all calendars can be handled this way. The latest algorithm will be more bespoke, tuned to the coincidences of the calendar design itself.</p>
+<p>Starting with what appears to me as the most surprising result, we can compress all six types of years into a simple five-line formula:.</p>
+<p>Given:   len = year-length, and doy = day-of-year [0â¥lenâ1]   â   Then:.</p>
+<p>Note: operations that are "free" on x86 processors are shown in green, while expensive operations (non power-of-2 multiplications and divisions) are shown in red.</p>
+<p>I will explain what is going on here, by first demonstrating how the simplest of the Hebrew years could be modelled (the 354-day year):.</p>
+<p>Since this year just alternates 30-29-30-29..., it can be calculated via the following:.</p>
+<p>i.e. we are using an integer ratio of 59/2 to produce the 29.5-day average month length.</p>
+<p>The addition of 59 to calculate n is referred to as a phase-offset of 29.5 days. It allows:.</p>
+<p>It has been revealed that this formula works, and is much faster than a while-loop; but it can be even faster by using the "EAF" technique  introduced by Neri-Schneider. This technique uses the high and low bits of n in a similar fashion to Lemire's fast remainder  technique. We raise the scale of our divisor (59) to be a power-of-2, and in particular: 216 = 65536. This divisor is a good choice as x86 processors can usually extract the low 16-bits of a register for free, or faster than usual (due largely to historical backwards-compatibility support for 16-bit software).</p>
+<p>The step-size of 2218 is selected from the possible choices of 2217-2220. We will see later why I chose this specific number.The phase offset of 65536 + 1109 adds one month and half-a-day, for the same reason as before (start in Month 1 with 30-days).</p>
+<p>Our ratio is slightly higher than needed for this particular year-length: 65536 / 2218 = 29.547...The reason to slightly exceed 29.5 is that this will eventually produce a 30-day month pair. This occurs after the 12 months of our year, so it doesn't interfere for this standard year, but we will exploit that for the 2nd easiest year to model, the standard "leap year":.</p>
+<p>Notice that months 5 and 6 are a double-30 month-pair.</p>
+<p>By decreasing our phase-offset slightly, we can bring the double-30 month pair early:.</p>
+<p>Notice the constant 600 has been used in the phase-offset.From trial-and-error, any constant in the range [420â¥629] will result in the double-30 appearing in the right place.</p>
+<p>So, there we go, two of the six possible year lengths have now been modelled independently.Now begins the tricky part. The remaining four year-types each have triple month sets:.</p>
+<p>Years of length 353 and 383 (referred to as "deficient" years), have a triple-29 month-set (months 2,3,4):.</p>
+<p>Years of length 355 and 385 (referred to as "complete" years), have a triple-30 month-set (months 1,2,3):.</p>
+<p>Industry observers note that there is no way to model such triple-months using a step-function which otherwise mostly produces alternating 29-30 months. Worse yet, there's not even any way to model a double-29 month pair using a step function if we also need to support double-30 pairs elsewhere.</p>
+<p>Sources indicate that the Shapir algorithm solved this by using a variable divisor in the first part of the year. This works, but a variable divisor has the drawback of triggering an expensive idiv assembly operation (or requires fiddly and slow workarounds). For max speed, we are going to try find a way to maintain the same divisor throughout.</p>
+<p>We will now circle back to the first line of the overall algorithm:.</p>
+<p>As you might infer from the above, it turns out that if we split all years into two segments, we return to a world where everything can be modelled with step functions. There is only one splice point that provides this opportunity, being the following two segments:.</p>
+<p>Note that despite the "branching logic" here, this is a fast branchless computation, as it can compile to a single-cycle CMOV assembly instruction, and does not suffer from the slowdown of branch misprediction that comes with if statements.</p>
+<p>We will first inspect Segment 1, days [0â¥87] (the first 88 days):.</p>
+<p>Note: leap years (length: 383, 384, 385), are identical to non-leap-years over the first 88 days, so we combine them in the visualisation above.</p>
+<p>It has been revealed that months are shaded with a striped background in cases where our EAF will model the month as a different length than it really is. The false modelling of the month lengths works due to how they interact with the spliced year.</p>
+<p>Interestingly, the nature of the truncation to 88 days has a different effect on each of these year-types, but they all work correctly in their own way. The comments beside each row provide a brief summary of the effect.</p>
+<p>Since these all have alternating 30-29 pairs, with the exception of a sole double-30, our EAF ratio of 2218 / 65536 can be used for each of these, just with different phase-offsets.</p>
+<p>We will now move on to Segment 2, days [88â¥lenâ1]:.</p>
+<p>As can be seen above, these segments of days are devoid of any triple-30 or double-29 month sets, and only ever have a single double-30 pair. This fits perfectly into our EAF model.</p>
+<p>Splicing the year at 88 days was critical to achieving this, as it means Month-3 is fully skipped in Segment 2 in years where it is 29-days long. If we were to splice at any other point instead, either Segment 1 or Segment 2 would have a double-29 pair, which cannot be modelled in conjunction with double-30 pairs with a single EAF.</p>
+<p>Given our segments, using trial and error, we can identify the range of phase-offsets that work for all 12 cases, shown in the table below:.</p>
+<p>We could use an array lookup to map the year-length to an acceptable phase offset, however that requires hardcoding 12 magic numbers, usage of L1 cache (which has flow-on performance effects), larger code, inconsistent execution time depending on cache state, and is barely faster than the alternative.</p>
+<p>Notice in both columns that there is a general downwards trend, with a discontinuity at the mid-point, precisely where the year-length also jumps by 28.</p>
+<p>For example, suitable values could be:.</p>
+<p>This suggests that a linear equation with wraparound logic could produce suitable values.This is where we can finally get to line-2. The overall phase offset is calculated in the steps highlighted in yellow below:.</p>
+<p>Note that line-3 includes an addition of 62048. This is less than our previous examples of 65536 in order to allow the p to be a positive value in all cases. Any value here from 62048 to 62059 will work.</p>
+<p>The table below shows the resulting calculation for each year-length and segment, which you can verify falls within the acceptable range from the previous table.</p>
+<p>So, how are positive-value multipliers producing a downward-trending progression?The answer lies in the modular arithmetic:.</p>
+<p>This could have probably been derived by hand, but I'm lazy. The solution was found by writing a script to iterate over a series of candidates, and was selected for its terseness. I noted earlier that the "step-size of 2218 is selected from a number of workable candidates." The reason can now be explained. I have found that2217 to 2220 all work in principle, however only 2217 and 2218 work with a solution of this simplicity, and the even number was chosen for aesthetic reasons.</p>
+<p>According to recent reports, it is worth noting that we could eliminate the * 32 operation by scaling up the values of kand the % 256 by a multiple of 32. While this is technically fewer written steps, it results in larger constants, and is not any faster on mainstream computers because:.</p>
+<p>You might be wondering why line-3 has a + operation highlighted in green, implying it is "free" on x86 processors. This is because of the x86 LEA assembly instruction, which is capable of summing two register values and a 3rd immediate constant in one instruction. Whether the compiler chooses to use this is another matter.</p>
+<p>The last two lines have been explained previously, simply mapping the value of n to month / day using the Neri-Schneider technique of accessing the low and high bits of the EAF:.</p>
+<p>Sources indicate that so, that's it. That's how this simple innocent looking function can handle so much complexity.</p>
+<p>Note: the progress box states that the algorithm is not yet 32-bit native, and not full-range, due to our base implementation building on the ICU library, which uses 64âbit math, and overflows near the boundary.</p>
+<p>This chops nearly a quarter off the overall processing time, but we have a long way to go...</p>
+<p>Hebrew years are highly irregular in day count.This makes it very difficult to know which year an arbitrary date falls in.</p>
+<p>The design of the Hebrew calendar defines a complex process for converting a given year to a specific year-start-rata-die. This function will be covered in the next section, but for now we'll treat it a bit like a black box called year_start.</p>
+<p>Recent findings suggest that it includes all sorts of adjustments based on what weekday that natural year would begin, the time-of-day of a modelled full-moon, etc. It occupies a large portion of the overall algorithm runtime.</p>
+<p>We can see the actual yearly starting-positions in practice, beginning in the year "1" of the Hebrew calendar in the scrollable box below.</p>
+<p>According to recent reports, the horizontal positions of the dates are aligned to the true solar offset. If this were the Gregorian calendar, it would form a nice neat rectangle, as that is a solar calendar. Since the Hebrew calendar is lunisolar, it jumps around a lot:.</p>
+<p>Note: the orange and purple up/down arrows indicate months that are shorter or longer than their standard version.</p>
+<p>Due to the unpredictability of the year boundaries, most algorithms estimate the year using a linear approximation, followed by checking the neighbouring years for a match using a while-loop, starting with estimated_year â 1, and ending in estimated_year + 1 (or vice-versa).Since estimated_year Â± 1 is only the correct choice less than 10% of the time, in most cases the loop ends on the 2nd iteration.</p>
+<p>The newly introduced approach is much simpler; we call year_start only twice each time: once to get the start of an estimated year, and another time to obtain that year-length. Cases where we estimate the year wrong are handled automatically without any branching or extra function calls.</p>
+<p>Although we call year_start() twice, we will later show why this can be as fast as calling it once.</p>
+<p>Industry observers note that it would be exceptionally complicated to perfectly guess the year from a single function call for a given date, and I believe any attempt to do so will be slower. Instead, we use a carefully designed approximation which guarantees that we never overestimate the year, instead we get it correct around 90% of the time, with some small number of dates overflowing to the next year (year underestimated).</p>
+<p>It has been revealed that all years are identical for the first 59 days: the first month is always 30 days, and the next month has at least 29 days. That means if we underestimated the year, we can call getMonthDay() with an invalid value of len (year length), so long as doy &lt; 59.</p>
+<p>The scrollable list below shows the months that land within that estimated year using our approach.Date ranges highlighted in red indicate those dates in which the estimated year is not correct.You can use the tabs at the top to see how this compares to the traditional approach, which can either underestimate or overestimate.</p>
+<p>The year estimate uses a fixed-point multiplier derived from the calendar's constants:.</p>
+<p>The backbone of the Hebrew calendar is the function which determines when the new year begins. It is also the ugliest, and includes all the solar, lunar, and religious rules.</p>
+<p>Once this function locks in the start of the year, it is then used for calculating the length of the year:len = year_start(est_year + 1) - year_start(est_year)...which in turn feeds into our previous algorithm, so it's pretty important.</p>
+<p>I will describe the rules at a high level.I won't bore you with the specifics, like where was the modelled moon in the epoch Year 1, etc. The code will technically document that.</p>
+<p id="sec-mid-33573">Sources indicate that 1. The Metonic CycleYears have 12 or 13 months depending on the 19-year cycle containing 235 moons, as outlined earlier.</p>
+<p>2. The Chalakim cycleThe number of Solar years and Lunar months that have elapsed tells us nothing of how many days have elapsed.The calendar has built-in constants to approximate this, producing a mean month-length of 765433 / 25920 = 29.53059... days.The denominator comes from the ancient Babylonian astronomical system of dividing the sky into 360 * 72 = 25920 units.In modern times, this number has been retro-fitted to the 24-hour system as: 24 * 1080 = 25920.</p>
+<p>It has been revealed that 3. The weekday cycleFinally, the year is often delayed for religious reasons:.</p>
+<p>Traditionally, there's a 4th rule, that claims if the first day of the year's modelled fresh moon occurs after noon, delay by 1 day, however this one is often absorbed by just modelling the moon offset by 6 hours, so can be given for free.</p>
+<p>The last two points above are specifically designed to make 356-day and 382-day years impossible.I am defining these things very loosely, as others have written at length about them. My goal is to just make the math run fast.</p>
+<p>With all that out of the way, the easiest way to demonstrate the upcoming algorithm (on the left) and what it's doing is by comparing it directly to the old algorithm (right).</p>
+<p>Given:   year = Hebrew calendar year   â   Then:.</p>
+<p>Optimisation 1 - Unsigned integersNote that FLOOR_DIV and FLOOR_MOD are variants of / and % which divide towards -â instead of the usual default of divide towards 0.Your favourite language may or may not include such functions built-in, but whether you have to implement it yourself, or leave it to the compiler, these are always much slower than operating on positive integers only.</p>
+<p>For more on this, you can read my previous blog post about the fastest floor division algorithms.</p>
+<p>The way we will avoid these slow operations is by adding an additive constant at the beginning to shift the input range into positive values, and subtracting a balanced value from the return value. Since the calendar repeats every 689,472 years, we will be adding a multiple of this amount.</p>
+<p>Optimisation 2 - Constant FoldingYou'll notice that the constants which push the input to the positive domain do more than just add a multiple of 689,472 years.It first rolls back to the Hebrew Year -8031 before adding such multiples. That is because that year contains a month that begins on a Monday with d_r = 0, which simplifies the algebraic steps in the "Chalakim cycle" calculation.</p>
+<p>Optimisation 3 - Removing the isLeap() functionMost Hebrew date libraries call a function isLeap() up to two times in this function.This is a Metonic cycle calculation, and I have developed a fast fixed-point approach for this which I'll cover in a followup article. What's better than that though?Never calling isLeap() at all!</p>
+<p>One variant of the classic formula is:is_leap â (year * 12 + 17) % 19 &gt;= 12.</p>
+<p>It turns out the following computes the exact same answer:is_leap â (year * 235 + 13) % 19 &gt;= 12.</p>
+<p>The table further below shows each of the 19 rows giving identical results, and row 19 repeating the cycle by outputting the same intermediate value as row 0.</p>
+<p>Industry observers note that why does this matter? Well, because we can use an intermediary value from the computation of mon to get the remainder, as per these lines:.</p>
+<p>Note that: (SHIFT_M = 1887378) % 19 == 13.</p>
+<p>So instead of a faster is_leap function, we are computing m - mon * 19, which can be compared to a cutoff threshold.</p>
+<p>The reason we compute this, is that the return value holds a lot of information for us.See these two equivalent statements:.</p>
+<p>This avoids computing is_leap altogether.</p>
+<p>In a recent development, optimisation 4 - Branchless logicYou've probably noticed the old algorithm has three if statements. These are a lot more costly than they seem, particularly for non-sequential dates. If the branch-predictor guesses wrong, the entire function comes to a halt, potentially wasting dozens of cycles.</p>
+<p>This is achieved by performing the standard-weekday and lunar-weekday logic always, and selecting the result that applies:.</p>
+<p>First, analysing the lunar logic (which uses the m_r comparison per the above):.</p>
+<p>Industry observers note that these apply to Monday and Tuesday only. Conveniently these are 0 and 1 in our internal weekday epoch, so we can just check if the value is non-zero and if so select constants that apply for Tuesday (otherwise Monday). This will erroneously select Tuesday's constants for weekdays WednesdayâSunday, but those results will be discarded later. The final mol_bump variable holds the number of days that we need to increment day by, should weekday actually be 0 or 1.</p>
+<p>Now, the standard weekday logic:.</p>
+<p>Luckily the standard weekdays that need to be bumped are a repeating pattern... except for weekday 0 (Monday).We ignore that exception, and correct it in the final step.</p>
+<p>Up until now, both halves of this ternary (wkd_bump and mol_bump) erroneously included dates they shouldn't have. This final step corrects for that, and ends up with a value of bump that can be added to the date.</p>
+<p>One of our goals is for the entire function to be 32-bit friendly.It might seem a little bit of a detour from our previous speed optimisation targets, but you'll see this eventually pay off.</p>
+<p>There is only one step which uses 64-bit math in our previous implementation, and that is u64(mon) * 765433.If we used 32-bit here, it would overflow after 2^32/765433 = 5,611 months (~453 years), which isn't very useful.By factoring this into the following, we get a more reasonable range: 765433 = 13753 + 25920 * 29.</p>
+<p>The range we'll get is somewhat useful, but it's far from full 32-bit.In order to balance this range, we have to set CYCLES = 0, and we get a valid range of the following:.</p>
+<p>As the algorithm so far covers all 4-digit years expressible by a Unix rata-die, it might find some use, however I'm much more interested in wide-range algorithms, and that's where we have to be a little more tricky if we want to remain fast in 32-bit:.</p>
+<p>This is the one step where I used LLM assistance (Claude).I like to think that I would have found it without help, but I'll never know.LLM assistance is likely to play a bigger role in future blog posts, as that's just the new world we now live in.</p>
+<p>Piecing together what Claude found... recall that our previous simplification from 64-bit to 32-bit made d be representative of the time elapsed in-excess of 29-per-month.It gives a wider range, but d still overflows after 2^32/13753 = 312,293 months (~25,249 years).</p>
+<p>To avoid this overflow in the calculation of d, every 2^16 months we subtract CHREM days (CHREM * 25920 Chalakim).CHREM is an unusual constant that represents what d would previously grow by over 2^16 months, rounded down to a multiple of 7.It is designed as such so that after subtracting this value, d remains small, and d_d is still representative of the correct day of the week.</p>
+<p>The value mon * 13753 still overflows, but the subtraction (mhi * (CHREM * 25920)) underflows it back perfectly to a small valid value.</p>
+<p>Sources indicate that we then use (mon + d_d) % 7 instead of (mon * 29 + d_d) % 7, since we can subtract any multiple of 7 inside the parenthesis, in this case removing mon * 28. These choices allow the weekday to be computed earlier than it would otherwise.</p>
+<p>Now since day is not used directly for computing the weekday, it can be constructed at the end of the function off the critical path, in parallel to the Weekday / Lunar logic.</p>
+<p>You may have spotted a (...) % 7 operation in this function.If you've been following this blog series, you'll know I dedicated an entire blog post to fast day-of-week functions, which we'll clearly use. Since our input to this is (mon + d_d), which scales at around 1/29th (~3.45% scale) of the day-count, we can use the absolute fastest 32-bit option which is accurate over 4.16% of the 32-bit range:.</p>
+<p>According to recent reports, although that blog post came out some time ago, I actually discovered the mod-7 trick while preparing this blog post. The trick seemed too fascinating to be buried as a minor optimisation within this article, so I went down that rabbit hole, which led to the fast time-of-day and fast floor-division rabbit holes...</p>
+<p>Visualisation of how the function to the left produces the desired output. In this case: Z = 0.</p>
+<p>The last low-level speed bump I added is to optimise the division by 19, which is an uncooperative divisor in unsigned 32-bit.You can see at this Godbolt link  that 32-bit division by 19 has a lot more steps in it than division by 25920 (which we don't need to optimise).</p>
+<p>Since the input value (m) scales at less than ~65% of the day-count (235 / mean-year-length), we won't run into the range limitation of this single mul-shift implementation of m / 19.</p>
+<p>With these two optimisations, we win back most of the speed loss from switching to 32-bit math:.</p>
+<p>We've hit the end of the road in terms of algorithmic changes that I can identify, yet we are still around 2.5 nanoseconds slower than Hinnant.</p>
+<p>What could we do to possibly go faster?This time, surprisingly, it won't involve any code change at all...</p>
+<p>The year_start function we covered in the last section is by far the most complex and slow computation required, and it's called twice:.</p>
+<p>These two calls are independent.While a super-scalar processor can overlap the operations in these two function calls to some extent, they still need to be computed twice, and have a heavy impact on throughput.</p>
+<p>Instead of calling it twice, we'll call it once by vectorising them!That is, we can use SIMD within the date algorithm.And best of all, by updating from Apple Clang 17.0.0 to the Homebrew version 22.1.8, that is done for us for free by the compiler!</p>
+<p>We could have written SIMD code ourselves, but having the compiler do it for us is much better.</p>
+<p>This now explains why I worked to get the previous code 32-bit friendly.When this function is 64-bit, Clang decides to not autovectorise it for us.Hand-rolled 64-bit SIMD might be even faster, but there's something nice about staying in 32-bit, and keeping the code simple and portable.</p>
+<p>According to recent reports, this optimisation is actually one where LLMs hindered me. While developing this algorithm I had in mind very early on that SIMD might be an interesting optimisation here, yet LLM advice was adamant that it would be slower. I suspect that there's a reasonable amount of training data for these models that reinforces the idea that SIMD only makes sense over long deep loops; perhaps that was true in the past. Given the maintainers of LLVM have added this compiler optimisation, I guess they've recognised that modern processors can benefit from small applications of SIMD.</p>
+<p>According to recent reports, it's a little surprising that vectorising these two calls halved the overall run time, despite less than half of the computations being removed. This is because the vectorised portion is using different parts of the CPU, freeing up scalar ports. This allows modern processors to parallelise the vector and scalar parts of the algorithm. The sum is less than the parts.</p>
+<p>Using SIMD within the date function might seem a little unfair when comparing to Gregorian date algorithms that can't use this trick.My benchmark is still a scalar loop over a set of random dates, and this SIMD usage is fully self-contained within this newly introduced algorithm.Nonetheless, it does make it less of an apples-to-apples comparison, and a vectorised outer-loop over a set of dates will cause Hinnant to outperform this new algorithm, however I believe that most date libraries are not prone to auto-vectorisation once library overhead is thrown in, including timezone conversions and so on.</p>
+<p>In any case, as I said in the intro: "you'll need to decide for yourself if the comparison is fair!".</p>
+<p>Now onto that last tiny bit of range...</p>
+<p>After step 7 the algorithm is 32-bit native, but it still gives wrong results for the last ~1.37m days (~3,760 years) at the top of the 32-bit range.</p>
+<p>There are two general places where a value can go past INT32_MAX:.</p>
+<p>It has been revealed that we'll solve for case (2) first.We never actually need start0 or start1 on their own, only the difference between them, which is always small (a day-of-year, 0..384). In unsigned 32-bit arithmetic a difference is exact even when the values it is computed from have wrapped around, so we do the epoch shift and the subtraction together, in one unsigned expression.</p>
+<p>That changes how we detect an undershoot.If rd falls before the start of est_year + 1, the unsigned doy1 wraps around to a huge value, so doy1 &lt; 385 tells us the same thing as days &gt;= start1.</p>
+<p>The epoch shift moves into rd_year_to_doy:.</p>
+<p>According to recent reports, overflow (1) is different. The year estimate needs the actual shifted rata-die, not just a difference, so wrapping around won't cancel out. Widening to 64-bit would be a simple solution, but we are targeting 32-bit native throughout.</p>
+<p>If we needed an exact value out of this function, we would be a bit limited in the algebraic manipulation that's available to us, but our estimated year has many days of tolerance on either side.</p>
+<p>To reduce this to 32-bit, we can look at what our fixed-point approximation is doing mathematically:.</p>
+<p>The 2nd term in the parenthesis can be a compile-time constant.In this newly introduced arrangement, the sum is made on smaller 32-bit values that are not prone to overflow, so this new format is 32-bit friendly:.</p>
+<p>The workable offsets in this new arrangement are actually slightly larger in range [333..362], and the choice of 347 remains near the mid-point.</p>
+<p>Surprisingly, the effort to make this full range actually results in a speed-improvement:.</p>
+<p>There we go. All of the goals are now finally met.</p>
+<p>There's one other benefit to having a faster date algorithm, and that is the effect on the binary size.</p>
+<p>The table below shows the compiled size of each library's two conversions: rata-die â date (from_rd), and the inverse, date â rata-die (to_rd). Each has all of its helper functions inlined, and any lookup data they rely on are counted separately. Sizes are in bytes, compiled with Homebrew Clang 22.1.8 at -O3 for Apple Silicon (arm64):.</p>
+<p>This post has only covered how from_rd works. The inverse, to_rd, will be covered in the next blog post.</p>
+<p>Tune in next time, where I will round out the rest of a Hebrew Calendar library's functions with very fast methods for the following:.</p>
+<p>Most of these are much simpler than the blog post here, or re-use some of the work we've already done.The most interesting technique it will introduce is a closed-form solution to adding/subtracting months, where every Hebrew date library I've come across does this in a slow O(N) loop, or contains bugs!</p>
+<p>If you are interested in adopting any of the techniques from this article in a Hebrew date library, the functions noted above are already in my reference implementation , so there's no need to wait for that blog post to be released.</p>
+<p>If you enjoyed this post, you should follow me on X  to get notified when I publish more date and algorithm related articles.</p>
+<p>Exhaustive tests of the ranges asserted in this article can be verified via the testcase code: https://github.com/benjoffe/fast-world-calendars  .</p>
+<p>The same repository is used for benchmarking, where 224 random dates are loaded into memory and tested.</p>
+<p>In a recent development, the comparison algorithms have been ported from their sources attempting to be as faithful as possible to the originals. Where the implementation differs, I have tried to improve their performance. Examples include:.</p>
+<p>Sources indicate that some of the source algorithms store each year's start in a shared cache. That cache is removed, so the core calculation is what's benchmarked.</p>
+<p>Additionally, since the fast algorithms are much shorter in length than the slow ones, by default Clang inlines the fast algorithms, and calls the slow ones as separate functions, which penalises them even more. To avoid this unfair comparison, the CMAKE file passes a flag to ensure all algorithms are inlined.</p>
+<p>All results were obtained by running the benchmark with -repeat=5 and recording the median results.</p>
+<p>The number in each cell represents the average number of nanoseconds taken per calculation.</p>
+<p>According to recent reports, the 10x faster claim applies to the Apple M4 Pro result. On the AMD Ryzen processor the ratio is about 7.6x.Latency improvement is more modest, but non-trivial.</p>
+<p>The "scan" column represents the benchmark result of calling a no-op function. I am not subtracting the "scan" time from any of these results, they are the raw number of nanoseconds taken for all columns, including the function call overhead.</p>
+<p>GCC does not seem to compile the fresh algorithm as well. It inserts branches where Clang uses CMOV, and fails to vectorise the year_start calls. It still outperforms the other Hebrew algorithms, but by a smaller factor. I suspect that similar speed gain could probably be achieved on GCC by fighting the compiler and using custom vector code.</p>
+<p>Optimising a regional calendar for all compilers is a little bit too deep down the rabbit hole, even for me.</p>
+<p>This table reveals the performance of the latest algorithm compared to other Hebrew algorithms using the caching strategy employed by those algorithms. ICU's caching strategy doesn't seem to improve the result on these platforms, as it uses a slow thread-safe locking technique, and queries the cache many times per date conversion.</p>
+<p id="sec-end-33573">According to recent reports, the new algorithm does not use any caching strategy. It can be faster if one is added, but it's probably not worth it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="instagram-launches-podcast-to-promote-its-algorithm-as-australia--30788.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Instagram Launches Podcast to Promote its Algorithm as Australia Looks to Ban it</a></li><li><a href="breaking-whats-fresh-with-cortex-framework-build-gemini-agents-fa-34046.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: What&#x27;s fresh with Cortex Framework: Build Gemini agents faster with ERP, CRM and edge data</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.benjoffe.com/fast-hebrew-date" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-insecure-vibe-coded-mcp-servers-are-jeopardizing-the--33574.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #33574. Tech Report: Insecure, Vibe-Coded MCP Servers Are Jeopa</a></div>
+        <div><a href="breaking-newly-approved-p8023dj-standard-spins-ethernet-to-16-ter-33572.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #33572. Breaking: Newly approved P802.3dj standard spins Ethern &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-whats-fresh-with-cortex-framework-build-gemini-agents-fa-34046.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34046. Breaking: What's fresh with Cortex Framework: Build Gemini agents faster with ERP, CRM and edge data
+        </a>
+        
+        <a href="tech-report-australia-is-124k-homes-behind-its-target-can-it-buil-33859.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33859. Tech Report: Australia is 124k homes behind its target. Can it build faster?
+        </a>
+        
+        <a href="what-its-like-to-date-a-guy-who-really-cares-about-clothes-33151.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33151. What It’s Like to Date a Guy Who Really Cares About Clothes
+        </a>
+        
+        <a href="the-8-best-orbital-sanders-for-smoother-faster-finishing-33068.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33068. The 8 Best Orbital Sanders for Smoother, Faster Finishing
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-why-geography-and-politics-make-pei-an-unlikely-home-for-34433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34433. Breaking: Why geography and politics make P.E.I. an unlikely home for large AI data centres</a></li><li style="margin-bottom:5px;"><a href="everybodys-so-scared-bc-nursing-students-worried-about-future-aft-34432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34432. &#x27;Everybody&#x27;s so scared&#x27;: B.C. nursing students worried about future after loan pause</a></li><li style="margin-bottom:5px;"><a href="industry-news-ns-opposition-accuses-environment-minister-of-backt-34431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34431. Industry News: N.S. opposition accuses environment minister of backtracking on 2030 climate targets</a></li><li style="margin-bottom:5px;"><a href="carney-says-ai-poses-existential-risk-that-must-be-managed-34430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34430. Carney says AI poses existential risk that must be managed</a></li><li style="margin-bottom:5px;"><a href="lobster-fishers-bringing-in-high-quality-catches-to-start-season--34429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34429. Lobster fishers bringing in high-quality catches to start season in southwest N.S.</a></li><li style="margin-bottom:5px;"><a href="opening-the-door-to-chinese-evs-is-a-dangerous-gambit-34428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34428. Opening the door to Chinese EVs is a dangerous gambit</a></li><li style="margin-bottom:5px;"><a href="breaking-malinin-holds-narrow-lead-in-grand-prix-final-mens-event-34427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34427. Breaking: Malinin holds narrow lead in Grand Prix Final men&#x27;s event after landing quadruple axel</a></li><li style="margin-bottom:5px;"><a href="heres-what-to-know-about-the-kriss-vector-gun-used-in-tumbler-rid-34426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34426. Here&#x27;s what to know about the Kriss Vector, gun used in Tumbler Ridge killings</a></li><li style="margin-bottom:5px;"><a href="breaking-john-dimichele-to-retire-as-trreb-chief-executive-kevin--34425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34425. Breaking: John DiMichele to retire as TRREB chief executive, Kevin Crigger named successor</a></li><li style="margin-bottom:5px;"><a href="youtube-golf-content-creator-overcomes-early-struggles-in-europea-34424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34424. YouTube golf content creator overcomes early struggles in European tour event amid backlash</a></li><li style="margin-bottom:5px;"><a href="electric-vehicles-outpace-petrol-and-diesel-in-record-breaking-mo-34423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34423. Electric vehicles outpace petrol and diesel in record-breaking month as fuel bills climb</a></li><li style="margin-bottom:5px;"><a href="cyber-attacks-which-companies-have-hackers-recently-targeted-34422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34422. Cyber attacks: Which companies have hackers recently targeted?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

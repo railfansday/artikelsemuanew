@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Tokio Mutex vs Std Mutex: It's not about performance</title>
+    <meta name="description" content="If you are building a web server in Rust and need to manage a little bit of shared state, you will likely use a Mutex. Mutexes can be hazardous, leading to">
+    <meta name="keywords" content="rust, tokio, mutex, performance">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/rust-tokio-mutex-vs-std-mutex-its-not-about-performance-33599.html">
+    <meta property="og:title" content="Rust Tokio Mutex vs Std Mutex: It's not about performance">
+    <meta property="og:description" content="If you are building a web server in Rust and need to manage a little bit of shared state, you will likely use a Mutex. Mutexes can be hazardous, leading to">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/rust-tokio-mutex-vs-std-mutex-its-not-about-performance-33599.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Rust Tokio Mutex vs Std Mutex: It's not about performance", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-10T19:08:39", "dateModified": "2026-12-11T09:08:06.577401", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/rust-tokio-mutex-vs-std-mutex-its-not-about-performance-33599.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Rust Tokio Mutex vs Std Mutex: It's not about performance", "item": "https://railfansday.github.io/artikelsemuanew/artikel/rust-tokio-mutex-vs-std-mutex-its-not-about-performance-33599.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Rust Tokio Mutex vs Std Mutex: It's not about performance?", "acceptedAnswer": {"@type": "Answer", "text": "If you are building a web server in Rust and need to manage a little bit of shared state, you will likely use a Mutex. Mutexes can be hazardous, leading to weird and difficult to debug errors, and the Rust ecosystem often lets you avoid dealing with them yourself (for example a lot of Rust client li"}}, {"@type": "Question", "name": "What are the key details about Rust Tokio Mutex vs Std Mutex: It's not about performance?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that in this article, we'll look at when you should use one mutex over the other and why the common justification for which one you use misses some key details. We'll also peek at how a bit of Rust's async/await works under the hood, see why it can produce some unintuitive co"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T19:08:39">
+    <meta property="article:modified_time" content="2026-12-11T09:08:06.577401">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rust Tokio Mutex vs Std Mutex: It's not about performance">
+    <meta name="twitter:description" content="If you are building a web server in Rust and need to manage a little bit of shared state, you will likely use a Mutex. Mutexes can be hazardous, leading to">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Rust Tokio Mutex vs Std Mutex: It's not about performance</h1>
+        <div class="meta-line">🌐 Source: <strong>Pdiffley</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 14 min read (2704 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Rust Tokio Mutex vs Std Mutex: It's not about performance%20https://railfansday.github.io/artikelsemuanew/artikel/rust-tokio-mutex-vs-std-mutex-its-not-about-performance-33599.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Rust Tokio Mutex vs Std Mutex: It's not about performance&url=https://railfansday.github.io/artikelsemuanew/artikel/rust-tokio-mutex-vs-std-mutex-its-not-about-performance-33599.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>If you are building a web server in Rust and need to manage a little bit of shared state, you will likely use a Mutex.</li><li style='margin-bottom:6px;'>Industry observers note that in this article, we'll look at when you should use one mutex over the other and why the common justification for which one you use misses some key details.</li><li style='margin-bottom:6px;'>According to recent reports, first, let's look at our choices.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-33599"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-33599"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-33599"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Rust Tokio Mutex vs Std Mutex: It's not about performance" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-33599">If you are building a web server in Rust and need to manage a little bit of shared state, you will likely use a Mutex. Mutexes can be hazardous, leading to weird and difficult to debug errors, and the Rust ecosystem often lets you avoid dealing with them yourself (for example a lot of Rust client libraries use mutexes internally, so you don't have to), but if you need to manage some shared state inside a server yourself, mutexes are often the simplest and most straightforward way to do so. Before you even get to using a mutex though, you run into a problem. There are two main mutexes to choose from, std::sync::Mutex and tokio::sync::Mutex, and it is not immediately obvious which one you should use.</p>
+<p>Industry observers note that in this article, we'll look at when you should use one mutex over the other and why the common justification for which one you use misses some key details. We'll also peek at how a bit of Rust's async/await works under the hood, see why it can produce some unintuitive compiler errors, and throw in some linter settings you can use so you don't have to keep explaining to your team why the error they are getting is actually caused by a problem 500 lines later.</p>
+<p>According to recent reports, first, let's look at our choices. std::sync::Mutex is a regular mutex. You acquire a lock on the mutex by calling lock(), which blocks the thread until the lock is acquired. tokio::sync::Mutex on the other hand is an async mutex. Instead of blocking the thread, lock() returns a future that you await, handing the thread back to Tokio until the lock is acquired. In both cases, upon acquiring the lock, you are given a mutex guard, and when the mutex guard is dropped, the lock is released.</p>
+<p>In a recent development, since the Tokio mutex hands the thread back to the async runtime while you wait for the lock, you can safely hold a lock on a Tokio mutex over an await. A std mutex lock on the other hand cannot be held over an await. Attempting to do so usually results in a compiler error and when it doesn't, will likely deadlock the Tokio runtime.</p>
+<p>Building a web server, you are working in an async context, so you'd think you should just use the Tokio mutex which is more compatible with that environment, but the common recommendation is actually to default to the std mutex and only switch to Tokio's mutex if needed.</p>
+<p>According to recent reports, the immediate explanation for this choice is often performance. Tokio's mutex contains a std mutex under the hood in addition to doing a few other operations to make it work in an async context, so it is never going to be faster than the std mutex. Since most mutex use cases don't require holding a lock over an await, or holding a lock long enough to cause challenges with the Tokio runtime, the conventional wisdom is to just use the option that is more performant.</p>
+<p>According to recent reports, however, I would argue that performance is not a good reason to choose the std mutex over the Tokio mutex, at least in the context of holding shared state for a web server. Let's make a quick benchmark.</p>
+<p>The code below creates a std and tokio mutex, locks them 10,000 times, sees how long the whole process takes, then calculates an average lock time.</p>
+<p>Running this on my laptop, I got the following results.</p>
+<p>This gives a decent idea of how fast each mutex is. The std mutex is in fact significantly faster than Tokio's mutex in absolute terms, about 6 times faster, but here's the thing.</p>
+<p>In a recent development, even though the std mutex is faster, the Tokio mutex still only averaged about 18 nanoseconds to lock. An operation that takes 18 nanoseconds can be measured in 10s of cpu cycles. Unless you're working for a low latency trading firm or locking lots of mutexes in a tight inner loop, your choice of mutex is not going to affect the performance of your web server's endpoint handler.</p>
+<p>So what gives? The Rust community tends to be very zero cost abstraction oriented, but surely they wouldn't be telling the average web developer to use a mutex that is less good just for a performance improvement that has no significance for their use case. I would argue there is a much more compelling reason than performance for developers to prefer using the std mutex by default. Here is an only somewhat contrived example.</p>
+<p>Let's say we have a web server that needs to get data from a lot of Postgres databases. Like, a lot a lot. We also want to be able to add latest databases on the fly without restarting the server. We can make a sqlx Postgres client for each database we connect to. Like most Rust client tools, the sqlx client uses Arcs and mutexes internally that allow you to just pass around a clonable reference to the client, but since we need a lot of these clients and we need to add more while the server is running, we'll store them in a map with an id for each one and wrap that map in a Tokio mutex1. We'll add a single endpoint that gets data from a database of choice and ignore the endpoint that creates new clients for now.</p>
+<p>The get_from_db endpoint handler is pretty simple here. It locks the map of clients, gets the client for the database we need, and sends a query to it. But there's a problem. In my haste to implement this critical endpoint, I failed to notice that the lock for our client_map is not released until the end of the function, after we have completed a query to the database! This kills our server's concurrency, only allowing one network request to any database at a time. Locking the mutex may be fast, but we have now bottlenecked our server on a proportionately extremely slow network request. Even within a single zone, network requests run on a scale of milliseconds (1,000,000 nanoseconds). Forcing all of our database queries to run one after the other will dramatically degrade our server's performance.</p>
+<p>And this is hard to detect. From a correctness standpoint, there's nothing wrong with this code. The right data is being returned from the right databases, so basic correctness tests will pass. The concern would only show up in a load test or if you are not that on top of it, in production.</p>
+<p>Which gets to the main point of this article. Even when the compiler allows it, holding any mutex over an await is usually not what you want to do, and a mutex that allows you to do that is often times an anti-feature. If we replace the Tokio mutex with a std mutex in the code above, the line where we set the endpoint's handler,.</p>
+<p>Recent findings suggest that this is... not the most helpful error unfortunately, but it is better than nothing. We can fix the error by releasing the lock before the database query is made.</p>
+<p>Now we only briefly lock the mutex to retrieve the cheaply cloneable client and release the lock immediately after, removing the bottleneck.</p>
+<p>In a recent development, since holding any mutex over an await is something you usually want to avoid, your default choice of mutex failing to compile when you do that is a good thing. But the std mutex is still a little bit less than ideal here.</p>
+<p>For one, the error we received leaves something to be desired. The problem occurs where we hold the mutex over an await, but the error appears where we set the endpoint's handler, and the error message was not particularly helpful for figuring out the issue. Also, holding a std mutex over an await doesn't always produce a compilation error, and when it doesn't, the results at runtime are pretty bad.</p>
+<p id="sec-mid-33599">This single threaded example compiles without concern, but deadlocks immediately. future_a executes first, acquiring the lock and then yielding the thread. future_b then blocks the thread attempting to acquire the lock. future_a can never release the lock because the only worker thread is blocked and the worker thread stays blocked because the lock is never released.</p>
+<p>Sources indicate that so why do we sometimes get a compiler error and sometimes do not? And why is the compiler error we get so indirect? Attempting to spawn a function that holds a std mutex guard over an await onto a Tokio task gives more information.</p>
+<p>The line tokio::spawn(async move { fails().await }); fails with the error future created by async block is not 'Send'. This error is a bit more helpful than the axum error. The compiler also gives a helpful note that holding the std mutex guard over an await is what is making the future !Send ("not Send"). This is probably all someone wants to know when they encounter this error in their codebase, but it is also like saying leaves are green because they are filled with green stuff. To get a deeper understanding of what is happening here, we need to understand the details of two Rust features, the Send trait and futures.</p>
+<p>Industry observers note that first, Send. The Send trait indicates that a value can be safely moved between threads, and if a value is !Send, it cannot be moved between threads. Most values in Rust are Send, and the trait is automatically implemented for structs and enums that are composed of Send values, but introducing one !Send value into a struct forces that entire struct to be !Send.</p>
+<p>Second, futures. In Rust, async functions desugar to regular functions that return a future. This future is a generated state machine that holds everything needed to execute the async function's code between awaits. The future can be passed around the async runtime's worker threads at each stage of execution. A thread will execute the function's first block of synchronous code until an await is hit. Execution then stops until the await is finished and another worker thread can resume executing the function. When you create a value in a function and have not dropped it before reaching an await, that value needs to be stored in the future so the state is available when execution is picked back up after the await.</p>
+<p>For OS compatibility reasons, the std mutex's guard is !Send, and when you hold a std mutex guard over an await, that mutex guard has to be stored in the function's future. This then makes the entire future !Send2.</p>
+<p>Recent findings suggest that as far as the compiler is concerned there is nothing inherently wrong with having a !Send future, and you can sometimes get away with it. But spawn creates a situation where a future may be moved between different worker threads at different stages of execution, so it requires the future to be Send. Similarly axum handlers are required to be Send so that they can be spawned on a task, so if you are using axum, you will pretty much always get an error holding a std mutex lock over an await. On the other hand, the join! macro does not require two futures to be Send, and the Actix server framework does not require handlers to be Send, so we won't get the same error in those contexts.</p>
+<p>According to recent reports, putting all that together, the std mutex guard drunkenly stumbles into giving us a compiler error often, but not all of the time and frequently with a somewhat confusing error message. It would be much better if the compiler would consider holding a std mutex lock over an await to intrinsically be an error and flag it at the site it occurs. Fortunately, there are two ways we can tell it to do that!</p>
+<p>In a recent development, if you are using the Rust nightly toolchain, there is actually a compiler check that is already applied to std mutex guards, must_not_suspend, that throws a direct error when a guard is held over an await, but it is off by default. You can enable the check by adding.</p>
+<p>Industry observers note that to your project root (eg. src/main.rs or src/lib.rs).</p>
+<p>If you are on the stable channel, you can enable a similar check with Clippy, Rust's linter. By default, Clippy will give a warning when a std mutex guard is held over an await. You can upgrade that to an error by adding.</p>
+<p>According to recent reports, to your Cargo.toml. Holding a mutex guard over an await then always gives the following linter error where the mutex is locked.</p>
+<p>It's worth noting that as of the time of this writing both the nightly must_not_suspend check and Clippy's await_holding_lock check can raise false positive errors if you manually drop a mutex guard with Rust's drop function3. Personally, I think it's better to control when a mutex guard is dropped with a block scope regardless, so this is not too massive of a deal.</p>
+<p>In a recent development, the two checks above allow us to set a hard line between mutexes that can and cannot be held over an await, making holding a std mutex over an await an immediate error. The error will always activate, will show up where the problem occurs, and provides a useful error message to boot. This lets us use the std mutex by default, and when you should use Tokio's async mutex, the need will be clear.</p>
+<p>Sources indicate that but when should you use an async mutex? One example is request coalescing. I wrote a webhook auth library recently (it's called Correct Hooks, it's awesome, and you should check it out). One part of the library is responsible for retrieving and refreshing key sets from a known endpoint. The events that trigger this refresh can and likely will happen repeatedly in a short burst. If a refresh request is already in progress when another refresh is triggered, the library shouldn't send another http request. The results of the refresh that is already in progress are sufficient, and we would like the secondary refresh to use those results as its own. This is a great time to use an async mutex. Here is a slimmed down example.</p>
+<p>Industry observers note that here we use one std mutex and one Tokio Mutex. We briefly lock the std mutex to access or set values on the key set and use the Tokio mutex to regulate request flow.</p>
+<p>When the refresh function is called, we first get the current refresh_id and then acquire a lock on the Tokio mutex. If there is no existing refresh in progress, the lock is acquired, the new key set is retrieved, and the refresh id is updated. If there is a refresh in progress, when the lock is eventually acquired, the changed refresh id is detected and the function returns early since the key set was already updated. The Tokio mutex is not only preferred, but necessary here. We want only one network request to be sent at a time, and the Tokio mutex lets us do that.</p>
+<p>Sources indicate that since holding a mutex lock over an await boundary is something you want to avoid in most use cases, the std mutex's behavior makes it a preferable default over the Tokio mutex. By making a small linter patch (and running clippy in your editor and CI/CD pipeline), you can draw a hard line between the std mutex — which cannot be held over an await — and the Tokio mutex — which can — and use each appropriately. In the end, the reason for defaulting to std::sync::Mutex is less about performance and more about the Rust ecosystem trying (again) to stop you from shooting yourself in the foot.</p>
+<p>1 An RwLock would actually make more sense here, but we're just doing this for explanatory purposes.</p>
+<p>2 For a deeper dive on Send and !Send futures see David Wood's excellent blog post on the topic.</p>
+<p id="sec-end-33599">3 Github issues on must_not_suspend and await_holding_lock false positives.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-from-rust-to-riches-the-race-to-revive-canadas-closed-mi-29013.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: From rust to riches: The race to revive Canada&#x27;s closed mills and save forestry towns</a></li><li><a href="laravel-for-rust-in-public-beta-with-async-runtime-and-compile-ti-28604.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Laravel for Rust in Public Beta with Async Runtime and Compile-Time Safety</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://pdiffley.dev/blog/rust_tokio_vs_std_mutex" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="fractal-design-torrent-2-mid-tower-case-review-larger-fans-rear-c-33600.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #33600. Fractal Design Torrent 2 mid-tower case review: Larger </a></div>
+        <div><a href="fords-reapplication-order-leaves-nevada-gaming-regulators-guessin-33598.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #33598. Ford’s reapplication order leaves Nevada gaming regulat &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="predicting-carrier-performance-a-data-driven-approach-to-stronger-34088.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34088. Predicting Carrier Performance: A Data-Driven Approach to Stronger Insurance Company Relationships
+        </a>
+        
+        <a href="tech-report-calcium-and-strontium-can-improve-sodium-ion-battery--34072.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34072. Tech Report: Calcium and strontium can improve sodium-ion battery performance
+        </a>
+        
+        <a href="tech-report-report-organizations-lack-real-time-ai-performance-mo-33220.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33220. Tech Report: Report: Organizations Lack Real-Time AI Performance Monitoring
+        </a>
+        
+        <a href="how-velocity-based-training-can-unlock-your-gym-performance-32717.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32717. How Velocity-Based Training Can Unlock Your Gym Performance
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-why-geography-and-politics-make-pei-an-unlikely-home-for-34433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34433. Breaking: Why geography and politics make P.E.I. an unlikely home for large AI data centres</a></li><li style="margin-bottom:5px;"><a href="everybodys-so-scared-bc-nursing-students-worried-about-future-aft-34432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34432. &#x27;Everybody&#x27;s so scared&#x27;: B.C. nursing students worried about future after loan pause</a></li><li style="margin-bottom:5px;"><a href="industry-news-ns-opposition-accuses-environment-minister-of-backt-34431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34431. Industry News: N.S. opposition accuses environment minister of backtracking on 2030 climate targets</a></li><li style="margin-bottom:5px;"><a href="carney-says-ai-poses-existential-risk-that-must-be-managed-34430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34430. Carney says AI poses existential risk that must be managed</a></li><li style="margin-bottom:5px;"><a href="lobster-fishers-bringing-in-high-quality-catches-to-start-season--34429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34429. Lobster fishers bringing in high-quality catches to start season in southwest N.S.</a></li><li style="margin-bottom:5px;"><a href="opening-the-door-to-chinese-evs-is-a-dangerous-gambit-34428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34428. Opening the door to Chinese EVs is a dangerous gambit</a></li><li style="margin-bottom:5px;"><a href="breaking-malinin-holds-narrow-lead-in-grand-prix-final-mens-event-34427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34427. Breaking: Malinin holds narrow lead in Grand Prix Final men&#x27;s event after landing quadruple axel</a></li><li style="margin-bottom:5px;"><a href="heres-what-to-know-about-the-kriss-vector-gun-used-in-tumbler-rid-34426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34426. Here&#x27;s what to know about the Kriss Vector, gun used in Tumbler Ridge killings</a></li><li style="margin-bottom:5px;"><a href="breaking-john-dimichele-to-retire-as-trreb-chief-executive-kevin--34425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34425. Breaking: John DiMichele to retire as TRREB chief executive, Kevin Crigger named successor</a></li><li style="margin-bottom:5px;"><a href="youtube-golf-content-creator-overcomes-early-struggles-in-europea-34424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34424. YouTube golf content creator overcomes early struggles in European tour event amid backlash</a></li><li style="margin-bottom:5px;"><a href="electric-vehicles-outpace-petrol-and-diesel-in-record-breaking-mo-34423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34423. Electric vehicles outpace petrol and diesel in record-breaking month as fuel bills climb</a></li><li style="margin-bottom:5px;"><a href="cyber-attacks-which-companies-have-hackers-recently-targeted-34422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34422. Cyber attacks: Which companies have hackers recently targeted?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

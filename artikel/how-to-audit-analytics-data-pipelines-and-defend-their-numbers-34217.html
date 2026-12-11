@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Audit Analytics Data Pipelines and Defend Their Numbers</title>
+    <meta name="description" content="An executive asks why a revenue number changed since last week, and the team can’t explain it. The answer sits in a pipeline that has grown one change at a">
+    <meta name="keywords" content="audit, analytics, data, pipelines, defend, their">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-to-audit-analytics-data-pipelines-and-defend-their-numbers-34217.html">
+    <meta property="og:title" content="How to Audit Analytics Data Pipelines and Defend Their Numbers">
+    <meta property="og:description" content="An executive asks why a revenue number changed since last week, and the team can’t explain it. The answer sits in a pipeline that has grown one change at a">
+    <meta property="og:image" content="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/AdobeStock_2206953383.jpeg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-to-audit-analytics-data-pipelines-and-defend-their-numbers-34217.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Audit Analytics Data Pipelines and Defend Their Numbers", "image": ["https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/AdobeStock_2206953383.jpeg"], "datePublished": "2026-12-10T21:13:39+00:00", "dateModified": "2026-12-11T09:18:15.983386", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-audit-analytics-data-pipelines-and-defend-their-numbers-34217.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to Audit Analytics Data Pipelines and Defend Their Numbers", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-audit-analytics-data-pipelines-and-defend-their-numbers-34217.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to Audit Analytics Data Pipelines and Defend Their Numbers?", "acceptedAnswer": {"@type": "Answer", "text": "An executive asks why a revenue number changed since last week, and the team can’t explain it. The answer sits in a pipeline that has grown one change at a time. Someone cloned a data sync, someone added a transformation job, and a dashboard needed one more field, so a join went in. Nobody ever desi"}}, {"@type": "Question", "name": "What are the key details about How to Audit Analytics Data Pipelines and Defend Their Numbers?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, A data pipeline is an architecture. You can review and audit it like any other system you’re accountable for. If you’re a solution, data, or technical architect, or you review pipelines, this post sets out a structured way to audit your pipelines. The principles apply to"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T21:13:39+00:00">
+    <meta property="article:modified_time" content="2026-12-11T09:18:15.983386">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Audit Analytics Data Pipelines and Defend Their Numbers">
+    <meta name="twitter:description" content="An executive asks why a revenue number changed since last week, and the team can’t explain it. The answer sits in a pipeline that has grown one change at a">
+    <meta name="twitter:image" content="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/AdobeStock_2206953383.jpeg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Audit Analytics Data Pipelines and Defend Their Numbers</h1>
+        <div class="meta-line">🌐 Source: <strong>Salesforce</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 8 min read (1697 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to Audit Analytics Data Pipelines and Defend Their Numbers%20https://railfansday.github.io/artikelsemuanew/artikel/how-to-audit-analytics-data-pipelines-and-defend-their-numbers-34217.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to Audit Analytics Data Pipelines and Defend Their Numbers&url=https://railfansday.github.io/artikelsemuanew/artikel/how-to-audit-analytics-data-pipelines-and-defend-their-numbers-34217.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>An executive asks why a revenue number changed since last week, and the team can’t explain it.</li><li style='margin-bottom:6px;'>According to recent reports, A data pipeline is an architecture.</li><li style='margin-bottom:6px;'>In a recent development, review your pipelines in four areas that follow the data: governance decides who owns it and which definitions to trust, replication brings it in, transformation shapes it into datasets, and maintenance keeps it healthy as volumes grow.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-34217"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-34217"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-34217"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to Audit Analytics Data Pipelines and Defend Their Numbers" loading="lazy" src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/AdobeStock_2206953383.jpeg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-34217">An executive asks why a revenue number changed since last week, and the team can’t explain it. The answer sits in a pipeline that has grown one change at a time. Someone cloned a data sync, someone added a transformation job, and a dashboard needed one more field, so a join went in. Nobody ever designed the pipeline as a whole, and now the team can’t change it safely or defend its numbers.</p>
+<p>According to recent reports, A data pipeline is an architecture. You can review and audit it like any other system you’re accountable for. If you’re a solution, data, or technical architect, or you review pipelines, this post sets out a structured way to audit your pipelines. The principles apply to any analytics pipeline, with examples drawn from real-world experience.</p>
+<p>In a recent development, review your pipelines in four areas that follow the data: governance decides who owns it and which definitions to trust, replication brings it in, transformation shapes it into datasets, and maintenance keeps it healthy as volumes grow. Platform limits and row-level security cut across all four.</p>
+<p>Check each design decision in  one of three ways:.</p>
+<p>Platform limits, such as how many jobs run at once and how many rows they write, rule out some designs before you start. For each limit a workload depends on, find your org’s value rather than a typical default, and confirm whether it counts per run or per month, whether it counts per job or across the org, and how much existing workloads already use.</p>
+<p>Industry observers note that A retail team running a loyalty program was surprised when its pipeline stopped even though  its own recipes wrote nowhere near the limit. The team had treated its Salesforce Data Pipelines rows-processed allowance as a per-job limit, but the limit counted every row that every recipe in the org processed to a dataset, each month. A temporary increase restarted the pipeline without changing the design.</p>
+<p>Record each limit with its source and the date you checked it. That record is a Guard, because a license or release can change the value while the pipeline stays the same.</p>
+<p>Sources indicate that when a workload approaches a limit, you can redesign it or add capacity. A redesign takes build time but lowers consumption on every run, and a license or limit increase is faster but costs more and may not be permanent. Redesign first when the consumption is waste, such as outputs nobody uses or full syncs that could be incremental, and add capacity for business volume you expect to keep growing. If the increase is temporary, use the time it buys to redesign.</p>
+<p>Start by finding out who approves changes today. If business units own some datasets alongside the core team, write down which ones count as shared; otherwise two teams can end up owning the same one. Metadata can show that a metric is defined two ways, but only a person can say which one is right, so flag it for the dataset’s owner.</p>
+<p>Name jobs after the datasets they produce, and describe both. A convention such as Job_Sales_Pipeline producing Ds_Sales_Pipeline lets anyone trace output back to source without opening the job. In Tableau Next, Tableau Agent uses the descriptions in a semantic model to reduce ambiguity. The CRM Analytics Metadata Bridge uses dataset field labels as display names in the model it generates, but not descriptions, so add field and object descriptions there too. If a metric has two definitions, the agent can return two different answers.</p>
+<p>Keep shared dataset names and identifiers stable. Don’t reuse a label or identifier across datasets, and don’t rename a dataset that dashboards and jobs already reference. Otherwise lineage can break, and dashboards can show wrong numbers. Tell the teams that depend on a dataset before you change its fields or refresh schedule. Exports and application programming interface (API) calls can read a dataset without appearing in lineage, so record those consumers in your ownership list.</p>
+<p>The Salesforce Well-Architected Framework sets out five pillars for building solutions on Salesforce, including Trust and Resource and Cost Optimization.</p>
+<p>Industry observers note that make incremental replication the default, but blueprint how to keep the copy complete. Pulling only the records that changed since the last run, usually tracked by a last-modified timestamp, reduces run time and load, but it doesn’t see hard deletes, so a row deleted at the source stays in your analytics.</p>
+<p>Reconcile the copy with a scheduled full sync or, for large objects, by comparing record IDs between source and copy. Choose based on object size, delete rate, and how long a deleted record can stay visible. One consumer-goods manufacturer reconciled by checking which record IDs in its copy were still present at the source. As the architect put it, “you have to be careful you don’t leave it too long, because it gets messy.”.</p>
+<p>In a recent development, in CRM Analytics, incremental sync picks up soft deletes, and the platform runs a full sync for objects known to hard-delete. For other Salesforce objects, set the connection mode to Periodic Full Sync, which adds a full sync on the first sync after Friday 11 PM in your org’s time zone. A dataset that appends or snapshots data keeps deleted rows even after the sync is fixed.</p>
+<p id="sec-mid-34217">Define the grain, then check each join. Decide what one row represents, such as one order or one order line, before you design a transformation, because it determines which joins and aggregations keep the numbers correct.</p>
+<p>It has been revealed that A lookup keeps the row count, but takes the first match unless set to combine multiple matches. If you join on a key that isn’t unique at the grain you thought, the rows multiply with every match. A cross join pairs every row with every row. Both kinds of join can make sums and counts wrong without raising an error. You can prove a join’s row counts from the last run, but whether a multiplying join is intended is a Flag for the recipe owner.</p>
+<p>Recent findings suggest that one team found a join that matched a single-record object against 80 million rows on every run. The CRM Analytics recipe inspector indicated the stage’s rows in, rows out, and duration, and removing the join cut more than an hour from the run. If several recipes load the same object and repeat the same joins, load once, then branch inside one recipe.</p>
+<p>Strategy how jobs share concurrency. In a production org with the CRM Analytics Plus license and concurrency limit sharing turned on, up to three recipes can run at once, using slots shared with dataflows. Every eight hours, the same manufacturer ran historical recipes that combined live and archival data, and some ran for most of that window. A one-minute recipe waited three hours behind historical jobs it had nothing to do with. Priority Scheduling couldn’t help much, because it doesn’t add concurrency.</p>
+<p>Moving archival processing to its own schedule outside the windows used by business-critical runs would free those slots and cut the wait. A separate pipeline alone wouldn’t, because every recipe in the org shares them.</p>
+<p>Learn how data sync and recipes fit together in the CRM Analytics Data Integration Basics module on Trailhead.</p>
+<p>Sources indicate that retire unused datasets and fields. Look for datasets with no references, no recent use, or no recent refresh. Treat each as a candidate, because some, such as historical snapshots, are meant to stay unchanged. Confirm before you drop a field, because a query that selects fields dynamically can still read it.</p>
+<p>Review schedules as run times grow. In CRM Analytics, a job can have one run in progress and one in the queue, and the scheduler cancels any fresh trigger while a run is queued. Jobs of the same type share a queue, so one delayed run pushes back the others. Leave room between runs, and match each job’s cadence to how often consumers use its data. To start a recipe when its data sync or an upstream recipe finishes, use an event-based schedule.</p>
+<p>A row-level security rule can often be set in more than one place, so know which one the platform applies and when.</p>
+<p>In CRM Analytics, a recipe or dataflow applies its security predicate and sharing source only when it creates a dataset, and later runs that overwrite it keep the existing settings. So change security on the dataset, and enhancement the recipe to match, because a dataset that’s deleted and rebuilt uses the recipe’s settings again.</p>
+<p>Recent findings suggest that if the rule depends on a role or account hierarchy, flatten the hierarchy into fields the rule can reference. A role change then takes effect only after the next sync and recipe run.</p>
+<p>It has been revealed that every connector reads its source as some identity, and a dataset can hold any field that identity can read. CRM Analytics extracts local Salesforce data as the Analytics Integration User, which has View All Data permission. Restrict it to the fields consumers need through a clone of the Analytics Cloud Integration User profile and any permission sets assigned to it. Before you restrict a field, remove it from data sync and from every recipe and dataflow that uses it, because a recipe or dataflow fails if it extracts a field the Integration User can’t read.</p>
+<p>It has been revealed that pick one pipeline the business depends on and walk it one area at a time, answering each question with evidence. The Evidence column in the following table lists where to look in CRM Analytics; on another platform, use its equivalent.</p>
+<p>Start with the area where a wrong answer would cost the business most, so the next time someone asks why a number changed, you can show the evidence behind it.</p>
+<p id="sec-end-34217">Industry observers note that mark’s passion is enabling customer success with data and analytics. He is a recipient of the coveted Golden Hoodie (2017), published author, and global Salesforce event speaker. Mark puts family first, is a car fanatic, and loves learning. He is also an avid woodworker, and is a passionate... Read More						
+ advocate for mental wellness.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="agentphone-raises-45m-to-give-ai-agents-their-own-phone-numbers-32774.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AgentPhone raises $4.5M to give AI agents their own phone numbers</a></li><li><a href="the-numbers-to-keep-arkheron-alive-are-achievable-after-bonfire-s-32545.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">&quot;The numbers to keep Arkheron alive are achievable&quot;: After Bonfire Studios revealed the end of their debut game, they&#x27;re making one last shot to keep it going</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.salesforce.com/blog/how-to-audit-analytics-data-pipelines-and-defend-their-numbers/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-brain-co-secures-150m-series-b-led-by-kleiner-perki-34218.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #34218. Latest Update: Brain Co. secures $150m Series B led by </a></div>
+        <div><a href="industry-news-ai-reputation-management-correct-false-ai-claims-34216.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #34216. Industry News: AI reputation management: Correct false  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-the-great-texas-data-center-audit-is-in-344-pass-18-f-34312.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34312. Tech Report: The Great Texas Data Center Audit Is In: 344 Pass, 18 Fail, And 180 GW Of "Verified" Demand Is Twice The Grid's Record Peak
+        </a>
+        
+        <a href="breaking-genie-for-financial-services-brings-proven-ai-to-banks-i-34280.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34280. Breaking: Genie for Financial Services brings proven AI to banks, insurers and capital markets firms, grounded in their own governed data.
+        </a>
+        
+        <a href="audit-your-data-practices-before-your-customers-start-asking-ques-32793.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32793. Audit Your Data Practices Before Your Customers Start Asking Questions. Here’s How
+        </a>
+        
+        <a href="agentphone-raises-45m-to-give-ai-agents-their-own-phone-numbers-32774.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32774. AgentPhone raises $4.5M to give AI agents their own phone numbers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-why-geography-and-politics-make-pei-an-unlikely-home-for-34433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34433. Breaking: Why geography and politics make P.E.I. an unlikely home for large AI data centres</a></li><li style="margin-bottom:5px;"><a href="everybodys-so-scared-bc-nursing-students-worried-about-future-aft-34432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34432. &#x27;Everybody&#x27;s so scared&#x27;: B.C. nursing students worried about future after loan pause</a></li><li style="margin-bottom:5px;"><a href="industry-news-ns-opposition-accuses-environment-minister-of-backt-34431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34431. Industry News: N.S. opposition accuses environment minister of backtracking on 2030 climate targets</a></li><li style="margin-bottom:5px;"><a href="carney-says-ai-poses-existential-risk-that-must-be-managed-34430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34430. Carney says AI poses existential risk that must be managed</a></li><li style="margin-bottom:5px;"><a href="lobster-fishers-bringing-in-high-quality-catches-to-start-season--34429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34429. Lobster fishers bringing in high-quality catches to start season in southwest N.S.</a></li><li style="margin-bottom:5px;"><a href="opening-the-door-to-chinese-evs-is-a-dangerous-gambit-34428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34428. Opening the door to Chinese EVs is a dangerous gambit</a></li><li style="margin-bottom:5px;"><a href="breaking-malinin-holds-narrow-lead-in-grand-prix-final-mens-event-34427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34427. Breaking: Malinin holds narrow lead in Grand Prix Final men&#x27;s event after landing quadruple axel</a></li><li style="margin-bottom:5px;"><a href="heres-what-to-know-about-the-kriss-vector-gun-used-in-tumbler-rid-34426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34426. Here&#x27;s what to know about the Kriss Vector, gun used in Tumbler Ridge killings</a></li><li style="margin-bottom:5px;"><a href="breaking-john-dimichele-to-retire-as-trreb-chief-executive-kevin--34425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34425. Breaking: John DiMichele to retire as TRREB chief executive, Kevin Crigger named successor</a></li><li style="margin-bottom:5px;"><a href="youtube-golf-content-creator-overcomes-early-struggles-in-europea-34424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34424. YouTube golf content creator overcomes early struggles in European tour event amid backlash</a></li><li style="margin-bottom:5px;"><a href="electric-vehicles-outpace-petrol-and-diesel-in-record-breaking-mo-34423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34423. Electric vehicles outpace petrol and diesel in record-breaking month as fuel bills climb</a></li><li style="margin-bottom:5px;"><a href="cyber-attacks-which-companies-have-hackers-recently-targeted-34422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34422. Cyber attacks: Which companies have hackers recently targeted?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

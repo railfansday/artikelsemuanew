@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Unpatched critical vulnerabilities in orjson</title>
+    <meta name="description" content="Unpatched vulnerabilities in orjson, a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow a">
+    <meta name="keywords" content="unpatched, critical, vulnerabilities, orjson">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-unpatched-critical-vulnerabilities-in-orjson-33586.html">
+    <meta property="og:title" content="Latest Update: Unpatched critical vulnerabilities in orjson">
+    <meta property="og:description" content="Unpatched vulnerabilities in orjson, a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow a">
+    <meta property="og:image" content="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/unpatched-critical-vulnerabilities-in-orjson-image-1.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-unpatched-critical-vulnerabilities-in-orjson-33586.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Unpatched critical vulnerabilities in orjson", "image": ["https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/unpatched-critical-vulnerabilities-in-orjson-image-1.png"], "datePublished": "2026-12-10T07:00:00-05:00", "dateModified": "2026-12-11T09:08:04.532134", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-unpatched-critical-vulnerabilities-in-orjson-33586.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Unpatched critical vulnerabilities in orjson", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-unpatched-critical-vulnerabilities-in-orjson-33586.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Unpatched critical vulnerabilities in orjson?", "acceptedAnswer": {"@type": "Answer", "text": "Unpatched vulnerabilities in orjson, a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bits and OpenAI independently found vulnerabilities in the libr"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Unpatched critical vulnerabilities in orjson?", "acceptedAnswer": {"@type": "Answer", "text": "There is no patched upstream release of orjson. Despite repeated outreach attempts, the maintainer did not acknowledge or fix these vulnerabilities. Starting on August 6, 2026, Trail of Bits reached out to the maintainer twice, and OpenAI and CERT also tried to make contact. Seth Larson from the Pyt"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T07:00:00-05:00">
+    <meta property="article:modified_time" content="2026-12-11T09:08:04.532134">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Unpatched critical vulnerabilities in orjson">
+    <meta name="twitter:description" content="Unpatched vulnerabilities in orjson, a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow a">
+    <meta name="twitter:image" content="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/unpatched-critical-vulnerabilities-in-orjson-image-1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Unpatched critical vulnerabilities in orjson</h1>
+        <div class="meta-line">🌐 Source: <strong>Trailofbits</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 5 min read (1069 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Unpatched critical vulnerabilities in orjson%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-unpatched-critical-vulnerabilities-in-orjson-33586.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Unpatched critical vulnerabilities in orjson&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-unpatched-critical-vulnerabilities-in-orjson-33586.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Unpatched vulnerabilities in orjson, a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON.</li><li style='margin-bottom:6px;'>There is no patched upstream release of orjson.</li><li style='margin-bottom:6px;'>If you use orjson, migrate to the Python standard library’s json module or to pydantic_core if they meet your performance and API needs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-33586"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-33586"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-33586"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Unpatched critical vulnerabilities in orjson" loading="lazy" src="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/unpatched-critical-vulnerabilities-in-orjson-image-1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-33586">Unpatched vulnerabilities in orjson, a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bits and OpenAI independently found vulnerabilities in the library, and both teams demonstrated code execution in their tests. We consider these vulnerabilities to be a severe risk, as about 3,000 packages depend on orjson directly and 17,000 depend on it indirectly; the library is downloaded around eight million times per day.</p>
+<p>There is no patched upstream release of orjson. Despite repeated outreach attempts, the maintainer did not acknowledge or fix these vulnerabilities. Starting on August 6, 2026, Trail of Bits reached out to the maintainer twice, and OpenAI and CERT also tried to make contact. Seth Larson from the Python Software Foundation received only a single reply from the maintainer, and followed up several times. Meanwhile, the maintainer shipped two new orjson releases without fixing the reported concerns.</p>
+<p>If you use orjson, migrate to the Python standard library’s json module or to pydantic_core if they meet your performance and API needs. If you can’t switch right away, use meteorjson, our temporary fork, while you plan a longer-term migration.</p>
+<p>Sources indicate that affected versions include the latest orjson 3.13.0 version, the entire 3.12.x and 3.11.x series, and releases going back at least to orjson 3.10.6 (released in July 2024). Older versions may also be affected, so do not downgrade as a workaround.</p>
+<p>Industry observers note that the vulnerabilities we found are exploitable under real-world conditions. The video below reveals one of these exploits in a demo app:.</p>
+<p>Sources indicate that meanwhile, a cache-poisoning deserialization vulnerability offers a pathway to privilege escalation. OpenAI researchers discovered that a weak hash function in an orjson key-value caching optimization can be misused to forge or rewrite JSON payloads, both within a single deserialization operation and in a persistent fashion between multiple separate deserializations.</p>
+<p>Industry observers note that consider this example of orjson being used to process JWT payloads. The attacker is able to exploit the deserialization vulnerability to effectively forge a valid admin JWT token:.</p>
+<p>Recent findings suggest that the orjson deserialization cache persists data across deserialization operations. Attackers can abuse the vulnerability we identified to induce collisions, evictions, and overwrites of cached key-values at will. This results in an extraordinary ability to manipulate the data deserialized from both attackers’ own requests, as well as requests from innocent people:.</p>
+<p>Our teams discovered these vulnerabilities using GPT-5.6, GPT-6, and GPT-6 Cyber.</p>
+<p>While we recommend migrating to the Python standard library’s json module or to pydantic_core, these options also come with performance and API considerations: orjson is approximately ten times faster than the standard JSON library in Python, and has built-in support for NumPy types (which is not built into other libraries).</p>
+<p>In a recent development, because our attempts to collaborate with the maintainer were unsuccessful, and because some workloads depend on orjson’s capabilities, we chose to create meteorjson, a temporary fork. We will continue to patch other bugs as they’re discovered.</p>
+<p>meteorjson preserves the same API as orjson 3.13, and we tested it against major downstream dependencies. Its changes are limited to fixes for the vulnerabilities we found in the original orjson project (as well as some CI improvements). We also added a threat model based on the explicit trust boundaries assumed by the project.</p>
+<p>Industry observers note that from now until May 31, 2027, Trail of Bits will fix confirmed security vulnerabilities in meteorjson, regardless of whether we discover them or receive reports from other researchers. We will consider porting latest changes from upstream during our maintenance period if their usefulness justifies the time investment. Contact us if you’d like to discuss contributions or longer-term maintenance.</p>
+<p id="sec-mid-33586">You can install our migrate-orjson-to-meteorjson skill from our skills repository to ask your agent to perform the migration automatically for you.</p>
+<p>If you’d prefer to do it manually, first upgrade your imports:.</p>
+<p>The command searches for every Python file in the project, and then replaces the import using two rules:.</p>
+<p>Industry observers note that enhancement other import forms manually, including aliased imports and imports containing multiple modules on a single line. Also, review the changes because these commands can also modify matching text inside multiline strings.</p>
+<p>Industry observers note that update your project’s dependencies too. If you use uv, run the following commands:.</p>
+<p>While the command above should work in general, we recommend reviewing the changes and running your project’s entire test suite before publishing.</p>
+<p>After installing your project, run the following commands to check whether any of its transitive dependencies still require orjson:.</p>
+<p>In the uv output, look for packages that depend on orjson. In the pip output, check whether the Required-by field lists any packages. If it does, look for an updated release of those packages that no longer requires orjson.</p>
+<p>Sources indicate that if no suitable update is available, you can try a temporary compatibility shim. It installs an import hook that redirects orjson imports to meteorjson, including imports from third-party packages. The shim can fail if, for example, orjson loads before the hook runs, another import hook interferes, or a dependency relies on an API incompatible with orjson 3.13.0, among other reasons.</p>
+<p>However, redirecting imports does not remove the original orjson package. If you use uv and want to exclude it from dependency resolution, add the following setting under [tool.uv] in pyproject.toml:.</p>
+<p>Then, sync and verify that the original package is no longer installed.</p>
+<p>Trail of Bits will maintain meteorjson through May 31, 2027. We will explore transferring maintenance to another organization or finding a more sustainable way to support the fork. Neither ongoing support nor a handoff is guaranteed, so plan to migrate off meteorjson before the maintenance window closes. If you would like to discuss taking over the maintenance of meteorjson, or if you want help working through security reports for your own project, you can contact Trail of Bits.</p>
+<p>In a recent development, we would like to thank everyone who helped with the disclosure or offered feedback on this post—in particular, Seth Larson, Jacob Finkelman, Vijay Sarvepalli, Facundo Tuesca, William Woodruff, Zanie Blue, Konstantin Schütze, Ee Durbin, Pieter Hooimeijer, Jelle Zijlstra, Kevin Liu, Charlie Marsh, Jamie Brim, Mikhail Sosonkin, and Drew Hintz. We would also like to acknowledge the hard work and dedication of open-source maintainers.</p>
+<p id="sec-end-33586">The disclosure timeline was as follows:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="december-2026-patch-tuesday-1314-cves-include-four-zero-days-105--34238.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">December 2026 Patch Tuesday: 1,314 CVEs Include Four Zero-Days, 105 Critical Vulnerabilities</a></li><li><a href="scaling-a-coordinated-response-to-critical-vulnerabilities-34237.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Scaling a coordinated response to critical vulnerabilities</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ifixit-serves-up-scads-of-manuals-so-you-can-repair-everything-fr-33587.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #33587. iFixit serves up scads of manuals so you can repair eve</a></div>
+        <div><a href="breaking-cloudflare-to-ditch-belgian-dns-service-rather-than-play-33585.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #33585. Breaking: Cloudflare to ditch Belgian DNS service rathe &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="december-2026-patch-tuesday-1314-cves-include-four-zero-days-105--34238.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34238. December 2026 Patch Tuesday: 1,314 CVEs Include Four Zero-Days, 105 Critical Vulnerabilities
+        </a>
+        
+        <a href="scaling-a-coordinated-response-to-critical-vulnerabilities-34237.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34237. Scaling a coordinated response to critical vulnerabilities
+        </a>
+        
+        <a href="critical-blockchain-vulnerabilities-surge-as-ai-accelerates-explo-29080.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29080. Critical Blockchain Vulnerabilities Surge as AI Accelerates Exploit Discovery and 2026 Crypto Losses Near $9 Billion
+        </a>
+        
+        <a href="breaking-why-critical-thinking-matters-more-in-the-age-of-ai-34347.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34347. Breaking: ​Why Critical Thinking Matters More In The Age Of AI
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-why-geography-and-politics-make-pei-an-unlikely-home-for-34433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34433. Breaking: Why geography and politics make P.E.I. an unlikely home for large AI data centres</a></li><li style="margin-bottom:5px;"><a href="everybodys-so-scared-bc-nursing-students-worried-about-future-aft-34432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34432. &#x27;Everybody&#x27;s so scared&#x27;: B.C. nursing students worried about future after loan pause</a></li><li style="margin-bottom:5px;"><a href="industry-news-ns-opposition-accuses-environment-minister-of-backt-34431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34431. Industry News: N.S. opposition accuses environment minister of backtracking on 2030 climate targets</a></li><li style="margin-bottom:5px;"><a href="carney-says-ai-poses-existential-risk-that-must-be-managed-34430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34430. Carney says AI poses existential risk that must be managed</a></li><li style="margin-bottom:5px;"><a href="lobster-fishers-bringing-in-high-quality-catches-to-start-season--34429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34429. Lobster fishers bringing in high-quality catches to start season in southwest N.S.</a></li><li style="margin-bottom:5px;"><a href="opening-the-door-to-chinese-evs-is-a-dangerous-gambit-34428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34428. Opening the door to Chinese EVs is a dangerous gambit</a></li><li style="margin-bottom:5px;"><a href="breaking-malinin-holds-narrow-lead-in-grand-prix-final-mens-event-34427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34427. Breaking: Malinin holds narrow lead in Grand Prix Final men&#x27;s event after landing quadruple axel</a></li><li style="margin-bottom:5px;"><a href="heres-what-to-know-about-the-kriss-vector-gun-used-in-tumbler-rid-34426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34426. Here&#x27;s what to know about the Kriss Vector, gun used in Tumbler Ridge killings</a></li><li style="margin-bottom:5px;"><a href="breaking-john-dimichele-to-retire-as-trreb-chief-executive-kevin--34425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34425. Breaking: John DiMichele to retire as TRREB chief executive, Kevin Crigger named successor</a></li><li style="margin-bottom:5px;"><a href="youtube-golf-content-creator-overcomes-early-struggles-in-europea-34424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34424. YouTube golf content creator overcomes early struggles in European tour event amid backlash</a></li><li style="margin-bottom:5px;"><a href="electric-vehicles-outpace-petrol-and-diesel-in-record-breaking-mo-34423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34423. Electric vehicles outpace petrol and diesel in record-breaking month as fuel bills climb</a></li><li style="margin-bottom:5px;"><a href="cyber-attacks-which-companies-have-hackers-recently-targeted-34422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34422. Cyber attacks: Which companies have hackers recently targeted?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

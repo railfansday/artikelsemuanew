@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Phonon TTS now speaks 15 languages</title>
+    <meta name="description" content="In October earlier this year, we released Phonon, a small text-to-speech (TTS) model that runs on your own device. Since then the Phonon models have passed">
+    <meta name="keywords" content="phonon, speaks, languages">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-phonon-tts-now-speaks-15-languages-33558.html">
+    <meta property="og:title" content="Latest Update: Phonon TTS now speaks 15 languages">
+    <meta property="og:description" content="In October earlier this year, we released Phonon, a small text-to-speech (TTS) model that runs on your own device. Since then the Phonon models have passed">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/phonon-15-languages/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-phonon-tts-now-speaks-15-languages-33558.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Phonon TTS now speaks 15 languages", "image": ["https://huggingface.co/blog/assets/phonon-15-languages/thumbnail.png"], "datePublished": "2026-12-10T00:00:00", "dateModified": "2026-12-11T09:08:00.929798", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-phonon-tts-now-speaks-15-languages-33558.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Phonon TTS now speaks 15 languages", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-phonon-tts-now-speaks-15-languages-33558.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Phonon TTS now speaks 15 languages?", "acceptedAnswer": {"@type": "Answer", "text": "In October earlier this year, we released Phonon, a small text-to-speech (TTS) model that runs on your own device. Since then the Phonon models have passed one million downloads on Hugging Face."}}, {"@type": "Question", "name": "What are the key details about Latest Update: Phonon TTS now speaks 15 languages?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that the feedback from the community has been really positive, and today we're happy to extend Phonon's capabilities with ten more languages: 🇸🇦 Arabic, 🇳🇱 Dutch, 🇫🇮 Finnish, 🇮🇳 Hindi, 🇮🇹 Italian, 🇯🇵 Japanese, 🇰🇷 Korean, 🇳🇴 Norwegian, 🇵🇱 Polish and 🇸🇪 Swedish. Together with E"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T00:00:00">
+    <meta property="article:modified_time" content="2026-12-11T09:08:00.929798">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Phonon TTS now speaks 15 languages">
+    <meta name="twitter:description" content="In October earlier this year, we released Phonon, a small text-to-speech (TTS) model that runs on your own device. Since then the Phonon models have passed">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/phonon-15-languages/thumbnail.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Phonon TTS now speaks 15 languages</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 4 min read (793 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Phonon TTS now speaks 15 languages%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-phonon-tts-now-speaks-15-languages-33558.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Phonon TTS now speaks 15 languages&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-phonon-tts-now-speaks-15-languages-33558.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In October earlier this year, we released Phonon, a small text-to-speech (TTS) model that runs on your own device.</li><li style='margin-bottom:6px;'>Industry observers note that the feedback from the community has been really positive, and today we're happy to extend Phonon's capabilities with ten more languages: 🇸🇦 Arabic, 🇳🇱 Dutch, 🇫🇮 Finnish, 🇮🇳 Hindi, 🇮🇹 Italian, 🇯🇵 Japanese, 🇰🇷 Korean, 🇳🇴 Norwegian, 🇵🇱 Polish and 🇸🇪 Swedish.</li><li style='margin-bottom:6px;'>In blind tests, native listeners preferred Phonon over the open on-device models we compared it with, in every language we could test.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-33558"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-33558"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-33558"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Phonon TTS now speaks 15 languages" loading="lazy" src="https://huggingface.co/blog/assets/phonon-15-languages/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-33558">In October earlier this year, we released Phonon, a small text-to-speech (TTS) model that runs on your own device. Since then the Phonon models have passed one million downloads on Hugging Face.</p>
+<p>Industry observers note that the feedback from the community has been really positive, and today we're happy to extend Phonon's capabilities with ten more languages: 🇸🇦 Arabic, 🇳🇱 Dutch, 🇫🇮 Finnish, 🇮🇳 Hindi, 🇮🇹 Italian, 🇯🇵 Japanese, 🇰🇷 Korean, 🇳🇴 Norwegian, 🇵🇱 Polish and 🇸🇪 Swedish. Together with English, French, German, Spanish and Portuguese, that makes 15 in total.</p>
+<p>In blind tests, native listeners preferred Phonon over the open on-device models we compared it with, in every language we could test.</p>
+<p>For naturalness and expressiveness, we compared Phonon with the leading on-device model in each language: Kokoro for Hindi and Italian, the tiny-voca models for Arabic and Hindi, Supertonic 3 for Arabic, Dutch, Finnish, Japanese, Korean, Polish and Swedish, and OmniVoice for Norwegian. For intelligibility, we compared it with every model on the Open TTS Leaderboard. In blind tests on expressive sentences, native listeners picked Phonon in 78 to 97% of the votes in nine of the ten languages. In Norwegian, against OmniVoice, a model about 15 times its size, Phonon won 61% of the votes. As with the first release, the newly introduced models sound more natural and more expressive than the models we compared them with.</p>
+<p>Here is each model and how it sounds:.</p>
+<p>The Open TTS Leaderboard now covers 35 languages. It ranks models by intelligibility: it transcribes what each model says and computes the word error rate. So the ranks below measure how clearly each model speaks, while the listening tests above cover naturalness. There is one table for a fixed voice, and one for voice cloning, where the model has to copy the voice of a reference clip.</p>
+<p>Industry observers note that phonon scores first in both fixed voice and voice cloning in nine out of the ten languages. Overall, the next best model is usually 10-100x larger (OmniVoice 0.6B, Ming-3.0 0.5B, IndexTTS-2.5 0.8B, Qwen3-TTS 1.7B, VoxCPM2 2B, higgs-tts-3 4B). The one ranking where Phonon scores second is Italian with a fixed voice, where Reverb-TTS, about 7 times its size, leads by a very small margin.</p>
+<p>It has been revealed that each language has its own model of about 40M parameters, so like the first release it runs on a phone, a laptop or in a browser tab on CPU. You can build a voice that works offline and keeps what it indicates private, in your owners' language: a reading app on a phone, a smart-home assistant, a car that keeps talking in a tunnel, or any device that has to speak without a network. On a single core of a MacBook Pro (Apple M5 Pro), it generates speech about 35 times faster than real time, and the first audio comes out after about 5 ms. Every model ships with a built-in voice for its language and more voices in gradium/phonon-voices. Like the first release, the models can also clone a voice from a short recording, or use a voice you design in Gradium Studio.</p>
+<p>All ten models are released under the CC BY-NC 4.0 licence, like Phonon 40M: free for research and non-commercial use.</p>
+<p id="sec-mid-33558">Of course, the newly introduced checkpoints work in Transformers from day one. Point model_id at the model for your language and give it text in that language:.</p>
+<p>You can hear the new languages running in your very own browser in the Phonon Space.</p>
+<p>To run Phonon with different runtimes on your own machine, use ptts, the open-source inference engine we built for it. It is written in Rust and needs no PyTorch. The same models run on CPUs (x86, Arm, and WebAssembly in the browser), on GPUs through CUDA, Metal, Vulkan and WebGPU, and on NPUs: Apple's Neural Engine through Core ML, and Snapdragon through QNN.</p>
+<p>From a terminal, with uv installed:.</p>
+<p>For the other languages, change --lang (ar, nl, fi, hi, it, ja, ko, no, pl, sv) and --model.</p>
+<p>From Python, after pip install ptts:.</p>
+<p>ptts also has packages for web apps (phonon-tts on npm), iPhone and Mac apps (Swift), Android, Rust and C, a Docker image with an OpenAI-compatible API, and a Home Assistant app that gives its voice assistant a local voice. The README has a quickstart for each.</p>
+<p>It's been amazing to see the reaction and community projects with the first set of Phonon models, and we're excited to see what you build next 🚀.</p>
+<p id="sec-end-33558">Recent findings suggest that that's huge! Kudos! Great little model, sounds quite natural (en) and is blazing fast even on edge/CPU. Only reason I'm still using pocket-tts is I'm not keen on uploading my samples to a website.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-homeview-273-adds-support-for-new-languages-and-reg-32384.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: HomeView 27.3 adds support for new languages and regional variants</a></li><li><a href="tech-report-why-does-ai-recommend-different-brands-in-different-l-28252.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Why Does AI Recommend Different Brands In Different Languages?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/phonon-15-languages" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="sharing-isnt-caring-break-one-system-chill-a-whole-industry-33559.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #33559. Sharing Isn&#x27;t Caring: Break One System, Chill a Whole I</a></div>
+        <div><a href="processing-large-lists-in-n8n-without-timeouts-batching-paginatio-33557.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #33557. Processing large lists in n8n without timeouts: batchin &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-the-dominoes-keep-falling-first-usaid-then-arabella-34321.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34321. Latest Update: The Dominoes Keep Falling: First USAID, Then Arabella Network, Now Tides Advocacy Faces Collapse
+        </a>
+        
+        <a href="spark-is-now-the-best-engine-for-batch-and-real-time-processing-34290.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34290. Spark is now the best engine for batch and real-time processing
+        </a>
+        
+        <a href="rebuilding-the-us-beef-cow-herd-is-now-the-time-to-expand-34274.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34274. Rebuilding the U.S. beef cow herd: Is now the time to expand?
+        </a>
+        
+        <a href="this-asx-200-share-could-be-about-to-turn-a-corner-id-buy-it-now-34199.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34199. This ASX 200 share could be about to turn a corner. I'd buy it now
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-why-geography-and-politics-make-pei-an-unlikely-home-for-34433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34433. Breaking: Why geography and politics make P.E.I. an unlikely home for large AI data centres</a></li><li style="margin-bottom:5px;"><a href="everybodys-so-scared-bc-nursing-students-worried-about-future-aft-34432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34432. &#x27;Everybody&#x27;s so scared&#x27;: B.C. nursing students worried about future after loan pause</a></li><li style="margin-bottom:5px;"><a href="industry-news-ns-opposition-accuses-environment-minister-of-backt-34431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34431. Industry News: N.S. opposition accuses environment minister of backtracking on 2030 climate targets</a></li><li style="margin-bottom:5px;"><a href="carney-says-ai-poses-existential-risk-that-must-be-managed-34430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34430. Carney says AI poses existential risk that must be managed</a></li><li style="margin-bottom:5px;"><a href="lobster-fishers-bringing-in-high-quality-catches-to-start-season--34429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34429. Lobster fishers bringing in high-quality catches to start season in southwest N.S.</a></li><li style="margin-bottom:5px;"><a href="opening-the-door-to-chinese-evs-is-a-dangerous-gambit-34428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34428. Opening the door to Chinese EVs is a dangerous gambit</a></li><li style="margin-bottom:5px;"><a href="breaking-malinin-holds-narrow-lead-in-grand-prix-final-mens-event-34427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34427. Breaking: Malinin holds narrow lead in Grand Prix Final men&#x27;s event after landing quadruple axel</a></li><li style="margin-bottom:5px;"><a href="heres-what-to-know-about-the-kriss-vector-gun-used-in-tumbler-rid-34426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34426. Here&#x27;s what to know about the Kriss Vector, gun used in Tumbler Ridge killings</a></li><li style="margin-bottom:5px;"><a href="breaking-john-dimichele-to-retire-as-trreb-chief-executive-kevin--34425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34425. Breaking: John DiMichele to retire as TRREB chief executive, Kevin Crigger named successor</a></li><li style="margin-bottom:5px;"><a href="youtube-golf-content-creator-overcomes-early-struggles-in-europea-34424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34424. YouTube golf content creator overcomes early struggles in European tour event amid backlash</a></li><li style="margin-bottom:5px;"><a href="electric-vehicles-outpace-petrol-and-diesel-in-record-breaking-mo-34423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34423. Electric vehicles outpace petrol and diesel in record-breaking month as fuel bills climb</a></li><li style="margin-bottom:5px;"><a href="cyber-attacks-which-companies-have-hackers-recently-targeted-34422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34422. Cyber attacks: Which companies have hackers recently targeted?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

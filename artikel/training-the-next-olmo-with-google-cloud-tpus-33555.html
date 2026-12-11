@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training the next Olmo with Google Cloud TPUs</title>
+    <meta name="description" content="In collaboration with Google Cloud, we’re exploring how advances in model architecture, training methodology, and large-scale AI infrastructure can enable ">
+    <meta name="keywords" content="training, next, olmo, google, cloud, tpus">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/training-the-next-olmo-with-google-cloud-tpus-33555.html">
+    <meta property="og:title" content="Training the next Olmo with Google Cloud TPUs">
+    <meta property="og:description" content="In collaboration with Google Cloud, we’re exploring how advances in model architecture, training methodology, and large-scale AI infrastructure can enable ">
+    <meta property="og:image" content="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Wk_3rI123oP2lzt2RJjVt.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/training-the-next-olmo-with-google-cloud-tpus-33555.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Training the next Olmo with Google Cloud TPUs", "image": ["https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Wk_3rI123oP2lzt2RJjVt.png"], "datePublished": "2026-12-10T15:05:52", "dateModified": "2026-12-11T09:08:00.521021", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/training-the-next-olmo-with-google-cloud-tpus-33555.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Training the next Olmo with Google Cloud TPUs", "item": "https://railfansday.github.io/artikelsemuanew/artikel/training-the-next-olmo-with-google-cloud-tpus-33555.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Training the next Olmo with Google Cloud TPUs?", "acceptedAnswer": {"@type": "Answer", "text": "In collaboration with Google Cloud, we’re exploring how advances in model architecture, training methodology, and large-scale AI infrastructure can enable more capable and efficient open models."}}, {"@type": "Question", "name": "What are the key details about Training the next Olmo with Google Cloud TPUs?", "acceptedAnswer": {"@type": "Answer", "text": "Since the first Olmo in February 2024, every Olmo release has included its weights, training data, and code. That openness has enabled an entire ecosystem of AI researchers to find and fix problems that would otherwise stay hidden in closed models. As we look ahead to the next version of Olmo, we’re"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-10T15:05:52">
+    <meta property="article:modified_time" content="2026-12-11T09:08:00.521021">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Training the next Olmo with Google Cloud TPUs">
+    <meta name="twitter:description" content="In collaboration with Google Cloud, we’re exploring how advances in model architecture, training methodology, and large-scale AI infrastructure can enable ">
+    <meta name="twitter:image" content="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Wk_3rI123oP2lzt2RJjVt.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Training the next Olmo with Google Cloud TPUs</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 6 min read (1217 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Training the next Olmo with Google Cloud TPUs%20https://railfansday.github.io/artikelsemuanew/artikel/training-the-next-olmo-with-google-cloud-tpus-33555.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Training the next Olmo with Google Cloud TPUs&url=https://railfansday.github.io/artikelsemuanew/artikel/training-the-next-olmo-with-google-cloud-tpus-33555.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In collaboration with Google Cloud, we’re exploring how advances in model architecture, training methodology, and large-scale AI infrastructure can enable more capable and efficient open models.</li><li style='margin-bottom:6px;'>Since the first Olmo in February 2024, every Olmo release has included its weights, training data, and code.</li><li style='margin-bottom:6px;'>Recent findings suggest that this collaboration builds on earlier research with Google Cloud.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-33555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-33555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-33555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Training the next Olmo with Google Cloud TPUs" loading="lazy" src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Wk_3rI123oP2lzt2RJjVt.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-33555">In collaboration with Google Cloud, we’re exploring how advances in model architecture, training methodology, and large-scale AI infrastructure can enable more capable and efficient open models.</p>
+<p>Since the first Olmo in February 2024, every Olmo release has included its weights, training data, and code. That openness has enabled an entire ecosystem of AI researchers to find and fix problems that would otherwise stay hidden in closed models. As we look ahead to the next version of Olmo, we’re excited to work with Google Cloud as a hardware provider for our latest pretraining run.</p>
+<p>Recent findings suggest that this collaboration builds on earlier research with Google Cloud. In September, Google Cloud’s team demonstrated that it could reproduce the pretraining and mid-training of Olmo 3 7B using MaxText and Cloud TPUs, matching evaluation results from our original PyTorch-based training runs. That work demonstrated the portability of the Olmo training recipe and laid the groundwork for developing a upcoming model together.</p>
+<p>According to recent reports, “Olmo’s openness gives researchers and engineers a rare opportunity to study and reproduce the entire model development process. By combining Ai2’s research expertise with Google Cloud’s AI infrastructure, hardware-model co-design, and open-source software stack, we’re helping advance what the broader AI community can build.” — Max Sapo, Senior Product Manager, TPU Co-Design &amp; Performance.</p>
+<p>Sources indicate that this week at NeurIPS, we’re sharing an early look at the results of this collaboration: the next version of Olmo, a mixture-of-experts model with 72.6 billion total parameters and 4.1 billion active per token. Using a single slice of 3,072 Cloud TPU v4 chips, we pretrained the model on 14 trillion tokens in 17.8 days.</p>
+<p>Industry observers note that the next version of Olmo is part of our effort to make capable open models more efficient to train and easier to study and build on. In preliminary evaluations, it performed on par with or better than Olmo 3 32B while using roughly 70% less training compute.</p>
+<p>According to recent reports, ai2 designed the model architecture, built the Dolma training data, and developed the training recipe and evaluations. Google Cloud provided the TPU capacity and collaborated with us on hardware-aware architecture co-design – including ablations on expert granularity and the 7:1 hybrid attention ratio – while optimizing the full training stack across JAX, MaxText, Cloud Pathways (running single-controller across 768 hosts), Pallas custom kernels, and GKE to train efficiently and reliably at this scale.</p>
+<p>Recent findings suggest that “Our goal with Olmo has always been to democratize understanding of how language models are built, and allow the community to develop new approaches of their own. Pre-training on TPU allows us to extend that effort to a different training stack while exploring new directions in efficient model design and training.” — Iz Beltagy, Director of AI Research, Ai2.</p>
+<p>While post-training is still underway, we’re excited to share some of what we’ve learned so far, from scaling the Olmo training recipe on TPUs to exploring how our upcoming model routes tokens to its experts.</p>
+<p>Before scaling up to the full TPU slice, we wanted to establish that our new training recipe behaved consistently across two frameworks: Ai2’s PyTorch-based Olmo-core and Google Cloud’s MaxText.</p>
+<p>We converted checkpoints between the frameworks, ran both trainers with the same data loader, and aligned how they measured and logged training loss. In those tests, the two trainers produced matching loss curves and evaluation results, giving us the confidence to scale up with MaxText without changing our training data.</p>
+<p>Recent findings suggest that we used the same TPU slice throughout pretraining. Of the 422 wall-clock hours, 406.5 (96.3%) went to training steps, 7.0 (1.7%) to checkpointing and evaluation, and 8.4 (2.0%) to recovery from unplanned restarts, while peak MFU rose from 12% in early October to ~30% on the hero run.</p>
+<p id="sec-mid-33555">Our new model uses a mixture-of-experts architecture, in which each mixture-of-experts layer routes a token to 8 of its 256 routed experts, plus a shared expert that processes every token. Only 4.1 billion of the model’s 72.6 billion parameters are active for any one token.</p>
+<p>It also builds on Olmo Hybrid, combining two mechanisms for attending to earlier tokens. Every eighth layer uses full attention, which can look back at individual tokens in the context. The remaining layers use Kimi Delta Attention, a form of linear attention that maintains a fixed-size summary of earlier tokens.</p>
+<p>We also incorporated EMO, our approach to training groups of experts that specialize in domains such as math and code. In a standard mixture of experts, the router picks experts independently for each token, so a single document can draw on much of the model’s expert pool. This specialization allows us to investigate how much of the model’s capability in a given domain we can retain using fewer experts. The images below are simplified illustrations from our EMO explainer: the first compares how a standard mixture of experts and EMO route the words in one sentence, and the second shows what it looks like to keep fewer experts in one layer.</p>
+<p>Industry observers note that initially, we selected an expert pool for each document based on all of its tokens. But this introduced a mismatch between training and inference: the router could use information from later in a document to select experts for its opening tokens, information that wouldn't be available when generating text. We found that performance suffered on early tokens, particularly in collections of short documents.</p>
+<p>Six days into pretraining, we changed our routing strategy so that the expert pool for each token was selected based only on the text the model had seen up to that point.</p>
+<p>Early results suggest that substantially smaller subsets of the model’s experts can retain much of its capability on certain tasks.</p>
+<p>We also brought our mid-training setup to MaxText. After pretraining finished on November 18, mid-training on a new data mix and supervised fine-tuning, which teaches the model to follow instructions, both ran on the same TPU slice. Reinforcement learning is now underway.</p>
+<p>Sources indicate that our collaboration with Google Cloud demonstrates how a fully open training recipe can carry over to a different hardware and software stack. We’re exploring how to make capable open models more efficient to train and run at scale. We look forward to sharing what we’ve learned with the research community, along with the resources to reproduce and build on our work.</p>
+<p>In a recent development, we’re targeting an early 2027 release for this next version of Olmo. Once post-training is complete, we’ll share a fuller picture of the model’s capabilities, how it compares with other open models, the resources needed to run it, and how it was trained.</p>
+<p>On Thursday, December 10, at NeurIPS in Atlanta, Ai2 researchers will present the methods and findings from training Ai2’s next Olmo model at the Google booth (#316) at 10:00am ET (with Q&amp;A), followed by an interactive demo at 11:15am ET.</p>
+<p>Sources indicate that in the meantime, explore our previously released models, training data, and code here. If you’d like to use checkpoints from the next version of Olmo for noncommercial research, request early access.</p>
+<p id="sec-end-33555">This research was supported by Google Cloud, which provided Cloud TPU v4 compute and engineering support. Thank you to the Google Cloud team for their close collaboration throughout this effort.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="whats-latest-with-google-data-cloud-34052.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What’s latest with Google Data Cloud</a></li><li><a href="breaking-how-to-find-at-risk-pubsub-messages-across-google-cloud--31685.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: How to find at-risk Pub/Sub messages across Google Cloud projects</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/allenai/google-cloud-neurips" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-local-24b-as-corrector-verifier-under-a-senior-clou-33556.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #33556. Latest Update: Local 24B as Corrector &amp; Verifier Under </a></div>
+        <div><a href="breaking-stuffed-cabbage-gets-a-major-texture-boost-when-you-add--33554.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #33554. Breaking: Stuffed Cabbage Gets A Major Texture Boost Wh &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="whats-latest-with-google-data-cloud-34052.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34052. What’s latest with Google Data Cloud
+        </a>
+        
+        <a href="breaking-how-to-find-at-risk-pubsub-messages-across-google-cloud--31685.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31685. Breaking: How to find at-risk Pub/Sub messages across Google Cloud projects
+        </a>
+        
+        <a href="dynatrace-expands-collaboration-with-google-cloud-to-bring-ai-obs-31678.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31678. Dynatrace expands collaboration with Google Cloud to bring AI observability into Gemini Enterprise agent workflows
+        </a>
+        
+        <a href="how-enterprises-are-scaling-agentic-work-with-gemini-4-hydrogen-a-29178.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29178. How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-why-geography-and-politics-make-pei-an-unlikely-home-for-34433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34433. Breaking: Why geography and politics make P.E.I. an unlikely home for large AI data centres</a></li><li style="margin-bottom:5px;"><a href="everybodys-so-scared-bc-nursing-students-worried-about-future-aft-34432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34432. &#x27;Everybody&#x27;s so scared&#x27;: B.C. nursing students worried about future after loan pause</a></li><li style="margin-bottom:5px;"><a href="industry-news-ns-opposition-accuses-environment-minister-of-backt-34431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34431. Industry News: N.S. opposition accuses environment minister of backtracking on 2030 climate targets</a></li><li style="margin-bottom:5px;"><a href="carney-says-ai-poses-existential-risk-that-must-be-managed-34430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34430. Carney says AI poses existential risk that must be managed</a></li><li style="margin-bottom:5px;"><a href="lobster-fishers-bringing-in-high-quality-catches-to-start-season--34429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34429. Lobster fishers bringing in high-quality catches to start season in southwest N.S.</a></li><li style="margin-bottom:5px;"><a href="opening-the-door-to-chinese-evs-is-a-dangerous-gambit-34428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34428. Opening the door to Chinese EVs is a dangerous gambit</a></li><li style="margin-bottom:5px;"><a href="breaking-malinin-holds-narrow-lead-in-grand-prix-final-mens-event-34427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34427. Breaking: Malinin holds narrow lead in Grand Prix Final men&#x27;s event after landing quadruple axel</a></li><li style="margin-bottom:5px;"><a href="heres-what-to-know-about-the-kriss-vector-gun-used-in-tumbler-rid-34426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34426. Here&#x27;s what to know about the Kriss Vector, gun used in Tumbler Ridge killings</a></li><li style="margin-bottom:5px;"><a href="breaking-john-dimichele-to-retire-as-trreb-chief-executive-kevin--34425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34425. Breaking: John DiMichele to retire as TRREB chief executive, Kevin Crigger named successor</a></li><li style="margin-bottom:5px;"><a href="youtube-golf-content-creator-overcomes-early-struggles-in-europea-34424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34424. YouTube golf content creator overcomes early struggles in European tour event amid backlash</a></li><li style="margin-bottom:5px;"><a href="electric-vehicles-outpace-petrol-and-diesel-in-record-breaking-mo-34423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34423. Electric vehicles outpace petrol and diesel in record-breaking month as fuel bills climb</a></li><li style="margin-bottom:5px;"><a href="cyber-attacks-which-companies-have-hackers-recently-targeted-34422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #34422. Cyber attacks: Which companies have hackers recently targeted?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to trace multi-stage AI agent workflows with OpenTelemetry</title>
+    <meta name="description" content="Posted on December 11, 2026 by Prasanna Bableshwar, Atlassian. CNCF projects highlighted in this post. A coding workflow can finish successfully after doin">
+    <meta name="keywords" content="trace, multi, stage, agent, workflows, opentelemetry">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-36584.html">
+    <meta property="og:title" content="How to trace multi-stage AI agent workflows with OpenTelemetry">
+    <meta property="og:description" content="Posted on December 11, 2026 by Prasanna Bableshwar, Atlassian. CNCF projects highlighted in this post. A coding workflow can finish successfully after doin">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-53.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-36584.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to trace multi-stage AI agent workflows with OpenTelemetry", "image": ["https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-53.jpg"], "datePublished": "2026-12-11T12:00:00+00:00", "dateModified": "2026-12-12T05:39:56.692104", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-36584.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "How to trace multi-stage AI agent workflows with OpenTelemetry", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-36584.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to trace multi-stage AI agent workflows with OpenTelemetry?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on December 11, 2026\n\t\tby Prasanna Bableshwar, Atlassian."}}, {"@type": "Question", "name": "What are the key details about How to trace multi-stage AI agent workflows with OpenTelemetry?", "acceptedAnswer": {"@type": "Answer", "text": "A coding workflow can finish successfully after doing the same work twice. The first implementation reaches review, the reviewer asks for changes, and the agent edits the code and runs the tests again. The final result says “complete.” It tells you little about the extra work."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-11T12:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-12T05:39:56.692104">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to trace multi-stage AI agent workflows with OpenTelemetry">
+    <meta name="twitter:description" content="Posted on December 11, 2026 by Prasanna Bableshwar, Atlassian. CNCF projects highlighted in this post. A coding workflow can finish successfully after doin">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-53.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to trace multi-stage AI agent workflows with OpenTelemetry</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 6 min read (1204 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to trace multi-stage AI agent workflows with OpenTelemetry%20https://railfansday.github.io/artikelsemuanew/artikel/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-36584.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to trace multi-stage AI agent workflows with OpenTelemetry&url=https://railfansday.github.io/artikelsemuanew/artikel/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-36584.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on December 11, 2026
+		by Prasanna Bableshwar, Atlassian.</li><li style='margin-bottom:6px;'>A coding workflow can finish successfully after doing the same work twice.</li><li style='margin-bottom:6px;'>A trace should let you reconstruct that run: which stage repeated, which tools it called, and where it spent time.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36584"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36584"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36584"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to trace multi-stage AI agent workflows with OpenTelemetry" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-53.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36584">Posted on December 11, 2026
+		by Prasanna Bableshwar, Atlassian.</p>
+<p>CNCF projects highlighted in this post.</p>
+<p>A coding workflow can finish successfully after doing the same work twice. The first implementation reaches review, the reviewer asks for changes, and the agent edits the code and runs the tests again. The final result says “complete.” It tells you little about the extra work.</p>
+<p>A trace should let you reconstruct that run: which stage repeated, which tools it called, and where it spent time. Each span represents one operation with a start and end time; a trace groups related spans under a common trace ID. Instrument the orchestrator as well as model calls so the trace reveals when review sent the workflow back to implementation.</p>
+<p>Recent findings suggest that this tutorial traces a plan–execute–review workflow using OpenTelemetry, the OpenTelemetry Collector, and Jaeger. Its demo handlers use timed waits and canned results to stand in for model calls, repository operations, and test execution. The retry and failure paths are repeatable without external services. The same wrappers can surround real tools.</p>
+<p>In a recent development, the commands below were tested with Node.js 24. You need npm and Git. The tests and console demo run without Docker; Docker with Compose is needed for the Jaeger section.</p>
+<p>The console exporter prints spans followed by a workflow summary. In this scenario, review rejects the first implementation and approves the second:.</p>
+<p>Industry observers note that the summary reports outcome: complete and bounceCount: 1. In the trace, each stage span carries an agentic.stage.attempt attribute. The execution spans have different span IDs and attempt numbers, so you can compare them even though both are named agentic.stage.execute.</p>
+<p>Start the included local stack and send a trace using the OpenTelemetry Protocol (OTLP):.</p>
+<p>Sources indicate that the application sends OTLP over HTTP to the Collector on port 4318. The Collector batches spans and exports them over OTLP/gRPC to Jaeger.</p>
+<p>Open http://localhost:16686 and inspect the run:.</p>
+<p>If no trace appears, check that both containers are running. The Compose file has no readiness check, so the first export can race startup. Wait a few seconds and rerun the workflow. If it still fails, inspect the service logs:.</p>
+<p>The Collector lets you change the backend without changing the workflow’s instrumentation. This setup uses Jaeger with in-memory storage: traces disappear when its container is recreated. The published ports are not restricted to loopback, and the configuration has no authentication or encrypted transport. Use it on a trusted development machine. Restrict those ports and configure access controls and retention before using it on a shared host.</p>
+<p>Recent findings suggest that the trace has three levels: workflow, stage attempt, and tool call. Stages are siblings under the workflow root. Tools are children of the stage that invoked them.</p>
+<p>This structure preserves the work already done. Review adds a bounce event and sends execution back to the configured stage. The runner creates newly introduced spans for the next attempt rather than updating or reopening the first ones. You can compare the attempts’ durations and inspect their tool calls independently.</p>
+<p>In src/demoHandlers.js, the runner supplies a traceTool function to each handler. The planner uses it to wrap the simulated repository read:.</p>
+<p id="sec-mid-36584">It has been revealed that the wrapper starts a tool span, awaits the operation, records success or failure, and ends the span. To connect a real tool, replace wait(8) with the repository operation and await its result. Keep the name repository.read fixed rather than using a file path as the name. The callback can receive the tool span, but only add attributes you have checked for sensitive content.</p>
+<p>The helper passes the parent context explicitly when starting a child:.</p>
+<p>It has been revealed that the context passed to startSpan establishes the parent-child relationship. It does not become the active context for downstream calls. Automatic HTTP or database instrumentation needs a context manager and code that activates the context around those calls. Across a queue or service boundary, inject and extract trace context instead of passing an in-process span object.</p>
+<p>Industry observers note that A rejected review is an expected branch in this workflow. It records a verdict, adds a bounce event, and starts another attempt. With bounce_limit: 3, the runner permits three returns to execution. A fourth bounce verdict produces an escalated outcome and stops the run. That outcome is recorded on the root span; the runner does not send a notification or contact a person.</p>
+<p>According to recent reports, A failed tool call needs different handling. Run the error scenario:.</p>
+<p>According to recent reports, the command intentionally exits with a nonzero status. Search again in Jaeger and open the failed trace. Under the execution stage, find the child with agentic.tool.name=tests.run and error.type=TestCommandError.</p>
+<p>Recent findings suggest that the code marks the tool, stage, and workflow as errors explicitly. Follow the hierarchy down to the failing tool to find the origin. The helper records the error type and rethrows the exception for application error handling:.</p>
+<p>It omits the exception message because messages can contain paths, source fragments, or request values.</p>
+<p>Industry observers note that the example records stage keys, attempts, tool categories, review verdicts, and output length. It leaves prompts, generated code, artifact bodies, paths, and exception messages out of span attributes.</p>
+<p>It has been revealed that the agentic.* attribute names are project conventions. Document them and check current OpenTelemetry conventions before adopting them. Keep stage and tool names in a controlled vocabulary. Use opaque run IDs for correlation, and keep those high-cardinality IDs out of metric labels.</p>
+<p>According to recent reports, the shipped handlers use known tool categories and error types. Real integrations need to validate those fields too: arbitrary tool names or dynamically constructed error names can carry sensitive data.</p>
+<p>In a recent development, the default workflow has no human-approval stage. The runner can await a humanCheckpoint handler, but it supplies no persistence, approval timeout, or resume mechanism. A long wait would leave the stage and workflow spans open. Durable approval handling is separate work: store the approval state, resume in a latest trace linked to the original, and report waiting time separately from tool execution.</p>
+<p>It has been revealed that the workflow tests use OpenTelemetry’s in-memory exporter to check root-to-stage parentage, review attempts, selected content exclusions, and the failed workflow’s error type. Another test rejects an export and checks that the workflow can still complete. Add assertions for the span relationships whenever you introduce a stage or tool.</p>
+<p>It has been revealed that export failures need their own signal. The shutdown helper returns a sanitized status, and callers can register an onExportError callback. The sample CLI ignores the returned status, so a successful exit does not prove Jaeger received anything. Check the backend, as we did above. In a real runtime, connect exporter diagnostics to monitoring rather than relying on someone to notice missing traces.</p>
+<p>Stop the local stack when you finish:.</p>
+<p>Before adapting the example to a real agent, inspect one review retry and one failed tool call in your backend. Expand both execution spans in Jaeger and compare their attempt numbers. The tools from each attempt should be nested beneath that attempt’s stage span.</p>
+<p id="sec-end-36584">The runnable example contains the source, tests, Collector configuration, and local Jaeger setup.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="dynatrace-expands-collaboration-with-google-cloud-to-bring-ai-obs-31678.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Dynatrace expands collaboration with Google Cloud to bring AI observability into Gemini Enterprise agent workflows</a></li><li><a href="designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="multi-tier-remediation-orchestration-for-moving-trusted-fixes-to--36585.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36585. Multi-tier remediation orchestration for moving trusted</a></div>
+        <div><a href="tp-icap-global-markets-americas-fined-450000-by-finra-36583.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36583. TP ICAP Global Markets Americas fined $450,000 by FINRA &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36592. Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding
+        </a>
+        
+        <a href="dynatrace-expands-collaboration-with-google-cloud-to-bring-ai-obs-31678.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31678. Dynatrace expands collaboration with Google Cloud to bring AI observability into Gemini Enterprise agent workflows
+        </a>
+        
+        <a href="do-you-need-a-multi-currency-bank-account-and-what-are-the-best-o-36923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36923. Do you need a multi-currency bank account - and what are the best options?
+        </a>
+        
+        <a href="automating-workflows-redesign-these-elements-before-adding-ai-age-36903.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36903. Automating Workflows? Redesign These Elements Before Adding AI Agents
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

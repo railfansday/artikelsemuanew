@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sony's Camera BootROM Backdoor</title>
+    <meta name="description" content="By David Buchanan (aka retr0id), 11th December 2026. After breaking Google's C2PA implementation, I wanted to look at how the &quot;real&quot; cameras were doing it.">
+    <meta name="keywords" content="sony, camera, bootrom, backdoor">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/sonys-camera-bootrom-backdoor-36096.html">
+    <meta property="og:title" content="Sony's Camera BootROM Backdoor">
+    <meta property="og:description" content="By David Buchanan (aka retr0id), 11th December 2026. After breaking Google's C2PA implementation, I wanted to look at how the &quot;real&quot; cameras were doing it.">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/sonys-camera-bootrom-backdoor-36096.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Sony's Camera BootROM Backdoor", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-11T16:46:39", "dateModified": "2026-12-12T05:36:48.919250", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/sonys-camera-bootrom-backdoor-36096.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "Gadgets", "item": "https://railfansday.github.io/artikelsemuanew/category-gadgets.html"}, {"@type": "ListItem", "position": 3, "name": "Sony's Camera BootROM Backdoor", "item": "https://railfansday.github.io/artikelsemuanew/artikel/sonys-camera-bootrom-backdoor-36096.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Sony's Camera BootROM Backdoor?", "acceptedAnswer": {"@type": "Answer", "text": "After breaking Google's C2PA implementation, I wanted to look at how the \"real\" cameras were doing it. The cheapest C2PA-supporting camera I could find was the Sony Alpha 7 IV, which was still eyewateringly expensive:."}}, {"@type": "Question", "name": "What are the key details about Sony's Camera BootROM Backdoor?", "acceptedAnswer": {"@type": "Answer", "text": "Despite the initial motivation, this article is less about C2PA and more about the camera as a whole."}}]}</script>
+    <meta property="article:section" content="Gadgets">
+    <meta property="article:published_time" content="2026-12-11T16:46:39">
+    <meta property="article:modified_time" content="2026-12-12T05:36:48.919250">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sony's Camera BootROM Backdoor">
+    <meta name="twitter:description" content="By David Buchanan (aka retr0id), 11th December 2026. After breaking Google's C2PA implementation, I wanted to look at how the &quot;real&quot; cameras were doing it.">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-gadgets.html" class="cat-badge">Gadgets</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Sony's Camera BootROM Backdoor</h1>
+        <div class="meta-line">🌐 Source: <strong>Co</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 15 min read (3065 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Sony's Camera BootROM Backdoor%20https://railfansday.github.io/artikelsemuanew/artikel/sonys-camera-bootrom-backdoor-36096.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Sony's Camera BootROM Backdoor&url=https://railfansday.github.io/artikelsemuanew/artikel/sonys-camera-bootrom-backdoor-36096.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>By David Buchanan (aka retr0id), 11th December 2026.</li><li style='margin-bottom:6px;'>After breaking Google's C2PA implementation, I wanted to look at how the "real" cameras were doing it.</li><li style='margin-bottom:6px;'>Despite the initial motivation, this article is less about C2PA and more about the camera as a whole.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36096"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36096"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36096"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Sony's Camera BootROM Backdoor" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36096">By David Buchanan (aka retr0id), 11th December 2026.</p>
+<p>After breaking Google's C2PA implementation, I wanted to look at how the "real" cameras were doing it. The cheapest C2PA-supporting camera I could find was the Sony Alpha 7 IV, which was still eyewateringly expensive:.</p>
+<p>Despite the initial motivation, this article is less about C2PA and more about the camera as a whole.</p>
+<p>Before I dive into the security analysis, a reasonable question to ask is "why does a camera need security in the first place?".</p>
+<p>Well, a camera isn't just a camera these days. It has WiFi and Bluetooth, it connects to The Cloudâ¢, and it has a bunch of integrated sensors. Hypothetical camera malware could do a whole host of nasty things, including:.</p>
+<p>It has been revealed that and when you're using C2PA, you also have a signing key that ought to remain un-stolen. With all that on the line, and with the retail price of these cameras in mind, we can expect top-notch security out of Sony, right?</p>
+<p>Anyway, here's an overview of all the security there isn't:.</p>
+<p>If you're a Sony camera owner (or perhaps even a Sony executive) and any of this concerns you, don't worry, it's all out of scope:.</p>
+<p>The following submissions are not accepted by Secure@Sony:.</p>
+<p>According to recent reports, this was a heavily LLM-assisted project, although I tried to stay "in the loop" as much as reasonably possible. My setup was the $20/mo Claude subscription, with the default CLI harness, and no "skills" or subagents. I'd like to think my insights and steering were important to the success of the project, but that might be wishful thinking. I could've achieved the same results in the pre-LLM era, it would've just taken me longer to get there ("weeks" instead of "days").</p>
+<p>I don't want this post to be a bunch of "Claude did x, then Claude did y", so I'll try to keep things high level and focus on the human decision points.</p>
+<p>In a recent development, the camera is expensive, so I wanted to avoid doing anything with a substantial risk of bricking it. This meant no taking it apart, no physical ROM/eMMC dumps, no live protocol fuzzing, and no fault injection.</p>
+<p>It has been revealed that for older Sony cameras, you can extract their firmware upgrade files for analysis using fwtool. But the A7IV is one SoC-generation too upcoming (BIONZ XR), and the firmware decryption keys were not publicly known (but you're reading this in the future, so now you can use my PR'd branch).</p>
+<p>On older cameras, you can get a shell on the device via a "service mode" feature, via the Sony-PCMA-RE project. Again, this did not work on A7IV (at time-of-research).</p>
+<p>I considered using fwtool to decrypt a previous-gen camera firmware like the A7III to look for bugs there, but I avoided this because I thought there was a high chance of wasting time on something that turned out to be patched or otherwise not present on the A7IV. I (perhaps mistakenly) assumed that the differences would be substantial, since these previous-gen cameras ran Android.</p>
+<p>Instead, I focused on the GPL-licensed attack surface (kudos to Sony for making the sources easy to get at). I threw some tokens at it, and a bunch of bugs were identified. However there were no "quick wins", and I didn't think any of the bugs were worth trying to exploit blind.</p>
+<p>There was one important finding though, from analysis of the Linux kernel config: There is no IOMMU.</p>
+<p>An IOMMU is pretty much the only thing stopping a malicious peripheral from accessing the entirety of the CPU's physical address space.</p>
+<p>Thanks to the PCILeech project and the commoditization of compatible hardware by the game cheat industry, performing PCIe DMA attacks is easier than ever.</p>
+<p>Industry observers note that what you're looking at here is a CFE-A-to-M.2 adapter, chained with an M.2-to-PCIe adapter, with an FPGA card plugged in. All parts are off-the-shelf, and the card in question is a "leetDMA v1.2" that cost me Â£50. As far as camera accessories go, that's a bargain.</p>
+<p>Industry observers note that this is a variant of the "DaMAgeCard" attack, but with CFExpress in place of SDExpress. It's even easier with CFExpress, because all the adapters are passive (SDEx needs some kind of mode-switch handshake).</p>
+<p>I flashed the stock "PCIe Squirrel" firmware to the card. I first tested against a desktop PC with IOMMU disabled, and yup, it worked. So then I plugged it into the camera, and the power LEDs on the M.2 slot lit briefly before an error message about not being able to read the card appeared on the screen.</p>
+<p>Industry observers note that I expected this. By default, the PCIe Squirrel firmware is pretending to be an Ethernet card, and this camera does not support PCIe Ethernet cards (the kernel config is relatively stripped-down).</p>
+<p>So I asked an agent to make it pretend to be an NVMe device instead (which is what a CFExpress card is), and this is what it came up with: https://github.com/DavidBuchanan314/pcileech-fpga/commit/827b966021da4b2c90976727dc5399c137edc617.</p>
+<p>This is not complete emulation of an NVMe device, but it's enough for the linux kernel to successfully probe it. The NVMe driver eventually times out trying to bind to it (I think?), but that doesn't matterâthe PCIe link stays up long enough for DMA shenanigans to take place.</p>
+<p>Sources indicate that in the past I'd probably have to go on a deep dive of "How PCIe works", "How FPGAs work", and "How NVMe works". LLMs let me skip this step. Is that good? Bad? I don't know, but it's certainly different.</p>
+<p>Sources indicate that the camera has a built-in SSH service which is normally used as part of a remote-control system, but it's configured to only allow port-forwarding rather than a shell. So I used DMA to patch it, to give me a root shell.</p>
+<p>Once in, I extracted the filesystem for offline analysis.</p>
+<p>These cameras can be updated by dropping a file named BODYDATA.DAT on an SD card, and selecting an patch option in the settings. The DAT files are signed, so we can't use this procedure to flash our own firmware. More annoyingly, they're also encrypted using a key we don't know.</p>
+<p>My objective at this stage was to extract the key so I could PR it to the fwtool project, allowing others to do static firmware analysis without needing DMA hardware.</p>
+<p>I asked an agent to figure it out, and it did, although it took some prods from me to get there.</p>
+<p>Industry observers note that the important part of the key derivation procedure is in a shared library named libInfraSKD.so. It's obfuscated using an obscure commercial packer. The agent took note of this fairly early in its analysis, and then ignored it and went around in circles chasing down irrelevant rabbit holes for many hours.</p>
+<p>According to recent reports, as best I can tell, it avoided it because it thought it was related to licensing checks, and Claudes aren't allowed to reverse engineer licensing checks because that would be naughty and immoral and you're a bad person for even thinking about asking it to do that. It is related to licensing checks, but it's also related to firmware update decryption, so reversing it was necessary to make progress.</p>
+<p>I asked it to write an unpacker, which involved running the binary under QEMU, pulling out the code regions after it had self-decrypted, and reassembling them into a clean ELF.</p>
+<p>With the library unpacked, the key derivation algorithm was revealed. The interesting part is that it draws from a 1024-byte "seed" buffer located in an MMIO region, which I think could be eFuses. I didn't know it at the time but the region is also directly after the bootrom, so it could also be part of the mask ROM itself.</p>
+<p>According to recent reports, A Python reimplementation of the algorithm allowed me to derive the firmware revision decryption key, which could be plugged straight into fwtool. I included the key in a PR.</p>
+<p>With that, the full camera firmware can be decrypted offline.</p>
+<p>Industry observers note that at this point, the main thing on my mind was "can I modify the firmware?". Having a persistent root shell would be convenient for further research, and firmware mods would be broadly useful for people wanting to add new features to their cameras.</p>
+<p>It would be easy in theory to make my DMA-based shell persistent by editing config files, but one wrong move could brick the camera with no way to recover, and I had no idea which partitions might be signed, if any.</p>
+<p>According to recent reports, I dumped the eMMC boot0 partition, but it appeared to be encrypted. To learn how to decrypt it I'd need to find the step in the boot process that came before it, which was probably the bootrom.</p>
+<p>But at this point in time I knew nothing about the bootrom, so I started by analyzing the firmware update mechanism. I figured that whatever code reflashes boot0 (or other partitions) might need to deal with the relevant cryptography.</p>
+<p>This turned out to be a great idea, not just because it deals with the crypto, but because it effectively provides a map of the hardware, including various coprocessors and peripheral microcontrollers, and how their respective firmwares get flashed.</p>
+<p>I'm going to break from my vaguely chronological storytelling and just show you how it is:.</p>
+<p>Mira and Cetus are connected to each other via PCIe, plus an SPI side-band.</p>
+<p id="sec-mid-36096">Sources indicate that the image sensor and LCD screens (among other things) are driven by Cetus, whereas the SD card slots, WiFi, USB ports etc. are driven by Mira.</p>
+<p>Mira boots from the 4GB eMMC, and Cetus boots from the 64MB NOR flash.</p>
+<p>I suppose the Mira/Cetus naming is an astronomical reference.</p>
+<p>And no, I didn't take apart my camera for this, I bought a faulty motherboard to use as reference.</p>
+<p>The firmware contains a tool called spicom, which is driven by the nor_loader_writer.sh script as part of the firmware patch process. The help text is informative:.</p>
+<p>Elsewhere in the firmware, the log string LDR:spi com boot: binary send to bootrom exists as a clue.</p>
+<p>Cetus' bootrom has an SPI boot mode, and spicom is a corresponding tool for pushing code and executing it.</p>
+<p>If the SPI boot mode is implemented within the bootrom, the bootrom must necessarily be mapped while in this mode, and therefore we can dump it.</p>
+<p>The "Hash" command is a 32-bit sum, so checksumming a single byte functions as an arbitrary read primitive.</p>
+<p>To infer the ROM base address, I pushed a small payload that wrote the value of RVBAR_EL3 into SRAM, and then read it out using the checksum primitive. It came back as 0xFFFF0000, which was indeed the bootrom base address.</p>
+<p>Then, I read out the whole bootrom using the same primitive (which took several minutes, even with an optimized reimplementation of spicom).</p>
+<p>Later analysis of the dumped ROM revealed that there was actually a memory-read command all along, but since spicom doesn't exercise it I couldn't have known.</p>
+<p>According to recent reports, under the assumption that Mira and Cetus probably have a lot in common, I tried reading /dev/mem from the same base address and... it worked?</p>
+<p>I wasn't expecting this, since bootrom readout protection is table stakes these days. Even the original Gameboy had bootrom readout protection!</p>
+<p>With the bootrom in-hand, I can reverse engineer the full secure boot chain, from the first instruction all the way to Linux.</p>
+<p>It turns out there isn't a secure boot chain at all, aside from boot0 being encrypted with a lightly-obfuscated key derivation algorithm.</p>
+<p>boot0 (or rather, a section within it called loader.bin) contains a similar key derivation, for the key used to decrypt the main eMMC partitions (with AES-XTS).</p>
+<p>Knowing the encryption keys and having eMMC write access is all it takes to customize the device's firmware.</p>
+<p>But I didn't stop there, since a bad eMMC write could still leave the device in an unbootable state. I already knew about Cetus's SPI boot mode, so I asked an agent if it was also present in Mira. The answer was yes, but it's gated behind some kind of GPIO strap, which would presumably require physical access to the motherboard to do anything useful with.</p>
+<p>It has been revealed that but that wasn't all! As I gave away at the start, there's also a serial boot mode, and this one isn't gated behind a GPIO strap.</p>
+<p>When searching around for the pinout for Sony's proprietary "multi" connector, I found this interesting table that lists pin 7 as:.</p>
+<p>UART RX / Boot Serial In - optional input for serial interface (debug) and boot loader. No Boot Loader.</p>
+<p>It has been revealed that I have no idea what the source of this is (presumably an old service manual), or what was meant by "No Boot Loader", but the reality of the situation is "Yes Boot Loader". The pin is routed to both Mira and Cetus, but only Mira's bootrom listens on it at boot.</p>
+<p>Recent findings suggest that this "listening" entails checking for a sort of presence-detect dial-tone signal emitted by the host, a 4kHz square wave. If the signal is present, Mira waits several seconds for further communication, otherwise it boots normally.</p>
+<p>The rest of the protocol consists of messages sent over 48000 baud UART (bit-banged), each prefixed by a 2kHz "preamble" that signifies the start of a message.</p>
+<p>While the UART portion is standard (8-bit, odd parity, 1 stop bit), the dial-tone and preamble are not, so I used an RP2040 to drive it.</p>
+<p>I sourced the connector from a "VMC-15MR2" AV Cable that I cut open, since it was cheap and had next-day delivery, but you can also find the connectors for sale standalone.</p>
+<p>I don't know the precise frequencies Sony intended to be used here; 4kHz, 2kHz and 48000 baud are just the roundest numbers I could find that fit the bootrom's timing constraints.</p>
+<p>At a high level, the protocol has several commands:.</p>
+<p>According to recent reports, the "normal" way to drive this is presumably to load a payload into memory, specify the entrypoint, send the auth code, and then execute the payload. I implemented this layer in a python script that talks to the RP2040 over USB.</p>
+<p>In a recent development, as I mentioned in the intro, the auth code is a 32-bit value stored in plaintext in the eMMC. To make the tool more broadly useful (e.g. against other models that might have different auth codes, or a device with a faulty eMMC), I also implemented an auth bypass exploit.</p>
+<p>The "write memory" command has no checks on the destination, so you can write directly onto the stack. You could use this to overwrite a return address to get direct PC control, but I chose to overwrite the reference value of the auth code with a known value, so as to preserve all the original control flow (there's no particular advantage to doing it this way, it just felt cleaner to me).</p>
+<p>Now we can execute arbitrary code at EL3, even if the eMMC is damaged or corrupted. So what code should we execute?</p>
+<p>Sources indicate that this is the step of the project that LLMs accelerated the most. In the past I'd probably have bodged something slow and simple using a custom UART-based protocol, because writing USB drivers would be too much effort. Instead I asked an agent to write a fastboot-compatible payload (USB drivers and all), and it did.</p>
+<p>It did take some fiddling around, using status LED blinks as a debug channel, but we got there in the end.</p>
+<p>With Claude's fastboot payload, we can easily back up and restore eMMC partitions, allowing full firmware customization and the ability to "unbrick" from just about any scenario.</p>
+<p>There isn't much to say about it. It's all done in software, and the signing key is protected only via obfuscation. Anyone with physical access to the camera can pull out the signing key plus certificates, in a matter of seconds.</p>
+<p>Sources indicate that in the time since I started this project, others have found pure-software vulnerabilities in the camera's firmware. The most interesting one is a directory traversal in the USB service mode that can be exploited to get root code execution and/or install self-signed firmware updates. It seems multiple people independently discovered it, and in all honesty I completely missed it myself, even with vague hints at its existence.</p>
+<p>Since it's a software bug I'm sure Sony will patch it soon enough, but the bootrom backdoor is forever etched into silicon.</p>
+<p>The service-mode bug is very user friendly though, since it doesn't require any extra hardware. As a result, a vibrant (if fragmented) modding community has sprung up in the last few months, with people unlocking desirable product features like "Open Gate" video recording.</p>
+<p>I'm reliably informed that the bootrom backdoor is still present (with some adjustments) on Sony's latest and greatest SoC generation, BIONZ XR2, found in e.g. the Sony A7 V. The XR2 does have some notion of secure-boot, a TEE, and even bootrom readout protection, but it's all trivially subverted by the bootrom backdoor (which, necessarily, happens before the bootrom gets unmapped).</p>
+<p>I don't own an XR2-based device, so I'll let the relevant parties publish their findings in due course.</p>
+<p>According to recent reports, at the time I was doing this research (which was a couple of months before writing this section), I took pride in being the "human in the loop". It felt vital to me, as a matter of retaining intellectual control and understanding over the process.</p>
+<p>In subsequent projects, I've experimented with moving myself out of the inner loop more. There is no value in being Claude's LED blink counter and power button presser. In sufficiently ambitious projects it is no longer feasible to understand every detail, so I have to be more selective with my attention.</p>
+<p id="sec-end-36096">I don't like removing myself from the inner loop, but as the models get more capable, it seems like the only way to get the most out of them. Maybe one day my presence will become entirely unnecessary and I'll have to find something else to do with myself, but until then piloting an unstoppable RE juggernaut is quite a lot of fun.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="gta-6-lets-you-steal-a-tourists-camera-and-keep-it-for-good-36205.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">GTA 6 lets you steal a tourist’s camera and keep it for good</a></li><li><a href="camera-tripod-mistaken-for-rifle-sparks-911-emergency-at-universi-35992.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Camera Tripod Mistaken for Rifle Sparks 911 Emergency at University of Massachusetts</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-a-critical-home-assistant-bug-36097.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36097. Tech Report: A critical Home Assistant bug</a></div>
+        <div><a href="welcome-qwen-4-cutting-edge-intelligence-on-device-36095.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36095. Welcome Qwen 4: Cutting-edge intelligence on-device &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="sony-inzone-h9-ii-a-179-il-minimo-di-sempre-per-isolarti-mentre-g-36296.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36296. Sony INZONE H9 II a 179€, il minimo di sempre per isolarti mentre giochi
+        </a>
+        
+        <a href="gta-6-lets-you-steal-a-tourists-camera-and-keep-it-for-good-36205.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36205. GTA 6 lets you steal a tourist’s camera and keep it for good
+        </a>
+        
+        <a href="camera-tripod-mistaken-for-rifle-sparks-911-emergency-at-universi-35992.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35992. Camera Tripod Mistaken for Rifle Sparks 911 Emergency at University of Massachusetts
+        </a>
+        
+        <a href="industry-news-godox-joins-the-keychain-camera-craze-with-film-rol-35983.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35983. Industry News: Godox Joins the Keychain Camera Craze With Film Roll, Cassette Tape, and Cat Designs
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

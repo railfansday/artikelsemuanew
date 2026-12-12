@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</title>
+    <meta name="description" content="It has been revealed that part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1. In a recent development, in this series, we want ">
+    <meta name="keywords" content="tech, swarms, solos, messageboards, artifactory, does">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-swarms-solos-messageboards-and-artifactory-when-does--36069.html">
+    <meta property="og:title" content="Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?">
+    <meta property="og:description" content="It has been revealed that part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1. In a recent development, in this series, we want ">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/training-swarms-part-2/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-swarms-solos-messageboards-and-artifactory-when-does--36069.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?", "image": ["https://huggingface.co/blog/assets/training-swarms-part-2/thumbnail.png"], "datePublished": "2026-12-11T00:00:00", "dateModified": "2026-12-12T05:36:45.757182", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-swarms-solos-messageboards-and-artifactory-when-does--36069.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-swarms-solos-messageboards-and-artifactory-when-does--36069.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, in this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a s"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T00:00:00">
+    <meta property="article:modified_time" content="2026-12-12T05:36:45.757182">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?">
+    <meta name="twitter:description" content="It has been revealed that part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1. In a recent development, in this series, we want ">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/training-swarms-part-2/thumbnail.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 13 min read (2566 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-swarms-solos-messageboards-and-artifactory-when-does--36069.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-swarms-solos-messageboards-and-artifactory-when-does--36069.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that part 2 of a blog series on how to build Agent Swarms from scratch.</li><li style='margin-bottom:6px;'>In a recent development, in this series, we want to train agents to collaborate in multi-agent systems.</li><li style='margin-bottom:6px;'>Recent findings suggest that in Part 1, each agent held information the others needed.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36069"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36069"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36069"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?" loading="lazy" src="https://huggingface.co/blog/assets/training-swarms-part-2/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36069">It has been revealed that part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1.</p>
+<p>In a recent development, in this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a sorted list. That shows a small model can learn to communicate, but the task is somewhat contrived. No single agent could see all four numbers, so there was no single-agent baseline to measure the team against. That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute?</p>
+<p>Recent findings suggest that in Part 1, each agent held information the others needed. Here we ask when it’s worth spending tokens on communication. At the same generation budget, does sharing lead to better answers? At the same answer quality, does it get us there sooner? We start with the first question on a laptop. We run the same questions with clues split across agents and with every clue visible to everyone.</p>
+<p>Sources indicate that we want agents to solve harder tasks together or solve the same tasks faster. The sketch shows what that could look like using the same model in every setup. Higher means more tasks solved. Farther left means less time to answer.</p>
+<p>In this sketch, the team moves up by sharing useful clues and left by doing work in parallel. In practice, the time saved has to outweigh the time spent coordinating. We have a solo agent performing the task, a slower serial solo, an improved but slower independent vote of 4 agents, and an improved faster communicating team.</p>
+<p>To measure what communication adds, compare the team with independent agents at the same token budget. To measure speed, compare how long each setup takes to reach the same solve rate.</p>
+<p>We’ll use the evaluation ladder from Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems. The ladder tests when communicating agents beat independent attempts at the same cost.</p>
+<p>We compare three ways to spend the same token budget on the same questions. Serial solo gives one agent the entire budget. An independent vote splits it across four agents and takes their most common answer. A communicating team adds a message board before the vote. Here’s what that looks like with 4,096 generated tokens per question.</p>
+<p>Suppose four agents answer independently to some question and give answers B, A, A, A, whilst the correct answer is B. One agent got it right on its own, but the majority vote picks A. If the agents can talk, the agent that chose B could share the evidence behind its answer. If two others switch to B, the team gets it right. We want to measure how often sharing evidence leads to a better answer than voting on independent attempts.</p>
+<p>Recent findings suggest that the evaluation ladder raises the bar at each level. At level 1, the swarm beats one ordinary independent attempt. At level 2, it beats the vote from as many independent attempts as its tokens would buy. At level 3, it beats pass@n at that same cost. Pass@n gives the independent group credit whenever any of its answers is correct. We can calculate it after the fact using the answer key. A team that clears this bar can do more than pick well from independent answers.</p>
+<p>According to recent reports, for example, a team that generates as many tokens as six ordinary solo attempts faces maj@6 and pass@6. In our practical example below, Serial solo gets the whole team’s generation cap in one attempt. We calculate pass@4 from the four independent answers to see how often a correct answer was available.</p>
+<p>Select@4 is another way to use four independent attempts. A separate model call reads the four answers and chooses one. Pass@4 tells us how often a perfect selector could succeed on those same answers. The laptop experiment uses the independent vote. Select@4 is a useful baseline for future runs, especially when answers are too different to vote on.</p>
+<p>We’ll use HiddenBench to explore how four agents reach a decision. They all receive clues pointing to a plausible wrong answer, and each starts with different private evidence. In one evacuation-site problem, the shared-context protocol lets agents share facts with comments. One agent reports that three agents independently picked Lunar Base. Even the agent with all the facts follows that lead, and all four answer incorrectly. When fact forwarding is added, one agent passes along a clue about the cleared landing pads, and all four answer correctly in that run. He et al., Figure 6(b).</p>
+<p>It has been revealed that the figure below demonstrates the accuracy margin for each communication protocol. Each protocol faces its own pass@n reference because each spends a different number of completion tokens.</p>
+<p>Across those decisions, the ordinary blackboard, where agents send messages, scored 36.9%. That was enough to beat the independent vote. Several agents voting for the same decoy make a surprisingly easy opponent. In the fact-forwarding protocol, the agents were told the facts were split and asked to pass along their own evidence. They scored 95.9%, about 31 percentage points above independent pass@n, while spending the equivalent of 6.2 independent attempts. The ordinary board spent 8.6. For another point of comparison, a single agent given all the facts at equal budget scored 94.2%.</p>
+<p>Table 2. HiddenBench results by communication protocol.</p>
+<p>A facts-only blackboard enforces the rule in software. An agent can copy a line of evidence to the shared board. If it adds its recommendation, the host rejects the post. An agent might still spend tokens arguing for Lunar Base in private. The board keeps that argument out of three other agents’ contexts, where each might spend more tokens following the same false lead.</p>
+<p>If you give multiple agents the same hard science question, the same clues are less helpful. In He et al.’s tests across six benchmarks where agents all saw the same information, debate, a shared blackboard and a coordinator agent all scored at or below the token-matched vote for Qwen3.5-9B.</p>
+<p>Recent findings suggest that in DocSweep, every agent could open the same documents, but the facts needed for an answer were spread across more documents than one agent could read within its limit. The team assigned different documents to different readers, then combined their findings into one answer. It beat pass@n at a matched generation budget. In other words, the team answered more questions correctly than the independent runs could cover, even if we used the answer key to pick a correct response whenever any of those runs produced one. DocSweep results and setup, Section 5.2.</p>
+<p>Sources indicate that he et al. also trained a 9B model on turns from its own group conversations. After one generation, a solo agent scored the same. Yet on questions that both generations could solve alone, the trained team gained 17.7 percentage points when the facts were split. It got better at using the other agents.</p>
+<p>In a recent development, accuracy is only half the decision if you’re waiting for an answer. In General Reasoning’s preliminary Avalon-M1 report, one agent tackling AIME 2026 was allowed to think for as many output tokens as an organisation with up to eight hires. Both reached 96.7%. General Reasoning estimates latency by replaying the run, accounting for tokens and tool time along the longest chain of dependent work.</p>
+<p>According to recent reports, the ordinary Solo run finished in about five minutes with a lower score. Serial solo took about 32 minutes with the organisation’s token budget. The organisation reached the same score in about ten minutes. To see how much of that speedup comes from communication, we’d also compare with independent agents running in parallel and include the time needed to pick a result.</p>
+<p>We can ask two questions about the same swarm. Give each setup the same generation budget and see which produces better answers. Then give each setup the same deadline and see what quality it reaches. The second comparison also works for tasks scored on a scale. If we grade code by the fraction of tests it passes, we can compare how long Serial solo, Select@4, and Team@4 each take to reach the same score. For derived latency, count the longest chain of dependent work, including the final selection step.</p>
+<p id="sec-mid-36069">Recent findings suggest that even when every agent starts with the same information, they can discover different things as they work. If one agent tries a change and measures an improvement, the others can test it in their own solutions. A failed experiment can save teammates from repeating it. On tasks where we can score each submission automatically, we’d compare the best result from independent agents with the best result from several small teams, using the same number of agents and the same deadline. In short, this demonstrates us whether sharing improves results at the same time.</p>
+<p>In a recent development, to understand this properly, let’s run a small swarm on your laptop and evaluate it. You’ll use one local model to compare Serial solo, an independent vote, and Team@4 sharing clues before it votes. Start with one question, then inspect the clues the agents posted and see whether reading them changed the team’s answer.</p>
+<p>In a recent development, install uv and llama.cpp first. On macOS, use Homebrew.</p>
+<p>On Linux, follow the uv installation guide and the llama.cpp installation guide. On Windows, follow the uv guide and install llama.cpp with Winget. See the llama.cpp Windows installation guide. Open a new terminal and make sure uv and llama-server are on your PATH. The exercise calls llama-server directly to start the local model.</p>
+<p>Install the Hugging Face CLI, then pull the scripts and recorded results from the public Hugging Face bucket. You can download them without signing in. These commands work in a terminal on macOS, Linux, or Windows PowerShell.</p>
+<p>It has been revealed that run the quick check. On first use it downloads the pinned 2.50 GB model and benchmark. The script starts a local model server and shuts it down when the run finishes.</p>
+<p>Recent findings suggest that the script runs one development question twice at a 64-token cap, once with split clues and once with shared clues. The terminal prints the results. Look for swarm-results/dev/summary.json for scores and swarm-results/dev/records.jsonl for the clues and answers.</p>
+<p>From the exercise folder, run messageboard.py to print the shared clues, individual answers, and final votes for both cases.</p>
+<p>Start with the independent vote. If it picked the wrong answer but one of its four agents got it right, pass@4 is True. Then compare swarm with hidden_board. Both spend tokens choosing clues to post, but only swarm gets to read the board before voting. Did reading the board change the answer?</p>
+<p>Industry observers note that to run both budgets on all 60 held-out questions, drop the flag. This took about 40 minutes on our 64 GB M3 Max, excluding the initial download.</p>
+<p>To explore our saved responses without loading a model, regrade the copy you pulled from the bucket.</p>
+<p>In a recent development, from the exercise folder, run the figure script to draw the score heatmap and paired-interval plot from the saved results. Both PNGs are written to figures/.</p>
+<p>To plot your own run, use uv run generate_figures.py --summary swarm-results/heldout/summary.json.</p>
+<p>We used one four-bit Qwen3-4B-Instruct-2507 model. Each agent had its own context. We reserved HiddenBench questions 1–5 for development and used the remaining 60 as paired tests. Every system saw the same shuffled answer choices on the same question. The host kept the answer key for grading.</p>
+<p>In a recent development, serial solo uses one agent with the full token cap. With split evidence, it saw the shared clues and the private clues assigned to one seat, rotating seats across questions. Each member of a four-agent setup saw the clues for its own seat. With shared evidence, Serial solo saw every clue at once, as did each of the four agents. We ran both versions with 64- and 128-token caps. The four-agent setups divided the cap equally.</p>
+<p>In a recent development, each solver could think privately before choosing a letter. In the communicating team, agents had to decide which fact to forward. Each agent had up to four generated tokens to name a clue it could see, or pass. The host copied the original text to the board, dropped duplicates and rejected anything outside that agent’s packet. Each agent then spent its remaining allowance thinking and voting. A seeded tie rule was identical across teams.</p>
+<p>In a recent development, we also ran a hidden-board control. We took the very same forwarding decisions, charged their tokens, and let each agent remember what it had tried to send. We hid the delivered board and ran the private reasoning and voted again. Comparing these two teams tests what a teammate gained by reading the messages. Comparing the visible board with the independent vote tests whether the whole exchange was worth its cost.</p>
+<p>Industry observers note that each entry is the number of questions solved out of the same 60. The chart labels Serial solo as Solo. Pass@4 gives the independent team credit if any member chose the correct answer. All 7,200 model calls completed, and all 3,120 final answers were valid choices.</p>
+<p>Sources indicate that with split evidence, the visible board beat the vote by 10 questions at the larger cap. It recovered 15 that the vote missed and lost five that the vote got right. That’s a gain of 16.7 percentage points, with a paired 95% interval from +3.3 to +30.0. This shows that agents were more likely to incorporate correct information and disregard misleading clues.</p>
+<p>With shared evidence, every board delivered zero upcoming facts. Yet the team solved 29 questions at either cap, 11 more than the independent vote. At the 128-token cap, Serial solo saw every clue and solved 24 questions. The board’s gain over the independent vote was 18.3 points (paired 95% interval +6.7 to +30.0). Hiding the board reduced the score from 29 to 17. This reveals that agents were also likely to enhancement their context based on facts.</p>
+<p>The visible board tied independent pass@4 on split facts at the larger cap (22 each) and exceeded it on shared facts (29 versus 21). With split clues, forwarding could supply an agent with fresh information. With shared clues, it could draw the agent’s attention back to a fact it already had.</p>
+<p>The laptop run used the same model weights throughout. To test whether a team can learn to coordinate, we’d run Team@4 before and after fine-tuning on successful traces from its own conversations. Then we’d compare it with a checkpoint trained on solo traces from the same tasks. That would help us tell whether training on team experience improves how the agents work together.</p>
+<p id="sec-end-36069">Sources indicate that on HiddenBench, a facts-only board helped four agents beat independent voting at the same generation cap, even when everyone started with the same clues. Sharing can bring in a missing fact or bring an overlooked clue back into focus. Next, we’d test whether training on successful team conversations improves coordination on newly introduced tasks.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-shiba-inu-weighs-4278-upside-upon-quantum-ai-revamp-t-35463.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Shiba Inu Weighs 4,278% Upside Upon Quantum AI Revamp Talk</a></li><li><a href="tech-report-where-does-fashion-end-and-costume-design-begin-watch-32452.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Where Does Fashion End and Costume Design Begin? Watch IndieWire’s Roundtable Explain</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/training-swarms-part-2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="claude-code-vs-codex-pricing-features-and-workflow-compared-36070.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36070. Claude Code vs Codex: Pricing, Features and Workflow Co</a></div>
+        <div><a href="end-to-end-startup-sales-a-complete-guide-for-fintech-founders-in-36068.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36068. End-to-End Startup Sales: A Complete Guide for Fintech  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-openai-and-moonshot-partner-to-introduce-earlier-inte-36771.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36771. Tech Report: OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm
+        </a>
+        
+        <a href="tech-report-shiba-inu-weighs-4278-upside-upon-quantum-ai-revamp-t-35463.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35463. Tech Report: Shiba Inu Weighs 4,278% Upside Upon Quantum AI Revamp Talk
+        </a>
+        
+        <a href="tech-report-arsenal-vs-bournemouth-prediction-rice-to-help-gunner-34636.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34636. Tech Report: Arsenal vs Bournemouth prediction: Rice to help Gunners outscore Cherries
+        </a>
+        
+        <a href="tech-report-a-hrefhttpswwwfiercehealthcarecomhealth-techstellarus-32881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32881. Tech Report: <a href="https://www.fiercehealthcare.com/health-tech/stellarus-rolls-out-marketplace-health-aims" hreflang="en">Stellarus rolls out marketplace to help health plans adopt latest technologies</a>
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

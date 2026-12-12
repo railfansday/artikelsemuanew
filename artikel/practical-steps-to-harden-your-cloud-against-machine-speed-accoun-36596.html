@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical steps to harden your cloud against machine-speed account takeover</title>
+    <meta name="description" content="The latest on security from Google Cloud's Office of the CISO, twice a month. Autonomous systems are changing threat economics and reshaping cloud defense.">
+    <meta name="keywords" content="practical, steps, harden, cloud, against, machine">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/practical-steps-to-harden-your-cloud-against-machine-speed-accoun-36596.html">
+    <meta property="og:title" content="Practical steps to harden your cloud against machine-speed account takeover">
+    <meta property="og:description" content="The latest on security from Google Cloud's Office of the CISO, twice a month. Autonomous systems are changing threat economics and reshaping cloud defense.">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Practical_steps_to_harden_your_cloud_again.max-2500x2500.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/practical-steps-to-harden-your-cloud-against-machine-speed-accoun-36596.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Practical steps to harden your cloud against machine-speed account takeover", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/Practical_steps_to_harden_your_cloud_again.max-2500x2500.jpg"], "datePublished": "2026-12-11T18:20:00", "dateModified": "2026-12-12T05:39:58.425277", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/practical-steps-to-harden-your-cloud-against-machine-speed-accoun-36596.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Practical steps to harden your cloud against machine-speed account takeover", "item": "https://railfansday.github.io/artikelsemuanew/artikel/practical-steps-to-harden-your-cloud-against-machine-speed-accoun-36596.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Practical steps to harden your cloud against machine-speed account takeover?", "acceptedAnswer": {"@type": "Answer", "text": "The latest on security from Google Cloud's Office of the CISO, twice a month."}}, {"@type": "Question", "name": "What are the key details about Practical steps to harden your cloud against machine-speed account takeover?", "acceptedAnswer": {"@type": "Answer", "text": "Autonomous systems are changing threat economics and reshaping cloud defense. Nowhere is that shift clearer today than in the account takeover (ATO) events happening to enterprises across their cloud and SaaS environments."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-11T18:20:00">
+    <meta property="article:modified_time" content="2026-12-12T05:39:58.425277">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Practical steps to harden your cloud against machine-speed account takeover">
+    <meta name="twitter:description" content="The latest on security from Google Cloud's Office of the CISO, twice a month. Autonomous systems are changing threat economics and reshaping cloud defense.">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Practical_steps_to_harden_your_cloud_again.max-2500x2500.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Practical steps to harden your cloud against machine-speed account takeover</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 14 min read (2871 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Practical steps to harden your cloud against machine-speed account takeover%20https://railfansday.github.io/artikelsemuanew/artikel/practical-steps-to-harden-your-cloud-against-machine-speed-accoun-36596.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Practical steps to harden your cloud against machine-speed account takeover&url=https://railfansday.github.io/artikelsemuanew/artikel/practical-steps-to-harden-your-cloud-against-machine-speed-accoun-36596.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>The latest on security from Google Cloud's Office of the CISO, twice a month.</li><li style='margin-bottom:6px;'>Autonomous systems are changing threat economics and reshaping cloud defense.</li><li style='margin-bottom:6px;'>Adversaries are increasingly targeting enterprise environments across all major cloud and SaaS providers, according to Mandiant investigations.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36596"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36596"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36596"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Practical steps to harden your cloud against machine-speed account takeover" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/Practical_steps_to_harden_your_cloud_again.max-2500x2500.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36596">The latest on security from Google Cloud's Office of the CISO, twice a month.</p>
+<p>Autonomous systems are changing threat economics and reshaping cloud defense. Nowhere is that shift clearer today than in the account takeover (ATO) events happening to enterprises across their cloud and SaaS environments.</p>
+<p>Adversaries are increasingly targeting enterprise environments across all major cloud and SaaS providers, according to Mandiant investigations. Identity compromise underpinned 83% of cloud and SaaS intrusions.</p>
+<p>In LLMJacking campaigns, financially-motivated actors hijack cloud credentials, API keys, and billing accounts to resell frontier AI compute, generating six-figure charges in hours.</p>
+<p>Autonomous, agentic offensive frameworks such as ARTEX, Hexstrike, and CAIRN are compressing reconnaissance, exploitation, and credential harvesting from days into minutes.</p>
+<p>Industry observers note that the good news is that defenders still hold a decisive advantage when we combine layered guardrails with clear visibility into our own environments. Security fundamentals matter more than ever in the autonomous era, and will become even more key in 2027.</p>
+<p>To defend against account takeover attacks, we recommend that you focus first on the areas with the biggest blast radius so your security teams can close the most common paths that attackers rely on today.</p>
+<p>As part of our shared fate commitment, we have spent years hardening Google Cloud's baseline protections so customers start from a safer position. These investments include mandatory MFA, secure-by-default organization policies for new organizations, automatic disabling of publicly-leaked service account keys when we detect them, and blocking unrestricted and detected leaked API keys on the Gemini API.</p>
+<p>Those guardrails are making a measurable difference: Weak or missing credentials as an initial access vector in Google Cloud fell from 47.1% in the first half of 2025 to 27.2% just six months later.</p>
+<p>However, even strong platform defaults can’t address every exposure on their own. Attackers consistently move toward what sits outside default guardrails: legacy keys created years ago, unpatched software, self-hosted AI gateways, credentials shared with external tools, developer and agent workflows, and exposed interfaces.</p>
+<p>Today, we’re highlighting guidance on proactive hardening that complements your normal incident response processes. Drawing on frontline lessons from Google Threat Intelligence Group (GTIG), Mandiant, and our Google Cloud Security teams, we recommend organizing your defenses around four primary ATO risk categories:.</p>
+<p>Long-lived credentials held by third parties.</p>
+<p>Long-lived keys with overprovisioned access.</p>
+<p>Continued leaks in development environments.</p>
+<p>Secret store compromises and ARTEX-style agentic attacks.</p>
+<p>Each action below is tagged by implementation maturity level (Basic or Intermediate), modeled after the Google Cloud Minimum Viable Secure Platform (GCMVSP). For exact organization policy constraint names, scope caveats, and audit commands, see the linked documentation below and the companion technical reference.</p>
+<p>Please note that organizations federating with an external identity provider still must enforce phishing-resistant MFA upstream.</p>
+<p>Modern enterprises routinely connect cloud environments to third-party platforms, CI/CD systems, SaaS integrations, and agentic router or gateway services. When those integrations rely on static, long-lived service account keys or API keys, a breach at an external vendor or tool immediately becomes an entry point into your cloud estate.</p>
+<p>To reduce third-party credential exposure, we recommend starting with these high-impact controls:.</p>
+<p>Use organization policies to restrict service accounts. Org policies can block the creation and upload of latest user-managed service account keys, keep automatic disablement enabled when leaked keys are detected, and restrict service account-bound API key creation.</p>
+<p>You can connect external CI/CD tools and cloud workloads through Workload Identity Federation (WIF), limiting allowed external identity providers and enforcing strict attribute conditions that pin exact organizations, repositories, and branches.</p>
+<p>To protect against supply-chain credential theft in CI/CD pipelines, ensure third-party actions are bound to immutable commit SHAs instead of mutable version tags.</p>
+<p>Avoid indefinite keys for third-party services and AI gateways that can’t use federation. Enforce an organization policy that caps service account key expiration at 90 days (2,160 hours) or fewer, aligned with GCMVSP and Security Command Center's built-in rotation checks, and build key rotation and credential hygiene directly into your third-party vendor risk management.</p>
+<p>Restrict Identity and Access Management (IAM) allow policies to your organization's approved principals. This control can prevent adding external accounts to projects and billing accounts. Remember to explicitly include your own organization principal set (omitting it blocks folder and project creation), and block external members in Google Workspace Groups, since domain-restriction policies validate a group's domain rather than the domains of individual group members.</p>
+<p>Where you must matter credentials to an external router or partner, constrain where they can be used. Apply server IP and API target restrictions to API keys, configure Context-Aware Access (CAA) for service accounts to limit traffic to only expected networks, and regularly audit third-party OAuth app scopes in the Google Workspace administrator console.</p>
+<p>Pay particular attention to third-party OAuth Application Access grants holding Google Cloud and broad email and Drive scopes, and revoke unused or over-scoped refresh tokens. Lastly, isolate and patch self-hosted AI routing gateways behind private networks or an Identity-Aware Proxy so unpatched flaws cannot be used to elevate virtual keys into full administrative access.</p>
+<p>Enable Data Access audit logs and provider attribute-mapping logging for Security Token Service so your security team can trace Workload and Workforce Identity Federation exchanges during an investigation.</p>
+<p>It’s important to note that organization policies are not retroactive. Enforcing a policy prevents upcoming risky configurations going forward, so pair policy changes with a targeted audit and cleanup of existing keys, services, and permissions.</p>
+<p>When a credential leaks, its blast radius depends largely on what it is allowed to reach. Too often, we see forgotten service account keys and unrestricted API keys carrying far broader permissions than the workload requires — including the ability to call or enable high-cost generative AI and GPU compute services on projects that were never intended to run those workloads.</p>
+<p>To shrink overprovisioned access and contain financial exposure, focus on these controls:.</p>
+<p>Recent findings suggest that use Cloud Asset Inventory and Activity Analyzer to locate unrestricted API keys, stale service account keys, and dormant service accounts across your organization, and disable or delete anything no longer in use. Apply explicit API target and client (IP, referrer, or app) restrictions to every remaining API key, restrict who holds the API Keys administrator role (which is included in the broad editor role), and migrate Gemini API workloads to Authorization Keys.</p>
+<p>Use organization policies to restrict Google Cloud services and  Gemini models, so a compromised credential can’t quietly spin up high-cost resources. Keep two scope limits in mind:.</p>
+<p>Service-usage restrictions don’t disable APIs already enabled on legacy projects, so audit and turn off unused APIs directly.</p>
+<p>Gemini's allowed-models constraint applies specifically to models listed in model garden — not the Gemini developer API or model registry.</p>
+<p>Enforce the managed organization policy that blocks editor and owner roles on Compute Engine and App Engine default service accounts.</p>
+<p>Since that policy only covers those two roles and does not apply to other broad administrator roles or legacy Cloud Build service accounts, and because Security Command Center's dormant service account detection focuses on user-managed service accounts, we recommend that you proactively audit and strip excessive standing permissions with Policy Analyzer and IAM Recommender.</p>
+<p>Place every billing account inside a Google Cloud organization so administrators can recover control if a billing role is hijacked. Ensure that your billing account admin role has multi-factor authentication, preferably a hardware security token, and monitor all billing account actions.</p>
+<p>Revoke any organization-wide project creator and billing account creator roles, separate billing administrator permissions from developer roles, and set realistic custom API and GPU quotas.</p>
+<p>Be sure to configure spend caps and Cloud Billing anomaly detection rather than relying on notification-only alerts.</p>
+<p>Industry observers note that even a service account with no keys can be abused through IAM. Grant service account token creator and service account user roles only on individual service accounts, never at the project, folder, or organization level.</p>
+<p>We recommend that you disable cross-project service account attachment (remembering this blocks resource attachment, not cross-project token impersonation,) keep service account tokens capped at their one-hour default lifetime, and deploy Principal Access Boundaries (PAB) to confine identities to the specific resources they are meant to access.</p>
+<p>In a recent development, developer workstations, repositories, and agentic coding workflows remain among the most common sources of credential exposure. Human and development-time credentials need just as much discipline as production systems.</p>
+<p id="sec-mid-36596">To prevent development and workforce credential leaks, we recommend these controls:.</p>
+<p>Store application secrets centrally in Secret Manager rather than in source repositories, client-side code, or .env files, and run continuous secret scanning in CI/CD. Follow our Best Practices for Protecting Developer Credentials: Move developers away from standing local keys and plaintext application default credentials (ADC) toward short-lived service account impersonation.</p>
+<p>In CI/CD pipelines, lock down pull_request_target triggers and pin third-party actions (such as GitHub Actions) to immutable commit SHAs instead of mutable version tags.</p>
+<p>Standard SMS and push-notification prompts are routinely bypassed by adversary-in-the-middle (AiTM) phishing, MFA fatigue, and help-desk vishing — as well as OAuth 2.0 device-code phishing and fake session-hijacking portals that trick consumers into pasting active access tokens.</p>
+<p>Require FIDO2 passkeys or Titan Security Keys for all customers (or at minimum for organization administrators, billing administrators, and privileged roles).</p>
+<p>If your organization federates from an upstream identity provider (such as Okta, Microsoft Entra ID, or Ping), enforce phishing-resistant MFA, hardened recovery, and automated SCIM offboarding, disable unnecessary OAuth 2.0 device authorization flows, and require out-of-band verification (such as video or manager approval) for help desk resets.</p>
+<p>Enable Workspace Multi-Party Approval for sensitive super administrator actions such as disabling 2SV, changing SSO settings, or adding super administrators.</p>
+<p>Manage all workforce people through Cloud Identity or Workforce Identity Federation, and use the Transfer Tool for Unmanaged Users to pull existing consumer accounts and orphaned projects under organization governance where policies apply.</p>
+<p>Maintain a small, dedicated pool of break-glass super administrators separate from daily-use accounts (two to 20 depending on enterprise scale, limited to as few as operational resilience allows,) with self-recovery disabled and direct Cloud Identity sign-in that bypasses third-party SSO. Control how third party and internal apps access your Workspace data through OAuth 2.0 in the Workspace Admin Console.</p>
+<p>Because DBSC does not cover gcloud OAuth refresh tokens or local plaintext ADC files, also apply short session controls to CLI/ADC OAuth flows, require Context-Aware Access and Certificate-Based Access (mTLS) where feasible, and replace standing administrator roles with just-in-time, approval-gated elevation in Privileged Access Manager (PAM).</p>
+<p>As we emphasized in our 2027 forecast, shared human accounts and blanket administrator tokens create high-use pathways for prompt injection and lateral movement. Isolate coding agents, MCP servers, and deployed agents using dedicated, least-privilege identities (never a developer's local ADC or the editor role,) and require explicit human approval before any agent can perform IAM, billing, or destructive actions.</p>
+<p>Recent findings suggest that align with the architecture outlined in deploying agents safely in your enterprise. Issue SPIFFE-backed agent identities via Agent Registry with zero long-lived keys, and route LLM and MCP traffic through Agent Gateway with Model Armor prompt-injection screening.</p>
+<p>In a recent development, be sure to initiative migration of Workspace agent workflows to Workspace MCP servers or the Workspace CLI ahead of the Workspace AI Tools Addendum enforcement date on Feb. 1, 2027.</p>
+<p>In recent months, GTIG and Mandiant have tracked threat actors adopting autonomous, agentic offensive frameworks such as ARTEX, Hexstrike, and CAIRN. These tools put LLMs directly in control of scanners, shells, and cloud APIs — probing exposed interfaces, chaining vulnerabilities, raiding secret stores, and escalating privileges far faster than manual, ticket-driven defenses can react.</p>
+<p>Even without a leaked key, an attacker who compromises an internet-facing virtual machine, notebook, or autonomous server (such as Jupyter, Ray, or Ollama) can immediately abuse its attached service account to pull secrets and pivot laterally.</p>
+<p>When adversaries operate at machine speed, your best defense is shrinking what is reachable, isolating secret stores, protecting against destructive extortion, and maintaining tamper-resistant telemetry:.</p>
+<p>Our first lesson from defending Google at scale is always to shrink the attack surface. Enforce organization policies to block unnecessary external IP addresses on Compute Engine VMs, autonomous notebooks, and Cloud SQL instances.</p>
+<p>Place internet-facing applications and administrative interfaces behind Identity-Aware Proxy rather than exposing them publicly, and enforce OS Login on VMs to prevent attackers from adding SSH keys to project or instance metadata for persistence.</p>
+<p>Scope Secret Manager permissions to individual secrets and specific workloads rather than broad, project-wide reader grants, and wrap Secret Manager and sensitive APIs inside VPC Service Controls to block unauthorized exfiltration even if a credential is compromised.</p>
+<p>On GKE, enable Workload Identity Federation and disable legacy metadata endpoints to cut off metadata server token theft from SSRF or remote code execution.</p>
+<p>Modern extortion groups don’t stop at LLMJacking or data theft; they also attempt to delete projects, destroy encryption keys, and wipe backups. Protect critical workloads with project liens, use IAM Deny Policies to block unauthorized project deletion, KMS key destruction, and logging sink deletion, configure CMEK key destruction delays, and maintain immutable backups using Cloud Storage Soft Delete, Bucket Lock, and cross-project Backup Vaults.</p>
+<p>Prevent audit-log exemptions with organization policies, and export both Cloud Audit Logs (verifying that billing account audit logs, which reside on the billing account resource rather than inside projects, are captured) and Google Workspace administrator audit logs to a segregated security project or organization protected by Log Bucket Lock or Cloud Storage retention lock.</p>
+<p>Enable Data Access audit logging services, such as IAM, Gemini, Service Account Credentials, Security Token Service, Secret Manager (to scope which secrets were read after a compromise,) and API Keys, on your high-value investigation services. For more robust coverage, enable throughout your organization projects.</p>
+<p>Keep in mind that developer services, such as Gemini Developer API, don’t offer Enterprise grade features, so to protect your production workloads and access standard Cloud Audit Logs Data Access logging, use Gemini platform.</p>
+<p>Agentic frameworks move fast, but their automated API bursts leave distinct behavioral footprints. If you run Security Command Center Premium or Enterprise, monitor Event Threat Detection and Sensitive Actions for leaked or dormant service account usage, anomalous impersonation, billing administrator removals, and unexpected GPU creation.</p>
+<p>On Security Command Center Standard, you can also use Compliance Manager's built-in key-restriction controls to monitor for user-managed service account keys across your organization.</p>
+<p>Regardless of your Security Command Center tier, enable Cloud Billing Anomaly Detection and configure basic Cloud Logging log-based alerts on high-risk control-plane changes (IAM policy updates, service account key creation, new WIF providers, organization policy edits, high-cost API enablements, billing account changes, and essential contacts edits).</p>
+<p>Keep organization-level security and billing essential contacts verified and domain-restricted so urgent security notifications from Google reach your responders immediately.</p>
+<p>In a recent development, proactive hardening is only half the equation; resilient teams also rehearse what to do in the first 15 minutes after an incident occurs. If you detect unauthorized activity or suspect an account takeover, follow our Respond to Compromised Credentials playbook and report active incidents through your standard Google Cloud Support channels immediately:.</p>
+<p>Sources indicate that contain active access without destroying evidence: Revoke active user sessions and OAuth tokens via the Admin SDK, disable (rather than delete) compromised service accounts and keys, and disable abused autonomous APIs or reduce quotas to zero. Do not delete compromised projects during an active investigation so forensic logs remain intact. Additionally, you can follow our Security Command Center, MCP, and agent skills guide to cleanup of leaked service account keys.</p>
+<p>Check for non-key persistence: Beyond rotating keys and passwords, inspect Cloud Scheduler jobs, Cloud Build triggers, Cloud Run services and functions, Compute Engine startup scripts and SSH metadata, legacy HMAC keys, and legacy storage bucket ACLs. Also review Workspace delegation, OAuth grants, federation pools, service accounts, operating system login, container backdoors, network changes, triggers, and logging filter edits.</p>
+<p>Defending against account takeover is not a one-time checklist — it is a continuous, measured discipline rooted in strong fundamentals and layered controls.</p>
+<p>A practical place to start is running Policy Simulator in combination with org policy in dry run mode on the Basic organization policies across these four categories, inventorying your existing API and service account keys, and verifying your billing IAM bindings and essential contacts.</p>
+<p>For our full 60-control, tiered baseline and hands-on remediation guides, please check out these resources:.</p>
+<p>Complete baseline checklist: Google Cloud Minimum Viable Secure Platform (GCMVSP), including Authentication and Authorization, Organization, and Monitoring, Logging, and Alerting.</p>
+<p>Step-by-step cleanup and remediation: Defend against leaked service account keys with Security Command Center, MCP, and agent skills; and restricting service accounts with organization policies.</p>
+<p>Developer, LLM, and API key security: Best practices for protecting developer credentials, security best practices for LLMs and agents, and Best practices for managing API keys.</p>
+<p>Incident response, resilience, and architecture: Respond to compromised credentials, mitigating ransomware attacks, continuous access and break-glass best practices, and the Google Cloud security foundations blueprint.</p>
+<p>If you require assistance, contact your Technical Account Manager or Google Cloud Support, and review available training on Security and Identity Fundamentals in Cloud Skills.</p>
+<p>For hands-on assistance prioritizing or executing changes, or to access advanced security services, contact your Google Cloud account team.</p>
+<p>By Marc Manzano • 3-minute read.</p>
+<p>By Thomas Kurian • 19-minute read.</p>
+<p id="sec-end-36596">By Jeanette Manfra  • 9-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="doomberg-notes-bitcoin-could-harden-itself-against-quantum-before-32711.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Doomberg Notes Bitcoin Could Harden Itself Against Quantum Before Banks Do</a></li><li><a href="manchester-united-can-be-an-absolute-beast-again-with-saudi-takeo-34840.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Manchester United can be ‘an absolute beast’ again with Saudi takeover</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/products/identity-security/practical-steps-to-harden-your-cloud-against-machine-speed-account-takeover/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="lawfulrat-turns-your-mac-into-a-hidden-remote-workstation-36597.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36597. LawfulRAT turns your Mac into a hidden remote workstati</a></div>
+        <div><a href="frank-elderson-bank-resilience-in-the-age-of-ai-and-emerging-risk-36595.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36595. Frank Elderson: Bank resilience in the age of AI and em &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="doomberg-notes-bitcoin-could-harden-itself-against-quantum-before-32711.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32711. Doomberg Notes Bitcoin Could Harden Itself Against Quantum Before Banks Do
+        </a>
+        
+        <a href="canadian-speed-skater-valrie-maltais-wins-world-cup-bronze-in-nor-36995.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36995. Canadian speed skater Valérie Maltais wins World Cup bronze in Norway
+        </a>
+        
+        <a href="five-key-steps-to-boost-your-personal-finances-in-2027-36947.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36947. Five key steps to boost your personal finances in 2027
+        </a>
+        
+        <a href="do-you-need-a-multi-currency-bank-account-and-what-are-the-best-o-36923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36923. Do you need a multi-currency bank account - and what are the best options?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

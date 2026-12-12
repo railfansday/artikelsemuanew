@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detecting unreported random number generation in scientific papers</title>
+    <meta name="description" content="An anonymous PubPeer comment posted in October has now opened the door to detecting large amounts of unreported random number generator (RNG) usage in scie">
+    <meta name="keywords" content="detecting, unreported, random, number, generation, scientific">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/detecting-unreported-random-number-generation-in-scientific-paper-35051.html">
+    <meta property="og:title" content="Detecting unreported random number generation in scientific papers">
+    <meta property="og:description" content="An anonymous PubPeer comment posted in October has now opened the door to detecting large amounts of unreported random number generator (RNG) usage in scie">
+    <meta property="og:image" content="https://substackcdn.com/image/fetch/$s_!wHcX!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F63d16086-0c72-4b9c-a0b3-50a18e07b538_2400x1260.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/detecting-unreported-random-number-generation-in-scientific-paper-35051.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Detecting unreported random number generation in scientific papers", "image": ["https://substackcdn.com/image/fetch/$s_!wHcX!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F63d16086-0c72-4b9c-a0b3-50a18e07b538_2400x1260.png"], "datePublished": "2026-12-11T21:00:23.201Z", "dateModified": "2026-12-12T05:31:01.624042", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/detecting-unreported-random-number-generation-in-scientific-paper-35051.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Detecting unreported random number generation in scientific papers", "item": "https://railfansday.github.io/artikelsemuanew/artikel/detecting-unreported-random-number-generation-in-scientific-paper-35051.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Detecting unreported random number generation in scientific papers?", "acceptedAnswer": {"@type": "Answer", "text": "An anonymous PubPeer comment posted in October has now opened the door to detecting large amounts of unreported random number generator (RNG) usage in scientific datasets, tables, and vector graphics figures."}}, {"@type": "Question", "name": "What are the key details about Detecting unreported random number generation in scientific papers?", "acceptedAnswer": {"@type": "Answer", "text": "Today Blacklight, a latest research integrity firm, has announced an initial tranche of 500 papers from Europe PMC believed to have unreported RNG usage, after conducting a large-scale screen with a custom code."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T21:00:23.201Z">
+    <meta property="article:modified_time" content="2026-12-12T05:31:01.624042">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Detecting unreported random number generation in scientific papers">
+    <meta name="twitter:description" content="An anonymous PubPeer comment posted in October has now opened the door to detecting large amounts of unreported random number generator (RNG) usage in scie">
+    <meta name="twitter:image" content="https://substackcdn.com/image/fetch/$s_!wHcX!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F63d16086-0c72-4b9c-a0b3-50a18e07b538_2400x1260.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Detecting unreported random number generation in scientific papers</h1>
+        <div class="meta-line">🌐 Source: <strong>Moreisdifferent</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 23 min read (4678 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Detecting unreported random number generation in scientific papers%20https://railfansday.github.io/artikelsemuanew/artikel/detecting-unreported-random-number-generation-in-scientific-paper-35051.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Detecting unreported random number generation in scientific papers&url=https://railfansday.github.io/artikelsemuanew/artikel/detecting-unreported-random-number-generation-in-scientific-paper-35051.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>An anonymous PubPeer comment posted in October has now opened the door to detecting large amounts of unreported random number generator (RNG) usage in scientific datasets, tables, and vector graphics figures.</li><li style='margin-bottom:6px;'>Today Blacklight, a latest research integrity firm, has announced an initial tranche of 500 papers from Europe PMC believed to have unreported RNG usage, after conducting a large-scale screen with a custom code.</li><li style='margin-bottom:6px;'>Now I am following by releasing about 400 papers with my own observations of unreported RNG usage, and open sourcing my detection code.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-35051"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-35051"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-35051"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Detecting unreported random number generation in scientific papers" loading="lazy" src="https://substackcdn.com/image/fetch/$s_!wHcX!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F63d16086-0c72-4b9c-a0b3-50a18e07b538_2400x1260.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-35051">An anonymous PubPeer comment posted in October has now opened the door to detecting large amounts of unreported random number generator (RNG) usage in scientific datasets, tables, and vector graphics figures.</p>
+<p>Today Blacklight, a latest research integrity firm, has announced an initial tranche of 500 papers from Europe PMC believed to have unreported RNG usage, after conducting a large-scale screen with a custom code.</p>
+<p>Now I am following by releasing about 400 papers with my own observations of unreported RNG usage, and open sourcing my detection code. Derik Kauffman, the founder of Blacklight, first tipped me off to this method about 6–7 weeks ago, and I promised him I would not reveal anything about it until after he made his announcement.</p>
+<p>Derik and I have been chatting regularly since August about our shared interest in how AI can be used for research integrity. In October we both received funding through Lightcone Commons to work on scaling deep paper auditing (forensic metascience) using AI.</p>
+<p>It’s worth pointing out that Derik learned about the PubPeer comment from this Substack post by Neuroskeptic, so really this is all due to them! Thank you Neuroskeptic for your eagle eye on PubPeer.</p>
+<p>But first, what was so remarkable about that PubPeer comment?</p>
+<p>The PubPeer comment concerns data from the following figure from a 2026 Nature Biomedical Engineering article:.</p>
+<p>Recent findings suggest that this is a vector graphic, which means the points are specified numerically to high precision within the PDF. These are the sorts of graphics you can zoom in on and they seem to magically stay high resolution.</p>
+<p>The PubPeer commenter goes on to describe how the points in the graphic can be generated using a random number generator in NumPy after setting a seed of 42 using np.random.seed(42).</p>
+<p>Sources indicate that the generated numbers match the coordinates extracted from the figure to within 3 decimal places. Only the x-coordinate here is generated. When plotted, the figure’s and the generated x-coordinates are indistinguishable:.</p>
+<p>According to recent reports, the way these numbers were generated was actually a bit complex. Within each group, they were generated as follows after setting the “seed” to 42:.</p>
+<p>300 values from Normal(center, 3).</p>
+<p>80 values from Normal(center, 6).</p>
+<p>10 values from center + Uniform(10, 14).</p>
+<p>10 values from center - Uniform(10, 14).</p>
+<p>The complexity of the generation algorithm suggests that the commenter might be an insider. It seems nearly impossible that a sleuth could have figured this out. The fact that they use an anonymous account handle suggests they may be afraid of retaliation for exposing the random number generator usage.1.</p>
+<p>While by default NumPy uses a random seed drawn from your system’s default random number source, the number 42 is often used as an example seed in Python tutorials and example code. Apparently some customers think that using the number 42 is a best practice, while many others just copy-paste code from online tutorials that includes the np.random.seed(42) statement.</p>
+<p>By setting the random seed, the random number generator generates the exact same sequence of numbers every time. For 42, that sequence looks like this:.</p>
+<p>0.37454012, 0.95071431, 0.73199394, 0.59865848, 0.15601864, 0.15599452, 0.05808361, 0.86617615, 0.60111501 ….</p>
+<p>On October 23, Matteo Lisi posted on Bluesky about how he determined the parameters used to generate data in a scatterplot. He notes that their group suspected something was wrong with the plot because the data didn’t match what was reported in the paper. They guessed that it was from the NumPy generator with seed 42. After vibecoding a search algorithm, they swiftly found a match. Matteo dutifully posted his finding on PubPeer.</p>
+<p>Based on the original PubPeer comment, Derik Kauffman from Blacklight started screening the vector graphics from the open access PDFs that are available in Europe PMC (about nine million total).</p>
+<p>It has been revealed that the basic process is quite simple — you generate a large number of random number generator sequences from different random number generators and seeds, you extract the coordinates of the points from the vector graphics, and then you see if the sequence of coordinate points correlates with any of the random number generator sequences. Here’s a simple illustrative example of something I found:.</p>
+<p>Pretty soon Derik was finding hits. About two weeks later, I decided to give it a crack. It turns out that searching for a correlation between two strings of numbers is the sort of operation that is perfectly suited for GPUs, so my code runs almost entirely on a GPU in my desktop at home (I am lucky enough to have an RTX 5090 GPU for this, on loan from RaDVaC).</p>
+<p>I ran my script on the tables in the Europe PMC corpus, the vector graphics, and as many supplementary files as I could. The entire run took something like 8–9 days on the RTX 5090 GPU.</p>
+<p>Here’s a breakdown of the random number generators I found being used, unreported:.</p>
+<p>Here are the most common seeds used:.</p>
+<p>MATLAB is pretty unique because all random number generators in MATLAB use the same seed by default.2.</p>
+<p>The “hit rate” from my code is very low. After screening data from tables, vector graphics, and supplementary files for about eight million open access papers downloaded from Europe PMC, I ended up with 419 papers with “top-level” findings (77 from data tables, 237 from supplementary files, and 105 from PDF vector graphics). That corresponds to a “hit rate” of about 5 findings per 100,000 papers (0.0052%).3.</p>
+<p>Derik told me his hit rate for Nature Communications papers in the Europe PMC corpus is 0.45%. That is much higher my hit rate for Nature Communications, which was 0.073%.</p>
+<p>Sources indicate that derik hasn’t scanned as many papers as I have so far (his article references “over one million”), but he’s scanning them much deeper — testing for many more seeds, more types of generators, and likely more ways the random numbers might be used.Recall how I noted we were both scanning the same papers and supplementary files from Europe PMC. That is largely true, but Derik also did a some more from Nature that are not in Europe PMC from what I understand.</p>
+<p>The overlap between our findings is not that high:.</p>
+<p>It has been revealed that now I will discuss a few cases I’ve looked at. I tried to select some of the more interesting and impactful-looking ones:.</p>
+<p>It has been revealed that xiangyu Zhu, Qiu Han, Lei Xia, Jin Shang, Xianliang Yan. “Efficacy of two hemodialyses in patients with chronic renal failure complicated by massive intracerebral hemorrhage”. Annals of Clinical and Translational Neurology. 10(7), 1186–1199, 2023.[View in Metascience Observatory Explorer] [GitHub reproduction repo].</p>
+<p>This paper reports on a randomized trial from hospitals in Huai’an and Xuzhou, China. It was not preregistered. The work compares two kinds of dialysis in patients with chronic kidney failure who also had a large bleed in the brain: continuous veno-venous hemofiltration (CVVH) and intermittent hemodialysis (IHD). Two groups of 30 patients were analyzed.</p>
+<p>Each patient’s edema volume is plotted as a dot in the box plots of Figures 5, 6, and 7.</p>
+<p>The day 7 and day 14 edema volumes are reproduced by R’s random number generator with seed 1, across Figures 5, 6, and 7.</p>
+<p>In a recent development, the paper’s Methods section claims the volumes were measured on CT scans using the popular 3D Slicer software. There is no mention of any volumes being simulated. Three figures contain randomly generated points. Here’s one:.</p>
+<p>These edema volumes matter because some of the headline results mentioned in the abstract involve the volumes at days 7 and 14. To quote:.</p>
+<p>Recent findings suggest that “Moreover, in the CVVH group, (i) the NIHSS scores on postoperative days 3 and 7 were higher than those on postoperative day 1; (ii) there was no significant difference in NIHSS scores between days 14 and 1; and (iii) no significant difference in cerebral edema volume was found between postoperative days 1 and 3, 7, and 14. In the IHD group, the NIHSS scores and cerebral edema volume on postoperative days 7 and 14 were significantly higher than those on postoperative day 1.”.</p>
+<p>Sources indicate that the paper argues that CVVH controls fluid balance better, leading to less edema (brain swelling). This seems like the sort of finding that could affect clinical practice.</p>
+<p>Sources indicate that I emailed the authors and relevant journal editors about this matter on November 20. On November 26 the two corresponding authors, Qiu Han and Xianliang Yan, emailed back, saying:.</p>
+<p>It has been revealed that “We are conducting a full internal review and compiling all retrievable materials. We will complete our assessment and provide a formal response together with all available supporting documents within a reasonable timeframe. We will notify you promptly if any important finding emerges during our review.”.</p>
+<p>Recent findings suggest that I haven’t heard anything since. Additional information from the authors could change the interpretation of these observations. If I learn anything further about this case from the authors I will post it here, with their permission.</p>
+<p>It has been revealed that hongyin Lin, Quanhui Tan. “Meta-analysis of efficacy and safety of Yttrium-90 radioembolization (TARE) in the treatment of advanced hepatocellular carcinoma”. Frontiers in Nuclear Medicine. 6, 1784215, 2026. [View in Metascience Observatory Explorer][GitHub reproduction repo].</p>
+<p>Recent findings suggest that this case kinda blew my mind. It’s a meta-analysis on some sort of radiotherapy for treating liver tumors. The abstract starts off with this sentence:.</p>
+<p>“Transarterial radioembolization (TARE) using Yttrium-90 microspheres has emerged as a promising locoregional therapy for patients with advanced hepatocellular carcinoma (HCC).”.</p>
+<p>I asked Claude Fable if this is true, and it stated:.</p>
+<p>“Mostly not true as written. TARE is heavily studied and in routine use, but in advanced HCC specifically, every completed phase 3 trial I found failed to show a survival benefit.”4.</p>
+<p>In a recent development, now, here’s what my rng-detect code found: Table 1 (“Characteristics of included studies.”) has 40 rows. In that table the columns Year, Country/Region, Sample Size(TARE), Mean Age(years), and ~half of Male(%) match numbers generated by NumPy’s legacy generator after np.random.seed(42).</p>
+<p>The code to reproduce the columns looks like this:.</p>
+<p>In a recent development, none of the 40 studies in Table 1 are in the reference list, which is against standard practice for meta-analyses. Furthermore, the counts of studies by type in the text do not match what is in Table 1. (For instance, the text says there were 22 studies using glass microspheres, while Table 1 only has 19.).</p>
+<p>According to recent reports, when I found these challenges, the article already had a comment on PubPeer from about two months prior. The comment points out that many of the DOIs in the references are incorrect.</p>
+<p>According to recent reports, altogether, we have what appears to be a completely fake meta-analysis. The fact that this got through editorial review and peer review at Frontiers in Nuclear Medicine is a bit telling, but also not that surprising.</p>
+<p>Recent findings suggest that according to Fable, the two authors on the study have no obvious relation to the subject at hand, as far as can be gleaned from publicly accessible sources. So it’s unlikely this got past the editor just on the basis of the prestige of the authors.</p>
+<p>Sources indicate that to their credit, Frontiers did move to retract the article relatively swiftly – they emailed me about the retraction decision on November 24, just three days after I emailed them, and I think the retraction went live a few days later. The fast retraction may partly be due to the prior PubPeer comment, which Frontiers had acknowledged receiving with their own comment on PubPeer.</p>
+<p>According to recent reports, while the retraction went up promptly, I’m still waiting for the formal retraction notice to be published, which they mentioned will credit me. Furthermore, no notification of the article’s retraction appears on PubMed even weeks later, which is really a travesty.</p>
+<p>Sources indicate that ernesto De la Paz, et al. “A self-powered ingestible wireless biosensing system for real-time in situ monitoring of gastrointestinal tract metabolites”. Nature Communications. 13, 7405, 2022. [View in Metascience Observatory Explorer][GitHub reproduction repo].</p>
+<p>Recent findings suggest that this case includes some authors from the University of California San Diego who appear to be quite big in their field. The last author, Patrick P. Mercier, has an h-index of 60, and the corresponding author, Joseph Wang, has an h-index of 228, with works cited 203,318 times according to Google Scholar. The paper has been downloaded 40,000 times.</p>
+<p>Sources indicate that the paper describes a capsule that is swallowed, measures glucose in the gut, and sends the reading out wirelessly. UCSD put out a glowing press release about this biosensor:.</p>
+<p id="sec-mid-35051">Figure 4 purports to show data from the device working in pigs: intestinal glucose tracked for several hours after a glucose dose. The device gives data every 5 seconds. The data behind this figure appears in a supplementary file, and that’s what was analyzed by the rng-detect code.</p>
+<p>My rng-detect code found that the data behind the three “IGL” curves can be reproduced using the default Mersenne Twister RNG in MATLAB seeded with the default seed (5489 internally, “0” in the code).</p>
+<p>It has been revealed that the exact way these numbers get reproduced is a bit complex because the numbers are generated along a set of piecewise linear line segments with random noise added. Across the three panels a total of 25 line segments are used, and the segments have different sizes. You might wonder with all the possible segments and many possible choices of segment size and seed if the RNG outputs might have been fit to the data somehow. Claude assures me this is not possible. Even for one of the smaller blocks, with 42 cells, the chances of the data for that block alone matching was estimated to be 10⁻¹²⁵ by Claude. The chance of all the noise on all the blocks matching the outputs from the generator is even lower. Keep in mind these are floating point numbers with five decimal places, and the “replay code” generates them exactly.</p>
+<p>In a recent development, I asked Claude to overlay the data from the supplementary file onto the graphs from the paper. The lines don’t match perfectly:.</p>
+<p>Claude says that the difference between the blue line and plotted points is just a “small offset” in the case of Figures 4(ii) and 4(iii), but there appear to be more substantial differences between the two lines in Figure 4(i).</p>
+<p>Industry observers note that so what is going on here? It’s quite possible the data in the paper’s figures is real, but the supplementary file instead gives data from a random number generator “simulation” meant to recreate the data in the images. I have emailed the authors to ask them about this. If they give a clarification I will update this post promptly with it.</p>
+<p>In a recent development, I want to emphasize that we should not treat this paper as fake based on this! It’s possible the authors will present the true underlying data or clarify what has happened. If I hear back, I’ll enhancement this post.</p>
+<p>It has been revealed that zhiyao Mao, et al. “Tissue-specific regulation of a sugar transporter mediates both resistance and tolerance responses to attack from a leafminer in potato”. Science Advances. 11(44), eadx5951, 2025. [View in Metascience Observatory Explorer] [GitHub reproduction repo].</p>
+<p>In a recent development, this paper comes from Zhejiang University and the Chinese Academy of Sciences. Its co-corresponding author is Ian T. Baldwin, who has an h-index of 133 according to Google Scholar. He’s apparently a well-regarded ecologist, judging by his Wikipedia page.</p>
+<p>The paper argues that when larvae of the potato tuber moth eat a potato leaf, the plant does two things at once: young leaves grow faster to make up for the damage, and sugar builds up in the leaf, which makes the leaf more resistant to the larvae. The sugar transporter SWEET11 is stated to control both responses.</p>
+<p>Recent findings suggest that both parts of this argument rest on data that come out of R’s random number generator. When I analyzed the supplementary file, I found that the data for six figures could be generated with a few lines of R code: Figures 1I, 5B, S1, S6, S12, and S22.</p>
+<p>It has been revealed that figure 1I is perhaps the most notable of the bunch. It shows how much the larvae weighed after feeding on leaves that were left alone (Ctrl), wounded and treated with water (W + W), or wounded and treated with the larvae’s own oral secretions (W + OS) to mimic an attack.</p>
+<p>All 216 data points underlying the bars in the “elicited mature leaf” panel can be generated with R’s random number generator after set.seed(1234). The code is short:.</p>
+<p>These values matter because they are the paper’s main evidence that an attack makes the mined leaf more resistant. The Results section states:.</p>
+<p>“Herbivory elicitation (W + OS) to mature leaves significantly reduced leaf damage (up to 37.5 ± 10.1%, P = 0.035) and larval growth (up to 28.4 ± 2.6%, P = 8.7 × 10⁻¹²)”.</p>
+<p>Claude recalculated these numbers using the data and got the exact same figures.</p>
+<p>In a recent development, another claim the paper makes is that it is the sugar that makes the leaf resistant. To test this, the authors fed sugar into the stems of the plant and put larvae on the leaves. In Figure 5B, the larval masses at 25 and 50 mM sucrose come from the same random number stream, and so do the glucose and fructose results at 25 and 50 mM in Figure S12. These six columns sit back to back in the stream with no gap between them, and any draw that would have given a larva less than 0.1 mg was skipped.</p>
+<p>The paper never says any values were simulated to represent actual data, and its data statement says all data needed to evaluate the conclusions “are present in the paper and/or the Supplementary Materials.”.</p>
+<p>In a recent development, the relevant editors and corresponding authors were recently emailed about this. A response from the authors could change the interpretation of these results. If I get a response I will post it here, with their permission.</p>
+<p>It has been revealed that cheng Lu, Chuan Liu, Gang Qin, and Guangqing Song. “Mediterranean diet enhances endurance training adaptation through gut microbiota-derived short-chain fatty acids”. Frontiers in Nutrition. 13, 1795528, 2026.[View in Metascience Observatory Explorer][GitHub reproduction repo] [Zenodo dataset].</p>
+<p>Recent findings suggest that this paper reports a 12-week randomized controlled trial in 60 competitive endurance athletes from Haihua College in China and Hanyang University in South Korea. It was not preregistered. Half of the participants were put on a Mediterranean diet and half on a control diet, and everyone followed the same training program. The authors then measured gut bacteria, short-chain fatty acids (SCFAs) like propionate and butyrate in the blood, and VO2max, which is a standard measure of aerobic fitness.</p>
+<p>Industry observers note that the claim is right in the title: the Mediterranean diet improves endurance training through the SCFAs made by gut bacteria. That sounds like the kind of finding that ends up on fitness bro YouTube videos and in diet books and sports nutrition advice.</p>
+<p>The Metascience Observatory’s rng-detect code flagged data underlying two figures.</p>
+<p>Figure 2B is a Principal Coordinates Analysis (PCoA) of the gut microbiome, where “each point represents an individual sample”.</p>
+<p>The x and y coordinates for all four sets of points can be generated from calls to MATLAB’s randn() with a seed of 123.</p>
+<p>Figure 4 shows each athlete’s change in propionate (4A) or butyrate (4B) plotted against their change in VO2max (55 dots per panel). Once again, the x and y for each point can be reproduced by MATLAB’s randn(), this time with a seed of 456.</p>
+<p>The code to reproduce Figure 4 is short:.</p>
+<p>Now look at what the abstract indicates:.</p>
+<p>Sources indicate that “VO2max improvement was greater in the Mediterranean diet group (2.4 ± 1.6 vs. 1.3 ± 1.4 mL/kg/min; adjusted difference: 1.1 mL/kg/min; 95% CI: 0.3–1.9; p = 0.006; Cohen’s d = 0.73).”.</p>
+<p>Those numbers, 2.4 ± 1.6 and 1.3 ± 1.4, are exactly the means and standard deviations used in the code above.</p>
+<p>But they are not the mean and SD of the dots that ended up in the figure, which are 2.24 ± 1.83 vs 1.56 ± 1.73.</p>
+<p>Industry observers note that this is exactly what you’d expect to see if someone decided what the answer should be and then tried to generate points to match that. (Because the generated points are a finite draw from the distribution, the summary stats from that draw are not expected to match the summary statistics used exactly.).</p>
+<p>In a recent development, there is a more innocent explanation, however. It’s also possible they ran the trial correctly and generated summary statistics but then lost the raw data file. Then, they decided to generate “simulated raw data” using the summary statistics. Or maybe, to avoid revealing patient-level data, they simulated the results. This sort of data does not seem like personally identifiable information, but maybe they wanted to be extra cautious and not reveal any raw data.</p>
+<p>According to recent reports, the data availability statement says “the data presented in the study are deposited in the Zenodo repository.” As part of this investigation I had Claude look at the data. Buried on the last sheet of the spreadsheet it says:.</p>
+<p>“Purpose: Synthetic practice dataset designed to match the manuscript’s reported statistics; not real participant data.”.</p>
+<p>Recent findings suggest that so it appears the data was simulated on purpose to match the trial’s statistics, but this wasn’t explicitly stated in the paper. Claude says this is an ethical concern and a misrepresentation issue according to “Frontiers’ data policy and COPE guidance”.</p>
+<p>Clearly this is an issue, but in my mind it does not seem quite as bad from an ethics perspective if the trial was indeed run correctly and the summary stats are from the trial data. There are legitimate reasons to share a simulated dataset, for instance to avoid sharing personal health when it could be used to identify people, or when you don’t have permission to share de-identified health information.</p>
+<p>The relevant editors and corresponding authors were recently emailed about this. A day later one of the authors emailed me saying the authors had agreed the article should be retracted.</p>
+<p>One of the things that I am hoping to do as part of my “scaling forensic metascience” work is study how the density of particular errors per paper varies across journals and across fields, years, funders, and countries of origin.</p>
+<p>In a recent development, in that spirit I decided to do a bit of analysis of the data I have on hand so far from my detector’s run across Europe PMC. First I looked at how many “top-level” hits I had per journal:.</p>
+<p>It is not surprising to see Nature Communications, PLOS ONE, and Scientific Reports on top since they are all megajournals that publish large quantities of papers each year.</p>
+<p>More importantly, though  PLOS ONE requires that authors share the data behind every figure, and Nature Communications often requires this as well.</p>
+<p>So the fact certain journals rank highly should not be interpreted as a bad thing, in fact, it a sign of a good thing.</p>
+<p>If we normalize by the total number of papers these journals have in the Europe PMC corpus between 2000–2026, we get a somewhat different ranking:.</p>
+<p>We estimate that the true percentage of empirical papers with random numbers presented as data is over 1%, and we’re working to close that detection gap.</p>
+<p>Industry observers note that at first I balked at “over 1%” given how low my detector’s hit rate was during my sweep. However, as I thought about it more, a 1% figure might be plausible. Time for some Fermi estimation:.</p>
+<p>A 2022 article reported that 8% of ~6,800 Dutch researchers surveyed to fabricating or falsifying data in the previous three years. And that’s in the Netherlands, not in China, India, Saudia Arabia, or Egypt, where retraction rates are the highest.</p>
+<p>James Heathers estimates that 14% of papers contain at least one bit of falsified data.</p>
+<p>If we go with a more conservative estimate of 10% of papers containing fabricated data, and assume 30% of those involve using RNG, that would put the RNG usage rate at 3%. Of course, most papers do not share code or data. Claude estimates that overall only about 5% of papers share data (up to 15% in PubMed Central now). If we use the 5% figure, we get 0.15% of papers having numbers from a random number generator in a dataset. If we include vector graphics, which are becoming more and more common, that bumps up the hypothetical fraction of papers with published but unreported RNG data, maybe to 0.2%.</p>
+<p>In a recent development, of course, most RNG usage is probably using a random seed, not a fixed seed that is a small digit integer. So the number of papers with detectable unreported usage is maybe 0.05%.</p>
+<p>OpenAlex indexes roughly 517 million scholarly works (journal articles, conference papers, books, datasets, theses, and preprints), including about 66 million full-text open-access PDFs.</p>
+<p>If we assume a conservative hit rate of 0.025% with deeper screening than what I did, that means there are potentially 16,500 papers with unreported random number generator usage out there to be found.</p>
+<p>Even within Europe PMC there are almost surely hundreds of more cases waiting to be found.</p>
+<p>It’s also worth pointing out that AI might be able to improve on techniques cryptographers and mathematicians have developed for determining the seed used for a string of numbers from the widely-used Merssenne Twister algorithm. (See this video I had Opus 5.5 make on the Mersenne twister and figuring out the seed used).</p>
+<p>In the interest of following open science best practices and speeding up the surfacing of unreported RNG usage, today I am open-sourcing my rng-detect codebase, for both commercial and non-commercial use.Feel free to give the codebase to your AI agent and ask how it can be used and improved upon. Fork the code, submit pull requests, all that stuff. Or just create your own - vibecoding is fun and Claude Code is cheap.</p>
+<p>I have also developed a custom review webapp designed to help review findings, which I’ve also open sourced (it can be found under “webapp” in this repo).</p>
+<p>Industry observers note that that remarked, my rngdetect is able to detect the RNG usage in this case, and Derik’s detector flags this case also. My detector clearly flags and surfaces the normal distribution draws to the user. The code also detects the uniform draws, but labels their correlation as “weak”. However, it’s worth noting that supplied this case to Claude Code as an example, and it built the detector to work on it, so the code is clearly going to be a bit “overfit” to this example. Still, it’s possible the PubPeer user found the concern via a code.</p>
+<p>It has been revealed that having a lot of people always using the same random seed is very bad practice for research writ large. However, it sort of makes sense because MATLAB is used heavily for teaching, and for classroom demonstrations it’s helpful if code gives the same results every time it is run.</p>
+<p>Here “top-level” findings are findings where an AI agent (Sonnet 5.5) has determined that the random number generator usage was undisclosed and doesn’t have an innocent explanation, like adding jitter to a violin plot, or a dummy dataset that was accidentally included alongside the paper’s actual data. So far I have reviewed 34 of these cases myself. In 33/34 of these cases (97%) Sonnet has been correct that there was an glitch, although the importance of the findings varies enormously from case to case.</p>
+<p id="sec-end-35051">For those interested, here’s a Claude artifact showing Fable’s analysis of the trials.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="more-than-1000-nasa-volunteers-have-co-authored-scientific-papers-31958.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">More Than 1000 NASA Volunteers Have Co-Authored Scientific Papers</a></li><li><a href="hundreds-of-papers-report-randomly-generated-numbers-as-data-36090.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Hundreds of papers report randomly generated numbers as data</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://moreisdifferent.blog/p/detecting-random-number-generator" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="10-books-like-the-housemaid-you-should-read-next-35052.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #35052. 10 Books Like ‘The Housemaid’ You Should Read Next</a></div>
+        <div><a href="karman-industries-raises-320m-at-16b-to-cool-data-centres-without-35050.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #35050. Karman Industries raises $320M at $1.6B to cool data ce &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="more-than-1000-nasa-volunteers-have-co-authored-scientific-papers-31958.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #31958. More Than 1000 NASA Volunteers Have Co-Authored Scientific Papers
+        </a>
+        
+        <a href="how-venture-debt-is-supporting-the-next-generation-of-healthcare--36574.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36574. How venture debt is supporting the next generation of healthcare and life sciences success stories
+        </a>
+        
+        <a href="wind-and-solar-drive-99-of-latest-global-power-generation-reshapi-36420.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36420. Wind and Solar Drive 99% of Latest Global Power Generation, Reshaping Risk Landscape
+        </a>
+        
+        <a href="building-the-next-generation-of-multimodal-ai-experiences-with-fa-36201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36201. Building the next generation of multimodal AI experiences with fal in Microsoft Foundry
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show HN: I built a retro game console for my kids</title>
+    <meta name="description" content="Sources indicate that TL;DR: Skiva is a home-built retro console where each game is represented by a 3D-printed mini-vinyl with an embedded NFC tag. Each k">
+    <meta name="keywords" content="show, built, retro, game, console, kids">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/show-hn-i-built-a-retro-game-console-for-my-kids-35042.html">
+    <meta property="og:title" content="Show HN: I built a retro game console for my kids">
+    <meta property="og:description" content="Sources indicate that TL;DR: Skiva is a home-built retro console where each game is represented by a 3D-printed mini-vinyl with an embedded NFC tag. Each k">
+    <meta property="og:image" content="https://simedw.com/2026/12/10/skiva-retro-console/images/hero-console-zelda.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/show-hn-i-built-a-retro-game-console-for-my-kids-35042.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Show HN: I built a retro game console for my kids", "image": ["https://simedw.com/2026/12/10/skiva-retro-console/images/hero-console-zelda.jpg"], "datePublished": "2026-12-10", "dateModified": "2026-12-12T05:31:00.713147", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/show-hn-i-built-a-retro-game-console-for-my-kids-35042.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Show HN: I built a retro game console for my kids", "item": "https://railfansday.github.io/artikelsemuanew/artikel/show-hn-i-built-a-retro-game-console-for-my-kids-35042.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Show HN: I built a retro game console for my kids?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that TL;DR: Skiva is a home-built retro console where each game is represented by a 3D-printed mini-vinyl with an embedded NFC tag. Each kid has their own character token, daily time allowance and save states. It's powered by a Raspberry Pi 5 running a custom Rust app built on top o"}}, {"@type": "Question", "name": "What are the key details about Show HN: I built a retro game console for my kids?", "acceptedAnswer": {"@type": "Answer", "text": "As my kids are getting older, they want to play more video games. Unfortunately, a lot of games on the iPad are full of ads, parental controls are wonky, and getting the kids to stop playing requires a master's degree in hostage negotiation."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10">
+    <meta property="article:modified_time" content="2026-12-12T05:31:00.713147">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Show HN: I built a retro game console for my kids">
+    <meta name="twitter:description" content="Sources indicate that TL;DR: Skiva is a home-built retro console where each game is represented by a 3D-printed mini-vinyl with an embedded NFC tag. Each k">
+    <meta name="twitter:image" content="https://simedw.com/2026/12/10/skiva-retro-console/images/hero-console-zelda.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Show HN: I built a retro game console for my kids</h1>
+        <div class="meta-line">🌐 Source: <strong>Simedw</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 6 min read (1271 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Show HN: I built a retro game console for my kids%20https://railfansday.github.io/artikelsemuanew/artikel/show-hn-i-built-a-retro-game-console-for-my-kids-35042.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Show HN: I built a retro game console for my kids&url=https://railfansday.github.io/artikelsemuanew/artikel/show-hn-i-built-a-retro-game-console-for-my-kids-35042.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that TL;DR: Skiva is a home-built retro console where each game is represented by a 3D-printed mini-vinyl with an embedded NFC tag.</li><li style='margin-bottom:6px;'>As my kids are getting older, they want to play more video games.</li><li style='margin-bottom:6px;'>I also missed some of the games from my own childhood.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-35042"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-35042"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-35042"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Show HN: I built a retro game console for my kids" loading="lazy" src="https://simedw.com/2026/12/10/skiva-retro-console/images/hero-console-zelda.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-35042">Sources indicate that TL;DR: Skiva is a home-built retro console where each game is represented by a 3D-printed mini-vinyl with an embedded NFC tag. Each kid has their own character token, daily time allowance and save states. It's powered by a Raspberry Pi 5 running a custom Rust app built on top of libretro.</p>
+<p>As my kids are getting older, they want to play more video games. Unfortunately, a lot of games on the iPad are full of ads, parental controls are wonky, and getting the kids to stop playing requires a master's degree in hostage negotiation.</p>
+<p>I also missed some of the games from my own childhood.</p>
+<p>Industry observers note that over the summer I started building a simple game console. I wanted each game to be represented by something physical, each kid to have their own time limits, and saving to be effortless.</p>
+<p>I wanted to get rid of the infamous "I just need to find a save point" defence!</p>
+<p>Industry observers note that the first prototype was a Raspberry Pi 5 (4GB, since 8GB was too expensive), an NFC reader and a stack of blank white NFC cards. The kids would tap their personal card to load their profile, and then tap a shared game card to start playing.</p>
+<p>In a recent development, each profile gets a fixed number of minutes per day. When the time runs out, the console takes a save-state snapshot and stops the game automatically.</p>
+<p>The runtime is written in Rust, using SDL3 for graphics and audio and libretro for the emulators. It currently supports SNES, N64, GBA, and PlayStation. Most of it was straightforward to implement, apart from some N64 performance issues that took a while to iron out. I also built a small companion web dashboard in Elixir with LiveView so I can grant bonus time from my phone.</p>
+<p>It all worked well, but it felt a bit sterile with plain white cards and exposed Raspberry Pi cables sitting under the TV.</p>
+<p>Then on Black Friday I bought my first 3D printer, and we were off to the races.</p>
+<p>I wanted it to look and feel like a proper game console, with physical objects taking the place of menus.</p>
+<p>When one of the kids places their character in the little slot, the console wakes up the TV and switches to the correct HDMI input using HDMI-CEC. They then pick a mini-vinyl from their collection and put it on the turntable to start the game.</p>
+<p>Sources indicate that lift the vinyl off and the game is automatically saved. Put it back on tomorrow and it picks up where they left off. Each kid has their own save states, so they can both play Ocarina of Time without messing up each other's progress.</p>
+<p>According to recent reports, the LED ring around the turntable doubles as a countdown timer. As their time runs out, fewer and fewer LEDs are lit. I've also added a physical pause button, which pauses both the game and the timer.</p>
+<p>According to recent reports, under the hood, there are two PN532 NFC readers connected to separate I2C buses on the Raspberry Pi. The NFC tags themselves don't contain anything interesting; I just use their unique IDs to look up the corresponding game or player.</p>
+<p>This was the first time I'd designed physical hardware like this, so I got a bit carried away at first. I wanted the turntable platter to actually spin, and even thought about letting the kids DJ-scratch the discs.</p>
+<p>Industry observers note that once I figured out the parts I needed, I ordered them and measured everything with my trusty calipers. Quite a few dimensions differed from the datasheets, probably because I mostly bought cheap components.</p>
+<p>For the 3D model I used build123d, a Python CAD library for parametric modelling. Rather than drawing things in a traditional CAD application, you describe the geometry in code. Being able to use variables, functions, and loops to design physical objects felt surprisingly natural coming from software.</p>
+<p id="sec-mid-35042">Sources indicate that I had Gemini generate an interactive 3D view of the CAD model, where I could pull the console apart, inspect individual components and see how everything fit together. I spent quite a bit of time iterating on the design in this view.</p>
+<p>Recent findings suggest that before printing, I used GPT-6.2 Astra to review the CAD geometry. It caught a bunch of small mechanical concerns: clearances around the micro-HDMI port, lid-closing tolerances, and rear latch alignment. It wasn't perfect and occasionally suggested things that weren't physically possible, but it still saved a lot of reprints.</p>
+<p>According to recent reports, putting it all together was fun. It was my first time using brass heat-set inserts, which turned out to be surprisingly easy once you've watched enough youtube videos.</p>
+<p>A few things still didn't survive contact with reality:.</p>
+<p>According to recent reports, scrapping the motor. In the end I removed the turntable motor for v1. The O-ring idler had uneven drag, and despite countless reprints, I couldn't get it to spin smoothly. The motor mount also collided with the stiff front USB-A cable loops when closing the lid, and it was louder than I liked.</p>
+<p>It has been revealed that RF interference on the LEDs. Once the lid was closed, the 12-LED ring around the player token slot started cycling through random colours. Opening the lid would fix the problem. The culprit seemed to be the 13.56 MHz NFC reader sitting right next to it, interfering with the LED data signal.</p>
+<p>It has been revealed that since WS2812B LEDs remember their last colour, there's no reason to keep sending them the same data. Changing the Rust driver to only write to SPI when the pixel buffer actually changes fixed it completely.</p>
+<p>With the console closed up, I printed the multicoloured mini-vinyls and sculpted animal tokens (a cat and a dragon for the kids).</p>
+<p>Recent findings suggest that each disc has an internal circular pocket for a 25 mm NTAG215 coin tag. I pause the print at layer 13 (right before the first bridging layer closes the pocket), drop the tag in, and resume. Pro tip: put a tiny swipe of glue stick on the bottom of the tag first, or the part-cooling fan will blow it right out of the pocket when the print resumes.1.</p>
+<p>According to recent reports, some of the components came in packs, so this is closer to what I spent than the actual cost of building a single console. I've got plenty of spare parts for v2.</p>
+<p>I'm really happy with v1 of this build, and the kids are loving it.</p>
+<p>For a long time I've felt empowered to build whatever software I could imagine, while the physical world always felt much harder to shape.</p>
+<p>With a 3D printer, a couple of LLMs to guide my hand, and cheap off-the-shelf electronics, that barrier feels mostly gone.</p>
+<p>I ordered most of the parts on Thursday, started building on Friday evening and had a working console by Sunday evening.</p>
+<p>I suspect I'll be spending quite a bit of time in front of this 3D printer.</p>
+<p>Learned this the hard way on the first Zelda disc. ↩.</p>
+<p>It has been revealed that dollar figures are at £1 = $1.30. The Pi, power supply, HDMI cable, and microSD are estimates; every other line is what I paid in December 2026. The spinning-platter experiment (N20 motor, DRV8833 drivers, O-rings, and IR sensors) added another £32.47 ($42). ↩.</p>
+<p id="sec-end-35042">Then I write up what worked, what failed, and what I learned. Get the next experiment by email, a few posts a year.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="with-the-results-in-gta-6-is-the-big-winner-of-this-years-the-gam-35131.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">With the results in, GTA 6 is the big winner of this year&#x27;s The Game Awards, and it&#x27;s technically the show&#x27;s biggest winner yet</a></li><li><a href="breaking-8-family-friendly-hotels-in-japan-built-for-curious-kids-35596.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: 8 Family-Friendly Hotels in Japan Built for Curious Kids and Stress-Free Travel</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://simedw.com/2026/12/10/skiva-retro-console/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="teslas-steering-wheel-free-cybercab-starts-giving-rides-in-miami-35043.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #35043. Tesla’s steering-wheel-free Cybercab starts giving ride</a></div>
+        <div><a href="if-you-visited-any-of-these-popular-websites-last-month-your-ipho-35041.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #35041. If You Visited Any of These Popular Websites Last Month &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-8-family-friendly-hotels-in-japan-built-for-curious-kids-35596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35596. Breaking: 8 Family-Friendly Hotels in Japan Built for Curious Kids and Stress-Free Travel
+        </a>
+        
+        <a href="with-the-results-in-gta-6-is-the-big-winner-of-this-years-the-gam-35131.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35131. With the results in, GTA 6 is the big winner of this year's The Game Awards, and it's technically the show's biggest winner yet
+        </a>
+        
+        <a href="your-future-starts-with-what-youve-built-today-37030.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37030. Your future starts with what you’ve built today
+        </a>
+        
+        <a href="19-ways-recent-grads-can-show-their-potential-to-employers-36881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36881. 19 Ways Recent Grads Can Show Their Potential To Employers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

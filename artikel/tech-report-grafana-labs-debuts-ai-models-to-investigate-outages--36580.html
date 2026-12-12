@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures</title>
+    <meta name="description" content="Grafana Labs has introduced two specialized AI models: Grafana O11y-1 Flash, an open weight, purpose-built observability model that builds dashboards, writ">
+    <meta name="keywords" content="tech, grafana, labs, debuts, models, investigate">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-grafana-labs-debuts-ai-models-to-investigate-outages--36580.html">
+    <meta property="og:title" content="Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures">
+    <meta property="og:description" content="Grafana Labs has introduced two specialized AI models: Grafana O11y-1 Flash, an open weight, purpose-built observability model that builds dashboards, writ">
+    <meta property="og:image" content="https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-grafana-labs-debuts-ai-models-to-investigate-outages--36580.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures", "image": ["https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp"], "datePublished": "2026-12-11T12:38:00+00:00", "dateModified": "2026-12-12T05:39:56.239358", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-grafana-labs-debuts-ai-models-to-investigate-outages--36580.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-grafana-labs-debuts-ai-models-to-investigate-outages--36580.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Grafana Labs debuts AI models to investigate outages and catch sile?", "acceptedAnswer": {"@type": "Answer", "text": "Grafana Labs has introduced two specialized AI models: Grafana O11y-1 Flash, an open weight, purpose-built observability model that builds dashboards, writes queries and investigates incidents on a team’s own infrastructure, and Grafana Gavel-1, a family of decision models that’s optimized to read A"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Grafana Labs debuts AI models to investigate outages and catch sile?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, teams want agents to do more, and they want to know what those agents did. According to Grafana Labs’ 2026 State of Observability Report, 80% of respondents are building or operating LLM-powered features, and their top challenges are unclear cost attribution (25%) and un"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-11T12:38:00+00:00">
+    <meta property="article:modified_time" content="2026-12-12T05:39:56.239358">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures">
+    <meta name="twitter:description" content="Grafana Labs has introduced two specialized AI models: Grafana O11y-1 Flash, an open weight, purpose-built observability model that builds dashboards, writ">
+    <meta name="twitter:image" content="https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures</h1>
+        <div class="meta-line">🌐 Source: <strong>Helpnetsecurity</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 4 min read (827 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-grafana-labs-debuts-ai-models-to-investigate-outages--36580.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-grafana-labs-debuts-ai-models-to-investigate-outages--36580.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Grafana Labs has introduced two specialized AI models: Grafana O11y-1 Flash, an open weight, purpose-built observability model that builds dashboards, writes queries and investigates incidents on a team’s own infrastructure, and Grafana Gavel-1, a family of decision models that’s optimized to read AI agent conversations and judge whether the agent did what the user asked.</li><li style='margin-bottom:6px;'>According to recent reports, teams want agents to do more, and they want to know what those agents did.</li><li style='margin-bottom:6px;'>“You should decide how your observability runs, and the AI behind it is part of that decision.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36580"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36580"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36580"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Grafana Labs debuts AI models to investigate outages and catch silent agent failures" loading="lazy" src="https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36580">Grafana Labs has introduced two specialized AI models: Grafana O11y-1 Flash, an open weight, purpose-built observability model that builds dashboards, writes queries and investigates incidents on a team’s own infrastructure, and Grafana Gavel-1, a family of decision models that’s optimized to read AI agent conversations and judge whether the agent did what the user asked.</p>
+<p>According to recent reports, teams want agents to do more, and they want to know what those agents did. According to Grafana Labs’ 2026 State of Observability Report, 80% of respondents are building or operating LLM-powered features, and their top challenges are unclear cost attribution (25%) and unpredictable output quality (23%). The two models address both sides of that: one brings AI to observability, and the other brings observability to AI.</p>
+<p>“You should decide how your observability runs, and the AI behind it is part of that decision. Some of you want to own the AI behind your observability, others prefer a fully managed experience in Grafana Cloud. Either way, you should have access to the best AI for the job. That takes real investment in building models, not just buying access to someone else’s,” mentioned Mat Ryer, Senior Director of AI, Grafana Labs.</p>
+<p>“Running our own agents in production taught us what earns trust: a model that knows the work, and a way to check it. Now you can have both, on your terms.”.</p>
+<p>Grafana fine-tuned Qwen3.8-27B on 11,976 assistant-turn examples from complete working agent sessions generated by running Grafana Assistant through internal evaluation tasks with synthetic data. The model uses Grafana the way Grafana’s own agents do, and teams can use it to:.</p>
+<p>Sources indicate that because it runs on a team’s own infrastructure, sensitive telemetry doesn’t have to go to a third-party model API, and teams may apply their own access controls. Teams decide what data the model can reach, and can adapt it and build their own agents around it under the Apache 2.0 license.</p>
+<p>Industry observers note that on o11y-bench, Grafana’s open benchmark for observability agents, the model got 52 of 64 (81.3%) dashboarding, investigation, and query tasks right in all three attempts, compared with 41 of 64 (64.1%) for the highest-ranking Qwen3.8-27B result on the official o11y-bench 1.1 leaderboard. Because o11y-bench is public and the weights are open, anyone can run the comparison themselves.</p>
+<p>According to recent reports, “We started with a practical question: if we taught a smaller open weight model the work our observability agents actually do, how much more useful could it be to the agents teams already run? That means finding data sources, building dashboards, and investigating incidents. This release is our first answer,” said Sean Porter, Distinguished Engineer, Grafana Labs.</p>
+<p id="sec-mid-36580">“We’re putting observability expertise into a model you can run yourself. We’re publishing the weights under Apache 2.0 so you can adapt it to your environment and use it without sending your telemetry to a third-party model API,” Porter continued.</p>
+<p>Grafana used Fireworks’ inference platform to generate and curate the training data for Grafana O11y-1 Flash, and to serve model candidates for evaluation and internal use.</p>
+<p>“Open models have reached the point where a team that knows its domain deeply can build something specialized and own it. Grafana Labs knows observability, and it taught an open model based on their over a decade of experience,” stated Dmytro Dzhulgakov, co-founder, Fireworks. “We’re glad to supply the inference for generating its data and evaluating its candidates.”.</p>
+<p>AI agents can fail quietly. An agent can be running, answering quickly and still get the answer wrong, with no error to warn anyone, and no team can read every conversation to find out. Grafana Gavel-1 is a family of decision models fine-tuned from open models and optimized to read AI agent conversations and judge whether the agent did what the user asked.</p>
+<p>Recent findings suggest that the largest model, Gavel-1, is fine-tuned from Decider 1.3 and available in Private Preview in Grafana Cloud Agent Observability. The two smaller ones, Gavel-1 Flash (fine-tuned from Decider Flash 1.3) and Gavel-1 Nano (fine-tuned from d3-nano), are open weight, so teams can download and run them on their own infrastructure. Teams can use Gavel-1 to:.</p>
+<p>On JudgeBench, Grafana’s internal test of hundreds of sessions across 94 tasks, Gavel-1 scored 22 points higher than the previous decision model (88 vs. 66 on a 100-point scale), at about a quarter of the estimated cost per session and more than 4 times the speed: a verdict in about 1.1 seconds, compared with 4.5 seconds through the previous model’s API.</p>
+<p>“Handing a task to an agent is the easy part. The hard part is knowing afterward whether it did the job,” said Yasir Ekinci, Principal Software Engineer, Grafana Labs.</p>
+<p id="sec-end-36580">“Our engineers spend their days deciding what ‘working’ means for systems that matter, so building a model that judges whether an agent did the job was a natural step. With Gavel-1, teams get a judgment shaped by that experience,” Ekinci concluded.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-this-luxury-brand-isnt-giving-up-on-its-lower-priced--32654.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: This luxury brand isn’t giving up on its lower-priced models — they are just going electric</a></li><li><a href="tech-report-ledger-silent-as-pre-260-firmware-exposes-bitcoin-tap-33552.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Ledger Silent as Pre-2.6.0 Firmware Exposes Bitcoin Taproot Keys</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.helpnetsecurity.com/2026/12/11/grafana-labs-specialized-ai-models/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-sharepoint-0-day-exploited-2-months-pre-patch-netscaler--36581.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36581. Breaking: SharePoint 0-Day Exploited 2 Months Pre-Patch</a></div>
+        <div><a href="when-the-fix-becomes-the-failure-part-2-an-integrity-compact-for--36579.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36579. When the fix becomes the failure, Part 2: An integrity  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-spacex-debuts-mysterious-us-spy-satellite-to-orbit-fr-34588.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34588. Tech Report: SpaceX debuts mysterious US spy satellite to orbit from California
+        </a>
+        
+        <a href="tech-report-ledger-silent-as-pre-260-firmware-exposes-bitcoin-tap-33552.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33552. Tech Report: Ledger Silent as Pre-2.6.0 Firmware Exposes Bitcoin Taproot Keys
+        </a>
+        
+        <a href="tech-report-exclusive-arcjet-extends-runtime-security-to-shadow-a-32852.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32852. Tech Report: Exclusive: Arcjet extends runtime security to shadow AI, agent identity and content moderation
+        </a>
+        
+        <a href="tech-report-comics-legend-frank-miller-dies-at-69-from-silent-car-32682.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32682. Tech Report: Comics Legend Frank Miller Dies at 69 From ‘Silent’ Cardiovascular Disease
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

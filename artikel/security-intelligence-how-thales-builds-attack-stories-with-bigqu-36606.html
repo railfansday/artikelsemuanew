@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini</title>
+    <meta name="description" content="Data Science Team Lead, Thales Group. The front door to AI in the workplace. Sources indicate that security teams across organizations today don't lack dat">
+    <meta name="keywords" content="security, intelligence, thales, builds, attack, stories">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/security-intelligence-how-thales-builds-attack-stories-with-bigqu-36606.html">
+    <meta property="og:title" content="Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini">
+    <meta property="og:description" content="Data Science Team Lead, Thales Group. The front door to AI in the workplace. Sources indicate that security teams across organizations today don't lack dat">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Partners.max-2500x2500.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/security-intelligence-how-thales-builds-attack-stories-with-bigqu-36606.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/Partners.max-2500x2500.jpg"], "datePublished": "2026-12-11T17:00:00", "dateModified": "2026-12-12T05:40:05.256473", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/security-intelligence-how-thales-builds-attack-stories-with-bigqu-36606.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini", "item": "https://railfansday.github.io/artikelsemuanew/artikel/security-intelligence-how-thales-builds-attack-stories-with-bigqu-36606.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Security intelligence: How Thales builds attack stories with BigQuery Graph and ?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that security teams across organizations today don't lack data—they're overwhelmed by it. They are usually buried in alerts. Every detection tool generates isolated warnings, and AI-driven traffic is accelerating signal volume faster than analysts can triage."}}, {"@type": "Question", "name": "What are the key details about Security intelligence: How Thales builds attack stories with BigQuery Graph and ?", "acceptedAnswer": {"@type": "Answer", "text": "Closing that visibility gap is central to Thales’ data security solutions helping organizations expose threats, reduce data security risks and protect sensitive data. To cut through alert fatigue, Thales CipherTrust Data Security Posture Management uses BigQuery Graph and Gemini to connect disparate"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-11T17:00:00">
+    <meta property="article:modified_time" content="2026-12-12T05:40:05.256473">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini">
+    <meta name="twitter:description" content="Data Science Team Lead, Thales Group. The front door to AI in the workplace. Sources indicate that security teams across organizations today don't lack dat">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Partners.max-2500x2500.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚠️ Warning</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 7 min read (1339 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini%20https://railfansday.github.io/artikelsemuanew/artikel/security-intelligence-how-thales-builds-attack-stories-with-bigqu-36606.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini&url=https://railfansday.github.io/artikelsemuanew/artikel/security-intelligence-how-thales-builds-attack-stories-with-bigqu-36606.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that security teams across organizations today don't lack data—they're overwhelmed by it.</li><li style='margin-bottom:6px;'>Closing that visibility gap is central to Thales’ data security solutions helping organizations expose threats, reduce data security risks and protect sensitive data.</li><li style='margin-bottom:6px;'>In a recent development, "BigQuery Graph has been a game-changer for our threat detection pipeline in the Thales CipherTrust DSPM solution.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36606"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36606"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36606"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/Partners.max-2500x2500.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36606">Data Science Team Lead, Thales Group.</p>
+<p>The front door to AI in the workplace.</p>
+<p>Sources indicate that security teams across organizations today don't lack data—they're overwhelmed by it. They are usually buried in alerts. Every detection tool generates isolated warnings, and AI-driven traffic is accelerating signal volume faster than analysts can triage.</p>
+<p>Closing that visibility gap is central to Thales’ data security solutions helping organizations expose threats, reduce data security risks and protect sensitive data. To cut through alert fatigue, Thales CipherTrust Data Security Posture Management uses BigQuery Graph and Gemini to connect disparate security signals into coherent, actionable attack stories. By modeling security telemetry as a graph and pairing it with Gemini for natural-language insights, Thales helps analysts transform isolated alerts into unified threat intelligence—a pattern that can scale across industries.</p>
+<p>In a recent development, "BigQuery Graph has been a game-changer for our threat detection pipeline in the Thales CipherTrust DSPM solution. It lets us move beyond isolated alerts. By modeling our security signals as a property graph, we run multi-hop traversals in seconds that were previously too costly to compute. Clustering anomalies into attack stories with native BigQuery Graph algorithms, and pairing them with Gemini models, gives analysts actionable threat narratives while streamlining our workflows." - Pete Rubio, VP of Global Engineering, Thales Cybersecurity Products.</p>
+<p>Today, attackers are rapidly shifting their approaches to bypass modern security controls. M-Trends 2026 found that fast-moving criminal handoff time dropped from eight hours in 2022 to a median of 22 seconds. Global median dwell time rose to 14 days from 11 days as attackers pivot across accounts, IP addresses and dual-use tools, giving them a longer window to do damages.</p>
+<p>Recent findings suggest that thales has more than a decade of proven experience detecting behavioral deviations and security weaknesses across enterprise data. Each detection emits a security signal: one observation about an anomalous activity at a specific moment. However, evaluating alerts in isolation hides attack patterns, delays investigation and overwhelms analysts.</p>
+<p>Connecting those signals into attack stories exposed three technical hurdles for Thales:.</p>
+<p>Relational SQL struggles with multi-hop traversal. Relational tables leave relationships buried in join keys, so tracing variable-length attack paths across different entities requires complex joins and recursive queries that slow investigation down.</p>
+<p>Lack of graph algorithms for pattern detections. Identifying structural elements such as central hubs and communities is impractical in SQL, often requiring complex ETL pipelines to dedicated graph databases or using specialized libraries.</p>
+<p>Standalone graph databases add security and operational friction. Copying sensitive telemetry into a separate graph database requires sync pipelines, introduces data lag, expands the governance footprint of regulated data and adds another system to manage and secure.</p>
+<p>In a recent development, A graph model mirrors how attacks unfold and how analysts investigate. Accounts, IP addresses, tools, AI entities and events become nodes, connected by explicit edges in a security knowledge graph.</p>
+<p>Since its security telemetry already lives in BigQuery, Thales chose BigQuery Graph to define a property graph directly over existing tables with zero ETL:.</p>
+<p>One platform, one governed copy. Querying existing BigQuery tables in place eliminates sync pipelines, freshness lag and duplicate copies of sensitive data. Existing row- and column-level access policies apply automatically.</p>
+<p>Recent findings suggest that interoperability between GQL and SQL. With the GRAPH_TABLE operator, analysts combine GQL (Graph Query Language) for multi-hop traversal with SQL for aggregation, time windows and pipelines, building on SQL skills they already have.</p>
+<p>It has been revealed that graph intelligence from Google Research: BigQuery is bringing graph mining’s state-of-the-art graph algorithms (e.g. PageRank, community detection) directly into BigQuery Graph to help teams uncover hidden patterns at scale, faster.</p>
+<p>Consider a hypothetical two-week attack.</p>
+<p>Day 1 (Discovery): A compromised account logs in from an unusual location and explores data of interest.</p>
+<p>Day 4 (Sensitive access): The attacker switches to a second IP address (IP 2) to access private folders and sensitive files.</p>
+<p>Day 7 (Collection): A privileged account uses IP 2 and a dual-use tool to collect files.</p>
+<p>Day 14 (Encryption): The privileged account uses the same tool to modify and encrypt sensitive files.</p>
+<p id="sec-mid-36606">When alerts are triaged individually, these events split across two separate consumers, and analysts miss that both accounts belong to one coordinated attack.</p>
+<p>Figure 1: Without a graph, flat alert queues split the intrusion across two separate owners, hiding that both accounts belong to the same attack.</p>
+<p>BigQuery Graph connects them into one attack story in four steps:.</p>
+<p>Instead of separate GROUP BY queries and unions for users, IPs, and tools, one GQL query applies the same detection logic across all entity types. Matching entities linked to at least two distinct signal types is just one example of the many patterns an analyst might investigate.</p>
+<p>Figure 2: GQL query applies a single rule across consumers, IP addresses and tools, then returns aggregated results.</p>
+<p>It has been revealed that traversing shared edges through IP 2 reveals that the compromised and privileged accounts are connected as part of one attack chain that was previously missed. A second, distinct step is reverse investigation. Once an entity is identified as suspicious, you can then walk backward to their earlier unflagged activities, such as excessive folder listing on Day 1, to expose potential initial reconnaissance. Activity that initially appeared legitimate or merely anomalous gains new meaning when connected to later suspicious behavior.</p>
+<p>Figure 3: Graph traversal connects both accounts through shared IP 2, then walks backward to surface previously unflagged Day 1 reconnaissance.</p>
+<p>Viewing connected events over time helps analysts understand how an attack develops from discovery to sensitive access, collection and encryption, while preserving the connections across accounts, IP addresses and tools. Now analysts can easily go back in time to explore, investigate and explain the full story by connecting the dots.</p>
+<p>Figure 4: The 14-day timeline unfolds attack activities step by step.</p>
+<p>Thales DSPM analyzes billions of security audit logs, generating hundreds of thousands of signals. At that scale, BigQuery Graph algorithms such as strongly connected components automatically isolate attack clusters across the graph, filtering out false positives to surface real attack stories from the alert noise. Thales then uses Gemini to classify the attack types and summarize each cluster's correlated signals into a narrative, helping its customers prioritize investigation workflows and take proactive action.</p>
+<p>Figure 5: Strongly connected-component clustering surfaces distinct attack stories automatically across the broader security graph.</p>
+<p>Industry observers note that thales CipherTrust DSPM behavioral risk solution shows how Thales turned passive logs and overwhelming alerts into clear attack stories by building a security knowledge graph. The same logic of connecting the dots, finding patterns and identifying trends can be applicable to many other use cases. For instance, Curve built a financial transaction graph to detect fraud rings and achieved significant transaction savings. Yahoo built knowledge and context graphs to power media buying agents with auditable agent actions.</p>
+<p>Fraud and anti-money laundering: Connect accounts, devices, IPs and merchants to uncover fraud rings and trace money-mule networks back to their origin.</p>
+<p>Supply chain and manufacturing: Link suppliers, parts, lots and shipments in a digital twin so cross-line defects pinpoint a shared component and narrow recall scope.</p>
+<p>Insurance and healthcare claims: Map patients, providers, pharmacies and addresses to surface collusion rings across individually plausible claims.</p>
+<p>AI agent observability: Build auditable context graphs across agents, tool calls, data sources and policy violations to explain why an agent acted and what data it touched.</p>
+<p>It has been revealed that bigQuery Graph is generally available today. Define a graph over your BigQuery or borderless lakehouse tables across clouds and start connecting the dots:.</p>
+<p>Thales: See how Thales CipherTrust Data Security Posture Management helps protect sensitive data, and explore Thales Cybersecurity products.</p>
+<p>Special thanks to the collaboration between Thales (Islam Heralla, Adam Reichenthal, Michael Gorelik) and Google teams (Michelle Liu, Grégoire Cagnat, Julien Muzard) for their contributions to this blog post and to bringing attack stories to life with Thales CipherTrust DSPM and BigQuery Graph.</p>
+<p>By Henry Scott-Green • 11-minute read.</p>
+<p>By Aimee Catalano • 4-minute read.</p>
+<p id="sec-end-36606">By Himanshu Mehra • 3-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-map-a-large-typescript-codebase-with-a-dependency-g-36173.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Map a Large TypeScript Codebase with a Dependency Graph</a></li><li><a href="announcing-adk-for-kotlin-20-graph-based-workflows-and-production-36124.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/topics/partners/how-thales-builds-attack-stories-with-bigquery-graph-and-gemini/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="github-confirms-customer-data-stolen-in-may-cyberattack-36607.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36607. GitHub Confirms Customer Data Stolen in May Cyberattack</a></div>
+        <div><a href="latest-update-credit-suisse-securities-usa-fined-2250000-by-finra-36605.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36605. Latest Update: Credit Suisse Securities (USA) fined $2, &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="gunman-who-opened-fire-at-islamic-centre-mounted-targeted-attack--36942.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36942. Gunman who opened fire at Islamic centre mounted 'targeted attack' on Muslim community: police
+        </a>
+        
+        <a href="the-question-i-ask-before-anyone-builds-a-mobile-app-36912.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36912. The Question I Ask Before Anyone Builds A Mobile App
+        </a>
+        
+        <a href="merkley-bill-would-phase-out-the-social-security-tax-cap-and-rais-36847.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36847. Merkley Bill Would Phase Out The Social Security Tax Cap And Raise The Investment Tax To 10%
+        </a>
+        
+        <a href="industry-news-a-very-disturbing-game-teen-in-swastika-armor-lives-36832.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36832. Industry News: "A Very Disturbing Game": Teen In Swastika Armor Livestreamed His Attack On Milwaukee Mosque
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

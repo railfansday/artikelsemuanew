@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fewer bits for TinyMoE on an ESP32</title>
+    <meta name="description" content="In a recent development, in the last post I got TinyMoE on the M5Stack CoreS3 down to 0.61 s a token, with a one-expert dense model and a cheaper output he">
+    <meta name="keywords" content="fewer, bits, tinymoe">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/fewer-bits-for-tinymoe-on-an-esp32-36102.html">
+    <meta property="og:title" content="Fewer bits for TinyMoE on an ESP32">
+    <meta property="og:description" content="In a recent development, in the last post I got TinyMoE on the M5Stack CoreS3 down to 0.61 s a token, with a one-expert dense model and a cheaper output he">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjh0l9g6byzll014xm6og.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/fewer-bits-for-tinymoe-on-an-esp32-36102.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Fewer bits for TinyMoE on an ESP32", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjh0l9g6byzll014xm6og.png"], "datePublished": "2026-12-12T05:30:18", "dateModified": "2026-12-12T05:36:49.771824", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/fewer-bits-for-tinymoe-on-an-esp32-36102.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Fewer bits for TinyMoE on an ESP32", "item": "https://railfansday.github.io/artikelsemuanew/artikel/fewer-bits-for-tinymoe-on-an-esp32-36102.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Fewer bits for TinyMoE on an ESP32?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, in the last post I got TinyMoE on the M5Stack CoreS3 down to 0.61 s a token, with a one-expert dense model and a cheaper output head. The biggest part of that time is still the feed-forward blocks, at 0.27 s, and their speed mostly follows how many bytes the board has to rea"}}, {"@type": "Question", "name": "What are the key details about Fewer bits for TinyMoE on an ESP32?", "acceptedAnswer": {"@type": "Answer", "text": "Storing a weight in fewer bits means rounding it to one of fewer levels. Every group of 32 weights shares one scale, and each weight keeps only a small code: 8 levels at 3 bits, 4 at 2 bits, and 3 for ternary. I measured how far the rounded weights end up from the originals, as a share of the weight"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-12T05:30:18">
+    <meta property="article:modified_time" content="2026-12-12T05:36:49.771824">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fewer bits for TinyMoE on an ESP32">
+    <meta name="twitter:description" content="In a recent development, in the last post I got TinyMoE on the M5Stack CoreS3 down to 0.61 s a token, with a one-expert dense model and a cheaper output he">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjh0l9g6byzll014xm6og.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Fewer bits for TinyMoE on an ESP32</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 6 min read (1138 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Fewer bits for TinyMoE on an ESP32%20https://railfansday.github.io/artikelsemuanew/artikel/fewer-bits-for-tinymoe-on-an-esp32-36102.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Fewer bits for TinyMoE on an ESP32&url=https://railfansday.github.io/artikelsemuanew/artikel/fewer-bits-for-tinymoe-on-an-esp32-36102.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, in the last post I got TinyMoE on the M5Stack CoreS3 down to 0.61 s a token, with a one-expert dense model and a cheaper output head.</li><li style='margin-bottom:6px;'>Storing a weight in fewer bits means rounding it to one of fewer levels.</li><li style='margin-bottom:6px;'>Recent findings suggest that rounding a finished model to 2 bits would hurt a lot.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36102"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36102"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36102"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Fewer bits for TinyMoE on an ESP32" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjh0l9g6byzll014xm6og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36102">In a recent development, in the last post I got TinyMoE on the M5Stack CoreS3 down to 0.61 s a token, with a one-expert dense model and a cheaper output head. The biggest part of that time is still the feed-forward blocks, at 0.27 s, and their speed mostly follows how many bytes the board has to read. They're stored at 3 bits a weight. This post tries 2 bits, then ternary weights, where every weight is -1, 0 or +1.</p>
+<p>Storing a weight in fewer bits means rounding it to one of fewer levels. Every group of 32 weights shares one scale, and each weight keeps only a small code: 8 levels at 3 bits, 4 at 2 bits, and 3 for ternary. I measured how far the rounded weights end up from the originals, as a share of the weights' size, on one of the trained feed-forward blocks:.</p>
+<p>Recent findings suggest that rounding a finished model to 2 bits would hurt a lot. But the model is trained through the board's rounding: the training forward pass rounds the weights the same way the board does, so it learns weights that still work after rounding. To compare the widths fairly, I trained the one-expert model at 3 bits, 2 bits and ternary for 3,000 steps each, with the same settings, and scored them in bits per byte, where lower is better:.</p>
+<p>2-bit is about 0.6% worse than 3-bit. Ternary is another 0.3 to 0.9% worse than 2-bit. Training made up for most of the extra rounding error.</p>
+<p>It has been revealed that 0.6% is small, so I checked whether it shows up in what the model writes. Each model carried on from the same prompts 384 times, with the same random seeds, using the board's rounding and its sampling. I gave each pair to three judges, Claude Sonnet, Opus and Haiku, without saying which model wrote which, each judge with its own random order, and asked which was more coherent.</p>
+<p>Industry observers note that none of the judges could tell them apart. If anything they leaned slightly towards 2-bit, but no split was far enough from even to mean anything. Both models still lose the thread within a sentence or two, so in many pairs both texts were equally confused, and a small difference is hard to see. The bits per byte are the better measure, and they say 2-bit is slightly worse.</p>
+<p>According to recent reports, the ESP32-S3 has a vector unit that multiplies 16 pairs of 8-bit numbers and adds them up in one instruction. The 3-bit kernel already unpacks its codes into 8-bit numbers for it, so 2-bit needed a latest layout and kernel, not a new approach.</p>
+<p>Every 128 weights of a row take 32 bytes: two 16-byte vectors, each byte holding four 2-bit codes. To use one of the four, the kernel shifts the vector so that code lands in the top two bits of each byte, and masks off the rest. Read as a signed 8-bit number, each byte is then 64 times the code, so the vector unit can multiply 16 of them at once with no other unpacking. The 64 is divided out afterwards. Here's one step, for 16 weights, from runtime/moe_s3_dot.S:.</p>
+<p>Recent findings suggest that A code of -2 to 1 stands for a weight of -1.5 to 1.5 scales, a half step off the code, so the C side adds half the sum of the activations to each group's total. The kernel is checked on the board against a plain C version of the same sums, and they match exactly.</p>
+<p id="sec-mid-36102">That's 7% less time a token. The feed-forward weights went from 3.9 MB to 2.8 MB, 30% fewer bytes, but took only 15% less time, so reading them wasn't the whole cost.</p>
+<p>The 3-bit timing is from the 10,000-step model on the board, and the 2-bit one from the 3,000-step model, but time a token doesn't depend on training: the two are the same size.</p>
+<p>According to recent reports, ternary weights are popular because of what they allow on other hardware. With every weight -1, 0 or +1, the model never has to multiply: each input is added, subtracted or ignored. And 45% of the weights in the trained model are 0, so nearly half the work could be skipped.</p>
+<p>Recent findings suggest that so what decides the speed is still the bytes read. Stored in 2 bits, ternary reads exactly as many bytes as 2-bit and would run at the same speed, for a slightly worse model. Packed at 5 weights a byte (3‚Åµ = 243), its codes would take 1.6 bits a weight instead of 2. With each group's scale, that's 2.1 bits a weight against 2.5, about 16% smaller, but unpacking base 3 needs division or table lookups, which the vector unit doesn't have.</p>
+<p>To check that the vector unit really is the deciding factor, I built the board's firmware with it turned off, so every matrix runs in plain C, and timed the 2-bit model:.</p>
+<p>The plain C is the untuned reference code, not a fast ternary loop. But a loop that only adds and subtracts would have to be more than three times faster than it just to match the vector unit on the feed-forward blocks.</p>
+<p>According to recent reports, ternary may still be worth it for a larger model. On this board the limit is what fits: 16 MB of flash and 8 MB of PSRAM, with the SD card far slower. Packed at 5 weights a byte, ternary fits about 19% more weights than 2-bit in the same space, for a fraction of a percent more loss. For a model that only just doesn't fit, that could be the difference between running from flash and waiting on the card.</p>
+<p>The one-expert model now runs at 0.57 s a token with 2-bit feed-forward weights, about 0.6% worse in bits per byte than 3-bit, and its text can't be told apart. Below 2 bits the savings get small. 1-bit weights would round with an error of 0.60, and could save at most about another 0.04 s a token by my estimate, so I didn't try them.</p>
+<p>The feed-forward blocks are now 0.23 of the 0.57 s, attention 0.16 and the output head 0.08, and I've already worked on both of those in earlier posts. With each part this small, and the board reading weights at only about 26 MB/s, I think this model is close to as fast as it will go on this board.</p>
+<p id="sec-end-36102">The code is at github.com/justinmclean/esp32-ai. Training at 2 bits or ternary is research/tinymoe/dense.py with TINYMOE_EXPERT_BITS=2 or 1, the 2-bit export is research/tinymoe/export.py with the same setting, and the kernel is in runtime/moe_s3.h and runtime/moe_s3_dot.S. The plain C build is pio run -e wide-scalar.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="openais-gpt-63-astra-arrives-with-sharper-hacking-skills-and-fewe-35036.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">OpenAI’s GPT-6.3 Astra arrives with sharper hacking skills and fewer pauses</a></li><li><a href="fewer-kids-have-cousins-now-i-cant-stop-thinking-about-what-theyl-33360.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Fewer Kids Have Cousins Now, &amp; I Can&#x27;t Stop Thinking About What They&#x27;ll Miss</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/justinmclean/fewer-bits-for-tinymoe-on-an-esp32-1elh" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-aws-builds-for-more-ambitious-agents-36103.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36103. Tech Report: AWS builds for more ambitious agents</a></div>
+        <div><a href="breaking-meta-nvidia-team-up-to-juice-pytorch-training-performanc-36101.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36101. Breaking: Meta, Nvidia team up to juice PyTorch trainin &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-motogps-first-street-circuit-is-too-dangerous-to-austral-35484.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35484. Breaking: MotoGP's First Street Circuit Is Too Dangerous To Australians' Baby-Making Bits: Doctors
+        </a>
+        
+        <a href="openais-gpt-63-astra-arrives-with-sharper-hacking-skills-and-fewe-35036.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35036. OpenAI’s GPT-6.3 Astra arrives with sharper hacking skills and fewer pauses
+        </a>
+        
+        <a href="fewer-kids-have-cousins-now-i-cant-stop-thinking-about-what-theyl-33360.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33360. Fewer Kids Have Cousins Now, & I Can't Stop Thinking About What They'll Miss
+        </a>
+        
+        <a href="googles-newest-speech-transcription-models-are-faster-and-make-fe-32804.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32804. Google’s newest speech transcription models are faster and make fewer mistakes
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

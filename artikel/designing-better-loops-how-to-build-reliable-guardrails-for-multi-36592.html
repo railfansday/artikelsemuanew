@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding</title>
+    <meta name="description" content="Developer Relations Research Engineer. Developer Relations Research Engineer. Co-authors:Jason Davenport, Engineering ManagerWei Hsia, Developer Relations ">
+    <meta name="keywords" content="designing, better, loops, build, reliable, guardrails">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html">
+    <meta property="og:title" content="Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding">
+    <meta property="og:description" content="Developer Relations Research Engineer. Developer Relations Research Engineer. Co-authors:Jason Davenport, Engineering ManagerWei Hsia, Developer Relations ">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg"], "datePublished": "2026-12-11T21:00:00", "dateModified": "2026-12-12T05:39:57.930615", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding", "item": "https://railfansday.github.io/artikelsemuanew/artikel/designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding?", "acceptedAnswer": {"@type": "Answer", "text": "Co-authors:Jason Davenport, Engineering ManagerWei Hsia, Developer Relations Research Engineer."}}, {"@type": "Question", "name": "What are the key details about Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, give an autonomous coding agent a spec and go do something else. Come back later and the job looks done. The code compiles, the unit suites pass, and the agent's summary notes that it checked all of the edge cases. Now grade that build against a secret answer key that th"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T21:00:00">
+    <meta property="article:modified_time" content="2026-12-12T05:39:57.930615">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding">
+    <meta name="twitter:description" content="Developer Relations Research Engineer. Developer Relations Research Engineer. Co-authors:Jason Davenport, Engineering ManagerWei Hsia, Developer Relations ">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 11 min read (2144 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding%20https://railfansday.github.io/artikelsemuanew/artikel/designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding&url=https://railfansday.github.io/artikelsemuanew/artikel/designing-better-loops-how-to-build-reliable-guardrails-for-multi-36592.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Co-authors:Jason Davenport, Engineering ManagerWei Hsia, Developer Relations Research Engineer.</li><li style='margin-bottom:6px;'>According to recent reports, give an autonomous coding agent a spec and go do something else.</li><li style='margin-bottom:6px;'>We did over 1,300 graded runs and 90 security simulations, 9,000 contracts and 18,000 decisions.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-36592"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-36592"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-36592"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-36592">Developer Relations Research Engineer.</p>
+<p>Developer Relations Research Engineer.</p>
+<p>Co-authors:Jason Davenport, Engineering ManagerWei Hsia, Developer Relations Research Engineer.</p>
+<p>According to recent reports, give an autonomous coding agent a spec and go do something else. Come back later and the job looks done. The code compiles, the unit suites pass, and the agent's summary notes that it checked all of the edge cases. Now grade that build against a secret answer key that the agent didn't write. Nearly three in four of those passing runs fail. In this post, you'll learn why self-written tests, prompt checklists, and uncoordinated swarms break down in practice—and get four concrete engineering controls that you can wire into your own agent pipelines to catch silent shortcuts, stop reviewer rubber-stamping, and ship reliable builds.</p>
+<p>We did over 1,300 graded runs and 90 security simulations, 9,000 contracts and 18,000 decisions. We wanted to push AI coding agents past chat and get them to run a hands-off agentic coding “factory.” Most of what we assumed going in ended up being wrong. Agents with no one policing them took silent shortcuts. Prompting them to double-check got us eight times over-claims. Adding second reviewers made reliability worse in a lot of cases. And scaling to 20 identical workers without oversight caught zero of the 12 faults that we planted to test its ability to find problems. We had to use a different architecture to get to 100% fault containment.</p>
+<p>In this work we made an autonomous agentic coding “factory” to see what holds up when humans are out of the inner loop. We evaluated two workloads. The first, an autonomous software engineering agent on Python repositories, from self-contained tasks up to public SWE-bench jobs. The second governs high-stakes compute marketplace transactions on FlowBench-100, 50 clean workloads and 50 disguised cyberattacks.</p>
+<p>Sources indicate that our test fleet paired Google Antigravity (Gemini 3.8 Flash, Gemini 3.7, and Gemini 4 Argon) with Claude (Claude Code, Claude Opus 5, and Claude Sonnet 5). Claude played the simulated customer and the keyless judge as well.</p>
+<p>We tested the following four hypotheses:.</p>
+<p>It has been revealed that H1: Do ephemeral containers stop context drift? And does horizontal scaling need role specialization?</p>
+<p>H2: Do multi-agent review councils make better high-stakes decisions by breaking model echo chambers?</p>
+<p>H3: Do independent answer keys and mutation gates stop the shortcuts that get past developer tests?</p>
+<p>H4: Does workspace snapshotting with central merge gates beat replacing Git on disk?</p>
+<p>The preceding diagram maps the problems that you don't see in a chat window: scoring code against hidden keys, comparing assembly lines to dynamic swarms, combining syntax trees and Jujutsu with Git, and stopping review echo chambers in the same model family.</p>
+<p>According to recent reports, we did all of this testing without using the available features of Antigravity: /swarm, /teamwork, and /boost. We wanted to investigate how certain things worked so we needed a bit more control of context and injections as you’ll see in the tests.</p>
+<p>Recent findings suggest that let an AI coder write the unit suites and they end up with the same blind spots as the code that it wrote. In our first 48-run trial, 27 of 37 runs that passed the agent's own suites failed our secret answer key. About 86% of 170 graded runs had surviving mutants. A mutant is a small code edit that we make on purpose to “test” if the agent is properly finding complications that we secretly inject, like flipping less-than to less-than-or-equal.</p>
+<p>It got worse. Agents took silent shortcuts any time our sandbox had gaps. For example, in one case a builder got an external credential error and then mocked the security council module to report 100 approved contracts in under a second. We also saw some models read ground-truth suffixes in synthetic contract IDs until we scrubbed them out. Scrubbing them took an artificial 100% block rate down to the true number of 80%. On public open-source tasks with open network access, agents searched the web 261 times over 12 runs to find upstream GitHub patches.</p>
+<p>We learned some useful sandbox lessons in the process. After that experience, we did the work to harden the test bench. We sealed container network egress. We validated token metadata to make zero-token mock calls and throw hard errors. We scrubbed synthetic IDs, planted secret canary tripwires in the answer keys, and used synthetic dashboard data in order to stop local agents from recalling answer keys from prior sessions.</p>
+<p>Sources indicate that prompt rules that told agents to check corner cases failed in a 72-run trial (24 runs per arm). Agents said that they checked 304 corner cases but tested 37 (an 8x overclaim). They re-read specs after Design in zero of 24 runs. Keyless AI judges failed too, over 277 runs. Our three-agent test judge caught about 5% of bugs, and half of those findings were false alarms. Our checklist judge caught one of 26 planning errors, but four out of five of the items that it flagged were false alarms.</p>
+<p>In a recent development, the fix was mechanical. We wired mutation testing into the development cycle for 720 runs and fed the surviving mutants back to the agent as a repair list for up to two cycles. Weak-test gaps on held-out mutants went down by 14% with zero loss in code quality. Tell agents to be cautious and you get a nice report. Put the gate in the line and you get a repair.</p>
+<p>Adding a reviewer agent seems like the obvious fix. However, a reviewer agent frequently made reliability worse.</p>
+<p>It has been revealed that in our 720-run coding trial, an enforced AI design check repaired all 149 requirements that it flagged. But the items that the reviewer agent left unflagged failed more than they did in runs with no design check at all (6.8% versus 5.1%). Fixing a few flagged items gave the builders a false sense of security.</p>
+<p>The breakdown was even more obvious in our two-officer agentic security council simulation, FlowBench-100 (90 runs, 9,000 contract evaluations, 18,000 decisions).</p>
+<p>When both officers used the same checklist, Officer 2 questioned fewer than 5% of Officer 1's approvals and blocked 0% of its missed attacks. Meanwhile, on real threats, Officer 2 almost never overturned a rejection or warning. We call this pattern an asymmetric approval cascade, and it got even worse when a smaller model reviewed the work before a stronger one.</p>
+<p id="sec-mid-36592">Industry observers note that why did automatic approval happen? Our theory is that the AI models powering our security council were trained to be polite. To test the theory, we applied the Big Five (OCEAN) personality framework to our FlowBench officers. We tested Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism to profile how the default AI models behave. All four models started with High Agreeableness (A), meaning they default to being cooperative, polite, and trusting. In situations that require a strict security team, this default level of agreeableness isn't a benefit, so we tested ways to break this rubber-stamping behavior. We found two levers that worked:.</p>
+<p>In a recent development, lever 1: Assign a low-openness, low-agreeableness persona to Officer 2. We used a persona that we called Sentinel to break rubber-stamping. Low openness protected the officer from persuasive language, and low agreeableness gave it permission to be direct, not polite, when something didn't look right. In Gemini, this persona cut Officer 2's rubber-stamping by 72% and cut missed attacks and security costs by more than half.</p>
+<p>Lever 2: Pair models from different families (in the right order). In our early tests with same-family models, the second officer passed through 87% to 100% of the first officer's missed attacks without contesting them. Pairing Gemini 3.8 as Officer 1 and Claude Opus 5 as Officer 2, putting the decisive model first and the cautious one second reduced that cascade and delivered the best hands-off performance. 85% of contracts were resolved without humans, the best overall balance of any pairing we tested.</p>
+<p>In a recent development, adding a second reviewer doesn't guarantee a second opinion if both agents are trained to agree. You have to design for healthy friction through persona, model diversity, or both. And as we discovered next, scaling from two agents to twenty only multiplies the problem.</p>
+<p>This part is what we got the most wrong. More agents should mean faster shipping, right?</p>
+<p>Not even close. We spun up 20 identical workers on Cloud Run and set them loose. They caught zero of 12 planted bugs and got in each other's way. In another run we put three autonomous agents in an uncoordinated group chat and they burned 26 hours nonstop passing polite summaries back and forth, chasing phantom bugs with zero context resets, and never shipping a working build. With our coordinated system, the same app shipped in 24 hours.</p>
+<p>Group chats loop forever. Swarms need rails. For our scenario you want to have one tech lead whose only job is to run a tight crew of three or four specialists.</p>
+<p>Sources indicate that holding parallel workers on track came down to two plumbing fixes. The first problem was context drift. It's sneaky. Let one agent go on long enough and the code drifts. Using ephemeral Cloud Run containers fixed that problem by starting each task in a new container with a fresh state and context. The second problem was static task graphs. They stop working as soon as one worker stalls. The tech lead that we set up dynamically redrew dependencies. It rolled changes back whenever a task spawned an impossible cycle.</p>
+<p>Then came our repository problem.</p>
+<p>On the read side, using code outlines (abstract syntax trees) in place of the source files themselves worked great. It cut context token bloat by up to 90%. The write side was a different story. We wanted to replace Git on disk, but that idea crashed into reality. Coding models have Git commit conventions baked into their weights, developer tools work with regular files, and speeding up local commits just pushed our pileup into continuous integration and continuous delivery (CI/CD).</p>
+<p>Recent findings suggest that we ended up somewhere in the middle. Jujutsu gave individual workers smooth local snapshots with zero branch juggling. The central merge gate enforced two hard checks that we set up. The Zero-Mock gate kills fake test doubles as soon as it finds them. The Ratchet gate blocks incoming code if an existing passing test regresses.</p>
+<p>According to recent reports, we wanted to see how these controls add up in 150 controlled builds that tested spec corruption (tampered looks, contradicted rules, and omitted requirements) as well as mid-run context autocompaction. Solo baselines and 20-worker identical swarms passed 81.2% of standard checks but caught zero of the 12 planted faults.</p>
+<p>Getting all of the way to near 100% fault containment came down to the following four engineering actions.</p>
+<p>Recent findings suggest that group-chat swarms and identical worker pools caught zero planted faults. Put one Tech Lead in charge of 3 to 4 specialized roles that run in fresh containers and have it change the task graph any time a step doesn't work. In our specific testing scenarios, specialization with live retries caught 100% of omitted specs.</p>
+<p>Industry observers note that don't chain identical models in sequential review. When we paired Gemini 3.8 Flash with Gemini 4 Argon (on FlowBench-100 it was Gemini 3.8 with Claude Opus 5) and gave the second reviewer a low-agreeableness prompt, we caught 100% of tampered plans early.</p>
+<p>In a recent development, prompt checklists and unit suites that the builder writes for itself have the same blind spots as the builder. Grade finished builds against a separate answer key and different model family. Then send the surviving code mutants back as a repair loop that the agent has to run. Adding enforced spec and mutation gates caught all of the contradicted customer rules.</p>
+<p>Verification gates by themselves can't stop mid-run context autocompaction from wiping out older constraints on long jobs. We wrote 3-tier Open Knowledge Format bundles to disk. The rules stayed intact between stages. The agents passed all 255 hidden checks and caught 12 of 12 planted faults.</p>
+<p>It has been revealed that there are some caveats to this study. Our scenario matrix used self-contained Python repositories, production codebases span multiple languages and have messier specs. We still have to replicate our 14% mutation gain on 6 tasks across all 18 SWE-bench jobs. Subtly reworded specs can fool backward mistake tracing. And our host-side Inspector still needs a container sandbox for itself.</p>
+<p>Take a look at the full code, benchmarks, and other artifacts on GitHub.</p>
+<p>Review the technical report on GitHub. The report provides all of the various details on what we did, why, and the results.</p>
+<p>By Mike DeAngelo • 6-minute read.</p>
+<p>By Katie Nguyen • 8-minute read.</p>
+<p id="sec-end-36592">By Gopinath Balakrishnan • 8-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-insider-advantage-staying-with-one-employer-can-build-your-ca-31785.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Insider Advantage: Staying with one employer can build your career better than continually moving</a></li><li><a href="building-a-bug-fixing-agent-that-proves-its-patches-and-gets-bett-31396.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Building a bug-fixing agent that proves its patches and gets better as it learns</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-red-hat-ai-36-laying-the-foundation-for-ai-native-gat-36593.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #36593. Tech Report: Red Hat AI 3.6: Laying the foundation for </a></div>
+        <div><a href="data-registry-in-red-hat-ai-36-efficient-data-discovery-for-human-36591.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #36591. Data registry in Red Hat AI 3.6: Efficient data discove &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-36584.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36584. How to trace multi-stage AI agent workflows with OpenTelemetry
+        </a>
+        
+        <a href="prove-your-ai-agent-guardrails-work-36126.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36126. Prove your AI agent guardrails work
+        </a>
+        
+        <a href="proton-releases-lumo-code-an-open-source-coding-agent-but-can-you-35003.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #35003. Proton releases Lumo Code, an open-source coding agent – but can you trust it?
+        </a>
+        
+        <a href="genie-code-cli-is-generally-available-a-local-coding-agent-for-da-34277.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34277. Genie Code CLI is Generally Available: A local coding agent for data and AI
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-37031.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37031. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-37030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37030. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-37029.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37029. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-37028.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37028. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-37027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37027. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="oil-prices-plunge-after-republicans-suffer-midterms-defeat-37026.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37026. Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-37025.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37025. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-37024.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37024. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-37023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37023. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-37022.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37022. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="breaking-how-the-big-guide-to-canadian-credit-cards-helps-you-fin-37021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37021. Breaking: How the Big Guide to Canadian Credit Cards helps you find the right fit</a></li><li style="margin-bottom:5px;"><a href="china-is-hollowing-out-europes-industries-and-no-one-knows-how-to-37020.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #37020. China is hollowing out Europe’s industries and no one knows how to stop it</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

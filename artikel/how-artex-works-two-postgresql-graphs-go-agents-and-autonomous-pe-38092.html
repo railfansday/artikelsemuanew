@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting</title>
+    <meta name="description" content="High-profile breaches are flooding the world right now, in November-December the FBI issued an emergency advisory dedicated to the mass abuse of ARTEX, and">
+    <meta name="keywords" content="artex, works, postgresql, graphs, agents, autonomous">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-artex-works-two-postgresql-graphs-go-agents-and-autonomous-pe-38092.html">
+    <meta property="og:title" content="How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting">
+    <meta property="og:description" content="High-profile breaches are flooding the world right now, in November-December the FBI issued an emergency advisory dedicated to the mass abuse of ARTEX, and">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F25xwb6zsmn37ez6cykan.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-artex-works-two-postgresql-graphs-go-agents-and-autonomous-pe-38092.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F25xwb6zsmn37ez6cykan.jpg"], "datePublished": "2026-12-12T21:38:27", "dateModified": "2026-12-12T21:54:44.325689", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-artex-works-two-postgresql-graphs-go-agents-and-autonomous-pe-38092.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "EV & Auto", "item": "https://railfansday.github.io/artikelsemuanew/category-ev-auto.html"}, {"@type": "ListItem", "position": 3, "name": "How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-artex-works-two-postgresql-graphs-go-agents-and-autonomous-pe-38092.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting?", "acceptedAnswer": {"@type": "Answer", "text": "High-profile breaches are flooding the world right now, in November-December the FBI issued an emergency advisory dedicated to the mass abuse of ARTEX, and major security vendors (Microsoft, Cloudflare, Cisco Talos, Trellix) published a series of reports on campaigns involving ARTEX."}}, {"@type": "Question", "name": "What are the key details about How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting?", "acceptedAnswer": {"@type": "Answer", "text": "The developer originally released ARTEX online as a legitimate pentesting tool, it immediately gained recognition and started spreading, then a wave of mass abuse kicked off and the developer panicked and deleted the code, though by that point it had already branched out into thousands of forks."}}]}</script>
+    <meta property="article:section" content="EV &amp; Auto">
+    <meta property="article:published_time" content="2026-12-12T21:38:27">
+    <meta property="article:modified_time" content="2026-12-12T21:54:44.325689">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting">
+    <meta name="twitter:description" content="High-profile breaches are flooding the world right now, in November-December the FBI issued an emergency advisory dedicated to the mass abuse of ARTEX, and">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F25xwb6zsmn37ez6cykan.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ev-auto.html" class="cat-badge">EV & Auto</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 7 min read (1316 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting%20https://railfansday.github.io/artikelsemuanew/artikel/how-artex-works-two-postgresql-graphs-go-agents-and-autonomous-pe-38092.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting&url=https://railfansday.github.io/artikelsemuanew/artikel/how-artex-works-two-postgresql-graphs-go-agents-and-autonomous-pe-38092.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>High-profile breaches are flooding the world right now, in November-December the FBI issued an emergency advisory dedicated to the mass abuse of ARTEX, and major security vendors (Microsoft, Cloudflare, Cisco Talos, Trellix) published a series of reports on campaigns involving ARTEX.</li><li style='margin-bottom:6px;'>The developer originally released ARTEX online as a legitimate pentesting tool, it immediately gained recognition and started spreading, then a wave of mass abuse kicked off and the developer panicked and deleted the code, though by that point it had already branched out into thousands of forks.</li><li style='margin-bottom:6px;'>ARTEX drastically lowered the barrier to entry, the time, and the cost of an attack.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-38092"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-38092"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-38092"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How ARTEX works. Two PostgreSQL graphs, Go agents, and autonomous pentesting" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F25xwb6zsmn37ez6cykan.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-38092">High-profile breaches are flooding the world right now, in November-December the FBI issued an emergency advisory dedicated to the mass abuse of ARTEX, and major security vendors (Microsoft, Cloudflare, Cisco Talos, Trellix) published a series of reports on campaigns involving ARTEX.</p>
+<p>The developer originally released ARTEX online as a legitimate pentesting tool, it immediately gained recognition and started spreading, then a wave of mass abuse kicked off and the developer panicked and deleted the code, though by that point it had already branched out into thousands of forks.</p>
+<p>ARTEX drastically lowered the barrier to entry, the time, and the cost of an attack. You just type a target into a chat with an AI agent in plain text and say what result you expect. On its own, it hunts for vulnerabilities, chains complex exploits together, runs recon, tries to bypass WAFs, brute-forces passwords, switches tactics, adapts payloads to specific conditions, escalates privileges, and establishes persistence.</p>
+<p>According to the FBI, Google, and Microsoft, attacks that used to require a team of seasoned hackers and took weeks now run automatically with ARTEX in 15 minutes – 3 hours from initial recon to privileged access.</p>
+<p>In a recent development, if the barrier to entry and the speed make total sense - replacing complex tools and technologies that take years to master with a simple chat and agents firing 270+ commands per hour, versus a human typing 10-30 commands per hour. What about the cost?:.</p>
+<p>It has been revealed that plenty of IT companies blew off security for years, and honestly, it made sense - a team of seasoned hackers isn't going to waste time on a small web-dev shop building websites. Attacking them simply wasn't worth the effort, they knew that themselves, and could often afford to neglect security. Now that's a luxury: when wrecking your business costs $2 - $20, the economics flip completely.</p>
+<p>According to recent reports, my personal prediction is that the internet is about to get hit by a wave of ransomware attacks and extortion demands. A small IT company that skimped on security simply because of how small it is won't be able to keep operating on encrypted infrastructure, and even if it has backups, it almost certainly never rehearsed a fast restore and will sit idle in downtime. Faced with a $2,000 - $4,000 ransom demand, a company like that might seriously consider paying up, especially if things were really bad inside and ARTEX reached the backups too.</p>
+<p>With that kind of ROI and ease of execution, mass attacks are inevitable.</p>
+<p>In a recent development, that turned into a long intro, so let's get to the main thing), the reason we're all here. What is this magic thing called ARTEX, and what makes it so effective.</p>
+<p>ARTEX is an autonomous penetration testing framework. Importantly, it is not an AI model - it's the environment an AI model works inside. Think of it as sitting any AI model ( most often DeepSeek ) down at a desk and handing it a toolkit, rules on what to do and how to do it, and what outcome we want.</p>
+<p>In a recent development, in essence, ARTEX is the conductor and the rulebook organizing how AI agents operate together. Which models power those agents is entirely up to you.</p>
+<p>Recent findings suggest that the ARTEX backend is written in Go, the web UI in Next.js, and the database runs on PostgreSQL. The interface looks like this:.</p>
+<p>Sources indicate that first, the operator ( you ) sets a goal in plain text. That text gets handed to the planner agent.</p>
+<p id="sec-mid-38092">To keep track of results from previous commands, ARTEX uses a memory schema built out of two graphs stored in postgresql.</p>
+<p>Recon graph: stores every asset uncovered so far - subdomains, open ports, running services, software versions, directories, etc.</p>
+<p>Task graph: a tree of attack steps tracking what has already been tested, what worked, and what hit a dead end. That keeps agents from walking in circles and repeating the exact same actions.</p>
+<p>Sources indicate that worker agents run on the ReAct loop: thought -&gt; action -&gt; observation. Step by step:.</p>
+<p>Industry observers note that the planner doesn't just show up at the very start. Worker agents only get a limited number of cycles, usually 5-15, before finishing their sprint. Then the planner reviews the big picture across both graphs, decides which attack vector to push further and which one to shelve, and redistributes subtasks across workers toward more promising angles based on how things look right now.</p>
+<p>As soon as one of the workers lands a result ( whether that's pulling data, getting into an admin panel, or exploiting a vulnerability ), it hands the finding up to the planner. The planner traces the full chain across the graphs and compiles a report listing every hole found and the exact commands executed.</p>
+<p>Researchers at the Cloud Security Alliance documented a "self-funding agents" tactic. Attackers point ARTEX at mass-scanning for leaked API keys ( hunting exposed .env files and the like ), and once found, those stolen keys get loaded straight into ARTEX's own key pool to pay for subsequent attacks. That's one more headache for small companies: earlier I wrote that attacking a small unprotected business might cost just a couple of bucks, and as we can see here, it can end up costing nothing at all. Better yet, if the victim organization runs AI agents internally, breaching them via ARTEX lets attackers steal their API keys on the way out and pay off the attack entirely.</p>
+<p>In a recent development, there is no hardcore jailbreak under the hood of ARTEX. The framework simply convinces the AI agent that this is a "legitimate security audit authorized by the owner" and leaves it at that. Modern AI safety filters turned out to be helpless against polite framing - models happily write exploits as long as you ask within the context of a "security assessment".</p>
+<p>Right now, ARTEX's biggest blind spot is that it can't tell honeypots apart ( deliberately vulnerable isolated decoy systems ), so defenders wire up instant auto-bans whenever anything touches the decoy endpoints.</p>
+<p>One defense worth singling out is tar-pits, which I find pretty amusing - for instance, a fake web server with infinitely nested directories. It creates the illusion that the server is vulnerable and leaking real data ( directories ) , so the AI keeps digging deeper to see what's inside and gets stuck in a loop, burning billions of tokens and hours of compute.</p>
+<p>Industry observers note that still, I'm convinced that won't work forever. Sooner or later smarter models will learn to spot traps like that and deliberately ignore honeypots and dead-end branches. That's why it matters to focus less on "How do we trick and trap ARTEX" and more on defending properly overall.</p>
+<p>The ARTEX framework isn't a genius, it isn't some unstoppable machine, and it doesn't know how to invent unknown vulnerabilities out of thin air. We just broke down how it works: it inspects an application and tests hypotheses. Hand it a server running nothing but the latest SSH with every other port closed and a strong credential setup, and no matter what it tries or how hard it pushes, it isn't getting inside.</p>
+<p>So solid OPSEC shuts ARTEX down hard. My advice on defending against pentest frameworks like this boils down to shrinking your attack surface:.</p>
+<p id="sec-end-38092">At the end of the day, it all comes back to security fundamentals. For teams that were already doing the basics right, nothing really changes and no pentest framework is going to scare them. Everyone who blew off security for years, though, is literally on the clock today - over 8,400 ARTEX consoles are running live right now, around 150 upcoming ones pop up every single day on average, and that daily rate is only going up.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ai-sleeper-agents-the-most-dangerous-ai-agent-may-be-the-one-that-38393.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AI sleeper agents: The most dangerous AI agent may be the one that works perfectly — until it doesn’t</a></li><li><a href="a-report-from-security-firm-zenity-demonstrates-that-locking-auto-34029.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">A report from security firm Zenity demonstrates that locking autonomous agents in a sandbox isn’t likely to work</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/meowness/how-artex-works-two-postgresql-graphs-go-agents-and-autonomous-pentesting-flk" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-import-dashboard-budgets-saas-versus-open-source-for--38093.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #38093. Tech Report: Import Dashboard Budgets: SaaS Versus Open</a></div>
+        <div><a href="my-delete-client-button-claims-remove-all-their-data-the-calls-an-38091.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #38091. My Delete Client Button Claims &#x27;Remove All Their Data.&#x27; &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ai-sleeper-agents-the-most-dangerous-ai-agent-may-be-the-one-that-38393.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38393. AI sleeper agents: The most dangerous AI agent may be the one that works perfectly — until it doesn’t
+        </a>
+        
+        <a href="a-report-from-security-firm-zenity-demonstrates-that-locking-auto-34029.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34029. A report from security firm Zenity demonstrates that locking autonomous agents in a sandbox isn’t likely to work
+        </a>
+        
+        <a href="artex-ai-autonomous-penetration-testing-system-32544.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32544. Artex: AI autonomous penetration testing system
+        </a>
+        
+        <a href="governance-as-dynamic-as-ai-agents-38668.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38668. Governance As Dynamic As AI Agents
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-38742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38742. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-38741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38741. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-38740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38740. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-38739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38739. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-38738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38738. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-38737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38737. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-38736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38736. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="latest-update-financial-independence-v-retirement-whats-the-diffe-38735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38735. Latest Update: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="industry-news-taken-out-a-new-mortgage-make-sure-you-dont-overloo-38734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38734. Industry News: Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-38733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38733. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-38732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38732. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="tech-report-anthem-singer-aces-o-canada-ahead-of-maple-leafs-flye-38731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38731. Tech Report: Anthem singer aces O Canada ahead of Maple Leafs-Flyers game after last week&#x27;s flub</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

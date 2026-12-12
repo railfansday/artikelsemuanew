@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date</title>
+    <meta name="description" content="Aggregate monthly hours, render a PDF statement from a Docs template, chase the due date in stages, and mark the money when it lands in the ledger. Sources">
+    <meta name="keywords" content="retainer, billing, google, sheets, apps, script">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/retainer-billing-with-google-sheets-and-apps-script-one-statement-38071.html">
+    <meta property="og:title" content="Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date">
+    <meta property="og:description" content="Aggregate monthly hours, render a PDF statement from a Docs template, chase the due date in stages, and mark the money when it lands in the ledger. Sources">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4axp13jadsz5frjrvox.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/retainer-billing-with-google-sheets-and-apps-script-one-statement-38071.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4axp13jadsz5frjrvox.png"], "datePublished": "2026-12-12T21:42:55", "dateModified": "2026-12-12T21:54:41.902792", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/retainer-billing-with-google-sheets-and-apps-script-one-statement-38071.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date", "item": "https://railfansday.github.io/artikelsemuanew/artikel/retainer-billing-with-google-sheets-and-apps-script-one-statement-38071.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Retainer billing with Google Sheets and Apps Script: one statement per client, c?", "acceptedAnswer": {"@type": "Answer", "text": "Aggregate monthly hours, render a PDF statement from a Docs template, chase the due date in stages, and mark the money when it lands in the ledger."}}, {"@type": "Question", "name": "What are the key details about Retainer billing with Google Sheets and Apps Script: one statement per client, c?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that AI disclosure. This post was drafted with an AI assistant from design notes, sheet layouts and reference code, then reviewed and corrected before publishing. Tagged #ABotWroteThis per DEV's guidelines for AI-assisted articles. The code is a sample that runs on fictional data, a"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-12T21:42:55">
+    <meta property="article:modified_time" content="2026-12-12T21:54:41.902792">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date">
+    <meta name="twitter:description" content="Aggregate monthly hours, render a PDF statement from a Docs template, chase the due date in stages, and mark the money when it lands in the ledger. Sources">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4axp13jadsz5frjrvox.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 6 min read (1283 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date%20https://railfansday.github.io/artikelsemuanew/artikel/retainer-billing-with-google-sheets-and-apps-script-one-statement-38071.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date&url=https://railfansday.github.io/artikelsemuanew/artikel/retainer-billing-with-google-sheets-and-apps-script-one-statement-38071.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Aggregate monthly hours, render a PDF statement from a Docs template, chase the due date in stages, and mark the money when it lands in the ledger.</li><li style='margin-bottom:6px;'>Sources indicate that AI disclosure.</li><li style='margin-bottom:6px;'>This is article 1 of 5 in a series on Google Sheets and Apps Script for the money side of a small B2B business.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-38071"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-38071"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-38071"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Retainer billing with Google Sheets and Apps Script: one statement per client, chased to the due date" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4axp13jadsz5frjrvox.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-38071">Aggregate monthly hours, render a PDF statement from a Docs template, chase the due date in stages, and mark the money when it lands in the ledger.</p>
+<p>Sources indicate that AI disclosure. This post was drafted with an AI assistant from design notes, sheet layouts and reference code, then reviewed and corrected before publishing. Tagged #ABotWroteThis per DEV's guidelines for AI-assisted articles. The code is a sample that runs on fictional data, and the links at the end go to the studio's own site and its template store.</p>
+<p>This is article 1 of 5 in a series on Google Sheets and Apps Script for the money side of a small B2B business.</p>
+<p>A studio on retainer bills the same clients every month. The fee is fixed, the hours are not. Usually the contract says something like "40 hours a month included, additional hours at the agreed rate". That single sentence is where the month-end work hides.</p>
+<p>None of these are hard tasks. The problem is that the answer to "how much, for which month, sent or not, paid or not" is spread across a timesheet, a document, a sent folder and a bank screen. When the person who holds it is away, the month closes late.</p>
+<p>It has been revealed that the spreadsheet has six sheets. The column names below are the ones the code looks for, so create them exactly. Column order does not matter; the names do.</p>
+<p>The status a statement row can hold:.</p>
+<p>Sources indicate that sending is not a row status. The in-flight marker is the CLAIMED row in RunLog, so a crashed run leaves no statement row to repair.</p>
+<p>Script properties, under Project Settings, Script properties. This is the only place values live; none of them appear in the code:.</p>
+<p>The Docs template uses placeholders in angle brackets: &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;, &lt;&gt;.</p>
+<p>Recent findings suggest that angle brackets, not the usual double braces, is a deliberate choice. DocumentApp replaces text with a regular expression, and braces are quantifier characters in that syntax, so {{name}} has to be written as an escaped pattern. Angle brackets are literal in the pattern, which keeps the code readable and means a client name containing braces cannot break the merge. The same trick is used in the other four articles.</p>
+<p>The hour detail goes in the first table of the template. Row 1 is the header row and stays. Row 2 is the prototype: put one sample line in it (date, person, hours, note). The script copies row 2 once per line and replaces the sample text.</p>
+<p>Create a new Apps Script project and paste the blocks below into Code.gs, in order. Every function carries the ret prefix so that this article can share a project with the other four without name clashes.</p>
+<p id="sec-mid-38071">The code is a sample. Client names, addresses and amounts are placeholders. Run it first with SEND_MODE=DRAFT on a copy of your own spreadsheet.</p>
+<p>The statement number is the idempotency key. ST-202611-ACME is fixed by the period and the client code, so a second build in the same second finds the row and skips it. The exception is Needs review: a row in that state is rebuilt on purpose, because the point of the state is that a person fixed the data and wants another attempt. The rebuild rewrites the same row rather than appending a second one.</p>
+<p>Industry observers note that the claim window is 15 minutes. A row claimed but not confirmed is either in flight or dead. Fifteen minutes is long enough for a slow PDF and short enough that a person does not wait a day to retry. If a send fails, the failure row is written and the statement goes to Needs review, so the next run does not retry it silently.</p>
+<p>Partial payments. The status is not set from the single payment in front of the script; retReceivedTotal_ sums every payment already marked Matched for that reference. Two payments of half each end at Paid, and re-running the function produces the same answer instead of doubling the amount. This is the part most hand-built ledgers get wrong, because they write the amount received on each run rather than the sum.</p>
+<p>Industry observers note that A payment that arrives before the statement. This happens with clients on a fixed schedule. If the reference carries the statement number they will be given, the statement exists later in the month and the payment is Unmatched until it does. The match_status column keeps it, and setting the cell to Retry after the statement is built picks it up again. Nothing is lost, and nothing is guessed.</p>
+<p>The last day of the month. Hours logged on the 31st are in the period if they are dated in the period, which sounds obvious until the timesheet is filled in on the 2nd of the next month. If that happens regularly, run the build on the 3rd, or add an approved column to the timesheet and only build after the last approval. The code reads approved; it does not decide what approved means.</p>
+<p>Extra hours above the review point. REVIEW_EXTRA_PCT=50 means a statement with more than 50 percent of the included hours again in extra hours stops for a person. That is not a technical limit; it is a sanity check. A client that doubles their hours deserves a call before an invoice, and a factor of ten usually means a wrong extra_hourly_rate.</p>
+<p>Recent findings suggest that tax rounding. The tax is computed once on the statement net, then rounded, which is the order most tax offices expect at document level. If your accountant wants tax per line, change retTotals_ and the PDF will follow, because the document takes its numbers from the totals object and does not recalculate.</p>
+<p>In a recent development, quotas. One statement per client per month, plus one reminder per stage, is a handful of emails. The bigger risk is Drive: one PDF per client per month, in a folder per period. That is fine for years, and it is also why the temporary copy of the template is trashed inside a finally block, so a failed render does not leave a copy behind.</p>
+<p>What a person still does. Approving hours, deciding whether a statement needs a call before it is sent, and resolving Needs review rows. The script does not decide that a client was overcharged, and it does not chase a dispute.</p>
+<p>The next article takes the same skeleton to a place where the money is larger and slower: construction and trade work, where a milestone is billed only after someone signs it off, and a percentage of each payment is held back until the defects period ends.</p>
+<p>Sources indicate that AI Business Automation builds these workflows for small B2B teams. If your month end still depends on one person's spreadsheet, here is how I work.</p>
+<p>Sources indicate that these posts come from the same fixed-scope work the studio does in English: a workbook a person can read, a script that runs on a trigger, and a handover that leaves both with your team. If a pattern here matches a sheet you already keep, these pages show what a build covers and what it costs before any work starts:.</p>
+<p id="sec-end-38071">Every tech giant, person, address and amount in this article is fictional sample data, and nothing here is a claim about results. What a tax rule, a contract term, a records-retention duty or a data-protection obligation requires is a matter for your own accountant, your own terms or a qualified adviser - confirm it there, not in a spreadsheet.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-github-deeply-sorry-after-billing-bug-slices-large-fees--36117.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: GitHub &#x27;deeply sorry&#x27; after &#x27;billing bug&#x27; slices large fees from one-time donations to open source maintainers</a></li><li><a href="amazon-rolls-out-ai-native-docs-sheets-and-slides-to-challenge-mi-38351.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Amazon rolls out AI-native Docs, Sheets, and Slides to challenge Microsoft and Google</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aibizautomation/retainer-billing-with-google-sheets-and-apps-script-one-statement-per-client-chased-to-the-due-33l" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-nemesiis-exploitation-surges-as-attackers-hunt-for--38072.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #38072. Latest Update: NemesIIS Exploitation Surges as Attacker</a></div>
+        <div><a href="6-changes-coming-to-costco-in-2027-38070.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #38070. 6 Changes Coming To Costco In 2027 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="amazon-rolls-out-ai-native-docs-sheets-and-slides-to-challenge-mi-38351.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38351. Amazon rolls out AI-native Docs, Sheets, and Slides to challenge Microsoft and Google
+        </a>
+        
+        <a href="we-analyzed-760-ai-search-answers-one-thing-mattered-more-than-go-37767.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37767. We Analyzed 760 AI Search Answers. One Thing Mattered More Than Google Rankings.
+        </a>
+        
+        <a href="5-of-the-most-useful-one-ui-apps-built-into-your-samsung-galaxy-p-37043.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37043. 5 of the most useful One UI apps built into your Samsung Galaxy phone
+        </a>
+        
+        <a href="due-ezviz-cb3-2k-a-9499-il-minimo-di-sempre-per-sorvegliare-gli-e-36273.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36273. Due EZVIZ CB3 2K a 94,99€, il minimo di sempre per sorvegliare gli esterni
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-38742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38742. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-38741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38741. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-38740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38740. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-38739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38739. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-38738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38738. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-38737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38737. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-38736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38736. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="latest-update-financial-independence-v-retirement-whats-the-diffe-38735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38735. Latest Update: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="industry-news-taken-out-a-new-mortgage-make-sure-you-dont-overloo-38734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38734. Industry News: Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-38733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38733. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-38732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38732. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="tech-report-anthem-singer-aces-o-canada-ahead-of-maple-leafs-flye-38731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38731. Tech Report: Anthem singer aces O Canada ahead of Maple Leafs-Flyers game after last week&#x27;s flub</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

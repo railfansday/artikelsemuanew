@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We can do better than realloc</title>
+    <meta name="description" content="Recent findings suggest that every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics">
+    <meta name="keywords" content="better, than, realloc">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/we-can-do-better-than-realloc-38099.html">
+    <meta property="og:title" content="We can do better than realloc">
+    <meta property="og:description" content="Recent findings suggest that every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics">
+    <meta property="og:image" content="https://belkadan.com/blog/images/logo-large">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/we-can-do-better-than-realloc-38099.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "We can do better than realloc", "image": ["https://belkadan.com/blog/images/logo-large"], "datePublished": "2026-12-12T00:00:00-08:00", "dateModified": "2026-12-12T21:54:45.271039", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/we-can-do-better-than-realloc-38099.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "We can do better than realloc", "item": "https://railfansday.github.io/artikelsemuanew/artikel/we-can-do-better-than-realloc-38099.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding We can do better than realloc?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics is just so, so bad. - Doug Gregor."}}, {"@type": "Question", "name": "What are the key details about We can do better than realloc?", "acceptedAnswer": {"@type": "Answer", "text": "The C and POSIX standards define a few functions for managing heap-allocated memory."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-12T00:00:00-08:00">
+    <meta property="article:modified_time" content="2026-12-12T21:54:45.271039">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="We can do better than realloc">
+    <meta name="twitter:description" content="Recent findings suggest that every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics">
+    <meta name="twitter:image" content="https://belkadan.com/blog/images/logo-large">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>We can do better than realloc</h1>
+        <div class="meta-line">🌐 Source: <strong>Belkadan</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 6 min read (1219 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=We can do better than realloc%20https://railfansday.github.io/artikelsemuanew/artikel/we-can-do-better-than-realloc-38099.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=We can do better than realloc&url=https://railfansday.github.io/artikelsemuanew/artikel/we-can-do-better-than-realloc-38099.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that every time I think realloc might be the answer, I look up its behavior and shake my head.</li><li style='margin-bottom:6px;'>The C and POSIX standards define a few functions for managing heap-allocated memory.</li><li style='margin-bottom:6px;'>This is all you really need—well, actually, aligned_alloc and free are all you really need—but it leaves two possibilities on the table:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-38099"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-38099"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-38099"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="We can do better than realloc" loading="lazy" src="https://belkadan.com/blog/images/logo-large" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-38099">Recent findings suggest that every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics is just so, so bad. - Doug Gregor.</p>
+<p>The C and POSIX standards define a few functions for managing heap-allocated memory.</p>
+<p>This is all you really need—well, actually, aligned_alloc and free are all you really need—but it leaves two possibilities on the table:.</p>
+<p>To address this, C and POSIX also specify one additional function1:.</p>
+<p>realloc does have a number of problems, several around various edge cases:.</p>
+<p>Sources indicate that but the bigger problem is that if you wanted to use malloc+memcpy+free, you could have just done that, likely with greater knowledge of how much you actually want to memcpy. The reason people want to use realloc is because of that optimization path, where the allocation is updated in-place. And that is a useful optimization in a lot of cases!</p>
+<p>According to recent reports, this post was prompted by me griping about Rust’s recently-stabilized Allocator API and someone else asking “what’s wrong with realloc?” None of this is novel, just accumulated insight from others over years working on compilers and low-level libraries. It’s probably been written up before, even, but this is my version; if you find others, send them to me and I’ll link them.</p>
+<p>According to recent reports, when resizing a vector (Rust Vec, Swift Array, Zig ArrayList), realloc’s behavior is pretty close to ideal. But that isn’t always true; as a simple example, expanding a hashtable requires moving the items around to the positions appropriate for the upcoming table size. In this case, the “memcpy” part of the realloc slow path is wasted work! Not only are some of the entries in the hashtable unoccupied, but if you already have an in-place post-realloc adjustment algorithm available, it works just as well as a cross-allocation adjustment algorithm.2 So a hashtable expand would ideally look something like this:.</p>
+<p>According to recent reports, now, you might say this is a micro-optimization, and you wouldn’t be wrong. But data structures are exactly where micro-optimizations can make a real difference. Still, if that doesn’t convince you, there is a correctness argument to be made as well.</p>
+<p>It has been revealed that the other consequence of realloc formally doing a new allocation is that…the contents of the allocation are no longer at the same address! Which wouldn’t matter so much except that pointers exist. Expanding an existing allocation would mean that existing objects would keep their addresses, and that means pointers to them don’t need to be updated or recreated.</p>
+<p>Now, this still has to be used carefully. Extending an allocation in-place can fail (e.g. if there’s already something immediately following the existing allocation!), but whatever reason you originally had for wanting to expand the allocation didn’t go away. But what you do about it might be different; in a rope data structure, for example, failure to extend an existing allocation could mean adding a new link in the chain rather than replacing an existing one. For a C++ vector containing types that are non-trivial to move, reallocating the buffer in a new place requires that custom code be run to move the objects rather than memcpy. (The most common reason for this is that the object is self-referential, i.e. it has a pointer referring to something within its own bounds.) As is, realloc cannot be used with such types, dropping that fast path on the floor. Basically, by doing less, we can make stronger guarantees, which in turn makes the API suitable for a broader set of use cases.</p>
+<p>Recent findings suggest that as I mentioned above, none of this is new. People have known that expand is a better API for a long time, and consequently a lot of them have done something about it!</p>
+<p id="sec-mid-38099">Unfortunately, it’s not in the C standard, though it was proposed back in 2004. It’s not in POSIX either, since there doesn’t quite seem to be a common interface for it. And it’s not in Rust’s Allocator API, though it may get added in the future. And every time I see it, it’s just a little more frustrating that it’s not there.</p>
+<p>For Rust, they’re worried about the current compiler assumptions:.</p>
+<p>According to recent reports, notably, in-place growing and/or shrinking without invalidating preexisting pointers (i.e. actually changing the size of the allocation in the abstract machine) needs proper support from LLVM which may not happen in the near future.</p>
+<p>According to recent reports, this does make me wonder whether Clang, an LLVM-based C compiler, is doing the correct thing when interacting with C code that uses the expand/resize functions above. (If any LLVM folks know where this is tracked, I’ll link it here.).</p>
+<p>Recent findings suggest that in any case, there are years of discussion around allocators in Rust, and I did not find the precise place where the in-place APIs were removed from the proposal, which were there in the past. (Nor did I look very hard, nor do I want you to use an LLM to look for me.) Don’t go shout at the Rust folks about this; they at least left space for adding it in the future, since it can have a trivial default implementation (“failed to resize”). If you do want to get involved here, go ask—in a friendly way—if there’s a way to help in one of their usual channels. A possible reference: “Support realloc without copying?” in the wg-allocators space.</p>
+<p>For the C standard, the problem as I understand it is mostly inertia. Anything fresh added to C means more work for the people who make C stdlibs, even with the “trivial default implementation”. And since it’s not available everywhere, it can’t be framed as “standardizing existing practice”. But since it’s not in the standard, general-purpose libraries and portable programs can’t use it, and the desire for it is invisible!</p>
+<p>Sources indicate that so, Apple and glibc and musl and tcmalloc folks, maybe try to get this into your libraries? Break the cycle! Cite a 1% speedup somewhere, I don’t care. And then complain if Clang and GCC don’t handle it correctly—for once MSVC should be ahead of the curve here.</p>
+<p>Thanks to Doug for letting me quote him, and to JeanHeyd Meneide / ThePhD and several others for past discussions on realloc.</p>
+<p>In a recent development, technically there’s another common extension mentioned in POSIX, reallocarray. This does the same overflow-checking multiplication that calloc does but otherwise behaves like realloc.</p>
+<p>There are also latest heap management functions in C23, free_sized and free_aligned_sized, which behave like free but may be implemented more efficiently with the size/alignment of the allocation available. free_sized_aligned can only be used with aligned_alloc and free_sized must not be used with aligned_alloc. These likewise are not so relevant to our story. ↩︎.</p>
+<p>Technically a cross-allocation adjustment algorithm is accessing twice as much memory and thus may be accessing twice as many cache lines, thus resulting in slower behavior than in-place. Someone who’s a better micro-optimizer than me may therefore choose to use a different access pattern for in-place vs cross-allocation post-realloc hashtable adjustment. ↩︎.</p>
+<p id="sec-end-38099">It has been revealed that this entry was posted on
+			December
+			12,
+			
+				2026
+				and is filed under
+				Technical. Tags:
+				
+					C, 
+				
+					Rust.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-warren-buffett-told-a-14-year-old-shareholder-the-key-37788.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Warren Buffett told a 14-year-old shareholder the key to success: ‘Hang out with people better than you’</a></li><li><a href="6-things-the-tracker-books-do-better-than-reacher-37549.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">6 Things The Tracker Books Do Better Than Reacher</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://belkadan.com/blog/2026/12/realloc/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-how-software-developers-can-invest-in-fundamentals--38100.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #38100. Latest Update: How Software Developers Can Invest in Fu</a></div>
+        <div><a href="docker-and-the-move-to-post-quantum-cryptography-38098.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #38098. Docker and the move to post-quantum cryptography &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-warren-buffett-told-a-14-year-old-shareholder-the-key-37788.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37788. Tech Report: Warren Buffett told a 14-year-old shareholder the key to success: ‘Hang out with people better than you’
+        </a>
+        
+        <a href="6-things-the-tracker-books-do-better-than-reacher-37549.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37549. 6 Things The Tracker Books Do Better Than Reacher
+        </a>
+        
+        <a href="latest-update-leeds-ready-to-sign-even-better-striker-than-camilo-34699.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34699. Latest Update: Leeds Ready to Sign Even Better Striker Than Camilo Duran in Dion Beljo
+        </a>
+        
+        <a href="bmw-ix3-50-xdrive-review-bmws-best-ev-yet-and-better-than-its-pet-34068.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34068. BMW iX3 50 xDrive review: BMW’s best EV yet, and better than its petrol sibling
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-38742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38742. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-38741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38741. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-38740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38740. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-38739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38739. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-38738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38738. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-38737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38737. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-38736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38736. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="latest-update-financial-independence-v-retirement-whats-the-diffe-38735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38735. Latest Update: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="industry-news-taken-out-a-new-mortgage-make-sure-you-dont-overloo-38734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38734. Industry News: Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-38733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38733. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-38732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38732. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="tech-report-anthem-singer-aces-o-canada-ahead-of-maple-leafs-flye-38731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38731. Tech Report: Anthem singer aces O Canada ahead of Maple Leafs-Flyers game after last week&#x27;s flub</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

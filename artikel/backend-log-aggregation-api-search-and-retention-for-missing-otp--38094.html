@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Log Aggregation API: Search and Retention for Missing OTP Evidence</title>
+    <meta name="description" content="Industry observers note that for backend app logs, use a log aggregation API with search and retention sufficient to reconstruct a customer's missing OTP. ">
+    <meta name="keywords" content="backend, aggregation, search, retention, missing, evidence">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/backend-log-aggregation-api-search-and-retention-for-missing-otp--38094.html">
+    <meta property="og:title" content="Backend Log Aggregation API: Search and Retention for Missing OTP Evidence">
+    <meta property="og:description" content="Industry observers note that for backend app logs, use a log aggregation API with search and retention sufficient to reconstruct a customer's missing OTP. ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7t6qo9xvz7w6009p1rdo.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/backend-log-aggregation-api-search-and-retention-for-missing-otp--38094.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Backend Log Aggregation API: Search and Retention for Missing OTP Evidence", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7t6qo9xvz7w6009p1rdo.png"], "datePublished": "2026-12-12T21:37:40", "dateModified": "2026-12-12T21:54:44.721317", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/backend-log-aggregation-api-search-and-retention-for-missing-otp--38094.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Backend Log Aggregation API: Search and Retention for Missing OTP Evidence", "item": "https://railfansday.github.io/artikelsemuanew/artikel/backend-log-aggregation-api-search-and-retention-for-missing-otp--38094.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Backend Log Aggregation API: Search and Retention for Missing OTP Evidence?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that for backend app logs, use a log aggregation API with search and retention sufficient to reconstruct a customer's missing OTP. A small, searchable event ledger is the starting design. Start the bill review with ingestion volume, searchable retention, and any separately ch"}}, {"@type": "Question", "name": "What are the key details about Backend Log Aggregation API: Search and Retention for Missing OTP Evidence?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that TL;DR: For a B2B SaaS backend, the simplest useful log aggregation API preserves correlated notification transitions across an explicit search window. Remove message content before collection. Reduce repetitive success detail before shortening the evidence window."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-12T21:37:40">
+    <meta property="article:modified_time" content="2026-12-12T21:54:44.721317">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Backend Log Aggregation API: Search and Retention for Missing OTP Evidence">
+    <meta name="twitter:description" content="Industry observers note that for backend app logs, use a log aggregation API with search and retention sufficient to reconstruct a customer's missing OTP. ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7t6qo9xvz7w6009p1rdo.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Backend Log Aggregation API: Search and Retention for Missing OTP Evidence</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 7 min read (1360 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Backend Log Aggregation API: Search and Retention for Missing OTP Evidence%20https://railfansday.github.io/artikelsemuanew/artikel/backend-log-aggregation-api-search-and-retention-for-missing-otp--38094.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Backend Log Aggregation API: Search and Retention for Missing OTP Evidence&url=https://railfansday.github.io/artikelsemuanew/artikel/backend-log-aggregation-api-search-and-retention-for-missing-otp--38094.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that for backend app logs, use a log aggregation API with search and retention sufficient to reconstruct a customer's missing OTP.</li><li style='margin-bottom:6px;'>Industry observers note that TL;DR: For a B2B SaaS backend, the simplest useful log aggregation API preserves correlated notification transitions across an explicit search window.</li><li style='margin-bottom:6px;'>Consider a planning example, not a measurement or a quoted plan: 100,000 notification attempts per day, each producing 10 records averaging 1 KB.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-38094"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-38094"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-38094"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Backend Log Aggregation API: Search and Retention for Missing OTP Evidence" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7t6qo9xvz7w6009p1rdo.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-38094">Industry observers note that for backend app logs, use a log aggregation API with search and retention sufficient to reconstruct a customer's missing OTP. A small, searchable event ledger is the starting design. Start the bill review with ingestion volume, searchable retention, and any separately charged indexing or queries. Which component dominates depends on the service's actual terms; an entry plan's name doesn't answer that question.</p>
+<p>Industry observers note that TL;DR: For a B2B SaaS backend, the simplest useful log aggregation API preserves correlated notification transitions across an explicit search window. Remove message content before collection. Reduce repetitive success detail before shortening the evidence window.</p>
+<p>Consider a planning example, not a measurement or a quoted plan: 100,000 notification attempts per day, each producing 10 records averaging 1 KB. That is 1 GB of raw events per day, using decimal units. Retaining 14 days produces 14 GB before indexing, compression, replication, or other overhead. In this example, record count is the volume driver worth changing first. Actual monetary dominance still needs the billing terms. If the design instead emits four necessary transition records per attempt at the same assumed size, the raw volume becomes 0.4 GB per day and 5.6 GB across that window. Those four records are a design assumption, not a claim that every delivery workflow has four steps.</p>
+<p>Six records disappear. What did they prove?</p>
+<p>For this design, define events for application acceptance, dispatch attempt, external response, and a later delivery result when one is available. Give each notification an opaque correlation identifier, and give each retry a separate attempt identifier. Add a tenant reference, event timestamp, collection timestamp, deployment identifier, and normalized result. These are proposed application fields; a generic logging interface does not create their business meaning.</p>
+<p>In a recent development, application acceptance means the backend recorded the request. External acceptance means the next service accepted the submission.</p>
+<p>Neither event should be labeled as evidence that the recipient read the message. Define delivery result labels against the actual response contract before using them in a support explanation. If that contract supplies no final outcome, preserve that uncertainty. A confident dashboard label cannot manufacture evidence. Suppose a synthetic tenant reports an OTP problem after a retry: search should group the original attempt and its successor without collapsing them into one success. Otherwise, the successful retry can conceal the earlier rejection that explains the complaint. Keep event time distinct from collection time too, so a late-arriving result does not silently become the first event in the displayed narrative.</p>
+<p>A tempting shortcut is to retain only errors. That loses the successful intermediate transitions needed to distinguish a request that never reached dispatch from one accepted downstream without a later result.</p>
+<p>Retain those transitions deliberately.</p>
+<p>For the illustrative workload, suppress redundant diagnostic records while keeping the transitions required for reconstruction. Review repeated request summaries, duplicated metadata, and payload dumps against a specific question: would losing this field or event change the explanation of a customer incident?</p>
+<p>An OTP value does not belong in this ledger. Neither does the message body.</p>
+<p>For this design, use opaque references for recipients and tenants, and restrict the lookup that connects those references to customer records. An opaque identifier still needs access control; calling it opaque is not a compliance determination. Agree on retention and deletion obligations with the people responsible for those obligations before copying production data into another store.</p>
+<p>The following Python example constructs one application-acceptance record from synthetic identifiers. It illustrates an explicit field allowlist, not an integration with a particular service. It neither reads nor emits a recipient address, code, or message body.</p>
+<p>Industry observers note that collection time should be assigned separately at the collection boundary. Production identifiers need their own validation and access policy.</p>
+<p>In a recent development, severity should not carry delivery state. RFC 5424 defines severity values from 0 through 7, with emergency at 0 and debug at 7. Use an explicit state field for the business transition, and document how application severity maps to the transport. Treating a larger severity number as universally more urgent would reverse that RFC's scale. Meanwhile, OpenTelemetry's metrics concepts describe measurements and aggregations. Use aggregate views to identify a change in dispatch or outcome behavior, while retaining the correlated event ledger proposed here to explain which transitions a particular attempt reached.</p>
+<p id="sec-mid-38094">Recent findings suggest that smaller records reduce evidence volume. Removing transitions reduces what can be reconstructed.</p>
+<p>In a recent development, the main limitation is depth: this minimal ledger cannot replace detailed diagnostics for an internal dispatch defect. That trade-off makes it unsuitable as the sole evidence source when debugging requires message rendering or execution traces. Keep separately governed diagnostic evidence for that job, with its own access policy and retention boundary.</p>
+<p>If the backend uses Next.js, Node.js, or Vercel, begin with the same evidence contract and verify the deployment's collection path. Check whether the collector receives the intended events with the fields intact. No framework name or starter-initiative label establishes that behavior.</p>
+<p>Create a synthetic notification with two attempts and an intentionally delayed result. Deploy the collection change, submit those events through the application path, and ask another engineer to reconstruct the sequence using only search. Require an explanation of what was accepted, what was retried, what outcome was recorded, and what remains unknown. This is an acceptance exercise, not a benchmark or a claim about any service.</p>
+<p>Use a small set of acceptance criteria:.</p>
+<p>Industry observers note that for the API itself, structured ingestion and bounded search are the starting requirements. Verify ordering and pagination through the actual interface. Decide whether collection retries require an event identifier for deduplication, then test that decision. An ingestion response alone is not the proposed acceptance test for search visibility.</p>
+<p>In a recent development, keep the collection failure path observable too. A failed submission needs an explicit handling policy, including bounded buffering or an acknowledged loss condition, so delivery troubleshooting does not quietly become log-delivery troubleshooting. The appropriate limit depends on the backend's operational constraints; no universal buffer size follows from this example. US and EU requirements deserve equally concrete treatment: establish where ingestion, searchable storage, archives, and support access occur, then verify the applicable contractual boundaries. A region selector alone is insufficient evidence for this review.</p>
+<p>Read the plan limits against those tests: ingestion allowance, searchable days, query constraints, export behavior, and over-limit behavior. Record unknowns as unresolved acceptance criteria.</p>
+<p>Industry observers note that treat retention as a support promise with an expiration date. The illustrative 14-day window is a planning input, not a recommended default. Choose a window using the actual delay between an incident and a customer report, together with contractual and deletion requirements.</p>
+<p>If those inputs are unavailable, measure the reporting delay before promising answers about older events.</p>
+<p>Sources indicate that A small deployment test cannot prove a long retention policy. Schedule a later search for a synthetic record near the intended boundary, and separately verify expiry after the configured window. Include the deployment identifier in the exercise so a schema change does not make older events unreadable in practice. If you add an archive, test retrieval and account for its separate access and deletion behavior before counting it as usable incident evidence.</p>
+<p>Recent findings suggest that under this design, deliberately stop keeping message bodies, OTP values, duplicated success summaries, and extended debug detail beyond its approved short window. The cost is explicit: support cannot recover the exact message text from logs, and an engineer may lack the internal detail needed to explain a rare dispatch failure. After the event ledger expires, even the transition sequence may be unavailable.</p>
+<p>Preserve that boundary instead of guessing.</p>
+<p>In a recent development, choose the smallest collection and search arrangement that can reconstruct the agreed customer incident across the agreed window. If it cannot distinguish a missing result from a missing record, it has not passed the exercise.</p>
+<p id="sec-end-38094">Sources indicate that RFC 5424 supplies the severity scale discussed above. OpenTelemetry's metrics concepts supply the measurements and aggregations terminology. The event schema, volume arithmetic, retention window, and acceptance exercises are proposed design examples, not reported incidents, measurements, or product guarantees.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="google-search-console-api-adds-ai-performance-data-36742.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google Search Console API adds AI performance data</a></li><li><a href="google-puts-ai-overview-ai-mode-clicks-in-ga4-search-console-api--33247.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google Puts AI Overview &amp; AI Mode Clicks In GA4 &amp; Search Console API via @sejournal, @MattGSouthern</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/abernathycross6857/backend-log-aggregation-api-search-and-retention-for-missing-otp-evidence-4hlj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-preact-11-reaches-stable-with-finalised-migration-pat-38095.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #38095. Tech Report: Preact 11 Reaches Stable with Finalised Mi</a></div>
+        <div><a href="tech-report-import-dashboard-budgets-saas-versus-open-source-for--38093.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #38093. Tech Report: Import Dashboard Budgets: SaaS Versus Open &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="google-search-console-api-adds-ai-performance-data-36742.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36742. Google Search Console API adds AI performance data
+        </a>
+        
+        <a href="google-puts-ai-overview-ai-mode-clicks-in-ga4-search-console-api--33247.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33247. Google Puts AI Overview & AI Mode Clicks In GA4 & Search Console API via @sejournal, @MattGSouthern
+        </a>
+        
+        <a href="ai-sentiment-and-accuracy-the-metric-your-visibility-dashboard-is-38540.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38540. AI Sentiment and Accuracy: The Metric Your Visibility Dashboard Is Missing (and How to Calibrate for It)
+        </a>
+        
+        <a href="can-search-engines-detect-ai-content-and-do-they-care-38529.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38529. Can search engines detect AI content? (And do they care?)
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-38742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38742. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-38741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38741. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-38740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38740. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-38739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38739. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-38738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38738. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-38737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38737. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-38736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38736. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="latest-update-financial-independence-v-retirement-whats-the-diffe-38735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38735. Latest Update: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="industry-news-taken-out-a-new-mortgage-make-sure-you-dont-overloo-38734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38734. Industry News: Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-38733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38733. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-38732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38732. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="tech-report-anthem-singer-aces-o-canada-ahead-of-maple-leafs-flye-38731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38731. Tech Report: Anthem singer aces O Canada ahead of Maple Leafs-Flyers game after last week&#x27;s flub</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

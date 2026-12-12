@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software archaeology: a hard-coded check for Hyperterminal in WinExec</title>
+    <meta name="description" content="Following my previous blog entry about a twain_32.dll check in LoadLibraryA I remembered yet another one that I found at some point like 20 years ago in th">
+    <meta name="keywords" content="software, archaeology, hard, coded, check, hyperterminal">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/software-archaeology-a-hard-coded-check-for-hyperterminal-in-wine-38113.html">
+    <meta property="og:title" content="Software archaeology: a hard-coded check for Hyperterminal in WinExec">
+    <meta property="og:description" content="Following my previous blog entry about a twain_32.dll check in LoadLibraryA I remembered yet another one that I found at some point like 20 years ago in th">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/software-archaeology-a-hard-coded-check-for-hyperterminal-in-wine-38113.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Software archaeology: a hard-coded check for Hyperterminal in WinExec", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-11T00:00:00+00:00", "dateModified": "2026-12-12T21:54:48.336362", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/software-archaeology-a-hard-coded-check-for-hyperterminal-in-wine-38113.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Software archaeology: a hard-coded check for Hyperterminal in WinExec", "item": "https://railfansday.github.io/artikelsemuanew/artikel/software-archaeology-a-hard-coded-check-for-hyperterminal-in-wine-38113.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Software archaeology: a hard-coded check for Hyperterminal in WinExec?", "acceptedAnswer": {"@type": "Answer", "text": "Following my previous blog entry about a twain_32.dll check in LoadLibraryA\nI remembered yet another one that I found at some point like 20 years ago in the\nWindows API kernel32.dll’s WinExec() up to Windows Vista. Take a look to this:."}}, {"@type": "Question", "name": "What are the key details about Software archaeology: a hard-coded check for Hyperterminal in WinExec?", "acceptedAnswer": {"@type": "Answer", "text": "In this function there is at least one very obvious workaround: the check for\nhypertrm.exe\\\" that, if matched, changes the command to just hypertrm.exe. There is one more non obvious workaround that I found along the process, but I\nwill get back to it later. For now, let’s take a look to see when an"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-11T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-12T21:54:48.336362">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Software archaeology: a hard-coded check for Hyperterminal in WinExec">
+    <meta name="twitter:description" content="Following my previous blog entry about a twain_32.dll check in LoadLibraryA I remembered yet another one that I found at some point like 20 years ago in th">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Software archaeology: a hard-coded check for Hyperterminal in WinExec</h1>
+        <div class="meta-line">🌐 Source: <strong>Joxeankoret</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 7 min read (1405 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Software archaeology: a hard-coded check for Hyperterminal in WinExec%20https://railfansday.github.io/artikelsemuanew/artikel/software-archaeology-a-hard-coded-check-for-hyperterminal-in-wine-38113.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Software archaeology: a hard-coded check for Hyperterminal in WinExec&url=https://railfansday.github.io/artikelsemuanew/artikel/software-archaeology-a-hard-coded-check-for-hyperterminal-in-wine-38113.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Following my previous blog entry about a twain_32.dll check in LoadLibraryA
+I remembered yet another one that I found at some point like 20 years ago in the
+Windows API kernel32.dll’s WinExec() up to Windows Vista.</li><li style='margin-bottom:6px;'>In this function there is at least one very obvious workaround: the check for
+hypertrm.exe\" that, if matched, changes the command to just hypertrm.exe.</li><li style='margin-bottom:6px;'>From my corpus of old Kernel32 and KernelBase DLLs, it seems that the workaround
+existed for a time between Windows 2000, Windows XP, up to Windows Vista.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-38113"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-38113"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-38113"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Software archaeology: a hard-coded check for Hyperterminal in WinExec" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-38113">Following my previous blog entry about a twain_32.dll check in LoadLibraryA
+I remembered yet another one that I found at some point like 20 years ago in the
+Windows API kernel32.dll’s WinExec() up to Windows Vista. Take a look to this:.</p>
+<p>In this function there is at least one very obvious workaround: the check for
+hypertrm.exe\" that, if matched, changes the command to just hypertrm.exe. There is one more non obvious workaround that I found along the process, but I
+will get back to it later. For now, let’s take a look to see when and maybe also
+get the why of this workaround:.</p>
+<p>From my corpus of old Kernel32 and KernelBase DLLs, it seems that the workaround
+existed for a time between Windows 2000, Windows XP, up to Windows Vista. The
+Wikipedia entry claims that Hyperterminal
+was not distributed anymore starting with Windows Vista, but they forgot to remove
+the workaround related to that bug until the next major OS release. Anyway,
+why that workaround? Binaries cannot tell the why, but one can check Windows
+source code leaks and, if lucky, can get some comment explaining it, like in this
+case:.</p>
+<p>Industry observers note that so, it was a workaround for Claris Works 5.0 launching hyperterm.exe\" instead
+of hypertrm.exe. Cool, end of the history? Nein, time to find the original bug
+in Claris Works 5.0. But first, a bit of history….</p>
+<p>It has been revealed that the history of these software is a bit complex. If you aren’t interested in the
+history of this tool and other office suites, skip until the next section. Now,
+Claris Works was an office suite with word processor, spreadsheet, database,
+graphics editor, and presentations tool, that was sold until 1998. Then, in that
+year after version 5.0.2, Claris Works was purchased by Apple and re-branded as
+“Apple Works”, but it wasn’t related to the Apple II Apple Works product, which
+is actually a different software, and Apple simply re-used the name to gain brand
+recognition. Actually, some of the developers of Apple II Apple Works developed
+a Mac office product that was bought by Microsoft and would later on became
+Microsoft Works, to compete with Lotus Jazz. Also, Microsoft Works has nothing
+to do with Microsoft Office, and during some time they even competed against each
+other somehow. Easy.</p>
+<p>Claris Works, which became Apple Works, as well as Microsoft works were all of
+them discontinued in 2007.</p>
+<p>Microsoft Works for Windows 95 Version 4.0.</p>
+<p>According to the comment found in WinExec from some Windows source code leak:.</p>
+<p>According to recent reports, …supposedly, Claris Works 5.0 launched wrongly Hyperterminal by appending a
+single ‘"’ character at the end. Well, time to download a copy of Claris Works
+5.0 and reverse engineer it to find the bug. Fortunately, there are various copies
+available out there, like in WinWorld
+and in Web Archive.</p>
+<p>After downloading “ClarisWorks 5.0v1 for Mac (Aug 1997) [US English] (SIT).7z”
+from WinWorld, I just unpacked it but then there were various .cab files. These
+files were not regular Microsoft Cabinet files but, rather, Install Shield compressed installer files:.</p>
+<p>I simply used unshield to unpack the CAB
+files and started grepping for “hypertrm.exe”:.</p>
+<p>It turns out the string is in the binary in UTF-16 format. Fine, let’s open it
+in IDA to find the data references to that string and how is it debuted… For
+this case we will have to check “Load Resources” in the loading dialogue, as the
+interesting strings are in the .rsrc section which isn’t loaded by default in
+IDA.</p>
+<p>Unfortunately, IDA doesn’t automatically parse resource sections, so we won’t be
+able to find data references to the strings:.</p>
+<p>List of matching UTF-16 strings.</p>
+<p>Industry observers note that after fixing a bit here and there the strings manually, as we can see, they are
+there but we cannot know where are them used. Resource strings in MSVC binaries
+are loaded with LoadStringA/LoadStringW functions and I know for a fact that
+I should be looking at some function somewhere calling WinExec(), as this is
+what I finally wanted: find the bug doing WinExec("hypertrm.exe\""). So, let’s
+see code references to this API:.</p>
+<p id="sec-mid-38113">There are only 2 of them so I can rapidly check them. Candidate one:.</p>
+<p>Recent findings suggest that in sub_54BEA0 there isn’t any call to LoadStringA, so my educated guess is
+that sub_474440 is the correct target here: it has both WinExec and LoadStringA. But there is no LoadStringA call before WinExec?? Perhaps in some sub_XXX
+previous function, like sub_6225A0 which receives an LPSTR argument that is
+actually the lpCmdLine for WinExec? After some checking it turns out that more
+information is needed, like, knowing exactly where these 2 specific strings are
+LoadStringA-ed. While vanilla IDA doesn’t parse string resources in the .rsrc
+section of a MSVC compiled binary we can still get that information, for example,
+using LIEF. I will run the following trivial IDA Python script
+that will simply print out the ID and the string:.</p>
+<p>After running this script in IDA we will get the following RT_STRINGs:.</p>
+<p>Cool, so let’s search for where these are passed to LoadStringA:.</p>
+<p>Occurrences of push 1041h and push 1045h.</p>
+<p>Only 2 functions, easy to manually check, and after some quick checks I noticed
+the following code patterns:.</p>
+<p>Sources indicate that first, it fills a global variable in .data with the Windows directory, and then
+it does LoadStringA(OUR_RT_STRING) for both possible resources. It looks like
+an odd way of getting the drive and then appending the Hyperterminal path, but I
+am doing software archaeology of a bug that I guess was so ugly that forced
+Microsoft to hard-code a patch in the Operating System… In any case, now that
+I have the proper global variable used with the type (CHAR) and size changed to
+what I saw in the call to GetWindowsDirectoryA() (0xFF) I can get back to where
+WinExec() is called and… voilÃ !</p>
+<p>My global variable str_windows_directory, somehow, is used to build lpCmdLine
+which eventually is used to WinExec() it. And after some checking here and there
+cleaning things, I got to this:.</p>
+<p>Industry observers note that this is the function responsible of building the path that is later on passed to
+WinExec and… this is the culprit: passing a path like "c:\path\hypertrm.exe"
+to MSVC CRT’s _splitpath() function will return .exe" for the file extension. At long last! I have just discovered the reason for a bug in Claris Works 5.0
+that is like 29 years old and, I guess,  was so nasty that Microsoft had to patch
+it at Operating System level! But one question remains: in the RT_STRING values
+in the binary no entry ends with a " character? It turns out that before the
+call to WinExec() it reads a registry key to determine if a non default value
+is configured:.</p>
+<p>It has been revealed that changing the previous script to also show the
+RT_STRING 0x1020 we get the following string: Terminal. And after an exercise
+of digital necromancy installing Claris Works 5.0v1 with Wine, it turns out that the value for:.</p>
+<p>HKEY_CURRENT_USER\Software\Claris Corp.\ClarisWorks for Windows\ClarisWorks 5.0\Terminal.</p>
+<p>Sources indicate that is… "TERMINAL.EXE", with double quotes. My educated guess is that, at some
+point, the software auto-configured itself or detected where Hyperterminal’s EXE
+was in a real Windows 9X OS and auto-configured it putting the path between quotes,
+and due to the nature of _splitpath() and the fact that the program is strcating
+the wrong file extension… we get the culprit of that old &amp; dead bug.</p>
+<p>Recent findings suggest that I still have some remaining questions. Alas, I know I won’t get an answer for any
+of them ever:.</p>
+<p>Industry observers note that at the beginning of this blog post I mentioned that in WinExec there was 1 non
+obvious workaround. Now, which one is it? A call to UTUnregister, an API from
+Windows 9X that was dropped in Windows NT 3.51 &amp; 4.0, and re-exported again, but
+doing nothing, in at least Windows 2000:.</p>
+<p>Taking a look to UTUnregister in old Windows source code leaks we get can get
+this information:.</p>
+<p id="sec-end-38113">In a recent development, now, do you want to reverse engineer King’s Quest or Bodyworks 5.0 to continue
+this unnecessary and pointless quest for software archaeology akin to doing
+crosswords for hackers? Or maybe do you prefer to go for a different challenge
+and reverse engineer Elmo’s Preschool Deluxe to see where this bug was?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="check-out-new-software-built-for-ranchers-by-ranchers-34264.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Check out new software built for ranchers, by ranchers</a></li><li><a href="how-agents-are-reshaping-software-engineering-38569.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How agents are reshaping software engineering</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="http://joxeankoret.com/posts/the-winexec-hyperterminal-mystery/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-bet365-wins-unanimous-upcoming-york-approval-to-tak-38114.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #38114. Latest Update: bet365 wins unanimous Upcoming York appr</a></div>
+        <div><a href="latest-update-two-thirds-of-planned-texas-data-centers-dont-have--38112.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #38112. Latest Update: Two-thirds of planned Texas data centers &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="check-out-new-software-built-for-ranchers-by-ranchers-34264.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #34264. Check out new software built for ranchers, by ranchers
+        </a>
+        
+        <a href="ai-is-easy-to-invest-in-proving-it-works-is-the-hard-part-38664.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38664. ​AI Is Easy To Invest In; Proving It Works Is The Hard Part
+        </a>
+        
+        <a href="im-an-overscheduled-parent-heres-how-i-vibe-coded-the-family-app--38601.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38601. I’m an overscheduled parent. Here's how I vibe coded the family app I never knew I needed
+        </a>
+        
+        <a href="how-agents-are-reshaping-software-engineering-38569.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38569. How agents are reshaping software engineering
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-38742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38742. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-38741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38741. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-38740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38740. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-38739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38739. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-38738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38738. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-38737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38737. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-38736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38736. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="latest-update-financial-independence-v-retirement-whats-the-diffe-38735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38735. Latest Update: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="industry-news-taken-out-a-new-mortgage-make-sure-you-dont-overloo-38734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38734. Industry News: Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-38733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38733. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-38732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38732. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="tech-report-anthem-singer-aces-o-canada-ahead-of-maple-leafs-flye-38731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38731. Tech Report: Anthem singer aces O Canada ahead of Maple Leafs-Flyers game after last week&#x27;s flub</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

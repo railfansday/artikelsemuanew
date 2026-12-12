@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L4 In Small Pieces</title>
+    <meta name="description" content="We’re building a Phone. Phones need operating systems. And so this is a post about L4, my favorite operating system. In an era of liquid software, L4 is ne">
+    <meta name="keywords" content="small, pieces">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/l4-in-small-pieces-38105.html">
+    <meta property="og:title" content="L4 In Small Pieces">
+    <meta property="og:description" content="We’re building a Phone. Phones need operating systems. And so this is a post about L4, my favorite operating system. In an era of liquid software, L4 is ne">
+    <meta property="og:image" content="https://tk.inc/og/l4-in-small-pieces.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/l4-in-small-pieces-38105.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "L4 In Small Pieces", "image": ["https://tk.inc/og/l4-in-small-pieces.png"], "datePublished": "2026-12-11T00:00:00.000Z", "dateModified": "2026-12-12T21:54:46.857550", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/l4-in-small-pieces-38105.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "L4 In Small Pieces", "item": "https://railfansday.github.io/artikelsemuanew/artikel/l4-in-small-pieces-38105.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding L4 In Small Pieces?", "acceptedAnswer": {"@type": "Answer", "text": "We’re building a Phone. Phones need operating systems. And so this is a post about L4, my favorite operating system. In an era of liquid software, L4 is newly relevant. But it’s also a great bit of computer science to know."}}, {"@type": "Question", "name": "What are the key details about L4 In Small Pieces?", "acceptedAnswer": {"@type": "Answer", "text": "What if we could all agree on a tiny, irreducible core of what it means to be an operating system kernel? That core would have a simple, orthogonal, consistent API and fast, well-tested implementations. And those implementations would generally clock in at under 20,000 lines of code, small enough to"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T00:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-12T21:54:46.857550">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="L4 In Small Pieces">
+    <meta name="twitter:description" content="We’re building a Phone. Phones need operating systems. And so this is a post about L4, my favorite operating system. In an era of liquid software, L4 is ne">
+    <meta name="twitter:image" content="https://tk.inc/og/l4-in-small-pieces.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>L4 In Small Pieces</h1>
+        <div class="meta-line">🌐 Source: <strong>Tk</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 15 min read (3083 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=L4 In Small Pieces%20https://railfansday.github.io/artikelsemuanew/artikel/l4-in-small-pieces-38105.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=L4 In Small Pieces&url=https://railfansday.github.io/artikelsemuanew/artikel/l4-in-small-pieces-38105.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>And so this is a post about L4, my favorite operating system.</li><li style='margin-bottom:6px;'>What if we could all agree on a tiny, irreducible core of what it means to be an operating system kernel?</li><li style='margin-bottom:6px;'>Industry observers note that because it’s so small, a micro-kernel like this would impose very few design decisions.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-38105"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-38105"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-38105"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="L4 In Small Pieces" loading="lazy" src="https://tk.inc/og/l4-in-small-pieces.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-38105">We’re building a Phone. Phones need operating systems. And so this is a post about L4, my favorite operating system. In an era of liquid software, L4 is newly relevant. But it’s also a great bit of computer science to know.</p>
+<p>What if we could all agree on a tiny, irreducible core of what it means to be an operating system kernel? That core would have a simple, orthogonal, consistent API and fast, well-tested implementations. And those implementations would generally clock in at under 20,000 lines of code, small enough to understand, even fit into your head.</p>
+<p>Industry observers note that because it’s so small, a micro-kernel like this would impose very few design decisions. It could be the core of an operating system like Linux, or the backend for a unikernel, or something like an RTOS, or some weird in-between thing. It consists only of the non-negotiable features that any operating system would need, and nothing else.</p>
+<p>According to recent reports, it exists. It’s Jochen Liedtke’s L4. Practically any wacky latest operating system you come up with, you could start from L4, and L4 wouldn’t get in the way. You can confidently write “kernel code” for an L4-based OS without worrying about interrupt levels, RCUs, object lifecycles, and reference counts — all the things that will sneak up and panic your system a week after you roll it out.</p>
+<p>In a world where building entirely newly introduced operating systems is plausible (maybe even reasonable), L4 is a handy tool to have in your kit. Let’s get into it.</p>
+<p>Content warning: this article is going to expose you to some C code. I have three reassurances to offer:.</p>
+<p>I think the best way to understand L4 is to build a toy L4. So let’s you and I build an operating system together. That sounds ambitious, but part of my point is that it’s really not. We’re going to start real dumb, and end up somewhere close to L4.</p>
+<p>I want us to begin somewhere basic: running a bare-metal “hello world”.</p>
+<p>Sources indicate that weirdly, a majority of practicing software developers have never done this. Now’s your chance! Teenagers used to do this for fun after school in the 1990’s; it’s never been all that hard. But now it’s trivial, because the models have read all the data sheets for you already.</p>
+<p>Here’s a hello-world on a hypothetical RISCV:.</p>
+<p>In a recent development, drop straight into S-mode — RISCV’s “ring 0” — and do stuff. Don’t worry, whichever concepts in here matter, I’m going to explain more as we go.</p>
+<p>unexpected traps park at demo_done.</p>
+<p>I’m pretending we have a memory-mapped console device, so we can see our program actually do something, without me writing 1000 words about debuggers. So on this particular RISCV, we can print a character like so:.</p>
+<p>Industry observers note that take the number 0x10000000u and assume it’s an address in memory, of type “byte”. That’s what (byte*) means: “treat this value as an address”. *(byte*) (note the outer *) means “the value at this address”. “Volatile” is a hint to the compiler that this particular address has hardware sensitivity.</p>
+<p>In other words: “write outchr to the memory address 0x10000000u”.</p>
+<p>And then, the page tables, mapping first the hypothetical console device and then 4MB of memory. In our bare-metal program, virtual and physical addresses are equivalent, so this is easy.</p>
+<p>These are preprocessor macros sugaring a 2-entry table. (V)alid, (r)ead, (w)rite, e(x)ecutable, (a)ccessed, and (d)irty. You’re not missing any logic here.</p>
+<p>This kind of code was a lot more annoying to write a couple years ago. You’d likely spend about twice as much time poring over data sheets as writing it, and three times as much debugging it. The dopamine hit for getting this kind of stuff working was one of the sweeter rewards in all of programming, and the models have stolen that from you. But on the flip side, you can bang this out for 10 different architectures in a half hour or so.</p>
+<p>At any rate, we now have a RISCV booting into OK\n on a console. Take a second to think about this: it’s just C code — it could easily be Rust — and you can write more C code to make it do more than print.</p>
+<p>Now, even for the sake of argument, I wouldn’t call OK\n an operating system. But we can get very close to one with one more conceptual jump: context switches.</p>
+<p>Let’s make this thing run multiple tasks.</p>
+<p>First we need to precisely define what “context” means. All we need is a C structure that holds metadata about a task. The metadata is simply the register values.</p>
+<p>the general-purpose register file.</p>
+<p>With struct Context in place, we can define and initialize a “task”:.</p>
+<p>stack page starts at 7000h; stack pointer starts at 8000h.</p>
+<p>Sources indicate that in each case, to set up the page table entries that maps the addresses, we cheat: we had the “kernel” self-map paddrs to vaddrs, so to set the backing store for a task’s data, stack, or code, we can just take a reference to a C variable. See, operating systems are easy! I don’t know what all the fuss was about.</p>
+<p>Notice that we’re building page tables here; in other words, each “task” runs in its own address space. They all share a “kernel” mapping. But a variable at, say, 2004h in task “a” doesn’t map to the same physical memory as 2004h in task “b”.</p>
+<p>Sources indicate that this is kind of a big deal, right? Of course, it’s how basically every OS kernel works. But it’s useful to see how little setup is involved in getting that to happen.</p>
+<p>We still need task scheduling. For now, let’s cheat. We’ll schedule cooperatively. To do that, we’ll introduce “system calls”. On this RISCV, a syscall is the ecall instruction with the operation in the a7 register and the argument in the a0 register.</p>
+<p>According to recent reports, RISCV ecall generates a trap, which we need to handle. Handling a trap means transparently jumping into a trap handler and then back to the original code; it’s like a special-purpose context switch. But that’s not hard; all you do is copy our current registers into memory and jump.</p>
+<p>Switch to the kernel stack and save the interrupted user’s state before calling the C trap handler.</p>
+<p>store the interrupted user stack pointer.</p>
+<p>All the action in this design is in the trap handler itself.</p>
+<p>In a recent development, just click the highlighted lines. It’s annotated generously.</p>
+<p>advance the program past the ecall insn.</p>
+<p>Industry observers note that A “CSR” (“control/status register”) is a knob the hardware exposes. There’s lots of them and they all do different things. Here we’re writing the satp CSR.</p>
+<p>CSR_WRITE is a macro that wraps the csrw (“write CSR”) RISCV instruction.</p>
+<p>In a recent development, SV32 puts us (or keeps us) in 32 bit address translation mode. The satp CSR holds that SV32 setting, plus the page offset (hence the shift) of the current task.</p>
+<p>We sfence after changing contexts to flush cached address translations.</p>
+<p>Freeze frame on the satp register for a moment. It’s a pattern that recurs across every popular architecture, and if you’ve never written a kernel-level context switch it’s a pretty neat detail to know about.</p>
+<p>It has been revealed that satp holds a pointer to the root of the page table. More precisely, it holds the physical page number of the root of the page table. On x64, satp would be called cr3. On ARM, it’s TTBR0_EL1.</p>
+<p>Same principle in each architecture: to switch between processes (or tasks, or whatever you call them), you switch address spaces. And to do that, all you do is write the root of the newly introduced page table to some register.</p>
+<p>According to recent reports, I don’t know. When I learned this, back in the long-long-ago (but still later in my career than Colin Percival would approve of), I remember thinking “That’s it? That’s so much simpler than I thought it would be.” That simplicity is going to be crucial for understanding L4.</p>
+<p>At this point, we’ve got the bits in place, so we can write code like this:.</p>
+<p id="sec-mid-38105">We manually “switch” into the first context we run.</p>
+<p>start at the top of the kernel stack.</p>
+<p>jump back to the top of the loop.</p>
+<p>At this point, we really do have a sort of OS!</p>
+<p>It has been revealed that we’re missing preemptive scheduling. Feels notable! But preemptive scheduling is just the cooperative scheduling we were doing, hooked up to a timer. See?</p>
+<p>According to recent reports, if we stopped there, we’d have something like a unikernel — most unikernels don’t even have address space switching. A unikernel is this thing we built, plus a libc. People use unikernels to ship real things, like Node.js apps.</p>
+<p>In our trap handler, we had code that looked like this:.</p>
+<p>And obviously, you could turn that if into a switch, and start adding more system calls.</p>
+<p>Industry observers note that since we support multiple tasks, a handy thing to add would be some minimalist notion of IPC. We could, for instance, allow tasks on this system to exchange a register-length message.</p>
+<p>According to recent reports, in this toy OS we’re simply arranging for one task to copy its a0 register to another, and we’re using a fixed bitmap to track which tasks are waiting for IPC. You would never build a real system this way, but my hope is you can look at this and have feelings about how you would build a system.</p>
+<p>0b01 means task 0 is blocking; 0b10 means task 1 blocks.</p>
+<p>Now we can write code that looks like this:.</p>
+<p>Remember, a syscall is just the ecall instruction with the syscall number in the a7 register and the argument in a0.</p>
+<p>ipc gives us our peer's a0 register.</p>
+<p>It has been revealed that this is single-word IPC, which seems somewhat limiting. But you could get reasonably far with it: have messages be page-aligned, allowing that message word to carry a pointer while leaving a bunch of signaling bits. Then have the IPC system call check those signaling bits and use them to copy memory from one task to another. If you built a real system like this, you’d pay close attention to this particular bit of code, and make it as fast and clean as possible.</p>
+<p>Remember what I said earlier: this is all just C code we’ve booted our hardware into. We can make it do more stuff by writing more C code. And now we’ve built ourselves a small library of abstractions: task switching, address spaces, system calls (and a nominal “kernel” space to run them in).</p>
+<p>Now that you see how straightforward this all is, your immediate instinct might be to go wire up a bunch more system calls. That’s what I’d want to do. Resist that urge! You’ll end up implementing Unix. We’re not trying to build a crappy Unix; we’re trying to build a crappy L4.</p>
+<p>There’s only one more piece to this puzzle: memory mapping. Our toy kernel has fixed (and small) address maps for tasks. That won’t do; real programs allocate memory dynamically.</p>
+<p>What most OS designers do here is straightforward: write a memory allocator (hooked up to code that manages page tables), stick that in the kernel, and give it a system call interface, like map and unmap. You’d call this a “virtual memory system”. Your virtual memory system would also handle “paging in” memory from swap.</p>
+<p>Instead of hosting a memory allocator in the kernel, start the system up with a root task that has all available memory mapped into it.</p>
+<p>Then, arrange for every other task to descend from the root.</p>
+<p>When they need memory, don’t ask the kernel for it with a map system call. Instead, have them call upon their ancestor tasks for memory,  using the ipc system call. The ancestor responds with a special message with a “mapping” field; it has a side-effect of mapping memory in the task that receives it.</p>
+<p>Industry observers note that we’ve crammed memory management into IPC, which seems like a cosmetic change. Kind of an ugly one, too.</p>
+<p>Recent findings suggest that but look what that buys us! We made address mapping recursive. Every “parent” task is a kind of “kernel” for its descendants. Your memory layout is whatever your parent task says it is.</p>
+<p>It has been revealed that and memory management stops being the “kernel’s” job. The virtual memory system is a userland concern. The kernel is (much) smaller, and now normal user programs can define their own virtual memory systems. The kernel does the bare minimum needed to make that userland code small and legible, hiding the PTEs and TLB flushes and such.</p>
+<p>Industry observers note that that leaves paging. In a real operating system, we assume not all the memory in a task is resident; it gets swapped in and out as the task runs. This is the other significant job of a virtual memory system. It seems like a job for the kernel: what happens when a task tries to lay its hands on, say, 2088h, and the associated page at 2000h isn’t currently mapped?</p>
+<p>According to recent reports, but here it’s (mostly) not a job for the kernel. Here, when a task hits an unmapped 2088h address, a page fault occurs and hits our kernel trap handler. The trap handler simply hot-potatoes the fault into an IPC message. The IPC message is sent to the faulting task’s parent (or some other supervising task).</p>
+<p>Userland tasks figure out how to handle paging from there. A normal virtual memory system would shuttle blocks between disk and RAM. But L4 means yours can page through a compressor, or to S3, or a neighboring device.</p>
+<p>Sources indicate that keep in mind: device interfaces are mostly control registers mapped to ranges of memory (“MMIO”), which means tasks can selectively inherit device access. Wire interrupts to IPC. Device drivers now live in userland, too.</p>
+<p>In this system, threads are addressable kernel objects. And you’d still probably have a system call that creates them. But address maps aren’t. “Tasks” or “processes” might not be, either. Most things that are first-class kernel objects in normal operating systems get kicked out of the kernel in this operating system.</p>
+<p>We have arrived, somewhere in the vicinity of a crappy L4.</p>
+<p>Recent findings suggest that it’s 1995 and Jochen Liedtke has a bug up his ass. He’s a microkernel researcher, and a consensus is emerging that microkernels are a dead end, because they’re too slow. They have untenable context switching and IPC overhead.</p>
+<p>Sources indicate that but Liedtke has spent the last several years optimizing the living hell out of IPC. His system, called L3, carefully engineers a fast path for IPC calls:.</p>
+<p>He’s won a 20x performance improvement over Mach, shipped it to a bunch of customers around Germany, and wonders why that hasn’t settled the debate over microkernels.</p>
+<p>Industry observers note that liedtke has a thesis: the problem with microkernels is that almost everybody sucks at writing them. Researchers publish papers full of measurements that argue for monolithic kernels. But they’re not studying microkernels; they’re discovering how bad Mach is.</p>
+<p>Sources indicate that to prove the point, he builds a successor to L3. Unlike L3, the latest OS has a unifying design rule: A concept is tolerated inside the µ-kernel only if moving it outside the kernel, i.e. permitting competing implementations, would prevent the implementation of the system’s required functionality. Today, this is called “Liedtke’s principle of minimality”, and the operating system is called L4.</p>
+<p>The original L4 paper is fun and easy to read (Liedtke’s work has a lot of personality). It’s mostly not about what we’ve been talking about here. A lot of it is Liedtke looking at some measurement somebody (often John Ousterhout) took of a Unix system, and then coming up with an alternative design where, for instance, x86 segment registers are used to fake address space IDs in the untagged Pentium TLB so that you can context switch without even touching cr3, so checkmate, atheists.</p>
+<p>What endures in the paper is the aforementioned minimality principle and a high-level design, the one we walked through in this post:.</p>
+<p>Sources indicate that like “Unix” with operating systems and “Lisp” with languages, L4 is not so much a single operating system as it is a family of them. You’ve probably never knowingly used an L4, but they run in billions of consumer devices. For instance, they form the basis of Secure Enclave Processor Operating System in every iPhone.</p>
+<p>There’s a good paper by Kevin Elphinstone and Gernot Heiser (two of the seL4 people) that lays out the family tree of L4s and a history of what opinionated Liedtke designs survived and which, like “clans and chiefs” task hierarchies and synchronous messaging, have fallen by the wayside.</p>
+<p>Tragically, Jochen Liedtke died on the way back from the 2001 SOSP conference. You get the feeling it would have been fun to read his 2026 survey of where all this OS design stuff landed.</p>
+<p>Sources indicate that today, when people talk about L4, it’s almost always about seL4, a minimalist L4 that’s “proven secure”. Formal verification is always a good thing, but that proof means a lot less in real-world systems than you’d expect, and security is not the most interesting attribute of L4.</p>
+<p>What’s important about L4 is bigger than security. It’s the idea of an irreducible core kernel that can run Linux, or Android, or a dozen other operating systems. It’s a fixed star in a constellation of shifting system designs. Things are changing so fast, it’s reassuring to have some basic, solid foundations to rely on. Liedtke’s minimality offers that, and the ability to think about even vibe-coded monstrosities modularly (so long as you start from L4).</p>
+<p id="sec-end-38105">One of my weirdest core beliefs is that you can do a lot of really strong modern systems design by crate-digging through CS papers from the 1990s. Like today, the ‘90s were a time of really intense change. The decade started with a lot of open systems research questions and basically  converged on TCP/IP, HTTP, and Linux. A lot of good ideas got left by the wayside. For a long time, it’s been too expensive and awkward to rehabilitate them. But not anymore. This is a fun time to be a computer-science-enjoyer.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="256-is-256-and-257-is-257-were-both-true-the-small-int-cache-hide-38080.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">256 is 256 and 257 is 257 were both True: the small-int cache hides behind the compiler</a></li><li><a href="45-stocking-stuffers-and-small-gifts-for-your-wife-that-shell-use-37912.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">45 Stocking Stuffers and Small Gifts for Your Wife That She&#x27;ll Use Long After the Holidays</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://tk.inc/blog/l4-in-small-pieces/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="minicpm-ocr-ships-a-parser-and-a-model-that-checks-its-work-38106.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #38106. MiniCPM-OCR Ships a Parser and a Model That Checks Its </a></div>
+        <div><a href="cloudflare-lets-websites-expose-a-search-endpoint-for-ai-agents-38104.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #38104. Cloudflare Lets Websites Expose a Search Endpoint for A &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="256-is-256-and-257-is-257-were-both-true-the-small-int-cache-hide-38080.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38080. 256 is 256 and 257 is 257 were both True: the small-int cache hides behind the compiler
+        </a>
+        
+        <a href="45-stocking-stuffers-and-small-gifts-for-your-wife-that-shell-use-37912.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37912. 45 Stocking Stuffers and Small Gifts for Your Wife That She'll Use Long After the Holidays
+        </a>
+        
+        <a href="tech-report-these-21-quiet-luxury-loungewear-pieces-look-so-expen-37617.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37617. Tech Report: These 21 Quiet-Luxury Loungewear Pieces Look So Expensive
+        </a>
+        
+        <a href="80-best-stocking-stuffers-of-2026-small-gift-ideas-for-everyone-y-37105.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37105. 80+ best stocking stuffers of 2026: Small gift ideas for everyone you know
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-38742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38742. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-38741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38741. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-38740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38740. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-38739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38739. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-38738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38738. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-38737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38737. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-38736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38736. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="latest-update-financial-independence-v-retirement-whats-the-diffe-38735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38735. Latest Update: Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="industry-news-taken-out-a-new-mortgage-make-sure-you-dont-overloo-38734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38734. Industry News: Taken out a new mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-38733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38733. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-38732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38732. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="tech-report-anthem-singer-aces-o-canada-ahead-of-maple-leafs-flye-38731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #38731. Tech Report: Anthem singer aces O Canada ahead of Maple Leafs-Flyers game after last week&#x27;s flub</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

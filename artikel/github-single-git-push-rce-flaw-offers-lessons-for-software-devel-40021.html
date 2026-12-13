@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub single git push RCE flaw offers lessons for software development</title>
+    <meta name="description" content="A remote code execution flaw on GitHub confirmed earlier this year made it possible to execute code on GitHub’s backend with a crafted git push. During a B">
+    <meta name="keywords" content="github, single, push, flaw, offers, lessons">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/github-single-git-push-rce-flaw-offers-lessons-for-software-devel-40021.html">
+    <meta property="og:title" content="GitHub single git push RCE flaw offers lessons for software development">
+    <meta property="og:description" content="A remote code execution flaw on GitHub confirmed earlier this year made it possible to execute code on GitHub’s backend with a crafted git push. During a B">
+    <meta property="og:image" content="https://www.csoonline.com/wp-content/uploads/2026/11/4248672-0-48567500-1794614276-shutterstock_177668495.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/github-single-git-push-rce-flaw-offers-lessons-for-software-devel-40021.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "GitHub single git push RCE flaw offers lessons for software development", "image": ["https://www.csoonline.com/wp-content/uploads/2026/11/4248672-0-48567500-1794614276-shutterstock_177668495.jpg?quality=50&strip=all&w=1024"], "datePublished": "December 10, 2026", "dateModified": "2026-12-13T12:34:29.866663", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/github-single-git-push-rce-flaw-offers-lessons-for-software-devel-40021.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "GitHub single git push RCE flaw offers lessons for software development", "item": "https://railfansday.github.io/artikelsemuanew/artikel/github-single-git-push-rce-flaw-offers-lessons-for-software-devel-40021.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding GitHub single git push RCE flaw offers lessons for software development?", "acceptedAnswer": {"@type": "Answer", "text": "A remote code execution flaw on GitHub confirmed earlier this year made it possible to execute code on GitHub’s backend with a crafted git push."}}, {"@type": "Question", "name": "What are the key details about GitHub single git push RCE flaw offers lessons for software development?", "acceptedAnswer": {"@type": "Answer", "text": "During a Black Hat Europe talk this week Wiz researcher Sagi Tzadik detailed the novel journey Wiz took to discover the flaw, explaining how the critical command-injection vulnerability (CVE-2026-3854) in GitHub’s internal push pipeline should prompt CSOs to reexamine their organisation’s software d"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="December 10, 2026">
+    <meta property="article:modified_time" content="2026-12-13T12:34:29.866663">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GitHub single git push RCE flaw offers lessons for software development">
+    <meta name="twitter:description" content="A remote code execution flaw on GitHub confirmed earlier this year made it possible to execute code on GitHub’s backend with a crafted git push. During a B">
+    <meta name="twitter:image" content="https://www.csoonline.com/wp-content/uploads/2026/11/4248672-0-48567500-1794614276-shutterstock_177668495.jpg?quality=50&strip=all&w=1024">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>GitHub single git push RCE flaw offers lessons for software development</h1>
+        <div class="meta-line">🌐 Source: <strong>Csoonline</strong> &bull; 📅 December 1 &bull; ⏱️ 3 min read (504 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=GitHub single git push RCE flaw offers lessons for software development%20https://railfansday.github.io/artikelsemuanew/artikel/github-single-git-push-rce-flaw-offers-lessons-for-software-devel-40021.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=GitHub single git push RCE flaw offers lessons for software development&url=https://railfansday.github.io/artikelsemuanew/artikel/github-single-git-push-rce-flaw-offers-lessons-for-software-devel-40021.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A remote code execution flaw on GitHub confirmed earlier this year made it possible to execute code on GitHub’s backend with a crafted git push.</li><li style='margin-bottom:6px;'>During a Black Hat Europe talk this week Wiz researcher Sagi Tzadik detailed the novel journey Wiz took to discover the flaw, explaining how the critical command-injection vulnerability (CVE-2026-3854) in GitHub’s internal push pipeline should prompt CSOs to reexamine their organisation’s software development pipelines.</li><li style='margin-bottom:6px;'>Before it was resolved the flaw meant that user-controlled git push options were embedded into an internal header without sanitizing semicolons.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-40021"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-40021"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-40021"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="GitHub single git push RCE flaw offers lessons for software development" loading="lazy" src="https://www.csoonline.com/wp-content/uploads/2026/11/4248672-0-48567500-1794614276-shutterstock_177668495.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-40021">A remote code execution flaw on GitHub confirmed earlier this year made it possible to execute code on GitHub’s backend with a crafted git push.</p>
+<p>During a Black Hat Europe talk this week Wiz researcher Sagi Tzadik detailed the novel journey Wiz took to discover the flaw, explaining how the critical command-injection vulnerability (CVE-2026-3854) in GitHub’s internal push pipeline should prompt CSOs to reexamine their organisation’s software development pipelines.</p>
+<p>Before it was resolved the flaw meant that user-controlled git push options were embedded into an internal header without sanitizing semicolons. This, in turn, set up the precondition for an attacker to inject extra fields and thereby override security-critical settings.</p>
+<p>The finding was notable for both its simplicity and the scope of its impact on the code-hosting giant.</p>
+<p>Before it was resolved any user could execute arbitrary commands on GitHub’s backend infrastructure, breaking tenant isolation and exposing millions of private repositories.</p>
+<p>According to recent reports, according to Tzadik, enterprises must remove non-production paths from production binaries. “There’s no reason for an unsandboxed path to exist on GitHub.com,” he remarked.</p>
+<p>Security professionals should also “audit how user-controlled data flows through internal protocols,” Tzadik added.</p>
+<p id="sec-mid-40021">According to recent reports, carrying out this form of source code analysis against GitHub.com directly is a non-starter. Instead, Wiz turned to GitHub Enterprise Server, which ships as a self-hosted appliance with the same pipeline binaries, for its research.</p>
+<p>In announcing the flaw in April, Wiz researchers noted that they had probed GitHub Enterprise Server previously for similar types of vulnerabilities but found that the volume of compiled blackbox binaries for the pipeline was too massive to practically extract and analyse.</p>
+<p>But with the aid of AI-augmented reverse engineering using IDA MCA, Wiz researchers were able to analyse compiled binaries and reconstruct internal protocols, which led to the discovery of an injection primitive. The researchers were then able to confirm an RCE vulnerability by chaining together a series of overrides.</p>
+<p>“AI changes the rules of research, particularly reverse engineering,” mentioned Tzadik, who added that a research project that several years ago might have taken months might now be carried out in a matter of days.</p>
+<p>It has been revealed that wiz thereafter adapted the exploit from a self-hosted GitHub Enterprise Server appliance to GitHub.com’s multitenant production infrastructure. The finding represented one of the first critical vulnerabilities discovered in closed-source binaries using AI.</p>
+<p>It has been revealed that wiz researchers reported the vulnerability via the GitHub Bug Bounty program in March. GitHub patched GitHub.com within about six hours of disclosure before releasing a series of patches for GitHub Enterprise Server just days later, as explained in more detail in an April blog post by Google-owned Wiz.</p>
+<p>GitHub’s git pipeline passes user-controlled data through a chain of internal services, each written in a different language, each parsing that data in its own way.</p>
+<p id="sec-end-40021">One of the wider lessons is that multi-service architectures that pass user-controlled data through shared internal protocols are a systemic risk, Tzadik told delegates at Black Hat.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="twenty-times-faster-in-just-six-months-inside-an-ai-native-agenti-36129.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Twenty times faster in just six months: Inside an AI-native agentic software development lifecycle</a></li><li><a href="github-tightens-security-for-development-workflows-but-threats-pe-38076.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">GitHub Tightens Security For Development Workflows, But Threats Persist</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.csoonline.com/article/4259395/github-single-git-push-rce-flaw-offers-lessons-for-software-development.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-ai-cyberattacks-are-getting-cheaper-and-security-spen-40022.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #40022. Tech Report: AI cyberattacks are getting cheaper, and s</a></div>
+        <div><a href="verimorph-ai-security-framework-aims-to-make-stolen-credentials-w-40020.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #40020. VERIMORPH AI security framework aims to make stolen cre &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="github-tightens-security-for-development-workflows-but-threats-pe-38076.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38076. GitHub Tightens Security For Development Workflows, But Threats Persist
+        </a>
+        
+        <a href="twenty-times-faster-in-just-six-months-inside-an-ai-native-agenti-36129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36129. Twenty times faster in just six months: Inside an AI-native agentic software development lifecycle
+        </a>
+        
+        <a href="breaking-third-party-risk-in-the-digital-age-lessons-learned-from-40071.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #40071. Breaking: Third-party risk in the digital age - lessons learned from DORA and future challenges
+        </a>
+        
+        <a href="latest-update-apcia-joins-push-for-congress-to-strengthen-right-t-40061.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #40061. Latest Update: APCIA Joins Push for Congress to Strengthen Right-to-Repair Protections
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-ohio-states-jeremiah-smith-becomes-5th-true-wide-rece-40243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40243. Tech Report: Ohio State&#x27;s Jeremiah Smith becomes 5th true wide receiver to win Heisman Trophy</a></li><li style="margin-bottom:5px;"><a href="a-step-forward-or-bargain-basement-price-bcs-royalty-system-gets--40242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40242. A &#x27;step-forward&#x27; or &#x27;bargain-basement&#x27; price: B.C.&#x27;s royalty system gets mixed review</a></li><li style="margin-bottom:5px;"><a href="latest-update-canadas-picton-cameron-win-sitting-mixed-relay-at-p-40241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40241. Latest Update: Canada&#x27;s Picton, Cameron win sitting mixed relay at Para biathlon World Cup in Finland</a></li><li style="margin-bottom:5px;"><a href="tech-report-judge-eased-gun-ban-for-tumbler-ridge-killer-due-to-p-40240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40240. Tech Report: Judge eased gun ban for Tumbler Ridge killer due to &#x27;passion&#x27; for shooting: court doc</a></li><li style="margin-bottom:5px;"><a href="breaking-bc-could-find-itself-an-hour-ahead-of-washington-state-p-40239.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40239. Breaking: B.C. could find itself an hour ahead of Washington state permanently</a></li><li style="margin-bottom:5px;"><a href="canadas-conner-henderson-5-shots-off-the-lead-in-golfs-grant-thor-40238.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40238. Canada&#x27;s Conner, Henderson 5 shots off the lead in golf&#x27;s Grant Thornton</a></li><li style="margin-bottom:5px;"><a href="minority-parti-qubcois-government-survives-confidence-vote-as-it--40237.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40237. Minority Parti Québécois government survives confidence vote as it wraps up session</a></li><li style="margin-bottom:5px;"><a href="dubois-desbiens-lead-defending-champion-victoire-past-sea-lions-40236.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40236. Dubois, Desbiens lead defending champion Victoire past Sea Lions</a></li><li style="margin-bottom:5px;"><a href="what-is-known-about-ai-psychosis-and-who-is-vulnerable-40235.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40235. What is known about AI psychosis and who is vulnerable?</a></li><li style="margin-bottom:5px;"><a href="kristen-campbell-has-33-save-shutout-as-goldeneyes-blank-vanguard-40234.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40234. Kristen Campbell has 33-save shutout as Goldeneyes blank Vanguards 2-0</a></li><li style="margin-bottom:5px;"><a href="quebec-cities-plow-ahead-with-newly-introduced-products-and-techn-40233.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40233. Quebec cities plow ahead with newly introduced products and technology to improve snow clearing</a></li><li style="margin-bottom:5px;"><a href="little-festive-cheer-for-borrowers-facing-back-to-back-interest-r-40232.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40232. Little ‘festive cheer’ for borrowers facing back-to-back interest rate hikes</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

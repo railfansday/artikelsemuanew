@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A printable calendar is a layout problem, not a date problem</title>
+    <meta name="description" content="Date math for calendars has been a solved problem since someone wrapped calendar.monthrange() in a library. What is not solved is the part nobody writes ab">
+    <meta name="keywords" content="printable, calendar, layout, problem, date">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/a-printable-calendar-is-a-layout-problem-not-a-date-problem-39722.html">
+    <meta property="og:title" content="A printable calendar is a layout problem, not a date problem">
+    <meta property="og:description" content="Date math for calendars has been a solved problem since someone wrapped calendar.monthrange() in a library. What is not solved is the part nobody writes ab">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj3905n349cq5f7unapar.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/a-printable-calendar-is-a-layout-problem-not-a-date-problem-39722.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A printable calendar is a layout problem, not a date problem", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj3905n349cq5f7unapar.png"], "datePublished": "2026-12-13T12:20:53", "dateModified": "2026-12-13T12:31:26.850552", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/a-printable-calendar-is-a-layout-problem-not-a-date-problem-39722.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A printable calendar is a layout problem, not a date problem", "item": "https://railfansday.github.io/artikelsemuanew/artikel/a-printable-calendar-is-a-layout-problem-not-a-date-problem-39722.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A printable calendar is a layout problem, not a date problem?", "acceptedAnswer": {"@type": "Answer", "text": "Date math for calendars has been a solved problem since someone wrapped calendar.monthrange() in a library. What is not solved is the part nobody writes about: getting twelve of those month grids onto paper so they line up, do not clip, and stay readable in black and white on a home printer."}}, {"@type": "Question", "name": "What are the key details about A printable calendar is a layout problem, not a date problem?", "acceptedAnswer": {"@type": "Answer", "text": "I ended up building CalendarPrintable after being annoyed by what search results call \"free printable calendar\" — pages that are a screenshot of a calendar, blurry at A4, three months per page, watermarked, or silently wrong for years after 2038."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-13T12:20:53">
+    <meta property="article:modified_time" content="2026-12-13T12:31:26.850552">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A printable calendar is a layout problem, not a date problem">
+    <meta name="twitter:description" content="Date math for calendars has been a solved problem since someone wrapped calendar.monthrange() in a library. What is not solved is the part nobody writes ab">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj3905n349cq5f7unapar.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A printable calendar is a layout problem, not a date problem</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 2 min read (478 words, 📖 Standard, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=A printable calendar is a layout problem, not a date problem%20https://railfansday.github.io/artikelsemuanew/artikel/a-printable-calendar-is-a-layout-problem-not-a-date-problem-39722.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A printable calendar is a layout problem, not a date problem&url=https://railfansday.github.io/artikelsemuanew/artikel/a-printable-calendar-is-a-layout-problem-not-a-date-problem-39722.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Date math for calendars has been a solved problem since someone wrapped calendar.monthrange() in a library.</li><li style='margin-bottom:6px;'>I ended up building CalendarPrintable after being annoyed by what search results call "free printable calendar" — pages that are a screenshot of a calendar, blurry at A4, three months per page, watermarked, or silently wrong for years after 2038.</li><li style='margin-bottom:6px;'>According to recent reports, A month grid takes 4, 5 or 6 week-rows depending on which weekday the 1st lands on.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-39722"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-39722"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-39722"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A printable calendar is a layout problem, not a date problem" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj3905n349cq5f7unapar.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-39722">Date math for calendars has been a solved problem since someone wrapped calendar.monthrange() in a library. What is not solved is the part nobody writes about: getting twelve of those month grids onto paper so they line up, do not clip, and stay readable in black and white on a home printer.</p>
+<p>I ended up building CalendarPrintable after being annoyed by what search results call "free printable calendar" — pages that are a screenshot of a calendar, blurry at A4, three months per page, watermarked, or silently wrong for years after 2038.</p>
+<p>Here is what actually costs time.</p>
+<p>According to recent reports, A month grid takes 4, 5 or 6 week-rows depending on which weekday the 1st lands on. For a Monday-start grid, 2026 looks like this:.</p>
+<p>So in any given year, two or three months want six rows and the rest want five. If you let each month size itself, a 12-month layout has a ragged bottom edge and the January page looks different from the March page. If you hard-code five rows, March 2026 loses its last week — which, in 2026, contains the 30th and 31st.</p>
+<p>The fix is boring and correct: always render six rows, and grey out the cells that belong to the neighbouring month. Every month then has identical geometry, the sheet grid is stable, and no date is ever dropped.</p>
+<p>It changes two things that quietly break:.</p>
+<p id="sec-mid-39722">The week-count difference is real too: 2026 and 2032 have 53 ISO weeks, the other years in that decade have 52. A "53 weeks" label hard-coded from the current year is wrong for eight of the next ten.</p>
+<p>Sources indicate that window.print() on a normal page gives you browser headers, a scaled-down layout, and a footer URL. For something that should be a clean sheet of paper:.</p>
+<p>Sources indicate that and pick the paper size explicitly. "A4" and "Letter" differ by 6 mm in width, which is enough to reflow a six-column grid into a clipped one.</p>
+<p>Industry observers note that A calendar is text and hairlines. Rendering it to PNG and dropping that in a PDF gives you a 300 dpi image that is 4 MB, looks soft when zoomed, cannot be selected, and prints with visible aliasing on the thin grid lines.</p>
+<p>Vector output keeps every line at true printer resolution:.</p>
+<p>The layout code should not care whether the user wants "this month", "a school year starting in September", or "2027, one page per month". All three are the same function with a different list of (year, month) pairs and a different number of rows per sheet.</p>
+<p>CalendarPrintable does all of the above with no account and no watermark:.</p>
+<p id="sec-end-39722">If you are building anything calendar-shaped: the date library is the easy 10%. The other 90% is deciding, up front, that every month gets the same number of rows.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="does-chatgpt-ads-have-a-product-market-fit-problem-39982.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Does ChatGPT Ads have a product-market fit problem?</a></li><li><a href="tech-report-the-stuff-works-wpps-cto-notes-agentic-buying-is-now--39480.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: ‘The stuff works’: WPP’s CTO notes agentic buying is now a commercial problem, not a tech one</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/leo_wong_12555ba8c901c8ce/a-printable-calendar-is-a-layout-problem-not-a-date-problem-594" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="linkedin-runs-self-managed-kubernetes-across-500000-bare-metal-se-39723.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #39723. LinkedIn Runs Self-Managed Kubernetes Across 500,000 Ba</a></div>
+        <div><a href="voyager-1-resumes-talking-to-engineers-after-a-computer-reset-39721.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #39721. Voyager 1 resumes talking to engineers after a computer &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="does-chatgpt-ads-have-a-product-market-fit-problem-39982.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #39982. Does ChatGPT Ads have a product-market fit problem?
+        </a>
+        
+        <a href="tech-report-the-stuff-works-wpps-cto-notes-agentic-buying-is-now--39480.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #39480. Tech Report: ‘The stuff works’: WPP’s CTO notes agentic buying is now a commercial problem, not a tech one
+        </a>
+        
+        <a href="2026-full-moon-calendar-when-to-see-the-full-moon-and-phases-39377.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #39377. 2026 Full Moon calendar: When to see the Full Moon and phases
+        </a>
+        
+        <a href="your-social-media-content-calendar-for-2027-a-weekly-posting-plan-39295.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #39295. Your social media content calendar for 2027: A weekly posting plan
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-ohio-states-jeremiah-smith-becomes-5th-true-wide-rece-40243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40243. Tech Report: Ohio State&#x27;s Jeremiah Smith becomes 5th true wide receiver to win Heisman Trophy</a></li><li style="margin-bottom:5px;"><a href="a-step-forward-or-bargain-basement-price-bcs-royalty-system-gets--40242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40242. A &#x27;step-forward&#x27; or &#x27;bargain-basement&#x27; price: B.C.&#x27;s royalty system gets mixed review</a></li><li style="margin-bottom:5px;"><a href="latest-update-canadas-picton-cameron-win-sitting-mixed-relay-at-p-40241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40241. Latest Update: Canada&#x27;s Picton, Cameron win sitting mixed relay at Para biathlon World Cup in Finland</a></li><li style="margin-bottom:5px;"><a href="tech-report-judge-eased-gun-ban-for-tumbler-ridge-killer-due-to-p-40240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40240. Tech Report: Judge eased gun ban for Tumbler Ridge killer due to &#x27;passion&#x27; for shooting: court doc</a></li><li style="margin-bottom:5px;"><a href="breaking-bc-could-find-itself-an-hour-ahead-of-washington-state-p-40239.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40239. Breaking: B.C. could find itself an hour ahead of Washington state permanently</a></li><li style="margin-bottom:5px;"><a href="canadas-conner-henderson-5-shots-off-the-lead-in-golfs-grant-thor-40238.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40238. Canada&#x27;s Conner, Henderson 5 shots off the lead in golf&#x27;s Grant Thornton</a></li><li style="margin-bottom:5px;"><a href="minority-parti-qubcois-government-survives-confidence-vote-as-it--40237.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40237. Minority Parti Québécois government survives confidence vote as it wraps up session</a></li><li style="margin-bottom:5px;"><a href="dubois-desbiens-lead-defending-champion-victoire-past-sea-lions-40236.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40236. Dubois, Desbiens lead defending champion Victoire past Sea Lions</a></li><li style="margin-bottom:5px;"><a href="what-is-known-about-ai-psychosis-and-who-is-vulnerable-40235.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40235. What is known about AI psychosis and who is vulnerable?</a></li><li style="margin-bottom:5px;"><a href="kristen-campbell-has-33-save-shutout-as-goldeneyes-blank-vanguard-40234.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40234. Kristen Campbell has 33-save shutout as Goldeneyes blank Vanguards 2-0</a></li><li style="margin-bottom:5px;"><a href="quebec-cities-plow-ahead-with-newly-introduced-products-and-techn-40233.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40233. Quebec cities plow ahead with newly introduced products and technology to improve snow clearing</a></li><li style="margin-bottom:5px;"><a href="little-festive-cheer-for-borrowers-facing-back-to-back-interest-r-40232.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #40232. Little ‘festive cheer’ for borrowers facing back-to-back interest rate hikes</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

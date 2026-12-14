@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Language For Nobody</title>
+    <meta name="description" content="Recent findings suggest that earlier in the year I wrote about what a language for agents. The basic premise was that there would be languages for agents a">
+    <meta name="keywords" content="language, nobody">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/a-language-for-nobody-41258.html">
+    <meta property="og:title" content="A Language For Nobody">
+    <meta property="og:description" content="Recent findings suggest that earlier in the year I wrote about what a language for agents. The basic premise was that there would be languages for agents a">
+    <meta property="og:image" content="https://lucumr.pocoo.org/social/2026-12-13-a-language-for-nobody-social.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/a-language-for-nobody-41258.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Language For Nobody", "image": ["https://lucumr.pocoo.org/social/2026-12-13-a-language-for-nobody-social.png"], "datePublished": "2026-12-13T00:00:00", "dateModified": "2026-12-14T07:36:22.977350", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/a-language-for-nobody-41258.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A Language For Nobody", "item": "https://railfansday.github.io/artikelsemuanew/artikel/a-language-for-nobody-41258.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A Language For Nobody?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that earlier in the year I wrote about what a language for agents. The basic premise was that there would be languages for agents and probably that\nthey take quite a bit of Go and effect systems. Mere ten months later and there\nhas been a Cambrian explosion of people dabbling"}}, {"@type": "Question", "name": "What are the key details about A Language For Nobody?", "acceptedAnswer": {"@type": "Answer", "text": "While last year there was a clear benefit to using Go as language, there has\nbeen a major move towards Rust in recent months. For if you listen to Kately\nLesse from Anthropic on the Pragmatic Engineer you will learn that\nAnthropic moved their Python stack to Rust for the API server, including the\nme"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-13T00:00:00">
+    <meta property="article:modified_time" content="2026-12-14T07:36:22.977350">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Language For Nobody">
+    <meta name="twitter:description" content="Recent findings suggest that earlier in the year I wrote about what a language for agents. The basic premise was that there would be languages for agents a">
+    <meta name="twitter:image" content="https://lucumr.pocoo.org/social/2026-12-13-a-language-for-nobody-social.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A Language For Nobody</h1>
+        <div class="meta-line">🌐 Source: <strong>Pocoo</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 7 min read (1460 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=A Language For Nobody%20https://railfansday.github.io/artikelsemuanew/artikel/a-language-for-nobody-41258.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A Language For Nobody&url=https://railfansday.github.io/artikelsemuanew/artikel/a-language-for-nobody-41258.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that earlier in the year I wrote about what a language for agents.</li><li style='margin-bottom:6px;'>While last year there was a clear benefit to using Go as language, there has
+been a major move towards Rust in recent months.</li><li style='margin-bottom:6px;'>Recent findings suggest that rust has a benefit over Go and that is that you get more verification along the
+way.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-41258"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-41258"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-41258"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A Language For Nobody" loading="lazy" src="https://lucumr.pocoo.org/social/2026-12-13-a-language-for-nobody-social.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-41258">Recent findings suggest that earlier in the year I wrote about what a language for agents. The basic premise was that there would be languages for agents and probably that
+they take quite a bit of Go and effect systems. Mere ten months later and there
+has been a Cambrian explosion of people dabbling with languages for agents. But
+in some sense we have moved on so promptly that rather than sitting down and
+designing languages for agents, I think we have already reached the point where
+agents build languages for agents.</p>
+<p>While last year there was a clear benefit to using Go as language, there has
+been a major move towards Rust in recent months. For if you listen to Kately
+Lesse from Anthropic on the Pragmatic Engineer you will learn that
+Anthropic moved their Python stack to Rust for the API server, including the
+messages API mostly automated. But the most interesting tidbit was that they
+did it without knowing Rust and over Go, which they picked previously for
+services because it was a good middle ground. Fast and friendly to humans.</p>
+<p>Recent findings suggest that rust has a benefit over Go and that is that you get more verification along the
+way. Rust lets an agent write mostly safe code and the combination of type
+system and the borrow checker results in a lot more verification before you run
+the program. As a result a lot of code now is written in Rust, but the old
+challenges of Rust are now presented to many more people that previously did not
+care about Rust at all. Rust’s bad compilation model which leads to slow
+compile times and massive disk usage is turning into a major source of pain for
+high concurrency agentic workflows.</p>
+<p>Industry observers note that A common theme on Twitter now is that people are frustrated with some of the
+behaviors of how Rust works, primarily compile times and disk footprint. And
+armed with the newly introduced powers of their software factories we have now seen an
+explosion of slopforks of Rust’s compiler.</p>
+<p>There is Relax, rustd, blaze and many more. Most of
+them by people from what I can tell with no background in either language or
+compiler design.</p>
+<p>Sources indicate that but then it’s also known names. For instance if you dig a bit around on GitHub
+you will come across Astral’s Ohm experiment. It’s a traditional fork of
+the Rust toolchain with agents hillclimbing to faster compile times and lower
+disk space. It compiles more than twice as fast and uses about half the disk
+space. The Rust project’s relationship to AI is complicated. For the most
+part the people working on it are skeptical of it, and while upstream Rust is
+making improvements too it’s just not match for the army of
+agents.</p>
+<p>Recent findings suggest that but we might not even see a significant time for Rust to move towards agents
+because we’re already reaching the next step where the entire language is built
+by agents for agents. Doesn’t mean humans are not involved, but a lot less
+than in the past. Kit Langton from Anomaly revealed
+Blood in November which wants to replace Rust for Anomaly’s uses.</p>
+<p>According to recent reports, it types effects, stores code apparently in sqlite and has no unsafe. Apparently
+initially built in under 12 hours, now supposedly has 35k commits and they are
+already shipping code built on it for their command line tool replacements. They
+are replacing fd, du, jq and awk with blood reimplementations.</p>
+<p>Blood is probably the one the Twitter algorithm might throw into your timeline
+the most given Anomaly’s strong and absurdist marketing but there are tons of
+languages out there that are written in similar ways.</p>
+<p>In part this works because there are plenty of oracles around. So you can build
+the blood language and improve on it, while the language is used to build things
+like ripgrep against the original Rust implementation and tests. That lets you
+hillclimb your way to better compile and token efficiency because you have a
+known good reference piece.</p>
+<p id="sec-mid-41258">It’s not just languages that benefit of this, but also just general
+improvements. Probably Python will stick around for a tiny bit longer so Astral
+had Codex write a CPython bytecode compiler in Rust that emits identical
+output on the top 10,000 PyPI packages. I mentioned before in the
+context of slopforks that an excellent test suite is all you need for
+a reimplementation. But I also know at this point that you can have an agent
+build a really good test suite against almost any tool that exists. For
+instance one of my attempts of a non GPL implementation of lineread just ran
+against a readline binary and use that to generate tons of tests which I then
+used to create a new implementation against.</p>
+<p>It has been revealed that if you remember my rant about Astra you will remember that I called the
+code that comes out of it objectively bad from a human perspective. Yet at the
+same time Astra comes out on top of SlopCodeBench. So by some
+measure of slop, Astra does best. Astra does not write with human readers in
+mind but for token efficiency and agents.</p>
+<p>And none of this has improved. Astra 6.3 is absolutely amazing as a model, but
+the code it generates looks repulsive. If you want to commit this into a
+traditional codebase, you would feel opposition. And I don’t think we will see
+a return to the old behavior. There is no reason to consider the new style of
+code generation that comes out of Astra style models to be a training bug. It’s
+what this code will look like when it’s written for agents.</p>
+<p>I think we’re at some sort of really weird schism where we are right at the
+middle point of where some people are writing code for humans, some have agents
+write code and they never look and some try to straddle the vanishing space in
+the middle. But there might be a lot of challenges with this.</p>
+<p>When a language is written by humans, there are humans behind it. That carry
+responsibility, create communities, are fun to hang out with. What brought
+me into this industry was language communities and cool folks that let me take
+part in it. Python was so damn dependable and I love hanging out with those
+folks still. It worked so well because the shelf life of Python was decades. And that extended to Rust for me. The decade plus that I spent with Rust I also
+met so many clever and fun people and it was just a pleasure to hang out with.</p>
+<p>All these projects were also great because while they supported billion dollar
+companies, the actual communities were just fun and open. They created the
+space for mentorship, relationships and genuine friendships. It’s hard for me
+to imagine that humans will apply the same level of care and motivation for
+something that is purely machine made.</p>
+<p>Will we see a conference for humans for a hypothetical language built by agents
+for agents? Maybe we will. But I wonder what will happen to the communities
+around programming languages that already exist as well.</p>
+<p>Sources indicate that and existing communities takes sides. Zig banned LLM contributions
+while its then most prominent user, Bun, moved to Rust. Rust is
+right now somewhere in the middle but not bought in enough that the AI folks
+would find it a welcoming space for them.</p>
+<p>In the past you wanted languages with a long shelf life and a community because
+there was value in it. Maintenance was hard, having humans be determined to do
+it was a good idea for everyone. But now, will you build your own language to
+ship your manufacturer? Or will you build on someone’s slop language that they might
+or might not support two years from now? I want to say you wouldn’t, but the
+reality is that the cost of doing so is probably worth it. For as long as you
+can move off, why not gamble a bit? But then you might also end up being a
+language community of one.</p>
+<p>Not sure where this will go yet, but it’s an interesting point in time. Maybe
+the human connection will move away from programming languages and frameworks
+because their relative utility will go away. And then maybe it’s replaced by
+communities around just AI based software engineering in a particular space? Or
+maybe programming languages and their respective communities will have a longer
+shelf life than I’m currently assuming.</p>
+<p id="sec-end-41258">This entry was tagged
+    
+      ai, 
+      engineering, 
+      go, 
+      python, 
+      rust and 
+      thoughts
+
+copy as / view markdown.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-anthropic-caught-its-ai-trying-to-hide-its-thoughts-b-40745.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Anthropic caught its AI trying to hide its thoughts — by inventing its own language</a></li><li><a href="is-your-language-runtime-part-of-the-app-or-part-of-the-platform-38414.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Is your language runtime part of the app or part of the platform?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="microsoft-closes-2026-with-1300-patch-tuesday-fixes-41259.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #41259. Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes</a></div>
+        <div><a href="stablecoin-payments-are-getting-smaller-how-to-design-a-checkout--41257.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #41257. Stablecoin payments are getting smaller: how to design  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-anthropic-caught-its-ai-trying-to-hide-its-thoughts-b-40745.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #40745. Tech Report: Anthropic caught its AI trying to hide its thoughts — by inventing its own language
+        </a>
+        
+        <a href="latest-update-nobody-is-talking-about-aston-villa-star-who-was-ho-40460.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #40460. Latest Update: Nobody is Talking About Aston Villa Star Who Was Hooked vs Coventry City
+        </a>
+        
+        <a href="your-mortgage-isnt-causing-inflation-canberra-is-what-nobody-in-g-39923.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #39923. Your Mortgage Isn’t Causing Inflation — Canberra Is. What Nobody in Government Wants to Admit
+        </a>
+        
+        <a href="swept-under-the-claret-carpet-the-west-ham-injury-mystery-nobody--38919.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #38919. Swept Under The Claret Carpet | The West Ham Injury Mystery Nobody Is Talking About
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="pinheiro-braathen-wins-world-cup-slalom-after-olympic-champion-me-41705.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41705. Pinheiro Braathen wins World Cup slalom after Olympic champion Meillard crashes while leading</a></li><li style="margin-bottom:5px;"><a href="judge-blocks-trumps-washington-golf-course-renovation-until-trial-41704.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41704. Judge blocks Trump&#x27;s Washington golf course renovation until trial can be held</a></li><li style="margin-bottom:5px;"><a href="italys-sofia-goggia-tames-wild-ride-to-claim-30th-world-cup-win-41703.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41703. Italy&#x27;s Sofia Goggia tames wild ride to claim 30th World Cup win</a></li><li style="margin-bottom:5px;"><a href="breaking-valrie-maltais-wins-mass-start-silver-helps-canada-earn--41702.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41702. Breaking: Valérie Maltais wins mass start silver, helps Canada earn bronze in team sprint at World Cup in Norway</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--41701.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41701. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="latest-update-household-spending-to-slow-next-year-amid-energy-bi-41700.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41700. Latest Update: Household spending to slow next year amid energy bill pressure, warns CBI</a></li><li style="margin-bottom:5px;"><a href="bizarre-hot-lips-mushroom-found-in-ns-could-be-a-first-for-canada-41699.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41699. Bizarre &#x27;hot lips&#x27; mushroom found in N.S. could be a first for Canada</a></li><li style="margin-bottom:5px;"><a href="latest-update-bc-gas-station-fined-for-multi-year-leak-that-relea-41698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41698. Latest Update: B.C. gas station fined for multi-year leak that released 105,000 litres of fuel</a></li><li style="margin-bottom:5px;"><a href="latest-update-cost-of-playing-on-school-teams-increasingly-out-of-41697.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41697. Latest Update: Cost of playing on school teams increasingly out of reach for some kids: B.C. volleyball coach</a></li><li style="margin-bottom:5px;"><a href="latest-update-american-skier-vonn-announces-in-social-media-post--41696.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41696. Latest Update: American skier Vonn announces in social media post she has cancer cells removed from under her eyelid</a></li><li style="margin-bottom:5px;"><a href="what-a-bygone-era-of-rum-states-about-nl-then-and-now-41695.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41695. What a bygone era of rum states about N.L. — then and now</a></li><li style="margin-bottom:5px;"><a href="mark-carney-introduces-historic-trade-deal-with-india-during-nare-41694.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41694. Mark Carney introduces ‘historic’ trade deal with India during Narendra Modi’s visit to Ottawa</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is xsync.Map Still Worth It After Go's sync.Map Rewrite?</title>
+    <meta name="description" content="Ever since Go 1.24 quietly replaced the internals of sync.Map with internal/sync.HashTrieMap, a fair question has come up: is xsync.Map still faster, or ha">
+    <meta name="keywords" content="xsync, still, worth, sync, rewrite">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/is-xsyncmap-still-worth-it-after-gos-syncmap-rewrite-41264.html">
+    <meta property="og:title" content="Is xsync.Map Still Worth It After Go's sync.Map Rewrite?">
+    <meta property="og:description" content="Ever since Go 1.24 quietly replaced the internals of sync.Map with internal/sync.HashTrieMap, a fair question has come up: is xsync.Map still faster, or ha">
+    <meta property="og:image" content="https://cdn.hashnode.com/uploads/covers/61c72cae1de80a7fb227e235/866bbadd-22d5-46a4-8091-a52ec8ac776e.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/is-xsyncmap-still-worth-it-after-gos-syncmap-rewrite-41264.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Is xsync.Map Still Worth It After Go's sync.Map Rewrite?", "image": ["https://cdn.hashnode.com/uploads/covers/61c72cae1de80a7fb227e235/866bbadd-22d5-46a4-8091-a52ec8ac776e.jpg"], "datePublished": "2026-12-13T10:36:08.112Z", "dateModified": "2026-12-14T07:36:24.569504", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/is-xsyncmap-still-worth-it-after-gos-syncmap-rewrite-41264.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Is xsync.Map Still Worth It After Go's sync.Map Rewrite?", "item": "https://railfansday.github.io/artikelsemuanew/artikel/is-xsyncmap-still-worth-it-after-gos-syncmap-rewrite-41264.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Is xsync.Map Still Worth It After Go's sync.Map Rewrite??", "acceptedAnswer": {"@type": "Answer", "text": "Ever since Go 1.24 quietly replaced the internals of sync.Map with internal/sync.HashTrieMap, a fair question has come up: is xsync.Map still faster, or has the standard library caught up?"}}, {"@type": "Question", "name": "What are the key details about Is xsync.Map Still Worth It After Go's sync.Map Rewrite??", "acceptedAnswer": {"@type": "Answer", "text": "The short answer is that the newly introduced sync.Map is a massive improvement over the old one, and it is genuinely good now. At the same time, xsync.Map is still noticeably faster across integer keys, string keys, and map sizes from 16 to 100,000 entries, uses 2.2x–3.2x less memory once populated"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-13T10:36:08.112Z">
+    <meta property="article:modified_time" content="2026-12-14T07:36:24.569504">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Is xsync.Map Still Worth It After Go's sync.Map Rewrite?">
+    <meta name="twitter:description" content="Ever since Go 1.24 quietly replaced the internals of sync.Map with internal/sync.HashTrieMap, a fair question has come up: is xsync.Map still faster, or ha">
+    <meta name="twitter:image" content="https://cdn.hashnode.com/uploads/covers/61c72cae1de80a7fb227e235/866bbadd-22d5-46a4-8091-a52ec8ac776e.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Is xsync.Map Still Worth It After Go's sync.Map Rewrite?</h1>
+        <div class="meta-line">🌐 Source: <strong>Puzpuzpuz</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 5 min read (993 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Is xsync.Map Still Worth It After Go's sync.Map Rewrite?%20https://railfansday.github.io/artikelsemuanew/artikel/is-xsyncmap-still-worth-it-after-gos-syncmap-rewrite-41264.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Is xsync.Map Still Worth It After Go's sync.Map Rewrite?&url=https://railfansday.github.io/artikelsemuanew/artikel/is-xsyncmap-still-worth-it-after-gos-syncmap-rewrite-41264.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Ever since Go 1.24 quietly replaced the internals of sync.Map with internal/sync.HashTrieMap, a fair question has come up: is xsync.Map still faster, or has the standard library caught up?</li><li style='margin-bottom:6px;'>The short answer is that the newly introduced sync.Map is a massive improvement over the old one, and it is genuinely good now.</li><li style='margin-bottom:6px;'>I expanded xsync's comparison benchmarks on Go 1.27.5 - covering xsync.Map, sync.Map, and a sync.RWMutex-guarded built-in map - and documented the full results here.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-41264"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-41264"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-41264"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Is xsync.Map Still Worth It After Go's sync.Map Rewrite?" loading="lazy" src="https://cdn.hashnode.com/uploads/covers/61c72cae1de80a7fb227e235/866bbadd-22d5-46a4-8091-a52ec8ac776e.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-41264">Ever since Go 1.24 quietly replaced the internals of sync.Map with internal/sync.HashTrieMap, a fair question has come up: is xsync.Map still faster, or has the standard library caught up?</p>
+<p>The short answer is that the newly introduced sync.Map is a massive improvement over the old one, and it is genuinely good now. At the same time, xsync.Map is still noticeably faster across integer keys, string keys, and map sizes from 16 to 100,000 entries, uses 2.2x–3.2x less memory once populated, and offers an API that sync.Map still cannot match.</p>
+<p>I expanded xsync's comparison benchmarks on Go 1.27.5 - covering xsync.Map, sync.Map, and a sync.RWMutex-guarded built-in map - and documented the full results here. Here is the short version.</p>
+<p>According to recent reports, before Go 1.24, sync.Map used a two-map layout: an atomic read-only snapshot paired with a mutex-guarded dirty map. That worked well for read-mostly caches once warmed up, but fell apart under concurrent writes. In our old Go 1.19 benchmarks, sync.Map actually got slower as you added CPU cores on a 75% read / 25% write workload.</p>
+<p>Recent findings suggest that starting in Go 1.24, sync.Map wraps internal/sync.HashTrieMap[any, any] - a 16-way concurrent hash-trie originally built for Go 1.23's unique package. Reads walk the trie lock-free, writes lock individual trie nodes instead of a global dirty map, there is no warm-up promotion step anymore, and empty trie nodes are pruned right away on delete.</p>
+<p>In the fresh benchmarks, sync.Map scales nicely across cores even with concurrent writes, and starting from an empty map (NoWarmUp) performs almost identically to a pre-populated map (WarmUp). That alone is a huge win for Go's standard library.</p>
+<p>All benchmarks below were run on an AMD Ryzen 9 7900 (12 physical cores / 24 threads) with Go 1.27.5, 6 runs per case analyzed with benchstat (every speedup noted below has p = 0.002). Writes are split 50/50 between Store and Delete over uniform random keys.</p>
+<p>To avoid relying on xsync.Map's inline integer hasher (hashUint64), let's start with 46–49 byte string keys where xsync.Map hashes every lookup through maphash.Comparable (and stored keys use distinct backing arrays from lookup keys so equality checks cannot short-circuit on pointer identity).</p>
+<p>Across all 42 [string, int] cases (WarmUp and NoWarmUp, 1 to 24 CPUs), xsync.Map had a geomean of 5.72 ns/op (175M ops/s) versus 8.95 ns/op (112M ops/s) for sync.Map - 1.57x faster overall.</p>
+<p>Here is the warmed-up throughput at 1, 12, and 24 CPUs, alongside a plain sync.RWMutex + map[string]int baseline (higher is better):.</p>
+<p>Notice how RWMutex+map actually beats sync.Map at 1 CPU (and allocates 0 B/op on steady-state overwrites), then immediately degrades at 2+ CPUs even on 100% reads as RLock/RUnlock bounce the shared reader counter across cores.</p>
+<p>In a recent development, on [int, int] keys (1,000 entries, 42 cases), where xsync.Map also uses its inline hashUint64 hasher and avoids interface boxing of integers &gt;= 256, the gap widens further: geomean 3.95 ns/op (253M ops/s) vs. 7.45 ns/op (134M ops/s) (1.89x faster, ranging from 1.6x to 2.6x).</p>
+<p>On steady-state allocations at 75% reads, xsync.Map allocates 2–3 B/op on strings (1–2 B/op on ints) compared to 10 B/op on strings (8 B/op on ints) for sync.Map - roughly 3x–4x lower allocation pressure.</p>
+<p>In a recent development, another fair question is whether WithPresize or a small L2-resident working set (1,000 keys) skews the numbers. Running both maps with natural growth from empty (no WithPresize) across 16, 1,000, and 100,000 string entries yields a 1.76x geomean speedup for xsync.Map across all 36 cases:.</p>
+<p id="sec-mid-41264">Two interesting effects show up at the extremes:.</p>
+<p>Three things explain most of the gap:.</p>
+<p>It is well known that sync.Map has a tiny empty footprint while xsync.Map allocates a minimum table upfront. What surprised me when measuring live retained heap bytes after GC (BenchmarkMapMemoryFootprint, natural growth, excluding caller-owned key slices) is how decisively that flips once a map actually holds data:.</p>
+<p>Recent findings suggest that for empty or tiny maps (0–16 entries), sync.Map wins hands down. Once you store 1,000+ entries, HashTrieMap's 152-byte indirect nodes, 48-byte entry[any, any] structs, and boxed interface values add up to 2.2x–3.2x more live heap than xsync.Map's flat buckets - along with more pointers for Go's GC to scan.</p>
+<p>One workload where sync.Map beats standard xsync.Map is parallel full-map iteration (Range, 1,000 string entries):.</p>
+<p>In a recent development, because xsync.Map.Range acquires per-bucket locks to guarantee at-most-once snapshots across concurrent mutations, parallel Range callers contend on those locks at 4–24 CPUs - making sync.Map.Range up to 5.6x faster at 12 CPUs. If your workload can tolerate revisiting a key that is concurrently deleted and re-inserted during a scan, lock-free xsync.Map.RangeRelaxed (or AllRelaxed) is 2.2x–2.6x faster than sync.Map.Range at every core count.</p>
+<p>Even if the two maps ran at the exact same speed, their APIs and trade-offs are quite different.</p>
+<p>Compile-time generics: No v.(MyType) boilerplate or runtime type-assertion panics.</p>
+<p>It has been revealed that atomic Compute: Update, delete, or cancel an entry atomically under the bucket lock - even for non-comparable value types like slices or structs containing slices, where sync.Map.CompareAndSwap panics. Compare incrementing a counter in xsync.Map:.</p>
+<p>against the equivalent CAS retry loop in sync.Map:.</p>
+<p>Handy primitives sync.Map does not have: LoadOrCompute (compute a missing value once under contention), DeleteMatching (atomic bulk eviction for caches), Size() (fast striped estimate without scanning the map), Go 1.23+ All()/AllRelaxed() iterators, ToPlainMap, Stats(), WithPresize, and WithGrowOnly.</p>
+<p>Where sync.Map shines (and why Go chose HashTrieMap over a resizing hash table like CLHT):.</p>
+<p>Go's HashTrieMap was designed first for the unique package, which needed prompt shrinking as weak-pointer entries get GC'd, a usable zero value, and lock-free at-most-once iteration - all constraints where a hash-trie fits better than a resizing bucket array:.</p>
+<p>You can find the full benchmark tables, reproduction commands, and feature-by-feature breakdown here.</p>
+<p id="sec-end-41264">The Go 1.24 HashTrieMap swap is exactly the kind of quiet change that makes old benchmark conclusions stale. Re-measuring against the new internals instead of assuming xsync still wins is the right call.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="arsenal-linked-strikers-stock-has-slipped-is-he-still-worth-the-r-37281.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Arsenal-linked striker’s stock has slipped: Is he still worth the risk?</a></li><li><a href="latest-update-heres-what-3k-put-into-the-ftse-100-at-the-start-of-41549.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Here’s what £3k put into the FTSE 100 at the start of 2026 is worth already…</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://puzpuzpuz.dev/is-xsync-map-still-worth-it-after-go-s-sync-map-rewrite" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="starting-wireguard-interfaces-automatically-with-launchd-on-macos-41265.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #41265. Starting WireGuard Interfaces Automatically with Launch</a></div>
+        <div><a href="latest-update-why-preserving-task-principles-in-recursive-self-pl-41263.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #41263. Latest Update: Why Preserving Task Principles in Recurs &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="arsenal-linked-strikers-stock-has-slipped-is-he-still-worth-the-r-37281.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37281. Arsenal-linked striker’s stock has slipped: Is he still worth the risk?
+        </a>
+        
+        <a href="still-looking-to-pick-a-hot-stock-let-nvidia-be-your-wake-up-call-41672.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41672. Still looking to pick a hot stock? Let Nvidia be your wake-up call
+        </a>
+        
+        <a href="industry-news-congress-bans-chinese-cars-and-geely-opens-a-canadi-41615.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41615. Industry News: Congress Bans Chinese Cars, And Geely Opens A Canadian Showroom: Ottawa Still Isn't Playing Ball
+        </a>
+        
+        <a href="nasdaq-rallies-1-but-stocks-still-head-for-losing-week-after-brut-41559.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41559. Nasdaq rallies 1%, but stocks still head for losing week after brutal sell-off
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="pinheiro-braathen-wins-world-cup-slalom-after-olympic-champion-me-41705.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41705. Pinheiro Braathen wins World Cup slalom after Olympic champion Meillard crashes while leading</a></li><li style="margin-bottom:5px;"><a href="judge-blocks-trumps-washington-golf-course-renovation-until-trial-41704.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41704. Judge blocks Trump&#x27;s Washington golf course renovation until trial can be held</a></li><li style="margin-bottom:5px;"><a href="italys-sofia-goggia-tames-wild-ride-to-claim-30th-world-cup-win-41703.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41703. Italy&#x27;s Sofia Goggia tames wild ride to claim 30th World Cup win</a></li><li style="margin-bottom:5px;"><a href="breaking-valrie-maltais-wins-mass-start-silver-helps-canada-earn--41702.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41702. Breaking: Valérie Maltais wins mass start silver, helps Canada earn bronze in team sprint at World Cup in Norway</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--41701.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41701. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="latest-update-household-spending-to-slow-next-year-amid-energy-bi-41700.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41700. Latest Update: Household spending to slow next year amid energy bill pressure, warns CBI</a></li><li style="margin-bottom:5px;"><a href="bizarre-hot-lips-mushroom-found-in-ns-could-be-a-first-for-canada-41699.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41699. Bizarre &#x27;hot lips&#x27; mushroom found in N.S. could be a first for Canada</a></li><li style="margin-bottom:5px;"><a href="latest-update-bc-gas-station-fined-for-multi-year-leak-that-relea-41698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41698. Latest Update: B.C. gas station fined for multi-year leak that released 105,000 litres of fuel</a></li><li style="margin-bottom:5px;"><a href="latest-update-cost-of-playing-on-school-teams-increasingly-out-of-41697.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41697. Latest Update: Cost of playing on school teams increasingly out of reach for some kids: B.C. volleyball coach</a></li><li style="margin-bottom:5px;"><a href="latest-update-american-skier-vonn-announces-in-social-media-post--41696.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41696. Latest Update: American skier Vonn announces in social media post she has cancer cells removed from under her eyelid</a></li><li style="margin-bottom:5px;"><a href="what-a-bygone-era-of-rum-states-about-nl-then-and-now-41695.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41695. What a bygone era of rum states about N.L. — then and now</a></li><li style="margin-bottom:5px;"><a href="mark-carney-introduces-historic-trade-deal-with-india-during-nare-41694.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41694. Mark Carney introduces ‘historic’ trade deal with India during Narendra Modi’s visit to Ottawa</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

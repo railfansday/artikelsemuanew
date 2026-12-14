@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi</title>
+    <meta name="description" content="Se su Windows 11 hai la VPN connessa ma non navighi nemmeno con un secondo browser, lascia attivo il tunnel e fai due prove in PowerShell. Verifica se Wind">
+    <meta name="keywords" content="windows, attiva, niente, rete, ecco, rimedi">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/breaking-windows-11-vpn-attiva-ma-niente-rete-ecco-i-rimedi-41358.html">
+    <meta property="og:title" content="Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi">
+    <meta property="og:description" content="Se su Windows 11 hai la VPN connessa ma non navighi nemmeno con un secondo browser, lascia attivo il tunnel e fai due prove in PowerShell. Verifica se Wind">
+    <meta property="og:image" content="https://cdn.tomshw.it/storage/media/2026/12/128644/cover.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/breaking-windows-11-vpn-attiva-ma-niente-rete-ecco-i-rimedi-41358.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi", "image": ["https://cdn.tomshw.it/storage/media/2026/12/128644/cover.png"], "datePublished": "2026-12-13T20:00:00+01:00", "dateModified": "2026-12-14T07:38:16.667047", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-windows-11-vpn-attiva-ma-niente-rete-ecco-i-rimedi-41358.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi", "item": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-windows-11-vpn-attiva-ma-niente-rete-ecco-i-rimedi-41358.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi?", "acceptedAnswer": {"@type": "Answer", "text": "Se su Windows 11 hai la VPN connessa ma non navighi nemmeno con un secondo browser, lascia attivo il tunnel e fai due prove in PowerShell. Verifica se Windows riesce a risolvere i nomi di più siti e se apre una connessione TCP verso un indirizzo IP sulla porta 443. Se raggiungi l’IP ma le ricerche d"}}, {"@type": "Question", "name": "What are the key details about Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that riproduci il problema con i siti che danno errore e prendi nota del messaggio del browser, del server VPN e del protocollo in uso. Fai clic destro su Start, apri Terminale e scegli una scheda PowerShell. Puoi eseguire le prove anche senza privilegi di amministratore. Lancia"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-13T20:00:00+01:00">
+    <meta property="article:modified_time" content="2026-12-14T07:38:16.667047">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi">
+    <meta name="twitter:description" content="Se su Windows 11 hai la VPN connessa ma non navighi nemmeno con un secondo browser, lascia attivo il tunnel e fai due prove in PowerShell. Verifica se Wind">
+    <meta name="twitter:image" content="https://cdn.tomshw.it/storage/media/2026/12/128644/cover.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi</h1>
+        <div class="meta-line">🌐 Source: <strong>Tomshw</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 8 min read (1699 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi%20https://railfansday.github.io/artikelsemuanew/artikel/breaking-windows-11-vpn-attiva-ma-niente-rete-ecco-i-rimedi-41358.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi&url=https://railfansday.github.io/artikelsemuanew/artikel/breaking-windows-11-vpn-attiva-ma-niente-rete-ecco-i-rimedi-41358.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Se su Windows 11 hai la VPN connessa ma non navighi nemmeno con un secondo browser, lascia attivo il tunnel e fai due prove in PowerShell.</li><li style='margin-bottom:6px;'>It has been revealed that riproduci il problema con i siti che danno errore e prendi nota del messaggio del browser, del server VPN e del protocollo in uso.</li><li style='margin-bottom:6px;'>Sources indicate that nei risultati DNS cerca un record A o AAAA con un indirizzo e annota eventuali timeout.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-41358"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-41358"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-41358"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Windows 11: VPN attiva ma niente rete, ecco i rimedi" loading="lazy" src="https://cdn.tomshw.it/storage/media/2026/12/128644/cover.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-41358">Se su Windows 11 hai la VPN connessa ma non navighi nemmeno con un secondo browser, lascia attivo il tunnel e fai due prove in PowerShell. Verifica se Windows riesce a risolvere i nomi di più siti e se apre una connessione TCP verso un indirizzo IP sulla porta 443. Se raggiungi l’IP ma le ricerche dei nomi falliscono, parti dai DNS della VPN. Se falliscono entrambe le prove, controlla il kill switch, prova un altro server e confronta il comportamento su Wi-Fi, Ethernet e hotspot.</p>
+<p>It has been revealed that riproduci il problema con i siti che danno errore e prendi nota del messaggio del browser, del server VPN e del protocollo in uso. Fai clic destro su Start, apri Terminale e scegli una scheda PowerShell. Puoi eseguire le prove anche senza privilegi di amministratore. Lancia i tre comandi qui sotto uno alla volta nella stessa sessione VPN. I primi due verificano la risoluzione DNS per domini diversi, mentre il terzo usa direttamente un indirizzo IPv4 e può quindi raggiungerlo anche se la risoluzione dei nomi si blocca.</p>
+<p>Sources indicate that nei risultati DNS cerca un record A o AAAA con un indirizzo e annota eventuali timeout. Per la prova TCP leggi la riga TcpTestSucceeded. Il valore True conferma che il PC ha aperto una connessione verso quella porta di quell’IP. Il caricamento della pagina e il passaggio di tutto il traffico nel tunnel richiedono verifiche separate. Se ottieni False, ripeti il comando con 8.8.8.8 al posto di 1.1.1.1, sempre sulla porta 443, per verificare se il blocco riguarda anche una seconda destinazione. Se usi lo split tunneling, verifica che PowerShell e il browser siano soggetti alla stessa regola durante il confronto.</p>
+<p>Se il TCP dà True mentre le ricerche di entrambi i nomi scadono, comincia dalle impostazioni DNS nel client VPN. Sui profili che consentono di scegliere un resolver, annota l’eventuale indirizzo impostato a mano e ripristina i DNS predefiniti del servizio. Riconnetti la VPN e ripeti i test sullo stesso server per vedere se cambia il risultato. Microsoft documenta che sia un resolver irraggiungibile sia una richiesta filtrata possono produrre un timeout. Se la VPN è aziendale, lascia al reparto IT la gestione del DNS, soprattutto quando accedi a domini interni.</p>
+<p>Recent findings suggest that se il client usa già i propri DNS, prova a riconnetterti a un altro server e ripeti la risoluzione dei nomi. Un miglioramento limitato al nuovo server ti dà una combinazione funzionante e un dato preciso da riferire al supporto. Dopo una correzione, se Windows continua a restituire un vecchio errore, puoi eseguire ipconfig /flushdns in un Terminale aperto come amministratore e riprovare. Il comando svuota la cache locale, così la verifica successiva può partire da una nuova richiesta.</p>
+<p>Apri il client VPN mentre il problema è in corso e cerca messaggi di riconnessione o cambi di stato, soprattutto se i blocchi coincidono con la riattivazione del PC o con un cambio di rete. Il kill switch può bloccare il traffico quando cade il tunnel, mentre l’app tenta di ristabilirlo. Seleziona un altro server lasciando invariato il protocollo, aspetta che l’app segnali la connessione e ripeti i comandi. Se sul secondo server torna a funzionare anche il browser, puoi continuare a usarlo con la protezione attiva e annotare quello che dava problemi.</p>
+<p>Industry observers note that controlla il nome e la descrizione della modalità in uso prima di interpretare una prova a VPN scollegata. In Proton VPN per Windows, per esempio, la modalità avanzata blocca l’accesso anche dopo una disconnessione volontaria e resta attiva dopo un riavvio. In quel caso, se premi Disconnetti e i siti restano irraggiungibili, il risultato è compatibile con la protezione prevista. Per proseguire con la diagnosi, riconnetti la VPN e confronta i risultati ottenuti con il tunnel attivo, mantenendo la modalità di protezione che usi di solito.</p>
+<p>Collega il PC a una porta LAN dello stesso router con un cavo che sai funzionante, poi spegni il Wi-Fi per essere sicuro che Windows usi il cavo. Attendi che la VPN si riconnetta o riconnettila dall’app, usando lo stesso server e lo stesso protocollo del test iniziale. Ripeti i tre comandi e riapri le pagine che davano errore. Se via Ethernet funziona, il confronto sposta l’attenzione sul collegamento Wi-Fi fra PC e router. A quel punto puoi verificare se il problema segue il computer anche su un’altra rete wireless.</p>
+<p>Attiva l’hotspot del telefono sui dati mobili, scollega Ethernet e collega il PC al Wi-Fi del telefono. Riconnetti la VPN allo stesso server con lo stesso protocollo, poi ripeti le prove. Se funziona sull’hotspot ma fallisce sul Wi-Fi di casa, verifica la qualità del segnale, la banda usata e il comportamento vicino al router. Se fallisce su entrambe le reti Wi-Fi ma riesce via cavo, la scheda wireless e il suo driver diventano più sospetti. Se fallisce anche via cavo e sull’hotspot, concentrati sul client VPN e sulla configurazione di Windows.</p>
+<p>In a recent development, se non hai una porta Ethernet o ti serve una prova cablata fuori dalla rete di casa, puoi usare il tethering USB di un telefono Android compatibile. Attiva i dati mobili, collega il telefono con un cavo dati, abilita Tethering USB sul telefono e disattiva il Wi-Fi del PC prima di ripetere i test con la VPN attiva. Se il telefono si limita a caricarsi e Windows non rileva il collegamento, parti dai controlli su cavo e riconoscimento USB di Android. Questa prova cambia sia la rete di accesso sia l’interfaccia del PC.</p>
+<p id="sec-mid-41358">In a recent development, se il difetto riguarda più reti, aggiorna prima l’app VPN. Se il client offre più protocolli, prova un’altra opzione supportata lasciando uguali rete e server quando l’app lo permette. Apri Gestione dispositivi ed espandi Schede di rete per controllare se l’adattatore virtuale indicato dal fornitore presenta un avviso o un codice di errore. Il nome e la presenza della scheda dipendono dal client e dal protocollo. Se il fornitore prevede una funzione di riparazione, usala prima di reinstallare il client, così intervieni sul componente che gestisce il tunnel.</p>
+<p>According to recent reports, se il difetto segue il Wi-Fi su reti diverse, in Gestione dispositivi apri le proprietà della scheda wireless e annota versione e data del driver. Cerca un aggiornamento in Windows Patch o presso il produttore del PC o della scheda. Se il problema è iniziato subito dopo un aggiornamento, verifica se nella scheda Driver è disponibile Ripristina driver. Dopo il riavvio, torna sulla rete che dava problemi, connetti la VPN con il profilo abituale e ripeti le prove per vedere se l’intervento ha cambiato qualcosa.</p>
+<p>Tieni il ripristino di rete di Windows come ultima prova software, dopo il confronto tra reti e la verifica del client e dei driver. Il percorso è Impostazioni → Rete e Internet → Impostazioni di rete avanzate → Ripristino della rete. Come indica Microsoft, dopo il riavvio le schede vengono reinstallate con le impostazioni predefinite e può essere necessario reinstallare e configurare di nuovo il client VPN. Prima di procedere, procurati l’installatore e le informazioni per riattivare il tuo profilo. Su un PC gestito, passa i risultati all’assistenza IT.</p>
+<p>Se hai già una porta RJ45 e ti manca solo il cavo per raggiungere il router, un Cat 5e UTP da cinque metri con conduttori in rame basta per la prova e può servire anche per un collegamento Gigabit con porte compatibili. Misura il percorso prima di scegliere la lunghezza, soprattutto se il router è in un’altra stanza. Il cavo ti permette di escludere il tratto radio mantenendo la stessa rete di casa. Usa un cavo già disponibile se arriva comodamente al router.</p>
+<p>In a recent development, se il portatile ha una USB-C per i dati ma manca la porta di rete, un adattatore USB-C con uscita RJ45 Gigabit compatibile con Windows 11 rende possibile lo stesso confronto. Ti servono comunque un cavo Ethernet e una porta LAN libera sul router. Quando Windows mostra la connessione cablata, spegni il Wi-Fi, aspetta che la VPN sia di nuovo connessa e riesegui i test. L’adattatore interviene sul collegamento al router, mentre il client continua a gestire il tunnel.</p>
+<p>It has been revealed that valuta una scheda Wi-Fi USB solo se il problema continua a seguire la scheda interna dopo il controllo del driver e hai bisogno di restare in wireless. Un modello dual band per Windows 11 permette di ripetere la prova sulla stessa banda, a 2,4 o 5 GHz, dalla stessa postazione. Disattiva temporaneamente la scheda interna durante il confronto e usa lo stesso profilo VPN. Se entrambe perdono la connessione nello stesso punto della casa, torna a verificare la copertura e il router prima di attribuire il guasto alla scheda originale.</p>
+<p>Riprova il comando TCP sostituendo l’IP di prova con il nome esatto di un sito che fallisce, lasciando la porta 443. Se riesce anche lì, controlla il messaggio del browser e verifica se c’è un proxy configurato in Impostazioni → Rete e Internet → Proxy. I browser possono anche usare una propria opzione DNS sicuro, con un resolver diverso da quello di Windows. Se compare un errore sul certificato, verifica data e ora di sistema e segnala l’errore all’IT su una rete gestita.</p>
+<p>Sources indicate that il ping e la prova TCP usano protocolli diversi. Una rete o una destinazione può filtrare i messaggi ICMP del ping e accettare comunque una connessione TCP sulla porta 443. Se il comando mostra entrambi i risultati, usa TcpTestSucceeded per il confronto con le prove DNS. Per verificare anche la navigazione, apri le pagine interessate con la VPN attiva e controlla che si carichino di nuovo nelle condizioni in cui prima vedevi l’errore.</p>
+<p>In a recent development, torna alla rete che dava problemi e riapri più siti con il profilo VPN che userai normalmente. Ripeti il controllo dopo una riconnessione e, se il blocco compariva al risveglio, anche dopo aver sospeso e riattivato il PC. Se usi un tunnel completo, puoi controllare l’IP pubblico con lo strumento di verifica del servizio VPN, se disponibile. Se il difetto torna, annota orario, rete, server, protocollo ed esiti DNS e TCP da fornire all’assistenza.</p>
+<p id="sec-end-41358">Aggiungi Tom's Hardware alle tue fonti preferite su Google.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="windows-11-non-trova-i-file-su-usb-ecco-la-soluzione-36265.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Windows 11 non trova i file su USB: ecco la soluzione</a></li><li><a href="windows-11-bug-bluetooth-risolto-altri-due-bug-confermati-41368.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Windows 11: bug Bluetooth risolto, altri due bug confermati</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.tomshw.it/hardware/vpn-connessa-non-naviga-windows-11" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="comanda-tv-e-clima-a-voce-con-switchbot-hub-mini-ora-a-soli-2399-41359.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #41359. Comanda TV e clima a voce con SwitchBot Hub Mini, ora a</a></div>
+        <div><a href="i-10-migliori-manga-del-2026-41357.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #41357. I 10 migliori manga del 2026 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="windows-11-non-trova-i-file-su-usb-ecco-la-soluzione-36265.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #36265. Windows 11 non trova i file su USB: ecco la soluzione
+        </a>
+        
+        <a href="windows-11-bug-bluetooth-risolto-altri-due-bug-confermati-41368.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41368. Windows 11: bug Bluetooth risolto, altri due bug confermati
+        </a>
+        
+        <a href="la-migliore-vpn-ora-costa-meno-il-piano-da-28-mesi-di-nordvpn-in--41366.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41366. La migliore VPN ora costa meno: il piano da 28 mesi di NordVPN è in promo
+        </a>
+        
+        <a href="breaking-bollette-luce-prima-intesa-ue-sugli-oneri-di-rete-cosa-c-41317.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41317. Breaking: Bollette luce, prima intesa Ue sugli oneri di rete: cosa cambia per gli utenti
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="pinheiro-braathen-wins-world-cup-slalom-after-olympic-champion-me-41705.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41705. Pinheiro Braathen wins World Cup slalom after Olympic champion Meillard crashes while leading</a></li><li style="margin-bottom:5px;"><a href="judge-blocks-trumps-washington-golf-course-renovation-until-trial-41704.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41704. Judge blocks Trump&#x27;s Washington golf course renovation until trial can be held</a></li><li style="margin-bottom:5px;"><a href="italys-sofia-goggia-tames-wild-ride-to-claim-30th-world-cup-win-41703.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41703. Italy&#x27;s Sofia Goggia tames wild ride to claim 30th World Cup win</a></li><li style="margin-bottom:5px;"><a href="breaking-valrie-maltais-wins-mass-start-silver-helps-canada-earn--41702.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41702. Breaking: Valérie Maltais wins mass start silver, helps Canada earn bronze in team sprint at World Cup in Norway</a></li><li style="margin-bottom:5px;"><a href="breaking-oilers-star-connor-mcdavid-named-canadas-athlete-of-the--41701.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41701. Breaking: Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="latest-update-household-spending-to-slow-next-year-amid-energy-bi-41700.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41700. Latest Update: Household spending to slow next year amid energy bill pressure, warns CBI</a></li><li style="margin-bottom:5px;"><a href="bizarre-hot-lips-mushroom-found-in-ns-could-be-a-first-for-canada-41699.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41699. Bizarre &#x27;hot lips&#x27; mushroom found in N.S. could be a first for Canada</a></li><li style="margin-bottom:5px;"><a href="latest-update-bc-gas-station-fined-for-multi-year-leak-that-relea-41698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41698. Latest Update: B.C. gas station fined for multi-year leak that released 105,000 litres of fuel</a></li><li style="margin-bottom:5px;"><a href="latest-update-cost-of-playing-on-school-teams-increasingly-out-of-41697.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41697. Latest Update: Cost of playing on school teams increasingly out of reach for some kids: B.C. volleyball coach</a></li><li style="margin-bottom:5px;"><a href="latest-update-american-skier-vonn-announces-in-social-media-post--41696.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41696. Latest Update: American skier Vonn announces in social media post she has cancer cells removed from under her eyelid</a></li><li style="margin-bottom:5px;"><a href="what-a-bygone-era-of-rum-states-about-nl-then-and-now-41695.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41695. What a bygone era of rum states about N.L. — then and now</a></li><li style="margin-bottom:5px;"><a href="mark-carney-introduces-historic-trade-deal-with-india-during-nare-41694.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #41694. Mark Carney introduces ‘historic’ trade deal with India during Narendra Modi’s visit to Ottawa</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

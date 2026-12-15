@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmatic Inference: Compiling Requests into Self-Verifying Programs</title>
+    <meta name="description" content="Granite technology demonstration · IBM Research. A language model can get the substance of a request right and still miss a checkable requirement. For exam">
+    <meta name="keywords" content="programmatic, inference, compiling, requests, self, verifying">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/programmatic-inference-compiling-requests-into-self-verifying-pro-43437.html">
+    <meta property="og:title" content="Programmatic Inference: Compiling Requests into Self-Verifying Programs">
+    <meta property="og:description" content="Granite technology demonstration · IBM Research. A language model can get the substance of a request right and still miss a checkable requirement. For exam">
+    <meta property="og:image" content="https://cdn-uploads.huggingface.co/production/uploads/607a8623921db717010c7cae/e-Fg8AtOzE899JCL8V6EK.gif">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/programmatic-inference-compiling-requests-into-self-verifying-pro-43437.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Programmatic Inference: Compiling Requests into Self-Verifying Programs", "image": ["https://cdn-uploads.huggingface.co/production/uploads/607a8623921db717010c7cae/e-Fg8AtOzE899JCL8V6EK.gif"], "datePublished": "2026-12-14T21:49:44", "dateModified": "2026-12-15T09:54:35.366678", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/programmatic-inference-compiling-requests-into-self-verifying-pro-43437.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Programmatic Inference: Compiling Requests into Self-Verifying Programs", "item": "https://railfansday.github.io/artikelsemuanew/artikel/programmatic-inference-compiling-requests-into-self-verifying-pro-43437.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Programmatic Inference: Compiling Requests into Self-Verifying Programs?", "acceptedAnswer": {"@type": "Answer", "text": "A language model can get the substance of a request right and still miss a checkable requirement. For example, a sentence may exceed a word limit, items may appear in the wrong order, or a total may not match the values in a table. Detecting and correcting these mistakes falls to the application or "}}, {"@type": "Question", "name": "What are the key details about Programmatic Inference: Compiling Requests into Self-Verifying Programs?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that at IBM Research, we built Programmatic Inference (ProgInf) to address this (Figure 1). It has two parts: a Program Generator that writes a request-specific Python program, and an Executor that answers the program’s model calls. We demonstrate this approach with Granite 4"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-14T21:49:44">
+    <meta property="article:modified_time" content="2026-12-15T09:54:35.366678">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Programmatic Inference: Compiling Requests into Self-Verifying Programs">
+    <meta name="twitter:description" content="Granite technology demonstration · IBM Research. A language model can get the substance of a request right and still miss a checkable requirement. For exam">
+    <meta name="twitter:image" content="https://cdn-uploads.huggingface.co/production/uploads/607a8623921db717010c7cae/e-Fg8AtOzE899JCL8V6EK.gif">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Programmatic Inference: Compiling Requests into Self-Verifying Programs</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 10 min read (1937 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Programmatic Inference: Compiling Requests into Self-Verifying Programs%20https://railfansday.github.io/artikelsemuanew/artikel/programmatic-inference-compiling-requests-into-self-verifying-pro-43437.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Programmatic Inference: Compiling Requests into Self-Verifying Programs&url=https://railfansday.github.io/artikelsemuanew/artikel/programmatic-inference-compiling-requests-into-self-verifying-pro-43437.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A language model can get the substance of a request right and still miss a checkable requirement.</li><li style='margin-bottom:6px;'>Recent findings suggest that at IBM Research, we built Programmatic Inference (ProgInf) to address this (Figure 1).</li><li style='margin-bottom:6px;'>According to recent reports, the generator writes programs using Mellea,[1] an open-source Python library that supports model calls, checks, and repair.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-43437"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-43437"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-43437"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Programmatic Inference: Compiling Requests into Self-Verifying Programs" loading="lazy" src="https://cdn-uploads.huggingface.co/production/uploads/607a8623921db717010c7cae/e-Fg8AtOzE899JCL8V6EK.gif" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-43437">Granite technology demonstration · IBM Research.</p>
+<p>A language model can get the substance of a request right and still miss a checkable requirement. For example, a sentence may exceed a word limit, items may appear in the wrong order, or a total may not match the values in a table. Detecting and correcting these mistakes falls to the application or agent harness, which must check the returned answer and decide how to retry or revise it.</p>
+<p>Recent findings suggest that at IBM Research, we built Programmatic Inference (ProgInf) to address this (Figure 1). It has two parts: a Program Generator that writes a request-specific Python program, and an Executor that answers the program’s model calls. We demonstrate this approach with Granite 4.1: the generator is trained using a lightweight LoRA adapter, while the executor uses the Granite base model without the adapter or further training.</p>
+<p>According to recent reports, the generator writes programs using Mellea,[1] an open-source Python library that supports model calls, checks, and repair. These programs combine Python computation and control flow with model calls for language and reasoning. The generator learns to identify the request’s stated or implied requirements and express them as Python checks or model judgments. When a check fails, the program can retry the associated call with feedback, up to a fixed attempt budget.</p>
+<p>In a recent development, figure 1. One request, and the two ways to answer it. Top: the model answers in one pass and nothing checks the result. Bottom: ProgInf writes a program with checks, runs it using the Granite base model, and retries the call whose check fails, here replacing a header-only answer with a complete table that passes the Python check and model judgment. Only the Program Generator is trained.</p>
+<p>In a recent development, progInf is a training and inference recipe that can be applied to different models. We demonstrate it with Granite 4.1 at two sizes, 3B and 8B. Across seven instruction-following benchmarks, ProgInf raises average scores by 4.7 points at 3B and 5.3 points at 8B compared with the same models answering directly. Further, 3B with ProgInf reaches the instruction-following performance of direct 8B (average score: 42.1 vs. 41.0).</p>
+<p>ProgInf offers three benefits to developers of AI applications and agents:.</p>
+<p>In a recent development, progInf builds on earlier work. Reasoning methods such as PAL and Program of Thoughts use model-generated code to compute answers, while frameworks such as DSPy, LMQL and SGLang let developers structure programs around model calls. Other approaches, including TICK, neuro-symbolic verification and VeriMAP, generate checklists, verifiers or plans to check and revise answers. ProgInf trains a model to bring model calls, generated checks, and local repair together in a complete program for each request.</p>
+<p>Figure 2. The Program Generator compiles a request into a program with model calls and checks. The runtime executes it using the Executor and retries calls whose checks fail, within the attempt budget.</p>
+<p>According to recent reports, at the endpoint, a vLLM-hosted Granite base model serves both roles: program-generation requests use the ProgInf LoRA, while the program’s model calls use the base model without the adapter. The service runs the generated Python in a resource-limited sandbox and provides the Mellea session and helpers. The program specifies the calls, checks, and repair strategy; the service returns the answer, code, and execution trace (Figure 2).</p>
+<p>This task from FollowBench asks for a short factual table with several constraints:.</p>
+<p>In a recent development, list and explain, in a table format with columns "Reason" and "Explanation", three reasons why the moon can be visible during the day. Each explanation should not exceed 20 words in length.</p>
+<p>According to recent reports, the 8B Program Generator combines two types of validation. A Python validator checks the column headings, three data rows, two columns per row, and the 20-word limit for each explanation. A second requirement uses a model judgment to assess whether the explanations address why the Moon is visible during the day.</p>
+<p>It has been revealed that the program attaches both requirements to the same model call. Here is the generated requirement list; validate_table contains the Python checks:.</p>
+<p>m.instruct() sends the prompt to the Executor and applies the requirements and repair strategy. Expand the block below to see the full generated program, including its opening rationale comment.</p>
+<p>It has been revealed that in the recorded run, the first attempt returns only a table header. Both requirements fail: the Python validator finds an incomplete table, and the model judge finds no explanations. Mellea retries the call with feedback, and the second attempt returns a complete table that passes both checks (Table 1).</p>
+<p>Table 1. The two attempts at the table-generation call and the checks that triggered repair.</p>
+<p>Mellea keeps the program and its checks fixed while retrying the call. The generated program allows up to three attempts; this run stops after the second, when both requirements pass. This example uses one model-call site, so its retry regenerates the table. Programs with several calls can retain completed work from other steps.</p>
+<p>It has been revealed that the trace highlights which generated checks ran and whether they passed. It cannot reveal a requirement that the program omitted or interpreted incorrectly. If the attempt budget runs out, the returned answer may still fail a check.</p>
+<p>Industry observers note that we compare each Granite 4.1 model answering directly (one plain model call, with no program, checks or repair) with the same model plus ProgInf, on ten benchmarks: seven for instruction following and three capability probes (FinanceReasoning, CUTE for string manipulation, and TreB for table question answering). We evaluate final answers independently of the programs’ own checks, using each benchmark’s native metric. The averages use the TreB LLM-judge score, counting TreB once (Table 2).[2].</p>
+<p>Sources indicate that table 2. Scores for each Granite 4.1 model answering directly and with ProgInf. Δ is the gain in points.</p>
+<p id="sec-mid-43437">PLAIDEval is an IBM benchmark for challenging instruction-following tasks.</p>
+<p>It has been revealed that on TreB, ProgInf is slightly behind under the LLM judge (-0.3 and -2.4) and ahead under exact match (+5.1 and +18.9). Across all ten benchmarks, 3B with ProgInf scores 47.2, within 1.2 points of direct 8B (48.4; Figure 3).</p>
+<p>According to recent reports, figure 3. Average score across all ten benchmarks, 3B and 8B (higher is better).</p>
+<p>ProgInf helps most on requests that stack requirements a program can check: counts and lengths, formats, keywords, many constraints at once, and rules shown by examples. Counting and length requirements gain 12.1 points at 3B and 10.9 at 8B. Each label in Figure 4a demonstrates how many tasks fall in that group, and filled markers show gains whose 95% confidence interval excludes zero.</p>
+<p>Industry observers note that on ManyIFEval at 8B, ProgInf gains 11.5 points on requests with five to six instructions and 10.8 with seven to eight, with a smaller gain of 2.2 points at nine to ten (Figure 4b). These results show that its benefit extends beyond individual constraints to requests where several requirements must be satisfied together. At 8B, FollowBench with two constraints (level 2) gains 11.4 points, and the 238 hard FinanceReasoning questions gain 10.3, while easy and medium questions are level. This is the profile of many enterprise requests: a fixed format, length limits, and many small rules at once.</p>
+<p>It has been revealed that figure 4. (a) Score gains over the same model answering directly, by requirement type, with 95% confidence intervals. (b) Requests meeting every instruction (requirement) on ManyIFEval at 8B, by number of instructions (200 requests per group). Labels above the bars show point gains.</p>
+<p>We hold the generated programs fixed to isolate the benefit of local repair.[3] At executor temperature 0, programs without repair improve instruction following by 2.0 points at 3B and 1.9 at 8B; repair adds another 2.3 and 1.7. These gains differ from Table 2, which uses temperature 0.7.</p>
+<p>Local repair delivers gains comparable to Best-of-N and rejection sampling with fewer extra generated tokens (Table 3). Re-running or regenerating the whole program helps less. Note that token counts include model-based validation and measure additional generated tokens relative to execution without repair.</p>
+<p>Industry observers note that table 3. Five ways to spend extra inference after generating a program. Scores show gains over no repair, in points (3B / 8B). Extra generated tokens per task are all-ten benchmark averages relative to no repair. The repair ablation uses executor temperature 0; sampled alternatives use temperature 0.7 and the mean of three seeds.</p>
+<p>We train the Program Generator to write Mellea programs that answer requests. Along with the program format, it learns to make five decisions:.</p>
+<p>Industry observers note that we train in two stages, both on a frozen Granite base. First, supervised fine-tuning teaches program construction using approximately 34,000 instruction–program pairs for 3B and 24,000 for 8B. GPT-OSS-120B generates the pairs, and we retain those whose programs execute successfully and pass quality checks. We then train the generator with Group Relative Policy Optimization (GRPO), sampling and executing several programs per instruction. Our reward compares programs in pairs using execution, output-quality, and program-quality signals. A passing program beats a failing one. When pass status is tied, a program wins only if it improves at least one signal without worsening any others.</p>
+<p>Sources indicate that figure 5. Left: instruction-following average of the same Granite model answering directly, writing programs untrained (few-shot), and as trained ProgInf. Right: share of generated programs that fail to run, with no training (zero-shot and few-shot) and as trained ProgInf, across all ten benchmarks, in percent (lower is better). Zero-shot untrained programs score even lower, 7.2 at 3B and 5.2 at 8B.</p>
+<p>Sources indicate that training makes the programs usable. Untrained models often write programs that fail to run (74% at 3B and 68% at 8B, zero-shot; Figure 5, right) and score far below a direct answer (Figure 5, left).</p>
+<p>Recent findings suggest that we also tested answer-only fine-tuning on the same training instructions, prompting the base model to write programs without program training, and asking it to critique and revise its answers. Across our evaluation tasks, these alternatives did not reproduce ProgInf’s instruction-following gains. An agent that split requests into tasks, checked the combined answer and revised failed tasks performed below direct inference at 3B and approximately level at 8B. See our preprint for the methods and full comparisons.</p>
+<p>Industry observers note that check out our hosted technology demonstration. Try the Moon-table request above and inspect the generated program, checks, and retry trace. Each run may generate a different program, so its checks and results can vary. We’re excited to see what the community builds with ProgInf. We blueprint to share the ProgInf adapter, a toolkit for running the endpoint, and integrations with agent harnesses soon.</p>
+<p>ProgInf builds on IBM’s open-source Granite models and Mellea library.</p>
+<p>Sungeun An, Danish Contractor, Chad DeLuca, Kshitij Fadnis, Shanmukha Guttula, Rohan Kulkarni, Sadhana Kumaravel, Hima Patel, Siva Sankalp Patel, Sara Rosenthal, Yi Zhou.</p>
+<p>David Cox, Abraham Daniels, Nathan Fulton, Kristjan Greenewald, Luis Lastras, Jacob LoRocco, Heiko Ludwig, Tulio Coppola Paronetti, Bobby Wu.</p>
+<p>[1] Mellea: a library for writing generative programs. IBM Research, open source. Code: github.com/generative-computing/mellea. Documentation: docs.mellea.ai.</p>
+<p>[2] We pair differences over tasks and report 95% bootstrap confidence intervals. The intervals reflect sampling across tasks, not variation across runs. Our main results use executor temperature 0.7. No benchmark appears in training.</p>
+<p id="sec-end-43437">In a recent development, [3] We run the repair ablations at executor temperature 0, so absolute scores and gains differ from the main table. For sampled alternatives we use temperature 0.7 and the mean of three seeds. Token counts are generated tokens per task, not latency.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-programmatics-supply-chain-falls-short-of-buyers-de-43037.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Programmatic’s supply chain falls short of buyers’ demands as agencies seek to tighten control</a></li><li><a href="are-agencies-retaking-control-of-programmatic-just-to-hand-it-to--41188.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Are agencies retaking control of programmatic just to hand it to AI agents?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/ibm-research/programmatic-inference" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="11-must-visit-drive-ins-in-america-43438.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #43438. 11 Must-Visit Drive-Ins In America</a></div>
+        <div><a href="industry-news-if-you-love-gooey-grilled-cheese-crank-up-the-melty-43436.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #43436. Industry News: If You Love Gooey Grilled Cheese, Crank  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="nearly-40-obama-biden-usda-programs-that-shut-out-white-men-are-d-44468.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44468. Nearly 40 Obama-Biden USDA Programs That Shut Out White Men Are Dead
+        </a>
+        
+        <a href="elon-musk-says-when-tesla-full-self-driving-v151-will-release-wid-44381.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44381. Elon Musk says when Tesla Full Self-Driving v15.1 will release wide
+        </a>
+        
+        <a href="breaking-sharing-energy-storage-across-multiple-inverters-to-opti-44186.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44186. Breaking: Sharing energy storage across multiple inverters to optimize PV self-consumption
+        </a>
+        
+        <a href="industry-news-self-contained-actuators-offer-steam-turbine-owners-44162.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44162. Industry News: Self-Contained Actuators Offer Steam Turbine Owners a Bevy of Benefits
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-44596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44596. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="industry-news-oil-prices-plunge-after-republicans-suffer-midterms-44595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44595. Industry News: Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-44594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44594. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-44593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44593. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-44592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44592. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-44591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44591. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-44590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44590. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-44589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44589. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-44588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44588. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-44587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44587. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="breaking-ai-fuels-fastest-economic-growth-in-two-years-44586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44586. Breaking: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-co-op-appoints-upcoming-chief-executive-followi-44585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44585. Industry News: The Co-op appoints upcoming chief executive following management shake-up</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

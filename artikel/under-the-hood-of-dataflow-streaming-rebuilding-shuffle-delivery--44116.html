@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits</title>
+    <meta name="description" content="The front door to AI in the workplace. Over the past year, we rebuilt two core pieces of the Dataflow streaming shuffle: how Streaming Engine backend worke">
+    <meta name="keywords" content="under, hood, dataflow, streaming, rebuilding, shuffle">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/under-the-hood-of-dataflow-streaming-rebuilding-shuffle-delivery--44116.html">
+    <meta property="og:title" content="Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits">
+    <meta property="og:description" content="The front door to AI in the workplace. Over the past year, we rebuilt two core pieces of the Dataflow streaming shuffle: how Streaming Engine backend worke">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Data_Analytics_JooYPJr.max-2500x2500.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/under-the-hood-of-dataflow-streaming-rebuilding-shuffle-delivery--44116.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/Data_Analytics_JooYPJr.max-2500x2500.jpg"], "datePublished": "2026-12-14T17:00:00", "dateModified": "2026-12-15T10:03:07.855475", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/under-the-hood-of-dataflow-streaming-rebuilding-shuffle-delivery--44116.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits", "item": "https://railfansday.github.io/artikelsemuanew/artikel/under-the-hood-of-dataflow-streaming-rebuilding-shuffle-delivery--44116.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state comm?", "acceptedAnswer": {"@type": "Answer", "text": "Over the past year, we rebuilt two core pieces of the Dataflow streaming shuffle: how Streaming Engine backend workers deliver messages to each other over remote procedure calls (RPCs), and how they commit state. Both changes are on by default for Streaming Engine pipelines, so you don't need to cha"}}, {"@type": "Question", "name": "What are the key details about Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state comm?", "acceptedAnswer": {"@type": "Answer", "text": "Replaces per-bundle RPCs with one long-lived stream between connected backend workers, reducing RPC bookkeeping, retry loops, and backend memory pressure."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-14T17:00:00">
+    <meta property="article:modified_time" content="2026-12-15T10:03:07.855475">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits">
+    <meta name="twitter:description" content="The front door to AI in the workplace. Over the past year, we rebuilt two core pieces of the Dataflow streaming shuffle: how Streaming Engine backend worke">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/Data_Analytics_JooYPJr.max-2500x2500.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 8 min read (1618 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits%20https://railfansday.github.io/artikelsemuanew/artikel/under-the-hood-of-dataflow-streaming-rebuilding-shuffle-delivery--44116.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits&url=https://railfansday.github.io/artikelsemuanew/artikel/under-the-hood-of-dataflow-streaming-rebuilding-shuffle-delivery--44116.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Over the past year, we rebuilt two core pieces of the Dataflow streaming shuffle: how Streaming Engine backend workers deliver messages to each other over remote procedure calls (RPCs), and how they commit state.</li><li style='margin-bottom:6px;'>Replaces per-bundle RPCs with one long-lived stream between connected backend workers, reducing RPC bookkeeping, retry loops, and backend memory pressure.</li><li style='margin-bottom:6px;'>Keeps a slow key from delaying every key in its range.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-44116"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-44116"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-44116"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/Data_Analytics_JooYPJr.max-2500x2500.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-44116">The front door to AI in the workplace.</p>
+<p>Over the past year, we rebuilt two core pieces of the Dataflow streaming shuffle: how Streaming Engine backend workers deliver messages to each other over remote procedure calls (RPCs), and how they commit state. Both changes are on by default for Streaming Engine pipelines, so you don't need to change your code or configuration. By consolidating RPCs between backend workers and isolating slow keys during state commits, these changes reduce shuffle overhead, curb memory spikes under load, and help lower tail latency and Streaming Engine resource usage.</p>
+<p>The following table summarizes the two changes.</p>
+<p>Long-lived streaming shuffle RPCs.</p>
+<p>Sets up fewer RPCs and retries less work.</p>
+<p>Replaces per-bundle RPCs with one long-lived stream between connected backend workers, reducing RPC bookkeeping, retry loops, and backend memory pressure.</p>
+<p>Keeps a slow key from delaying every key in its range.</p>
+<p>Isolates hot keys and slow storage writes to a single sub-shard, reducing head-of-line blocking for other keys in the same range.</p>
+<p>Recent findings suggest that say you bill advertisers by joining ad clicks with ad impressions, or you correlate firewall and network flow logs by source IP against threat intelligence feeds. Events for the same ad or IP arrive at many different workers, so Dataflow routes them all to one worker to be joined. It also processes each event exactly once, so a retry or a worker restart doesn't bill an advertiser twice or raise a duplicate alert. That routing and deduplication is the job of the Dataflow streaming shuffle.</p>
+<p>Sources indicate that any Apache Beam pipeline with a GroupByKey (including Combine.perKey, CoGroupByKey, Redistribute, and windowed aggregations), a stateful DoFn, or a Pub/Sub source uses the shuffle. It moves keyed data from one stage (a group of steps that Dataflow runs together) to the next, and it's where Dataflow enforces exactly-once processing.</p>
+<p>Nearly every message in a streaming pipeline crosses at least one shuffle, so shuffle improvements show up in two places:.</p>
+<p>According to recent reports, lower latency. System latency drops, backlogs shrink, and watermarks advance more steadily.</p>
+<p>Lower cost. Pipelines can use fewer Streaming Engine Compute Units (SECUs), which you pay for under resource-based billing.</p>
+<p>The following diagram indicates what happens to one bundle (a group of messages for one key) as it crosses a shuffle in exactly-once mode.</p>
+<p>How one bundle of messages crosses a shuffle in exactly-once mode.</p>
+<p>Two of those steps were bottlenecks:.</p>
+<p>In a recent development, delivery. The sender delivers the bundle to the receiver over an RPC.</p>
+<p>State commit. The receiver persists state changes and message IDs for a range of keys to storage.</p>
+<p>It has been revealed that problemHistorically, each bundle that one backend worker (the sender) delivered to another (the receiver) was its own RPC. On large streaming jobs where many backend workers exchange keyed data, creating a separate RPC for every bundle swiftly multiplied into a high volume of concurrent connections.</p>
+<p>Recent findings suggest that every RPC carries setup cost, buffer memory on both ends, and bookkeeping. Worse, when a receiver was under pressure from input spikes or slow processing, it rejected incoming bundles, and senders retried them. That pattern wasted CPU on work that was sent, rejected, and sent again, and it caused memory spikes on the receiver when it was already under load.</p>
+<p>Before: every bundle created its own RPC between backend workers.</p>
+<p>DesignWe replaced per-bundle RPCs with a small number of long-lived, bidirectional streams: one stream from each sender to each receiver for every pair of connected stages.</p>
+<p>After: one long-lived stream between each pair of backend workers carries all bundles.</p>
+<p>Key features of the latest design:.</p>
+<p>In a recent development, flow control. A single stream between two backend workers lets RPC flow control apply backpressure, so senders slow down before the receiver is overwhelmed.</p>
+<p>In a recent development, ordered requests. Streams deliver bundles in the order they were sent. The sender and receiver can rely on that order, so each bundle carries fewer identifiers.</p>
+<p>Recent findings suggest that out-of-order completion. Bundles arrive in order, but they don't need to finish in order. The receiver acknowledges each bundle as soon as its results are durably committed, so a slow key doesn't hold up acknowledgments for faster keys.</p>
+<p id="sec-mid-44116">Recent findings suggest that local short-circuit. When the sender and receiver are on the same backend worker, the stream skips the network.</p>
+<p>These streams also lay the groundwork for future improvements, such as multiple in-flight bundles per key and flow control where receivers advertise their available capacity.</p>
+<p>Sources indicate that what changes in practiceConsolidating per-bundle RPCs into long-lived streams reduces active shuffle connections from one per in-flight bundle to one per backend worker pair for each pair of connected stages. In production, the largest operational gains show up on large pipelines where many backend workers exchange keyed data, especially those that previously ran close to their backend memory limits:.</p>
+<p>According to recent reports, lower, steadier backend memory. With fewer buffered retries and less per-RPC bookkeeping, backend memory stays steadier during traffic bursts, reducing the risk of out-of-memory errors.</p>
+<p>In a recent development, faster backlog and watermark recovery. Stream-level backpressure avoids CPU-heavy retry loops when a receiver slows down, helping backlogs drain faster and watermarks advance more steadily after input spikes.</p>
+<p>Lower Streaming Engine resource usage. Avoiding wasted work from rejected and retried bundles reduces backend CPU overhead, which can lower SECU usage under resource-based billing.</p>
+<p>It has been revealed that problemStreaming Engine divides each stage's key space into ranges and assigns each range to a backend worker. When keys in a range finish processing, the worker batches their state changes and commits them to persistent storage. Previously, each range had only one batch of commits in flight at a time.</p>
+<p>In a recent development, that's fine when every key is fast. But if one key is slow, because it's a hot key (say, an ad that goes viral), has a large state write, or lands on a temporarily slow storage partition, then every other key in the range waits for it. This kind of head-of-line blocking was a recurring source of tail-latency spikes, causing unrelated keys in the same range to stall behind multi-second commits.</p>
+<p>Before: one commit queue per key range, so a slow key delays every other key in the range.</p>
+<p>It has been revealed that designWe split each range's key space into a set number of sub-shards (16 in the following diagram). Each key's writes go to one sub-shard, and each sub-shard commits independently. A slow key now holds up only its own sub-shard, while the others keep making progress.</p>
+<p>After: each sub-shard commits independently, so a slow key delays only its own sub-shard.</p>
+<p>It has been revealed that we can change the sub-shard count on a running pipeline without a restart. The worker waits for in-flight commits to finish, then redistributes queued writes across the newly introduced sub-shards.</p>
+<p>What changes in practiceSeparating commit queues by sub-shard changes the shape of shuffle delivery latency (how long messages wait before being processed) across skewed workloads:.</p>
+<p>Lower tail latency (90th percentile and above). Because a slow write or hot key delays only its own sub-shard, healthy keys in the same range keep committing instead of piling up behind head-of-line blocking.</p>
+<p>Industry observers note that steadier median latency (50th percentile). Pipelines with frequent key skew or periodic slow storage writes experience less queue buildup across the range.</p>
+<p>Unchanged maximum latency. Maximum latency doesn't change, because a hot key is still limited by how fast that single key can be processed.</p>
+<p>Sub-sharding limits the impact of a slowdown to that key's sub-shard, so a viral ad no longer holds up clicks for every other ad in its range, without adding meaningful backend or storage overhead.</p>
+<p>If your pipeline runs on Streaming Engine, you already have these improvements. To get the most from them:.</p>
+<p>Use Streaming Engine. Streaming Engine is on by default for Python and Go streaming pipelines on recent Apache Beam SDK versions. For Java, pass --enableStreamingEngine. See how to use the Streaming Engine.</p>
+<p>Use resource-based billing so backend efficiency shows up on your bill. With resource-based billing, you pay for the Streaming Engine resources your pipeline uses, so reduced backend CPU and storage work can translate directly into lower SECU charges.</p>
+<p>In a recent development, keep an eye on hot keys. Sub-sharding isolates hot keys but doesn't make them faster. If Dataflow reports a bottleneck caused by hot keys or insufficient key parallelism, enable hot key logging to identify the key. Then follow the Dataflow pipeline best practices for key design, such as giving keys enough cardinality for your throughput or using hot key fan-out for combiners (for example, when counting clicks per ad).</p>
+<p>Sources indicate that consider at-least-once mode if duplicates are acceptable. A pipeline that bills advertisers needs exactly-once processing. For map-only or idempotent pipelines, such as archiving raw click logs, at-least-once streaming mode skips exactly-once bookkeeping, which can lower cost and latency further. See our earlier post, At least once Streaming: Save up to 70% for Streaming ETL workloads.</p>
+<p>According to recent reports, this post is the first in a series on the Streaming Engine backend. In the next post, we'll look at how the shuffle works with your sources and sinks: how Apache Kafka offset deduplication delivers exactly-once processing without checkpointing every record in the shuffle, how direct writes let Apache Iceberg sinks skip the shuffle for large bundles, and how ordering the Pub/Sub source shuffle by publish time keeps watermarks moving through backlogs.</p>
+<p>By The Google Cloud Data Analytics, BI, and Database teams  • 37-minute read.</p>
+<p>By Mike DeAngelo • 6-minute read.</p>
+<p>By Snehanshu Shah • 6-minute read.</p>
+<p id="sec-end-44116">By Efesa Origbo • 6-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="proactive-intelligence-under-the-hood-what-the-agent-does-what-gu-44349.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Proactive Intelligence Under the Hood: What the Agent Does, What Guides Your Action</a></li><li><a href="dataflow-in-2026-scaling-ai-inference-resilient-streaming-and-ope-40027.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Dataflow in 2026: Scaling AI inference, resilient streaming, and open lakehouse workloads</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-microsoft-rushes-out-of-band-fix-for-another-iis-flaw-44117.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #44117. Tech Report: Microsoft rushes out-of-band fix for anoth</a></div>
+        <div><a href="what-cios-need-to-know-about-ai-safety-44115.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #44115. What CIOs need to know about AI safety &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="proactive-intelligence-under-the-hood-what-the-agent-does-what-gu-44349.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44349. Proactive Intelligence Under the Hood: What the Agent Does, What Guides Your Action
+        </a>
+        
+        <a href="dataflow-in-2026-scaling-ai-inference-resilient-streaming-and-ope-40027.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #40027. Dataflow in 2026: Scaling AI inference, resilient streaming, and open lakehouse workloads
+        </a>
+        
+        <a href="latest-update-canadian-banks-under-pressure-to-strengthen-defence-44533.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44533. Latest Update: Canadian banks under pressure to strengthen defences as AI advances
+        </a>
+        
+        <a href="halifax-mans-seaweed-based-plastic-lands-him-on-forbes-30-under-3-44515.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44515. Halifax man's seaweed-based plastic lands him on Forbes 30 Under 30
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-44596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44596. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="industry-news-oil-prices-plunge-after-republicans-suffer-midterms-44595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44595. Industry News: Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-44594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44594. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-44593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44593. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-44592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44592. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-44591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44591. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-44590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44590. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-44589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44589. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-44588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44588. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-44587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44587. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="breaking-ai-fuels-fastest-economic-growth-in-two-years-44586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44586. Breaking: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-co-op-appoints-upcoming-chief-executive-followi-44585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44585. Industry News: The Co-op appoints upcoming chief executive following management shake-up</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

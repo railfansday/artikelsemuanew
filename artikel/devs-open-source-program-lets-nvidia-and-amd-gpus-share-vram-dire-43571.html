@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC</title>
+    <meta name="description" content="Kamil Skowron, a developer, released VRAMShare, an open-source Linux project, which allows separate GPUs to share VRAM directly on one PC. As a proof of co">
+    <meta name="keywords" content="open, source, program, lets, nvidia, gpus">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-dire-43571.html">
+    <meta property="og:title" content="Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC">
+    <meta property="og:description" content="Kamil Skowron, a developer, released VRAMShare, an open-source Linux project, which allows separate GPUs to share VRAM directly on one PC. As a proof of co">
+    <meta property="og:image" content="https://cdn.mos.cms.futurecdn.net/oM9Jj2kw8SvGYqP9PaaMsZ-2560-80.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-dire-43571.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC", "image": ["https://cdn.mos.cms.futurecdn.net/oM9Jj2kw8SvGYqP9PaaMsZ-2560-80.jpg"], "datePublished": "2026-12-14T11:05:00Z", "dateModified": "2026-12-15T09:54:55.793087", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-dire-43571.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "Hardware & Chips", "item": "https://railfansday.github.io/artikelsemuanew/category-hardware-chips.html"}, {"@type": "ListItem", "position": 3, "name": "Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC", "item": "https://railfansday.github.io/artikelsemuanew/artikel/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-dire-43571.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC?", "acceptedAnswer": {"@type": "Answer", "text": "Kamil Skowron, a developer, released VRAMShare, an open-source Linux project, which allows separate GPUs to share VRAM directly on one PC. As a proof of concept, he paired an Nvidia RTX 3080 12GB and an AMD Radeon RX 6800 XT 16GB together, and they were able to train an AI model in PyTorch 20% faste"}}, {"@type": "Question", "name": "What are the key details about Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC?", "acceptedAnswer": {"@type": "Answer", "text": "We have it - It's happening🚀 An NVIDIA GPU and an AMD GPU running together in the same PC, working as one😎 pic.twitter.com/uvM8M1MiMsDecember 10, 2026."}}]}</script>
+    <meta property="article:section" content="Hardware &amp; Chips">
+    <meta property="article:published_time" content="2026-12-14T11:05:00Z">
+    <meta property="article:modified_time" content="2026-12-15T09:54:55.793087">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC">
+    <meta name="twitter:description" content="Kamil Skowron, a developer, released VRAMShare, an open-source Linux project, which allows separate GPUs to share VRAM directly on one PC. As a proof of co">
+    <meta name="twitter:image" content="https://cdn.mos.cms.futurecdn.net/oM9Jj2kw8SvGYqP9PaaMsZ-2560-80.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-hardware-chips.html" class="cat-badge">Hardware & Chips</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC</h1>
+        <div class="meta-line">🌐 Source: <strong>Tomshardware</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 7 min read (1304 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC%20https://railfansday.github.io/artikelsemuanew/artikel/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-dire-43571.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC&url=https://railfansday.github.io/artikelsemuanew/artikel/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-dire-43571.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Kamil Skowron, a developer, released VRAMShare, an open-source Linux project, which allows separate GPUs to share VRAM directly on one PC.</li><li style='margin-bottom:6px;'>We have it - It's happening🚀 An NVIDIA GPU and an AMD GPU running together in the same PC, working as one😎 pic.twitter.com/uvM8M1MiMsDecember 10, 2026.</li><li style='margin-bottom:6px;'>When an AI model is split across two cards, the cards have to swap data constantly, sometimes even after every layer.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-43571"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-43571"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-43571"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC" loading="lazy" src="https://cdn.mos.cms.futurecdn.net/oM9Jj2kw8SvGYqP9PaaMsZ-2560-80.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-43571">Kamil Skowron, a developer, released VRAMShare, an open-source Linux project, which allows separate GPUs to share VRAM directly on one PC. As a proof of concept, he paired an Nvidia RTX 3080 12GB and an AMD Radeon RX 6800 XT 16GB together, and they were able to train an AI model in PyTorch 20% faster with the Radeon writing straight into the RTX 3080’s memory rather than sending everything through system RAM. This is done with open-source code, an extra option in one Nvidia driver module plus a small module for AMD’s driver, and is not only cross-vendor but also cross-generation.</p>
+<p>We have it - It's happening🚀 An NVIDIA GPU and an AMD GPU running together in the same PC, working as one😎 pic.twitter.com/uvM8M1MiMsDecember 10, 2026.</p>
+<p>When an AI model is split across two cards, the cards have to swap data constantly, sometimes even after every layer. Nvidia’s approach is to have one card reach another’s memory over PCIe via CUDA peer-to-peer (P2P), but this only works with cards supported in the tech giant’s driver. Previously, in 2023, Nvidia confirmed this didn’t support the RTX 4090, for instance, and on Nvidia’s stock GeForce drivers it also doesn’t work between cards of different generations or, obviously, AMD cards at all. Skowron’s separate P2P guide patches Nvidia’s driver to enable it on GeForce cards, and nvdriver, a new open-source driver, also unlocks it.</p>
+<p>Sources indicate that without P2P, each transfer goes into system RAM before traveling out to the other card, which adds latency and limits bandwidth. On a V100 + RTX 3090 pair, a tiny 4-byte copy takes 17–20 microseconds through RAM, but only 2–3 if you go card to card. Crossing vendors, using CUDA with AMD’s ROCm, is harder. Stock llama.cpp can split a model across both cards, and PyTorch’s gloo backend can train across them, but only through system RAM; PyTorch’s usual NCCL backend and vLLM can’t span the two vendors at all.</p>
+<p>Rather than force CUDA P2P to work, VRAMShare doesn’t turn it on at all, using dma-buf instead. This is Linux’s standard way of handing a block of memory from one device to another, and Skowron calls the result memory sharing, not P2P.</p>
+<p>Recent findings suggest that on the Nvidia side, the Linux driver is mostly closed, but parts of it ship as source code, including one whole module, nvidia-drm. VRAMShare adds an opt-in option to it, leaving things otherwise unchanged, which runs on branches 580, 595, and 615. The 580 branch is needed for Volta cards like the V100. This is sufficient as Nvidia’s own source already handles a shared buffer in its lower layers, but nvidia-drm just never tried Linux’s standard sharing step for a buffer from another Nvidia card, and the change makes it do so. The developer says the ability is “already there”; it just needs enabling.</p>
+<p>It has been revealed that AMD’s driver, amdgpu, lends a GPU’s video memory only to a device that declares, through a Linux kernel flag, that it can take another card’s memory. Nvidia’s closed driver can’t set that flag, since “that part of the kernel is for GPL-licensed drivers only,” Skowron writes. Instead, amdgpu silently falls back to moving the buffer into system RAM, so every read has to cross it, which falls short of the goal.</p>
+<p>The fix is to add a small GPL module on the AMD side so that, when an Nvidia card attaches, the flag is set for it. There is still a check to make sure the cards can reach each other, but nothing is altered in the drivers on disk; the module hooks into the running driver until it’s unloaded.</p>
+<p>Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.</p>
+<p>Sources indicate that most programs don’t need rewriting. Between Nvidia cards, a drop-in replacement for NCCL, Nvidia’s data-moving library, allows PyTorch, vLLM, and llama.cpp’s CUDA version to use the shared memory as-is, and a separate add-on can keep the stock NCCL and work around it instead. Across Nvidia and AMD, a library of his speaks NCCL to both vendors’ cards, with his own vLLM build for the Radeon and his llama.cpp branch.</p>
+<p id="sec-mid-43571">The test machine, using a modest Ryzen 9 3900X CPU with 8GB of DDR4 system memory, had the GPUs in PCIe 3.0 x4 links, and he notes that “every route between two cards is capped by the slower card’s link” more generally.</p>
+<p>The AI training used PyTorch’s standard multi-GPU training, or DDP, which took 71 ms per step with the Radeon writing straight into the RTX 3080’s memory and the other direction still going through RAM, versus 88 ms with both directions via system memory, which is about 20% faster. The other common method, FSDP2, was 14% faster. Sending both directions card to card was slower than using system RAM, at 94 ms per DDP step, because the two streams share the processor’s I/O die. The results, or weights, came out identical on both cards.</p>
+<p>Recent findings suggest that for llama.cpp, reading prompts came 14–22% faster than with llama.cpp’s own tensor-parallel mode, where the cards add up partial results every layer, with text generation only 2–4% faster. vLLM, an inference server that normally can’t mix vendors, ran one model, Yi-1.5-6B, across both cards with his library and custom Radeon build, at 49 tokens per second with both versus 30 on the Radeon GPU alone. In llama.cpp, a model that fits on the RTX 3080 still runs fastest on that card alone, though, so the Radeon pays off when the model won’t fit.</p>
+<p>Enthusiasts with Nvidia cards from different generations, but no AMD cards, can also benefit from VRAMShare’s ability to link GPUs that CUDA P2P won’t. He tested five different generations in one machine: a Maxwell GTX 750 Ti, a Pascal GTX 1070 Ti, a Volta Tesla V100, a Turing RTX 2060 and an Ampere RTX 3090.</p>
+<p>As an example, the V100 — an older card popular in makeshift setups — and RTX 3090, a pairing found in a lawyer’s V100 server we covered, handled a 256 MiB all-reduce, the data exchange behind a tensor-parallel split, at 2.7 GB/s versus 1.9 through RAM, still limited by the link. vLLM read prompts about 15% faster, and generated about 7% faster with 32 requests at once; a single stream gained nothing.</p>
+<p>Recent findings suggest that the project is still experimental, although he checked every copied word in his tests on three machines and three driver versions. One caveat is that at least one card must be using PCIe lanes wired to the CPU; this won’t work entirely on chipset lanes. Cards behind a mining board’s PCIe switches don’t work, as the board drops the traffic. There’s also a known freeze: a Tesla V100 in a chipset slot can lock up if another card reads its memory just as a program launches or exits on the V100.</p>
+<p>It ran on Linux — Ubuntu 26.04, in this case — with the module loaded by hand or at boot. It’s free under the MIT license, but the AMD-side module is GPL.</p>
+<p>Training across Nvidia and AMD GPUs has been done before, but in every case Skowron found, it was across separate machines over a network. He states he discovered nobody doing it inside a single PC, card to card, but is interested in hearing about any setup he may have missed. The initiative now is to test, in January, whether cheaper GPUs can be used only for their memory, specifically behind a PCIe switch card, with faster inference results than system RAM.</p>
+<p>Follow Tom’s Hardware on Google News, or add us as a preferred source, to get our latest news, analysis, &amp; reviews in your feeds.</p>
+<p id="sec-end-43571">Shane Downing is a Contributing Writer for Tom’s Hardware, covering consumer storage, PC hardware, and AI.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-open-source-project-splits-one-geforce-rtx-3090-bet-43576.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Open-source project splits one GeForce RTX 3090 between four virtual machines without Nvidia’s vGPU license</a></li><li><a href="breaking-ex-nvidia-and-meta-researchers-raise-12m-for-ai-that-let-42676.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Ex-Nvidia and Meta researchers raise $12M for AI that lets factory robots learn the job from one demo</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.tomshardware.com/pc-components/gpus/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-directly-in-one-pc-rtx-3080-and-radeon-rx-6800-xt-train-an-ai-model-20-percent-faster-by-skipping-system-ram-using-vramshare" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-ai-discovers-a-hidden-heart-signal-that-could-predi-43572.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #43572. Industry News: AI discovers a hidden heart signal that </a></div>
+        <div><a href="quantum-computers-are-getting-too-powerful-to-check-scientists-ha-43570.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #43570. Quantum computers are getting too powerful to check. Sc &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-open-source-project-splits-one-geforce-rtx-3090-bet-43576.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #43576. Latest Update: Open-source project splits one GeForce RTX 3090 between four virtual machines without Nvidia’s vGPU license
+        </a>
+        
+        <a href="breaking-ex-nvidia-and-meta-researchers-raise-12m-for-ai-that-let-42676.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #42676. Breaking: Ex-Nvidia and Meta researchers raise $12M for AI that lets factory robots learn the job from one demo
+        </a>
+        
+        <a href="vigilo-cert-eus-open-source-ai-agents-pentest-your-apps-and-prove-44096.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44096. Vigilo: CERT-EU’s open-source AI agents pentest your apps and prove what they find
+        </a>
+        
+        <a href="the-critical-need-to-patch-open-source-security-defenses-44090.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44090. The critical need to patch open-source security defenses
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-44596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44596. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="industry-news-oil-prices-plunge-after-republicans-suffer-midterms-44595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44595. Industry News: Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-44594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44594. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-44593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44593. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-44592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44592. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-44591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44591. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-44590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44590. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-44589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44589. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-44588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44588. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-44587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44587. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="breaking-ai-fuels-fastest-economic-growth-in-two-years-44586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44586. Breaking: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-co-op-appoints-upcoming-chief-executive-followi-44585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44585. Industry News: The Co-op appoints upcoming chief executive following management shake-up</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

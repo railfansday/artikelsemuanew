@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Traackr built AI-native creator marketing on Databricks</title>
+    <meta name="description" content="Creator marketing has become one of the most data-intensive channels a brand runs. Traackr helps global brands like Danone and Coty plan, measure and bench">
+    <meta name="keywords" content="traackr, built, native, creator, marketing, databricks">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-traackr-built-ai-native-creator-marketing-on-databricks-44421.html">
+    <meta property="og:title" content="How Traackr built AI-native creator marketing on Databricks">
+    <meta property="og:description" content="Creator marketing has become one of the most data-intensive channels a brand runs. Traackr helps global brands like Danone and Coty plan, measure and bench">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/2026-12-traackr-ai-creator-marketing-databricks-og.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-traackr-built-ai-native-creator-marketing-on-databricks-44421.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How Traackr built AI-native creator marketing on Databricks", "image": ["https://www.databricks.com/sites/default/files/2026-12/2026-12-traackr-ai-creator-marketing-databricks-og.png"], "datePublished": "Fri, 12/11/2026 - 21:00", "dateModified": "2026-12-15T10:07:01.648868", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-traackr-built-ai-native-creator-marketing-on-databricks-44421.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "How Traackr built AI-native creator marketing on Databricks", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-traackr-built-ai-native-creator-marketing-on-databricks-44421.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How Traackr built AI-native creator marketing on Databricks?", "acceptedAnswer": {"@type": "Answer", "text": "Creator marketing has become one of the most data-intensive channels a brand runs. Traackr helps global brands like Danone and Coty plan, measure and benchmark creator programs across markets, using data on creators, content, brands and campaigns from social platforms and third-party providers."}}, {"@type": "Question", "name": "What are the key details about How Traackr built AI-native creator marketing on Databricks?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that in 2026, Traackr set out to evolve from a system of record into a decision engine for creator marketing. That meant building AI into the foundation of the platform rather than into one feature at a time. Over about seven months, the engineering team rebuilt Traackr's int"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="Fri, 12/11/2026 - 21:00">
+    <meta property="article:modified_time" content="2026-12-15T10:07:01.648868">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Traackr built AI-native creator marketing on Databricks">
+    <meta name="twitter:description" content="Creator marketing has become one of the most data-intensive channels a brand runs. Traackr helps global brands like Danone and Coty plan, measure and bench">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/2026-12-traackr-ai-creator-marketing-databricks-og.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How Traackr built AI-native creator marketing on Databricks</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Fri, 12/11 &bull; ⏱️ 4 min read (849 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How Traackr built AI-native creator marketing on Databricks%20https://railfansday.github.io/artikelsemuanew/artikel/how-traackr-built-ai-native-creator-marketing-on-databricks-44421.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How Traackr built AI-native creator marketing on Databricks&url=https://railfansday.github.io/artikelsemuanew/artikel/how-traackr-built-ai-native-creator-marketing-on-databricks-44421.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Creator marketing has become one of the most data-intensive channels a brand runs.</li><li style='margin-bottom:6px;'>Industry observers note that in 2026, Traackr set out to evolve from a system of record into a decision engine for creator marketing.</li><li style='margin-bottom:6px;'>According to recent reports, after years of fast growth, the rules for how Traackr combined and interpreted data lived in siloed data repositories.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-44421"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-44421"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-44421"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How Traackr built AI-native creator marketing on Databricks" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/2026-12-traackr-ai-creator-marketing-databricks-og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-44421">Creator marketing has become one of the most data-intensive channels a brand runs. Traackr helps global brands like Danone and Coty plan, measure and benchmark creator programs across markets, using data on creators, content, brands and campaigns from social platforms and third-party providers.</p>
+<p>Industry observers note that in 2026, Traackr set out to evolve from a system of record into a decision engine for creator marketing. That meant building AI into the foundation of the platform rather than into one feature at a time. Over about seven months, the engineering team rebuilt Traackr's intelligence layer on Databricks.</p>
+<p>According to recent reports, after years of fast growth, the rules for how Traackr combined and interpreted data lived in siloed data repositories. Data duplication created conflicting versions of the truth, making it hard for AI to access trusted data, generate accurate insights and produce reliable, repeatable decisions:.</p>
+<p>Traackr already used Databricks as an analyst sandbox, and the team saw it could bring everything onto one platform without stitching vendors together. They rebuilt Databricks into the governed home for Traackr's data, metrics and AI models.</p>
+<p>The right model for every task with Databricks Unity Gateway.</p>
+<p>According to recent reports, every AI feature at Traackr reaches its models through Databricks Unity Gateway. Each workload has its own named service, matched to the kind of model that suits it:.</p>
+<p>Running every call through one gateway also gives the team:.</p>
+<p>Abigail, Traackr’s AI Creator Marketing Strategist.</p>
+<p>Abigail rolled out in September 2026 and supports the full campaign lifecycle, from AI-powered creator discovery to daily recommendations that improve live campaigns.</p>
+<p>Recent findings suggest that behind the scenes, Abigail’s AI-generated content insights are powered and traced through Databricks, so the team can evaluate the quality of her results every day. When those evaluations show thin creator coverage in a market, Traackr’s platform and data-ops teams use the signal to source more data.</p>
+<p>Lakebase powers Traackr’s customer-facing APIs.</p>
+<p>In a recent development, traackr’s new API is built entirely on Databricks Lakebase. Every AI-powered insight on creators, campaigns and content that reaches customers is served through APIs built on top of it.</p>
+<p>Sources indicate that before Lakebase, getting analytical data into customer-facing systems meant a complex reverse-ETL between MongoDB and RDS, and the API read from a separate copy refreshed overnight. Lakebase unifies transactional and analytical data in one place. The API now serves the same governed data Traackr’s analysts use, updated throughout the day.</p>
+<p>According to recent reports, that lets brands connect Traackr data directly to the tools they already use, with no manual exports. The first release focuses on campaigns:.</p>
+<p id="sec-mid-44421">The MCP server builds on the same foundation, so AI assistants can work directly with a customer’s own Traackr data.</p>
+<p>Genie brings expert knowledge to every team.</p>
+<p>Sources indicate that professional Services, Customer Success and Data Ops use the Campaign Genie agent to automate analysis that used to be manual. In the last 90 days, 40 team members asked Traackr's Genie agents more than 5,000 questions, and analysis that used to take several hours now takes minutes.</p>
+<p>With the foundation in place, Traackr is focused on getting customers faster answers and more direct access to their data.</p>
+<p>Why did Traackr move its data architecture to Databricks?</p>
+<p>According to recent reports, traackr needed one place to bring in data, enrich it with AI, govern access, serve it and measure model quality. Its data logic lived in siloed repositories, so every API, export or AI feature had to rebuild it, and numbers could drift between them.</p>
+<p>How does Databricks power Traackr’s AI creator marketing strategist, Abigail?</p>
+<p>Traackr is a creator marketing platform that helps global brands strategy, measure and benchmark creator programs, and Abigail is its AI creator marketing strategist. Abigail uses AI-generated content insights produced on Databricks to evaluate creators, suggest actions at each campaign stage and show which content types and platforms perform best. LLM judges evaluate every interaction daily, and coverage gaps feed back into data sourcing.</p>
+<p>How does Traackr use Databricks Lakebase?</p>
+<p>Traackr’s new API is built entirely on Lakebase, which serves every AI-powered insight on creators, campaigns and content to customers. Lakebase unifies transactional and analytical data, replacing a complex reverse-ETL between MongoDB and RDS. The API now serves the same governed data Traackr’s analysts use, updated throughout the day.</p>
+<p>How does Traackr manage the AI models it uses?</p>
+<p>Every AI feature at Traackr reaches its models through Databricks Unity Gateway. Each workload, from high-volume post analysis to image and video review to agents, is matched to the kind of model that suits it. The team can switch models in one place, track usage, cost and quality per feature, and fall back to a second provider if one has an concern.</p>
+<p>How does Traackr keep AI output accurate and customer data secure?</p>
+<p id="sec-end-44421">Every AI workflow is evaluated before release and monitored in production against human-labeled reference sets and golden question sets. All data, models and agents share one set of access controls, agents act only within the signed-in customer's account, and customer-owned data is never used to train AI models.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="agencies-race-to-stay-ahead-of-demand-for-ai-visibility-creator-m-41184.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Agencies race to stay ahead of demand for AI visibility creator marketing fixes</a></li><li><a href="creator-marketings-50-billion-blind-spot-food-and-beverage-brands-39508.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Creator Marketing’s $50 Billion Blind Spot; Food And Beverage Brands Are Cookin’ Up Agentic Offerings</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="november-home-sales-plunge-nearly-15-even-as-prices-finally-fall-44422.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #44422. November home sales plunge nearly 15%, even as prices f</a></div>
+        <div><a href="apple-delays-ai-listening-features-for-apple-watch-to-address-fee-44420.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #44420. Apple delays AI listening features for Apple Watch to &#x27; &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-the-telco-ai-glass-ceilings-how-att-built-open-telco-ote-44419.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44419. Breaking the Telco AI Glass Ceilings: How AT&T Built Open Telco (OTel) 2.5 on Databricks
+        </a>
+        
+        <a href="why-restaurants-want-marketing-and-ai-built-into-their-payments-43965.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #43965. Why Restaurants Want Marketing and AI Built Into Their Payments
+        </a>
+        
+        <a href="agencies-race-to-stay-ahead-of-demand-for-ai-visibility-creator-m-41184.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41184. Agencies race to stay ahead of demand for AI visibility creator marketing fixes
+        </a>
+        
+        <a href="creator-marketings-50-billion-blind-spot-food-and-beverage-brands-39508.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #39508. Creator Marketing’s $50 Billion Blind Spot; Food And Beverage Brands Are Cookin’ Up Agentic Offerings
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-44596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44596. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="industry-news-oil-prices-plunge-after-republicans-suffer-midterms-44595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44595. Industry News: Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-44594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44594. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-44593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44593. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-44592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44592. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-44591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44591. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-44590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44590. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-44589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44589. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-44588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44588. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-44587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44587. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="breaking-ai-fuels-fastest-economic-growth-in-two-years-44586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44586. Breaking: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-co-op-appoints-upcoming-chief-executive-followi-44585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44585. Industry News: The Co-op appoints upcoming chief executive following management shake-up</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

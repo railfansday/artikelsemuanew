@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: A critical Home Assistant bug</title>
+    <meta name="description" content="When is the kernel/Docker getting meta-container support? Posted Dec 11, 2026 16:03 UTC (Fri) by ajmacleod (guest, #1729) [Link]. The problem isn't HA, the">
+    <meta name="keywords" content="tech, critical, home, assistant">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-a-critical-home-assistant-bug-43470.html">
+    <meta property="og:title" content="Tech Report: A critical Home Assistant bug">
+    <meta property="og:description" content="When is the kernel/Docker getting meta-container support? Posted Dec 11, 2026 16:03 UTC (Fri) by ajmacleod (guest, #1729) [Link]. The problem isn't HA, the">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-a-critical-home-assistant-bug-43470.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: A critical Home Assistant bug", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-11T14:45:49", "dateModified": "2026-12-15T09:54:41.700571", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-a-critical-home-assistant-bug-43470.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: A critical Home Assistant bug", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-a-critical-home-assistant-bug-43470.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: A critical Home Assistant bug?", "acceptedAnswer": {"@type": "Answer", "text": "Posted Dec 11, 2026 16:03 UTC (Fri)\n                               by ajmacleod (guest, #1729)\n                              [Link]."}}, {"@type": "Question", "name": "What are the key details about Tech Report: A critical Home Assistant bug?", "acceptedAnswer": {"@type": "Answer", "text": "The problem isn't HA, the problem is orjson. We here have a maintainer who pushes two upcoming releases, over almost half a year, while aware of a critical security flaw. Without fixing the problem, mind you."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T14:45:49">
+    <meta property="article:modified_time" content="2026-12-15T09:54:41.700571">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: A critical Home Assistant bug">
+    <meta name="twitter:description" content="When is the kernel/Docker getting meta-container support? Posted Dec 11, 2026 16:03 UTC (Fri) by ajmacleod (guest, #1729) [Link]. The problem isn't HA, the">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: A critical Home Assistant bug</h1>
+        <div class="meta-line">🌐 Source: <strong>Lwn</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 25 min read (4933 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: A critical Home Assistant bug%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-a-critical-home-assistant-bug-43470.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: A critical Home Assistant bug&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-a-critical-home-assistant-bug-43470.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When is the kernel/Docker getting meta-container support?</li><li style='margin-bottom:6px;'>Posted Dec 11, 2026 16:03 UTC (Fri)
+                               by ajmacleod (guest, #1729)
+                              [Link].</li><li style='margin-bottom:6px;'>The problem isn't HA, the problem is orjson.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-43470"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-43470"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-43470"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: A critical Home Assistant bug" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-43470">When is the kernel/Docker getting meta-container support?</p>
+<p>Posted Dec 11, 2026 16:03 UTC (Fri)
+                               by ajmacleod (guest, #1729)
+                              [Link].</p>
+<p>The problem isn't HA, the problem is orjson. We here have a maintainer who pushes two upcoming releases, over almost half a year, while aware of a critical security flaw. Without fixing the problem, mind you.</p>
+<p>Worthy of an LWN write-up of its own, methinks.</p>
+<p>Worthy of an LWN write-up of its own, methinks.</p>
+<p>It has been revealed that yeah, shutting off PRs and concerns is definitely not a good look either. There has been no committer other than ijl since 2024, one of which declares that it fixes an problem number, so at one time issues were a thing...</p>
+<p>The maintainer might have a good personal reason to shut down things. Is there more actual information?</p>
+<p>Yes, it's a very significant deal if a major project has problems. But I don't see evidence of "Entire project is suspect", yet. We as a community should offer help instead.</p>
+<p>Posted Dec 11, 2026 23:10 UTC (Fri)
+                               by rgmoore (✭ supporter ✭, #75)
+                              [Link] (1 responses).</p>
+<p>Yes, this. If the project had been completely abandoned - I'd have no matter with the maintainer - life happens. But if commits are done and even releases are made, and a huge vulnerability is ignored (without even a response a la "I don't have time for that now, but beware") then it makes the project untrustworthy. Doesn't mean the maintainer is malicious (and they probably aren't, just have skewed priorities), but it definitely means that the project is something to be avoided.</p>
+<p>But if commits are done and even releases are made, and a huge vulnerability is ignored (without even a response a la "I don't have time for that now, but beware") then it makes the project untrustworthy. Doesn't mean the maintainer is malicious (and they probably aren't, just have skewed priorities), but it definitely means that the project is something to be avoided.</p>
+<p>Posted Dec 11, 2026 23:47 UTC (Fri)
+                               by Cyberax (✭ supporter ✭, #52523)
+                              [Link].</p>
+<p>Sources indicate that there were multiple commits since August and even two releases. Something is definitely not right, it might a mental health matter. Or it might be an account taken over by our friend Jia Tan.</p>
+<p>Something is definitely not right, it might a mental health matter. Or it might be an account taken over by our friend Jia Tan.</p>
+<p>The issue reporting has been turned off supposedly because it's more noise than signal (maybe true maybe not). Unfortunately, just to look at the GitHub page, there's nothing wrong with the project other than an odd inability to report or see issues. The open CVE doesn't show. The problem is that it's not hard to construct a malicious narrative and rather harder to construct a different one. Doesn't mean the maintainer is malicious, but it's suspicious.</p>
+<p>Unfortunately, just to look at the GitHub page, there's nothing wrong with the project other than an odd inability to report or see complications. The open CVE doesn't show. The problem is that it's not hard to construct a malicious narrative and rather harder to construct a different one. Doesn't mean the maintainer is malicious, but it's suspicious.</p>
+<p>In a recent development, the problem is that it's not hard to construct a malicious narrative and rather harder to construct a different one. Doesn't mean the maintainer is malicious, but it's suspicious.</p>
+<p>The concern reporting has been turned off supposedly because it's more noise than signal (maybe true maybe not).</p>
+<p>Sources indicate that it's (too) easy to assert that your library is "fast and correct" (as the top of their README states) when you refuse to accept any evidence to the contrary. In fact, in the context of orjson the two are mutually exclusive — strings hash to the same value? well they must be equal then; it's certainly faster to not compare them anyway. Correct? not so much.</p>
+<p>Let's hope somebody sponsors a reasonable fork. NB: "Comparing" strings by their hash value is even less reasonable than not accepting bugs and/or corrections, IMHO.</p>
+<p>Recent findings suggest that why don't you sponsor a reasonable fork? Why don't you maintain a reasonable fork long term?</p>
+<p>Posted Dec 12, 2026 22:16 UTC (Sat)
+                               by Cyberax (✭ supporter ✭, #52523)
+                              [Link].</p>
+<p>There are good replacements like https://github.com/pydantic/jiter So meteorjson is really needed as a drop-in replacement while people migrate.</p>
+<p>Because I neither need orjson for any code I am responsible for, nor do I speak more than half a thimble of Rust.</p>
+<p>Others evidently do, else they (presumably) wouldn't use it. 🤷🏻‍♂️.</p>
+<p>There is no obligation for the maintainer to fix these issues.</p>
+<p>It has been revealed that seriously. Real-World example: If you open a path through your garden for the public to use, no matter if it's a convenient shortcut or just because the garden is nice and you want to share it, it's your obligation to tend to the trees so that no dead branches will fall on peoples' heads. If within city limits, a sign stating that visitors are on their own and should look up while walking is rather unlikely to absolve you from that.</p>
+<p>Industry observers note that you don't like to tend to trees and would rather prune your roses (which is essentially what the orjson maintainer did)? Fine. Shut the gates, then.</p>
+<p>Why should computer programs and/or libraries be treated differently?</p>
+<p>It has been revealed that because if the gates are shut, you can't use the walkway, even if you are careful, know about the risks and you are willing to take full responsibility by yourself. Because if the software is closed source just because further support is not possible, you gained nothing. Forking the project, fixing the problems and providing support becomes impossible. Publishing software without providing any support is a benefit on its own, even if the software contains known problems and even if the maintainer is non-cooperative. Punishing people who do not want to provide support hurts everyone.</p>
+<p>Industry observers note that because if the software is closed source just because further support is not possible, you gained nothing. Forking the project, fixing the problems and providing support becomes impossible. Publishing software without providing any support is a benefit on its own, even if the software contains known problems and even if the maintainer is non-cooperative. Punishing people who do not want to provide support hurts everyone.</p>
+<p>Publishing software without providing any support is a benefit on its own, even if the software contains known problems and even if the maintainer is non-cooperative. Punishing people who do not want to provide support hurts everyone.</p>
+<p>Sure, legislation like the CRA goes to great lengths to avoid people publishing open source software being required to provide support while being unpaid. But this is different: an open source maintainer is apparently knowingly publishing software with severe security vulnerabilities without any kind of warning. This is potentially negligent conduct and the exemptions in EU legislation probably won't apply, it will come down to how negligence is handled in national law. In civil law systems there isn't a tort of negligence as such, it falls under a more general "unlawfulness" and (e.g.) in Dutch law it is unlawful to "violate an unwritten standard of proper social conduct". I think the standard is being violated here, but I think absolute minimum requirement would be a notification on the GitHub repo that there is a known security vulnerability and the project should not be used in sensitive situations. We're not requiring opensource maintaners to do lots of unpaid work, but notifing people that your software has known vulnerabilities seems like a reasonable minimum.</p>
+<p>In civil law systems there isn't a tort of negligence as such, it falls under a more general "unlawfulness" and (e.g.) in Dutch law it is unlawful to "violate an unwritten standard of proper social conduct". I think the standard is being violated here, but I think absolute minimum requirement would be a notification on the GitHub repo that there is a known security vulnerability and the project should not be used in sensitive situations. We're not requiring opensource maintaners to do lots of unpaid work, but notifing people that your software has known vulnerabilities seems like a reasonable minimum.</p>
+<p>We're not requiring opensource maintaners to do lots of unpaid work, but notifing people that your software has known vulnerabilities seems like a reasonable minimum.</p>
+<p>but notifing people that your software has known vulnerabilities seems like a reasonable minimum.</p>
+<p>According to recent reports, such a requirement would just result in everybody annotating their repository as "WARNING DOES PROBABLY CONTAIN VULNERABILITIES yadda yadda" alongside with the usual warranty disclaimers. Me included.</p>
+<p>You cannot enforce anything from unpaid Open Source volunteers.</p>
+<p>And I think your interpretation of the CRA is wrong. As an upstream developer who doesn't even know you, I cannot know your threat model and I cannot know whether a bug is security relevant for you or not. You have to do that analysis.</p>
+<p>The mere existence of this LWN article (and all other sources) is enough evidence that a vulnerability is present. Cooperation from the maintainer is not required.</p>
+<p>So do that then. If orjson had done that then Home Assistant would have known not to use the library for decoding JWTs. Generally speaking though, a generic warning is not a replacement for a specific notification. Product liability law states a generic warning cannot make a defective product safe. Warnings disclaim responsibility, notifications prevent harm, not the same thing. I did note the CRA is not relevant here. You're right, I have to do the analysis, but the provider is responsible for providing sufficient information to make an informed decision. Orjson claims to be a "fast, correct JSON library [...] more correct than the standard library", which is apparently just not true. The question for me is: at what point do GitHub and PyPI bear responsibility for shipping known vulnerable software without indication. There are CVEs assigned, but neither show that.</p>
+<p>In a recent development, generally speaking though, a generic warning is not a replacement for a specific notification. Product liability law states a generic warning cannot make a defective product safe. Warnings disclaim responsibility, notifications prevent harm, not the same thing. I did note the CRA is not relevant here. You're right, I have to do the analysis, but the provider is responsible for providing sufficient information to make an informed decision. Orjson claims to be a "fast, correct JSON library [...] more correct than the standard library", which is apparently just not true. The question for me is: at what point do GitHub and PyPI bear responsibility for shipping known vulnerable software without indication. There are CVEs assigned, but neither show that.</p>
+<p id="sec-mid-43470">I did note the CRA is not relevant here. You're right, I have to do the analysis, but the provider is responsible for providing sufficient information to make an informed decision. Orjson claims to be a "fast, correct JSON library [...] more correct than the standard library", which is apparently just not true. The question for me is: at what point do GitHub and PyPI bear responsibility for shipping known vulnerable software without indication. There are CVEs assigned, but neither show that.</p>
+<p>According to recent reports, the question for me is: at what point do GitHub and PyPI bear responsibility for shipping known vulnerable software without indication. There are CVEs assigned, but neither show that.</p>
+<p>Sure, but for there to be product liability, there first has to be a "product".</p>
+<p>The harder question to answer is whether orjson is a product (and therefore product liability law is relevant), or something closer to an academic paper, standards document or similar that you can choose (or not) to implement in a product.</p>
+<p>If it's closer to a paper or standards document, then there's an implicit "to the best of my knowledge at the time I first published this claim" in everything they publish, and it's on product people to confirm those claims before using this code in a product.</p>
+<p>It's actually very straightforward: it's not a product, it's a repository on Github. Publishing a git repository does not mean a product is made available on the market. You do not enter a contract by downloading it, you are not entitled to 2 years of warranty, etc. etc.</p>
+<p>Note: what orjson is doing can be negligent behaviour, it could be unlawful, but that doesn't mean people have a right to compensation or that the author faces any consequences. More interestingly is: is it sufficiently bad that you could ask for injunctive relief to prevent GitHub or PyPI from distributing it without a clear warning? &gt; "to the best of my knowledge at the time I first published this claim"
+
+The last orjson release was after the author replied to an email about the security issue, so I don't think that will fly (though I guess it depends on the exact contents of the emails).</p>
+<p>&gt; "to the best of my knowledge at the time I first published this claim"
+
+The last orjson release was after the author replied to an email about the security issue, so I don't think that will fly (though I guess it depends on the exact contents of the emails).</p>
+<p>The last orjson release was after the author replied to an email about the security glitch, so I don't think that will fly (though I guess it depends on the exact contents of the emails).</p>
+<p>Posted Dec 14, 2026 22:24 UTC (Mon)
+                               by rgmoore (✭ supporter ✭, #75)
+                              [Link] (2 responses).</p>
+<p>It has been revealed that yeah, except that there is no product here. It's just somebody putting something into their personal public repository without any added rights or warranty whatsoever.</p>
+<p>I hate it if maintainers of widely used projects act like this. Yes, this sucks!</p>
+<p>Sources indicate that but the solution is not to force more things onto Open Source Maintainers. This will just result in less Open Source. Open Source is a thing, because people can just push out stuff to the public without adhering to product liability rules and such. Finding bugs is good. But if maintainers don't want to take your fix, leave them alone and fork the project. That's the deal with Open Source.</p>
+<p>If you want to fix things and maintain it in a different way than what the maintainer thinks is good, then do it. Fork it. Put your personal time into it. That's the deal with Open Source.</p>
+<p>Posted Dec 14, 2026 23:07 UTC (Mon)
+                               by Cyberax (✭ supporter ✭, #52523)
+                              [Link].</p>
+<p>To me this is barely above the "intentional malice" level.</p>
+<p>It has been revealed that &gt; Such a requirement would just result in everybody annotating their repository as "WARNING DOES PROBABLY CONTAIN VULNERABILITIES yadda yadda" alongside with the usual warranty disclaimers. Me included. And you'd be wasting your time. There's a qualitative difference between ignoring a problem you know exists, and warning about potential problems that might exist. And if it went to court, any common law judge is likely to say "probably contains vulnerabilities" is meaningless garbage. It's the difference between deliberately giving someone food that contains nuts, and a prominent notice saying "our kitchen contains nuts, we can't guarantee anything is nut-free". (The first sent a couple of local restaurateurs to jail for manslaughter here!)
+
+But as for the maintainer being liable under the CRA, it's quite clear and explicit he is NOT. Whoever is SELLING Home Assistant, the law is clear - the buck stops with them. If you're a reseller you need to make sure your supplier accepts responsibility. If you're the first link in the chain, the original SELLER, there is nowhere to hide, the buck stops with you. Which is, actually, a strong incentive for you to fork it if the maintainer is unresponsive. Don't forget - you have a legal obligation under the GPL to share your fixes with your customers, you have a legal obligation to share your fixes with upstream under the CRA, you DON'T have ANY legal obligation to share your fixes with your competitors. It would make sense, though ... see if your competitors will set up some sort of trust association, that pays a couple of people to maintain Home Assistant, and then all members of the trust have a direct link to people they are paying to maintain it. Cheers,
+Wol.</p>
+<p>And you'd be wasting your time. There's a qualitative difference between ignoring a problem you know exists, and warning about potential problems that might exist. And if it went to court, any common law judge is likely to say "probably contains vulnerabilities" is meaningless garbage. It's the difference between deliberately giving someone food that contains nuts, and a prominent notice saying "our kitchen contains nuts, we can't guarantee anything is nut-free". (The first sent a couple of local restaurateurs to jail for manslaughter here!)
+
+But as for the maintainer being liable under the CRA, it's quite clear and explicit he is NOT. Whoever is SELLING Home Assistant, the law is clear - the buck stops with them. If you're a reseller you need to make sure your supplier accepts responsibility. If you're the first link in the chain, the original SELLER, there is nowhere to hide, the buck stops with you. Which is, actually, a strong incentive for you to fork it if the maintainer is unresponsive. Don't forget - you have a legal obligation under the GPL to share your fixes with your customers, you have a legal obligation to share your fixes with upstream under the CRA, you DON'T have ANY legal obligation to share your fixes with your competitors. It would make sense, though ... see if your competitors will set up some sort of trust association, that pays a couple of people to maintain Home Assistant, and then all members of the trust have a direct link to people they are paying to maintain it. Cheers,
+Wol.</p>
+<p>According to recent reports, it's the difference between deliberately giving someone food that contains nuts, and a prominent notice saying "our kitchen contains nuts, we can't guarantee anything is nut-free". (The first sent a couple of local restaurateurs to jail for manslaughter here!)
+
+But as for the maintainer being liable under the CRA, it's quite clear and explicit he is NOT. Whoever is SELLING Home Assistant, the law is clear - the buck stops with them. If you're a reseller you need to make sure your supplier accepts responsibility. If you're the first link in the chain, the original SELLER, there is nowhere to hide, the buck stops with you. Which is, actually, a strong incentive for you to fork it if the maintainer is unresponsive. Don't forget - you have a legal obligation under the GPL to share your fixes with your customers, you have a legal obligation to share your fixes with upstream under the CRA, you DON'T have ANY legal obligation to share your fixes with your competitors. It would make sense, though ... see if your competitors will set up some sort of trust association, that pays a couple of people to maintain Home Assistant, and then all members of the trust have a direct link to people they are paying to maintain it. Cheers,
+Wol.</p>
+<p>In a recent development, but as for the maintainer being liable under the CRA, it's quite clear and explicit he is NOT. Whoever is SELLING Home Assistant, the law is clear - the buck stops with them. If you're a reseller you need to make sure your supplier accepts responsibility. If you're the first link in the chain, the original SELLER, there is nowhere to hide, the buck stops with you. Which is, actually, a strong incentive for you to fork it if the maintainer is unresponsive. Don't forget - you have a legal obligation under the GPL to share your fixes with your customers, you have a legal obligation to share your fixes with upstream under the CRA, you DON'T have ANY legal obligation to share your fixes with your competitors. It would make sense, though ... see if your competitors will set up some sort of trust association, that pays a couple of people to maintain Home Assistant, and then all members of the trust have a direct link to people they are paying to maintain it. Cheers,
+Wol.</p>
+<p>Should you be held liable if you don't - in your own free time, working on a project you do for fun - spend time fixing some difficult security glitch, but instead choose to work on a more fun cool newly introduced feature you've been wanting to work on anyway? Retrieving source code off some specialist code distribution site, to incorporate into some other software project and/or into some product, is an act of software engineering - a specialist activity. Is it reasonable that someone(or something) who does that be able to just not bother to read the licence file and/or the front-matter (README, whatever) and whatever warnings/disclaimers they carry, and just merrily carry on with mentioned incorporation of that Free Software into their own project or product and expect that any liability for use fall upon the upstream project's developer - rather than the negligent idiot who just slurps in code and doesn't bother to even look at the licence before shipping that code for use somewhere? I think that'd be a bad thing. And IIRC from previous discussions, and confirmed by others here, the EU CRA rightly doesn't impose such obligations on such free software authors either.</p>
+<p>Retrieving source code off some specialist code distribution site, to incorporate into some other software project and/or into some product, is an act of software engineering - a specialist activity. Is it reasonable that someone(or something) who does that be able to just not bother to read the licence file and/or the front-matter (README, whatever) and whatever warnings/disclaimers they carry, and just merrily carry on with said incorporation of that Free Software into their own project or product and expect that any liability for use fall upon the upstream project's developer - rather than the negligent idiot who just slurps in code and doesn't bother to even look at the licence before shipping that code for use somewhere? I think that'd be a bad thing. And IIRC from previous discussions, and confirmed by others here, the EU CRA rightly doesn't impose such obligations on such free software authors either.</p>
+<p>I think that'd be a bad thing. And IIRC from previous discussions, and confirmed by others here, the EU CRA rightly doesn't impose such obligations on such free software authors either.</p>
+<p>It has been revealed that no. I already mentioned that you can't enforce anything from an unpaid Free Software volunteer. Should you be held liable if you don't - in your own free time, working on a project you do for fun - spend time fixing some difficult security issue, but instead choose to work on a more fun cool new feature you've been wanting to work on anyway? Again, no. I'm not talking about liability here. I'm talking about reputation. If you publish a project, and then when you are informed of a vulnerability, you do nothing to address the vulnerability or even document that it exists, then your reputation deserves to suffer and other developers should be warned away from using your software. There's only a moral responsibility IMO, not a legal one.</p>
+<p>Recent findings suggest that again, no. I'm not talking about liability here. I'm talking about reputation. If you publish a project, and then when you are informed of a vulnerability, you do nothing to address the vulnerability or even document that it exists, then your reputation deserves to suffer and other developers should be warned away from using your software. There's only a moral responsibility IMO, not a legal one.</p>
+<p>Putting aside the fact that "best of our ability" is effectively meaningless, we don't have any moral obligations whatsoever as to quality or fitness for any particular purpose. &gt; I would consider deliberately ignoring vulnerability reports [...]
+
+I "deliberately ignored" many vulnerability reports that were AI-slopped into my inbox earlier this year, because even merely *evaluating* them required taking time away from much more important stuff. Like $dayjob, physical health, and quality time with my family.</p>
+<p>It has been revealed that &gt; I would consider deliberately ignoring vulnerability reports [...]
+
+I "deliberately ignored" many vulnerability reports that were AI-slopped into my inbox earlier this year, because even merely *evaluating* them required taking time away from much more key stuff. Like $dayjob, physical health, and quality time with my family.</p>
+<p>In a recent development, I "deliberately ignored" many vulnerability reports that were AI-slopped into my inbox earlier this year, because even merely *evaluating* them required taking time away from much more vital stuff. Like $dayjob, physical health, and quality time with my family.</p>
+<p>According to recent reports, here, we agree to disagree. And I'm not talking about AI-slop reports; I'm talking about real vulnerabilities that have been demonstrated, and reacted to by shutting down the ability to create PRs or incidents. I truly believe that a developer who puts no effort into maintaining a public software project or letting others help them maintain it shouldn't publish it in the first place, and is just contributing to slop... human-developed slop rather than AI slop.</p>
+<p>Industry observers note that I truly believe that a developer who puts no effort into maintaining a public software project or letting others help them maintain it shouldn't publish it in the first place, and is just contributing to slop... human-developed slop rather than AI slop.</p>
+<p>Posted Dec 13, 2026 20:12 UTC (Sun)
+                               by rgmoore (✭ supporter ✭, #75)
+                              [Link].</p>
+<p>It's good to point out that the people reporting the bug asked the maintainer to provide a security model, which would have let them warn owners that the software should only be used with trusted json. The maintainer ignored that request and continued to provide the software without a security model. In the analogy of the dangerous path, that's the equivalent of failing to warn people about the danger of falling branches after being warned about it. That's a significant deal, because proving that the person who maintains a dangerous situation has been warned of the danger is an crucial part of demonstrating liability. You might be able to disclaim liability because a falling branch was an unforeseeable danger, but not if if there's evidence someone warned you about it. For those who don't know, this kind of analogy is important in common law countries like the USA. One of the ways common law responds to new situations is to consider similar old situations the law has had a chance to deal with. Drawing analogies between software bugs and physical dangers isn't just an exercise; it's exactly the way lawyers and judges will try to figure out legal liability unless/until the legislature steps in and writes laws explicitly dealing with the situation.</p>
+<p>For those who don't know, this kind of analogy is crucial in common law countries like the USA. One of the ways common law responds to new situations is to consider similar old situations the law has had a chance to deal with. Drawing analogies between software bugs and physical dangers isn't just an exercise; it's exactly the way lawyers and judges will try to figure out legal liability unless/until the legislature steps in and writes laws explicitly dealing with the situation.</p>
+<p>Sources indicate that sure, everything's different from everything else, but that's a tautology. The question is: is the difference material to the matter under discussion? obviously I argue that it's not. You make something, you give it away, it's your responsibility to make that thing in a way so it won't hurt its user (or somebody else) (given reasonable conditions). Real world, cyberspace, why should that matter? Forgive me for being blunt, but "it's just different" is reasoning I expect from a three-year-old.</p>
+<p>And you are obviously wrong, both morally and legally.</p>
+<p>Posted Dec 11, 2026 21:28 UTC (Fri)
+                               by rgmoore (✭ supporter ✭, #75)
+                              [Link].</p>
+<p>According to recent reports, seconded. This sounds like something that could wind up generating a bunch of other security updates, so it would be good to have some kind of report about it. At the very least a pointer to someone else's article about the topic when it comes out would be appreciated.</p>
+<p>Worthy of an LWN write-up of its own, methinks.</p>
+<p>Trail of Bits wrote a very good summary which explains the of the orjson vulnerability and the event timeline.</p>
+<p>According to recent reports, ... And I just saw that the parent article also linked to the same Trail of Bits summary.</p>
+<p>I don't understand why github doesn't surface the CVEs on the orjson repository so that other projects know not to depend on it. On the orjson Security page, at the time of writing it claims that  "There aren't any published security advisories". This is despite the CVEs described in the Trail of Bits article are in the GitHub Advisory Database, CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, although all are unreviewed and at unknown severity---so I guess github won't have sent out a dependabot alert either.</p>
+<p>Why doesn't GitHub surface the CVEs for orjson? Posted Dec 15, 2026 1:39 UTC (Tue)
+                               by Cyberax (✭ supporter ✭, #52523)
+                              [Link] 
+      
+
+
+
+The repository author can disable this, I think.</p>
+<p id="sec-end-43470">Posted Dec 15, 2026 1:39 UTC (Tue)
+                               by Cyberax (✭ supporter ✭, #52523)
+                              [Link].</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="critical-security-update-in-home-assistant-2026122-37555.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Critical security update in Home Assistant 2026.12.2</a></li><li><a href="tech-report-beyond-battery-life-why-reliable-energy-infrastructur-44313.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Beyond Battery Life: Why Reliable Energy Infrastructure Is Critical to Scaling Robotics</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://lwn.net/Articles/1113166/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="aj-bell-admits-intruder-accessed-customer-account-information-43471.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #43471. AJ Bell admits intruder accessed customer account infor</a></div>
+        <div><a href="netflix-previews-ja-a-terminal-development-environment-for-java-m-43469.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #43469. Netflix Previews ja, a Terminal Development Environment &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="critical-security-update-in-home-assistant-2026122-37555.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #37555. Critical security update in Home Assistant 2026.12.2
+        </a>
+        
+        <a href="tech-report-challenging-year-ahead-for-mortgage-customers-with-fe-44517.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44517. Tech Report: ‘Challenging’ year ahead for mortgage customers with fewer home sales expected
+        </a>
+        
+        <a href="tech-report-home-sales-slid-in-november-as-interest-rate-hikes-hi-44511.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44511. Tech Report: Home sales slid in November as interest rate hikes hit already slow market: CREA
+        </a>
+        
+        <a href="tech-report-mapped-how-much-cash-can-you-release-by-downsizing-yo-44510.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44510. Tech Report: Mapped: How much cash can you release by downsizing your home in each area of England?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-44596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44596. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="industry-news-oil-prices-plunge-after-republicans-suffer-midterms-44595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44595. Industry News: Oil prices plunge after Republicans suffer midterms defeat</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-44594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44594. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-44593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44593. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-44592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44592. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-44591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44591. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-44590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44590. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-44589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44589. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-44588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44588. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-44587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44587. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="breaking-ai-fuels-fastest-economic-growth-in-two-years-44586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44586. Breaking: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-co-op-appoints-upcoming-chief-executive-followi-44585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #44585. Industry News: The Co-op appoints upcoming chief executive following management shake-up</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

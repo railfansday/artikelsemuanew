@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Reverse Engineering an USB mouse (2024)</title>
+    <meta name="description" content="Heh what a busy semester. Anyway ever since I’ve switched to Linux, I usually try to find alternative replacements for the software I use on Windows. It’s ">
+    <meta name="keywords" content="industry, reverse, engineering, mouse">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-reverse-engineering-an-usb-mouse-2024-45255.html">
+    <meta property="og:title" content="Industry News: Reverse Engineering an USB mouse (2024)">
+    <meta property="og:description" content="Heh what a busy semester. Anyway ever since I’ve switched to Linux, I usually try to find alternative replacements for the software I use on Windows. It’s ">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-reverse-engineering-an-usb-mouse-2024-45255.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Reverse Engineering an USB mouse (2024)", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-13T07:09:40", "dateModified": "2026-12-16T05:45:20.265684", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-reverse-engineering-an-usb-mouse-2024-45255.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Reverse Engineering an USB mouse (2024)", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-reverse-engineering-an-usb-mouse-2024-45255.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Reverse Engineering an USB mouse (2024)?", "acceptedAnswer": {"@type": "Answer", "text": "Heh what a busy semester. Anyway ever since I’ve switched to Linux, I usually try to find alternative replacements for the software I use on Windows. It’s not perfect but it gets me 90% there. (And with the right configuration it does feels more productive than Windows)."}}, {"@type": "Question", "name": "What are the key details about Industry News: Reverse Engineering an USB mouse (2024)?", "acceptedAnswer": {"@type": "Answer", "text": "One thing that I cannot always find however is a replacement for vendor-provided software to control my peripherals. Fortunately most of my peripheral device is extremely dumb. A keyboard is a keyboard, it types and does absolutely nothing more. The same cannot be said for my mouse though."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-13T07:09:40">
+    <meta property="article:modified_time" content="2026-12-16T05:45:20.265684">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Reverse Engineering an USB mouse (2024)">
+    <meta name="twitter:description" content="Heh what a busy semester. Anyway ever since I’ve switched to Linux, I usually try to find alternative replacements for the software I use on Windows. It’s ">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Reverse Engineering an USB mouse (2024)</h1>
+        <div class="meta-line">🌐 Source: <strong>Lx862</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 26 min read (5214 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Reverse Engineering an USB mouse (2024)%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-reverse-engineering-an-usb-mouse-2024-45255.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Reverse Engineering an USB mouse (2024)&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-reverse-engineering-an-usb-mouse-2024-45255.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Anyway ever since I’ve switched to Linux, I usually try to find alternative replacements for the software I use on Windows.</li><li style='margin-bottom:6px;'>One thing that I cannot always find however is a replacement for vendor-provided software to control my peripherals.</li><li style='margin-bottom:6px;'>For some background, this is the current mouse I have, an AOC GM110 “Gaming Mouse” getting sold for roughly the same price or cheaper than an office mouse.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-45255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-45255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-45255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Reverse Engineering an USB mouse (2024)" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-45255">Heh what a busy semester. Anyway ever since I’ve switched to Linux, I usually try to find alternative replacements for the software I use on Windows. It’s not perfect but it gets me 90% there. (And with the right configuration it does feels more productive than Windows).</p>
+<p>One thing that I cannot always find however is a replacement for vendor-provided software to control my peripherals. Fortunately most of my peripheral device is extremely dumb. A keyboard is a keyboard, it types and does absolutely nothing more. The same cannot be said for my mouse though.</p>
+<p>For some background, this is the current mouse I have, an AOC GM110 “Gaming Mouse” getting sold for roughly the same price or cheaper than an office mouse.</p>
+<p>It has a total of 7 buttons (Left/Middle/Right button, 2 side buttons and 2 in the middle), and it also has a RGB breathing light.</p>
+<p>I bought this after my previous mouse, a Philips SPK9505 “Gaming Mouse” with the same configuration, starts to have all sort of click complications and stuff.</p>
+<p>These 2 mouses are all sold at a reasonably cheap price for what is supposedly “more than an office mouse”.</p>
+<p>Now if you have never heard of these 2 mouse before, that is completely normal as:.</p>
+<p>Sources indicate that anyway these mouse ships with a mouse software that runs on the Microsoft® Windows® Operating System that allows you to configure your mouse. This is the software that comes with my old Philips mouse:.</p>
+<p>Recent findings suggest that why am I still talking about my old mouse and its software? Well that’s because I can’t find the software for the AOC GM110 that I am currently using. But I noticed that my old Philips-branded software still do work on my AOC GM110 mouse, every single option. This suggests that these 2 mouse is probably the same under the hood, just maybe with a different shell, branding and packaging.</p>
+<p>Sources indicate that anyway it should be worth mentioning that I don’t need the mouse software for my daily use. For the most part this little mouse already fulfills my daily need as a non-gamer, heck you can even rebind the 2 side button on Linux which is really handy. (At least on KDE, but I assume you can also do it on other platform as well).</p>
+<p>However that doesn’t mean that I am not at least a bit intrigued by the extra functionalities that the mouse software provides, especially after seeing projects like OpenRGB which does not rely on the Vendor’s software.</p>
+<p>According to recent reports, besides I miss the time when I just plays around and try latest things, as opposed to me tiredlessly working on Minecraft mods that doesn’t give me much satisfaction for the past 2 years or so. Perhaps I won’t stick with that thing in the long term, but I had fun and I gained knowledge. With around a week of holiday before exam, this seems like a greats opportunity to do so.</p>
+<p>My strategy for this is that I don’t really have a plan, other than hopefully making a program that can configure my mouse in Linux, and starting with absolutely zero knowledge on anything USB related!</p>
+<p>My first step is to literally Google How to reverse engineer a USB Mouse, which led me to this and this great blog post, both have helped increase my understanding of the general work required to pull something like this off.</p>
+<p>The first thing I need is some sort of tools that can capture USB data so I can see what is actually being sent to the mouse (Or well reverse-engineer the software itself, but I am not going there).</p>
+<p>Reading the aforementioned blog post, I am a bit surprised to find out that Wireshark can capture USB data as well, given that for the longest time I’ve only heard it being used in the context of networking. Originally I just throw it off as some sort of “hacks” that requires you to setup this and that to fake that it’s a network interface or whatever, but no this is an officially supported use-case. In fact the Wireshark installer on Windows even asks you whether you want to install USBPCap which allows you to capture USB traffic:.</p>
+<p>After that, the USBPCap entry just appears on the Wireshark Homescreen like magic!</p>
+<p>And now I have access to all the USB data under the sun, ha-ha!</p>
+<p>…Okay that’s a lot of traffic. The first thing I did is trying to filter out the massive amount of traffic getting displayed so I can actually focus on what matters. I am no genius so I just moved my mouse and see which address it’s coming from, and I just filtered that address, 1.2.1.</p>
+<p>Industry observers note that but I quickly realized that’s not the address I should be looking for. Sure it may have mouse traffic, but when I fired up my mouse software and hit “Apply”, nothing seems to show up other than my mouse movement &amp; my left click.</p>
+<p>In a recent development, after a bit of fiddling and research, it turns out that a USB Devices have different so called Interfaces and Endpoints. To put it very simply (Again I am no expert in this!):.</p>
+<p>In this case it appears that the mouse software also send the config to the mouse on Endpoint 0, so I changed my wireshark filter to 1.2.0 instead to inspect data coming from/to that endpoint instead.</p>
+<p>After I hit the “Apply” button on my mouse software again, 14 new entry appeared:.</p>
+<p>This is probably the most nerdiest part, to figure out and guess what each of the packet does and how is the data formatted.</p>
+<p>Now I don’t know a lot about reverse-engineering, but I know that a good starting point is to change 1 option in the software, apply it again, then compare it with the previous data sent and figure out the difference, so here are my (initial) observations:.</p>
+<p>This mouse have the capabilities to rebind buttons, either to another button or an action like changing the DPI, opening a calculator or performing shortcuts.</p>
+<p>It has been revealed that for simplicity sake I’ll just call all of these action (i.e. A Left Mouse Button is binded to a Left Button/Left Click action).</p>
+<p>So I started changing the bindings to see what got changed from which packets (Remember it sends 14 of them all at once on apply!), and it seems that for Mouse Bindings, the data is sent in the following format (7 times for each of the 7 buttons on the mouse):.</p>
+<p>BT is the physical button that is to be rebinded:.</p>
+<p>So for example, binding the Left Mouse Button to a Right Button action would look like:.</p>
+<p>Also worth noting is the 00 in AT. It seems that when choosing any actions within the ShortCut / Media submenu (Copy/Pasting, Calculator, Play/Pause), AT is always reported as 00. There’s no follow up data either, which means that the mouse would have no idea which specific action is actually binded?</p>
+<p>For now I will call 00 as Software action. Since the mouse have no knowledge of the action, my guesses are that it most likely relies on some interference from the mouse software.</p>
+<p>It seems that on apply, there’s always this one report that is always getting sent by the mouse software and the value never changes:.</p>
+<p>Without anything I can change in the software that affects the values, I really have no idea what this data means. I can only assume this is unused for now.</p>
+<p>According to recent reports, there’s a Fire Speed slider in my mouse software. Now since I don’t use 90% of the mouse features I have no idea what this means, other than that it’s a slider going from 8-300 :).</p>
+<p>FR appears to be a value between 00 and 1F. Interestingly it seems to be in +16 increments and rounded down. (So if the Slider reads 15 in the software, it gets sent as 00, if it’s 16 it gets sent as 01), even though the software itself makes it look like you can set an arbitrary value.</p>
+<p>I guess I did get what I paid for….</p>
+<p>This mouse comes with RGB lights (Or more appropriately named, Breathing Light), which would cycle between Blue, Magenta, Red and Purple color.</p>
+<p>You can choose between 4 modes in the software: Slow, Fast, Static and Off.</p>
+<p>CF is the RGB Configuration:
+(The “seconds” below represents the time the mouse stayed in 1 color before cycling to the next one).</p>
+<p>There are a total of 4 DPI profiles available for this Mouse.</p>
+<p>Each profile has it’s own configurable DPI value, and can be set as “active” either by pressing mouse buttons binded to a DPI-related action, or by simply clicking the DPI 1/2/3/4 on the software.</p>
+<p>4 reports gets sent to the mouse, with each representing one of the 4 DPI profiles:.</p>
+<p>AD is the currently active DPI Profile (00 - 03)
+DP is the DPI Configuration for the profile, where:.</p>
+<p>Out of everything I’ve changed, it seems that there’s 2 options that doesn’t change anything sent when clicking the “Apply” button:.</p>
+<p>Initially I thought that there may be some other way it’s communicating with the device that I have not discovered yet, and maybe it’s going to another rabbit hole? But then I have an idea. I opened up the Start Menu, typed “Mouse Settings”, and well there it is!</p>
+<p>Now that I have everything I need (Or at least I thought so…), it’s time to start writing an application in Linux that can control my mouse!</p>
+<p>According to recent reports, given that both my Philips and my AOC mouse can be used interchangably with the same vendor-provided software, it also suggests that my implementation can potentially be used by dozens of other same generation of mouses that are simply just released under a different brand and shell. As such I want it to have a reasonable GUI interface rather than something that is hacked together only for my use, and ideally it should be as user-friendly and as painless as possible.</p>
+<p>Initially I am plan to write this in Python as it’s usually already bundled by most Linux distributions. I have came across a Python hidapi library, which is a wrapper to the C hidapi library. However my experience with Python has been really limited and even for smaller scripts I’ve made, I just don’t feel like it’s my thing. So after some delibration I decided to just use the C hidapi library, as the example provided in the README seems reasonable enough to use.</p>
+<p>According to recent reports, I have also considered just using WebHID API and make a webpage out of it so you can literally configure it in a web browser. However when I start to factor in the fact that:.</p>
+<p>Yeah that seems rough… let’s just make a traditional desktop application lmao.</p>
+<p>With that out of the way, I started working a prototype in C based on the hidapi example code. After a bit of back and fourth, just pretty much “blindly” filling everything from Wireshark, I managed to change my RGB Light configuration on my mouse, exciting stuff!</p>
+<p>Now for the GUI. As I’ve stated I don’t want to touch python, so I decided to use Qt Widgets (C++) as it does seems to offer a GUI Editor (.ui files), and Qt in general as it seems to offer a lot of abstractions so hopefully I don’t have to shoot myself into the foot. God I need to thank my C++ teacher last semester.</p>
+<p>As someone who have never touched Qt Widget before, it somewhat reminded me of WinForms. It’s quick and a bit messy, doesn’t have that much of a structure or hierarchy, but it’s stupidly simple to get started.</p>
+<p>As I was working through making the DPI Page in my program, I came across multiple questions I have not thought of yet:.</p>
+<p>For the 1st question, I booted back into Windows, debuted Wireshark and started monitoring, then started up the mouse software. As it turns out, instead of ensuring the software is in-sync with the mouse, it ensures the mouse is in-sync with the software by applying the software’s config to the mouse on startup. Well fair enough I guess.</p>
+<p>In a recent development, for the 2nd question, I started taking notes of the value for each tick in the DPI Slider. However I can’t help but notice that the DPI Slider only have a total of 12 ticks, but there should be 16 different values I can send.</p>
+<p>Then what do they do with the rest of the 4 values, are some of them just skipped over? Apparently yes, let’s look at the DPI values reported by the software:.</p>
+<p>It has been revealed that the value from 1-c seems to be consistent with a +200 incrementation on each value bump. After that however it increments by +800 for each value. I am no expert but this seems a bit arbitrary and I am having a hard time believing that these values are really reported as is.</p>
+<p>I’ve decided to just stick with a consistent +200 incrementation for my program (So the DPI Range would be displayed as 200 - 3000) as it seems to make the most sense at the moment.</p>
+<p>While looking through the DPI Page in the mouse software, I’ve also discovered that these little Blue Square is actually checkboxes that can be turned on and off!</p>
+<p>Sources indicate that once disabled, the mouse will simply skip over the DPI value when changing the DPI. Well who would have thought this is clickable? It’s not like the colored circle below is clickable either!</p>
+<p>Anyway let’s see what happens if I turn off the 1st DPI Profile:.</p>
+<p>And compare it with our previous DPI observation:.</p>
+<p>Industry observers note that hmm so it seems that the 0f is not a static value after all and represents which DPI is enabled or not. But how exactly are they represented? The number seems a bit random at first, especially when there are so many on/off combinations you can make, but soon it became clear:.</p>
+<p>For the uninitiated, a byte is consisted of 8 bit (1111 1111), where each bit can either be a 0 (off) or 1 (on). Conveniently a byte can be represented by 2 hexadecimal number. That is because each hexadecimal number is used to represent 4 bits (1111). The total combination of all these 4 bits being on/off is (4² = 16), which can fit exactly to one hexadecimal as a hex have 16 possible values.</p>
+<p>It seems that only the rightmost 4 bits is used to represent the enabled DPI profiles, where the 4 bits corresponds to the 4 DPI profiles for this mouse, each with an on (1) and off (0) state: 1111.</p>
+<p>So if the first profile is disabled, it would be 1110, converting it to hexadecimal and then you get e.</p>
+<p>It seems that the Fire Speed slider is related to the Fire button that is bindable in the mouse binding page, wow who would’ve thought!</p>
+<p>When the Fire button is held down, it essentially acts like an auto-clicker where it will spam the left-click according to the Fire Speed.</p>
+<p>Sources indicate that the lower the fire speed is, the faster it clicks, starting with 8 which clicks at a rate of 8ms. The highest I can set in the software is 300, which clicks at a rate of… 150ms? I am truly starting to develop trust concerns with this software….</p>
+<p>But still even with the slider maxed, the value only goes up to 1F, surely it doesn’t max out at that right?</p>
+<p>Industry observers note that so I went back to Linux and added a slider in my application that goes from 0-255 (00-FF) and fed that to the mouse. With the maximum value (FF), it seems that it can fire as low as every 2s, and it’s merely not exposed by the vendor software, now I am starting to feel like I am getting something out of all of this!</p>
+<p id="sec-mid-45255">As mentioned earlier, the software syncs its config to the mouse on startup, so the UI in the software should in-theory always be aligned with the mouse’s state.</p>
+<p>According to recent reports, now this would be true if the software is the only one being able to change the mouse configuration. But remember how you can bind your mouse button to change the DPI? This means that you can change the active DPI by pressing a mouse button, bypassing the software entirely. As such I constantly find my program showing the wrong active DPI profile when playing around.</p>
+<p>So I went back to Windows and check how the mouse software would handle this:.</p>
+<p>So it appears that the software does know when the DPI got changed as it would reflect the new active DPI profile in real-time. This suggests that the software is also actively monitoring the device, probably for some sort of button press, or maybe the mouse would send DPI change report to the Host?</p>
+<p>Recent findings suggest that I went back to Wireshark, filtered the input endpoint (1.2.1) and clicked on my DPI+ button, expecting something to come up from the mouse… But nothing? I mean I can clearly see stuff coming through when I click my Left/Middle/Right Mouse Button and even my side button, is the DPI button just special? I was puzzled, and I left it there and went to sleep.</p>
+<p>According to recent reports, the next day I booted back to Windows for further digging. I fired up wireshark again, except this time the filter got cleared and I didn’t bother re-applying the filter I previously had.</p>
+<p>I clicked the DPI+ button again, and suddenly I see data sent from an address I have never seen before: 1.2.2.</p>
+<p>It turns out that 1.2.2 is Endpoint No. 2, which belongs to another USB Interface (Interface 1). It seems to be used for reporting… some sort of “special” button press from the mouse? Anyway let’s take a look at the data first, which is 3 byte long:.</p>
+<p>After trying the DPI+ button, I tried the DPI- button:.</p>
+<p>Eventually I ended up with the following conclusion:.</p>
+<p>BT is the physical button pressed (Not the binded action):.</p>
+<p>In a recent development, DP is the DPI profile that should be active (00-03)
+Or 0x80 (128) if the button is released. (It is presumed 0x80 is to indicate the button is released &amp; is not related to DPI).</p>
+<p>So what likely is the case is that the program monitors incoming data from this endpoint, and updates the active DPI accordingly to DP reported by the mouse.</p>
+<p>What I ended up doing in my program is to spin up another thread to monitor Interface 1 for “in-coming” data like this, then pass the data off to the UI and let it change the selected DPI.</p>
+<p>Again this feels like one of those very minor “QOL” features, like it’s not the end of the world if the UI doesn’t update, which I do agree at that time as well. However this will end up laying the ground-work for some other features which I am yet to discover at this point.</p>
+<p>After figuring all of that out, I am determined to get one last thing working: The Software action bindings.</p>
+<p>So I booted back into Windows. Before launching the program however, my mouse just managed to hovered long enough on the program to reveal the description of the executable:.</p>
+<p>It literally translates into “Instant A704F Gaming Mouse”
+I have never heard of that before, so I decided to look it up:.</p>
+<p>Turns out A704F is a gaming mouse SoC (System on a chip) from a Chinese organization called Instant Microelectronics, well that would have been useful to know like at the very start!</p>
+<p>Sources indicate that this PDF did at least confirm some the behaviours I am seeing, but well I am not a hardware guy. (And if you are, here is the PDF)
+Besides, it doesn’t mention anything about how the software works, as obviously you are suppose to obtain the software from them as well, then customize the user interface to your need (Which the software allows you to do via .ini files) and sell the mouse as it’s own product, so it’s not particularly helpful either.</p>
+<p>But hey! At least now I know how to call my program now other than possibly
+”Mouse utilities for AOC GM110 &amp; Philips SPK9505 and maybe other mouse who knows!”.</p>
+<p>The Philips software I have did not offer those options, although I am not surprised if they just hid the option all together as their target audience is probably not some DJ :).</p>
+<p>For these menus, 00 is sent as the binding to the mouse, and no other data is sent. So the mouse should not know about which specific function the button is binded to other than “it’s a software-related action”. So in-theory only the software would know it and be able to perform the corresponding action.</p>
+<p>To confirm that, I binded my Middle Forward Button to Media &gt; Calculator. I then closed the software, and sure enough it no longer opens Calculator. These functions do rely on the software to be active.</p>
+<p>In a recent development, now remember how the mouse sends data about “Button Press/Release” for buttons with DPI action so as to revision the DPI User Interface? It seems that the mouse also does the same when the action is set to 00!</p>
+<p>After further digging, it seems they are in the following pattern:.</p>
+<p>KY is the multimedia key held (Calculator in this case) configured in the software, and 00 represents that the key is no longer held.</p>
+<p>So I did some further digging on different endpoints. As it turns out the host sends a report back to the mouse in Endpoint 0 (The same one used to apply configuration to the mouse), likely commanding the mouse to do some sort of input, then the mouse makes the input to the system.</p>
+<p>This is also when I realized that what the 2 interfaces of the Mouse is all about:.</p>
+<p>This now makes much more sense. The so called “Software action” should be more appropriately called “Key Input action” as it’s likely just the mouse sending key input to the host, acting as a keyboard.</p>
+<p>Perhaps I should’ve done more research and look into my mouse before starting all of this, but no :).</p>
+<p>Anyway now let’s take a look at what’s actually being sent for the mouse to perform the input:.</p>
+<p>Keep in mind that this is sent on Endpoint 0 (The same one used for configuring and applying mouse settings), and it doesn’t feel all that different from sending a regular mouse config at all.</p>
+<p>The 2nd byte is 17, which I assume is to tell the mouse that this is a software key command. Then next 2 bytes appears to be… some sort of key code I guess. I didn’t really look further as this list seems to be enough :P.</p>
+<p>It has been revealed that but it’s not over. Apart from the Media menu (Which inputs multimedia key), there’s also a ShortCut menu:.</p>
+<p>I don’t know about you, but something suggest that it probably has to do with inputting Keyboard Shortcut. And assuming that is the case, the mouse would probably have inputted Ctrl+C if I binded it to “Copy”, so let’s start with Copy.</p>
+<p>This time the software sent 6 reports to the mouse:.</p>
+<p>Now let’s try pasting (Ctrl+V):.</p>
+<p>After trying some other shortcuts, my best guess would be that:.</p>
+<p>It has been revealed that I am not sure what the 07 16 00 ff is for, maybe it’s to prevent some sort of key jamming? Either way I never ended up figuring it out :P.</p>
+<p>It has been revealed that okay so being able to Copy and Paste is cool and all, but if we can figure out which keycode corresponds to which key, then we can allow user to bind any key-shortcut as they like. But how can we figure that out? I mean there’s only a handful of shortcuts provided by the software that we can toy around with. Maybe at best we can make a LinkedIn shortcut (Ctrl+Shift+Win+Alt+L), but that’s cumbersome to press!</p>
+<p>If your brain has not exploded yet like me writing this blog post, you might have noticed that I never talked about the “Macros” feature after listing it out in the beginning. That’s because it is not a feature I use nor do I care about it, and it’s also beyond the scope of this project.</p>
+<p>However since we are looking around keyboard input for now, playing around with macros might not be a bad idea. After all Macro also just a series of keyboard inputs, maybe we will have some hope there? So I setup a macro in the software and triggered it.</p>
+<p>Recent findings suggest that as I have hoped, it behaves exactly the same as those in the Shortcuts menu, just that it now returns the key that I get to define! So now I can press almost every indiviual key on my keyboard and get the value of it.</p>
+<p>It has been revealed that oh and I also realized that there is actually no separate byte for a Key Modifier and a Regular Key. In-fact all 6 bytes after the initial 15 is just a keycode. You can hold down a maximum of 6 keys at a time and it would fill all 6 bytes:.</p>
+<p>In a recent development, after pressing a good amount of key and noting down the keycode, I just cannot ever imagine that the manufacturer would make their own set of keycode. So I looked up online to see if there’s any key code with some similarities, and well it’s literally just the HID Keyboard scan code.</p>
+<p>With this information and filled with excitement, I went back to Linux and modified the prototype to start sending the input to the mouse, first by trying to input the Win/Meta key.</p>
+<p>According to recent reports, at this point I become a bit fustrated, could it be some differing implementation between Windows and Linux? Is there anything I overlooked? I even booted back to Windows to make sure I am not doing anything wrong, but nothing seems off. I went back to Linux, ran it again and then it just worked??? But then sometimes it doesn’t, it’s like a 50/50, which is very odd.</p>
+<p>At one point I removed the final report that would release all keys (07 15 00 00 ..) as an attempt to debug, which ended up working and my Win/Meta key is now held without releasing.</p>
+<p>It has been revealed that hmm so it clearly seems to work. As I try to focus back to my terminal and press Ctrl+C to terminate the program… oh no this can’t be… no No!!! (I binded my Win/Meta key to “Drag Windows”, so I can’t focus on any Window or anything as long as it’s held down).</p>
+<p>Anyway after a Hard Reset of my computer, my takeaway is that it may not be a good idea to leave a key held forever!</p>
+<p>Sources indicate that after some further digging, I found out that that the whole time it’s because I run my program in the terminal, and naturally I pressed Enter on my keyboard to run it. By the time the program has executed and the key command is sent to the mouse, if my reaction is slow enough I might not have released the Enter key yet, it will end up blocking the Win/Meta key input by the mouse, as such I didn’t notice any effect. Well that’s clearly a lot of fun to figure out!</p>
+<p>Adding a short delay before running the program (So I have time to release my enter key) fixes the concern, and practically speaking it is very unlikely such event will happen as you can only trigger the action by a mouse anyway.</p>
+<p>In a recent development, now back to my program. Since earlier I’ve already made a monitor thread to sync the active DPI, I can now just extend that to handle software key as well.</p>
+<p>My own program can be considered mostly finished, with the exception of fully-featured Macros which I didn’t bother implementing as it was never the scope of the project. (Doesn’t interest me enough :P).</p>
+<p>According to recent reports, as one last act, I decided to fiddle around a bit with different config values sent to the mouse, those that was not exposed nor sent by the vendor software. (Spoiler: It’s nothing mind-blowing, but still nice to know).</p>
+<p>Remember how we can set 4 different configuration for the RGB Light?</p>
+<p>I decided to try the value in between, and the result is… well the speed in between.</p>
+<p>Here’s how it looks with 15 btw:.</p>
+<p>I’ve also added the “Very Fast” option in the GUI as it seems cool:.</p>
+<p>Remember earlier when the mouse software always sends this to the mouse on apply?</p>
+<p>I just thrown it off as some unused feature, but out of curiosity I decided to mess with it anyway. Maybe with enough luck I can change some minor behaviour of the mouse?</p>
+<p>First, let’s try 01 on the 3rd byte:.</p>
+<p>This is inline with what I observed earlier about there being an option to change your scroll wheel to control volume as well.</p>
+<p>This seems to disable the scroll wheel all-together, rendering it ineffective.</p>
+<p>03 is also the same, after that the cycle just repeats.</p>
+<p>Out of curiosity I also decided to mess around with the 4th byte, starting off with 01:.</p>
+<p>This does not appear to do anything at first, however if I change the 3rd byte to 02 like so:.</p>
+<p>I can now only scroll up but not down.</p>
+<p>In a recent development, I can still only scroll up, but the scroll direction is reversed. (So I scrolls up and it acts like it scrolls down).</p>
+<p>After more testing, it seems that this byte is used for debugging/QA purposes, here’s a full list of the values that have an effect:
+(Everything shown below can only be triggered by scrolling up, not down).</p>
+<p>SM is the scroll mode. 00 is normal, 01 is to control volume, and 02/03 is for debugging. DB is the debug byte, only have an effect if SM is 02/03. See above for the list.</p>
+<p>Industry observers note that well it’s quite a journey! I hope this blog post won’t be a seizure to read due to the sheer length and my inability to formulate sentences. I won’t claim to know the full detail of everything I did (Esp USB-related), but it is still rewarding nevertheless. Feel free to let me know if there’s anything wrong or stuff that I missed in the blog post.</p>
+<p id="sec-end-45255">All the findings and the program I made to configure the mouse can be found on my GitHub repo, installation and usage instructions are included in the README.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-when-everyone-can-build-software-what-sets-great-en-47441.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: When Everyone Can Build Software, What Sets Great Engineering Apart?</a></li><li><a href="industry-news-article-engineering-trust-into-ai-led-modernization-43487.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Article: Engineering Trust into AI-Led Modernization: Evidence-Based Analysis, Explicit Standards and Bounded Agent Loops</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.lx862.com/blog/2024-05-13-reverse-engineering-a-mouse/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-i-cant-believe-florence-pugh-got-robert-pattinson-t-45256.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #45256. Industry News: I Can’t Believe Florence Pugh Got Robert</a></div>
+        <div><a href="timothe-chalamets-historical-touchstone-for-paul-in-dune-part-thr-45254.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #45254. Timothée Chalamet&#x27;s Historical Touchstone For Paul In D &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-when-everyone-can-build-software-what-sets-great-en-47441.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47441. Industry News: When Everyone Can Build Software, What Sets Great Engineering Apart?
+        </a>
+        
+        <a href="industry-news-article-engineering-trust-into-ai-led-modernization-43487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #43487. Industry News: Article: Engineering Trust into AI-Led Modernization: Evidence-Based Analysis, Explicit Standards and Bounded Agent Loops
+        </a>
+        
+        <a href="industry-news-after-back-to-back-bank-of-canada-rate-hikes-are-mo-47518.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47518. Industry News: After back-to-back Bank of Canada rate hikes, are more coming in 2027?
+        </a>
+        
+        <a href="industry-news-2-people-linked-to-us-consulate-shooting-charged-in-47517.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47517. Industry News: 2 people linked to U.S. Consulate shooting charged in shootings of Jewish-owned bakeries: police
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

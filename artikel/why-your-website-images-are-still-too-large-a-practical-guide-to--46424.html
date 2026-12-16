@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing</title>
+    <meta name="description" content="Sources indicate that the layout looks good. The JavaScript works. The CSS is clean. But when you open the page on a mobile connection, the main image take">
+    <meta name="keywords" content="website, images, still, large, practical, guide">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/why-your-website-images-are-still-too-large-a-practical-guide-to--46424.html">
+    <meta property="og:title" content="Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing">
+    <meta property="og:description" content="Sources indicate that the layout looks good. The JavaScript works. The CSS is clean. But when you open the page on a mobile connection, the main image take">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz5b8jw9ainez0a1tp9e1.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/why-your-website-images-are-still-too-large-a-practical-guide-to--46424.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz5b8jw9ainez0a1tp9e1.png"], "datePublished": "2026-12-16T04:30:00", "dateModified": "2026-12-16T05:50:22.747127", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/why-your-website-images-are-still-too-large-a-practical-guide-to--46424.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing", "item": "https://railfansday.github.io/artikelsemuanew/artikel/why-your-website-images-are-still-too-large-a-practical-guide-to--46424.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why Your Website Images Are Still Too Large: A Practical Guide to Compression an?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the layout looks good. The JavaScript works. The CSS is clean."}}, {"@type": "Question", "name": "What are the key details about Why Your Website Images Are Still Too Large: A Practical Guide to Compression an?", "acceptedAnswer": {"@type": "Answer", "text": "But when you open the page on a mobile connection, the main image takes noticeably longer to load."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T04:30:00">
+    <meta property="article:modified_time" content="2026-12-16T05:50:22.747127">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing">
+    <meta name="twitter:description" content="Sources indicate that the layout looks good. The JavaScript works. The CSS is clean. But when you open the page on a mobile connection, the main image take">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz5b8jw9ainez0a1tp9e1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 7 min read (1373 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing%20https://railfansday.github.io/artikelsemuanew/artikel/why-your-website-images-are-still-too-large-a-practical-guide-to--46424.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing&url=https://railfansday.github.io/artikelsemuanew/artikel/why-your-website-images-are-still-too-large-a-practical-guide-to--46424.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that the layout looks good.</li><li style='margin-bottom:6px;'>But when you open the page on a mobile connection, the main image takes noticeably longer to load.</li><li style='margin-bottom:6px;'>The browser is downloading an image containing 10 million pixels, even though the page displays it in a much smaller area.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-46424"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-46424"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-46424"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why Your Website Images Are Still Too Large: A Practical Guide to Compression and Resizing" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz5b8jw9ainez0a1tp9e1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-46424">Sources indicate that the layout looks good. The JavaScript works. The CSS is clean.</p>
+<p>But when you open the page on a mobile connection, the main image takes noticeably longer to load.</p>
+<p>You inspect the image and discover:.</p>
+<p>The browser is downloading an image containing 10 million pixels, even though the page displays it in a much smaller area.</p>
+<p>This is a common website optimization problem.</p>
+<p>Before introducing complicated performance tooling, we can often make meaningful improvements by understanding image dimensions, file formats, and compression.</p>
+<p>Let's work through a practical approach.</p>
+<p>This does not guarantee a 91% reduction in file size because compression efficiency, format, image content, and encoding settings also matter.</p>
+<p>However, reducing unnecessary dimensions can dramatically reduce the amount of image data that needs to be encoded.</p>
+<p>The first optimization question should often be: Do we really need this many pixels?</p>
+<p>Suppose the original image is 4000 × 2500 pixels.</p>
+<p>The browser can display it at 800 × 500 CSS pixels.</p>
+<p>But the HTML dimensions don't automatically create a smaller image file.</p>
+<p>The browser still downloads the original image resource.</p>
+<p>The same matter occurs with CSS:.</p>
+<p>This controls the displayed size.</p>
+<p>It does not reduce the source file's byte size.</p>
+<p>To reduce the downloaded bytes, you need to provide a smaller or more efficiently encoded image resource.</p>
+<p>Different image formats are designed for different needs.</p>
+<p>JPEG is commonly useful for photographs and images containing complex colour variations.</p>
+<p>That means some image information is discarded to reduce file size.</p>
+<p>At reasonable quality settings, the changes may be difficult to notice.</p>
+<p>At very low quality settings, artifacts can become visible.</p>
+<p>PNG is commonly useful when exact pixel preservation or transparency matters.</p>
+<p>It supports lossless compression.</p>
+<p>But PNG can be much larger than a lossy format for photographic content.</p>
+<p>WebP supports both lossy and lossless compression, including transparency.</p>
+<p>It can be useful for website images where file size matters.</p>
+<p>However, converting everything to WebP is not automatically the best choice.</p>
+<p>The right format depends on the image's content, required quality, transparency, and target environment.</p>
+<p>The best approach is to compare actual results rather than assume one format always wins.</p>
+<p>Suppose you export the same photograph several times.</p>
+<p>As quality decreases, the encoded file often becomes smaller.</p>
+<p>But the image may also lose detail.</p>
+<p>A good optimization process balances the file size with the visual quality consumers actually need.</p>
+<p>There is no universal quality setting that works best for every image.</p>
+<p>And quality values are not necessarily comparable across different encoders.</p>
+<p>The result should be inspected visually.</p>
+<p>Sometimes you need to optimize a single image without installing image-editing software or writing a build script.</p>
+<p>I maintain ToolZenHub, a collection of practical browser-based tools.</p>
+<p>One of them is the Image Compressor &amp; Resizer:.</p>
+<p>https://toolzenhub.in/tools/image-compressor-resizer/.</p>
+<p>Let's use it for our earlier website banner example.</p>
+<p>Open the tool and choose a JPEG, PNG, or WebP file.</p>
+<p>For this walkthrough, imagine the original image is:.</p>
+<p>These values are an illustrative starting point, not a measured result from the tool.</p>
+<p>The tool accepts one image at a time, up to 25 MB and 40 megapixels.</p>
+<p>If the image will normally appear around 800 CSS pixels wide, a 1600-pixel-wide source might be a useful candidate for a high-density display.</p>
+<p>The exact dimensions depend on the layout and devices you're targeting.</p>
+<p>You can choose presets such as:.</p>
+<p>You can also enter a custom width or height.</p>
+<p>The tool offers an option to preserve the original aspect ratio.</p>
+<p>This preserves the original image's 8:5 aspect ratio.</p>
+<p>Try WebP for this illustrative photographic banner.</p>
+<p>If the image contains small text or detailed interface elements, compare the visual output carefully.</p>
+<p>Do not assume the smallest file is automatically acceptable.</p>
+<p>Start with a balanced quality preset.</p>
+<p>Then compare the result with the original.</p>
+<p>This is more useful than relying on a generic claim such as "compress images by 80%.".</p>
+<p>Your actual savings depend on the source file and settings.</p>
+<p>Use it in your website and verify that it looks acceptable at real display sizes.</p>
+<p id="sec-mid-46424">Check desktop and mobile layouts.</p>
+<p>If the result is too large, try a smaller dimension or different quality.</p>
+<p>Each compression attempt in the ToolZenHub tool starts from your original input rather than repeatedly compressing the previous result.</p>
+<p>This helps avoid unnecessary quality loss from repeated lossy re-encoding.</p>
+<p>Suppose an upload form limits images to approximately 200 KB.</p>
+<p>You have an image that is much larger.</p>
+<p>You might try manually adjusting quality:.</p>
+<p>Repeated trial and error can become tedious.</p>
+<p>ToolZenHub's Image Compressor &amp; Resizer includes an Up to a file size option.</p>
+<p>The tool tries a bounded number of quality settings and selects a suitable result when it can.</p>
+<p>If the target cannot be reached, reducing dimensions may be necessary.</p>
+<p>This is a useful example of a tool reducing repetitive manual work without promising an impossible result.</p>
+<p>Imagine two exports of the same banner.</p>
+<p>The smaller version is not necessarily the better choice.</p>
+<p>A few extra kilobytes may be justified when they preserve important information.</p>
+<p>The objective is not always the smallest possible file.</p>
+<p>It's an appropriate balance of performance, clarity, accessibility, and visual quality.</p>
+<p>For screenshots and diagrams, text readability is especially key.</p>
+<p>Resizing an image is helpful, but serving the same image to every device can still be inefficient.</p>
+<p>HTML provides srcset and sizes to help browsers choose an appropriate image resource.</p>
+<p>The srcset attribute tells the browser which source sizes are available.</p>
+<p>The sizes attribute describes the expected rendered width under different viewport conditions.</p>
+<p>The browser uses this information, along with factors such as device pixel density, to choose an appropriate resource.</p>
+<p>The example paths assume that you've actually created those image variants.</p>
+<p>ToolZenHub's image tool processes one image per run; it does not automatically generate a complete responsive-image set.</p>
+<p>For larger applications, a build pipeline or image transformation service may be a better solution.</p>
+<p>Optimizing bytes isn't the only image-related performance concern.</p>
+<p>Images can also cause layout shifts if the browser doesn't know how much space to reserve.</p>
+<p>Providing intrinsic dimensions helps the browser reserve space using the image's aspect ratio.</p>
+<p>You can still make the image responsive:.</p>
+<p>When the layout is more complex, use appropriate CSS sizing and aspect-ratio handling.</p>
+<p>This helps reduce unexpected movement while the page loads.</p>
+<p>Images below the initial visible area may not need to load immediately.</p>
+<p>For suitable images, you can use:.</p>
+<p>However, don't indiscriminately lazy-load every image.</p>
+<p>For example, an important above-the-fold hero image may be needed immediately.</p>
+<p>Lazy loading that image can delay its appearance and potentially worsen loading performance.</p>
+<p>Image optimization works best when compression, responsive delivery, dimensions, and loading priority are considered together.</p>
+<p>Don't rely entirely on visual inspection.</p>
+<p>Use your browser's developer tools.</p>
+<p>Check whether large images contribute to:.</p>
+<p>A useful test compares the page before and after optimization under similar conditions.</p>
+<p>The exact performance improvement will depend on the website, network, browser, cache state, and other page resources.</p>
+<p>Optimization should be measured, not assumed.</p>
+<p>Photographs can contain metadata, such as camera details and sometimes location information.</p>
+<p>Re-encoding an image through a browser canvas generally drops embedded camera metadata.</p>
+<p>ToolZenHub explains that its processing usually removes this information.</p>
+<p>However, that should not be treated as a universal metadata-sanitization guarantee.</p>
+<p>If metadata removal is security-critical, verify the downloaded file using a suitable inspection tool.</p>
+<p>ToolZenHub processes the selected image inside the browser rather than uploading it to the website.</p>
+<p>It does not presently support HEIC/HEIF, animated GIF, AVIF, or SVG input.</p>
+<p>This is worth knowing before selecting an image-processing workflow.</p>
+<p>Before publishing an image-heavy web page, check:.</p>
+<p>Website image optimization doesn't always require complicated infrastructure.</p>
+<p>A few basic decisions can make a meaningful difference:.</p>
+<p>For occasional image resizing or compression, a browser-based utility can remove repetitive work.</p>
+<p>If you want to experiment with dimensions, WebP output, quality settings, or approximate target file sizes, you can try the tool I maintain:.</p>
+<p>https://toolzenhub.in/tools/image-compressor-resizer/.</p>
+<p>The goal is not to promise a particular percentage reduction.</p>
+<p>It's to make it easier to produce images that are appropriately sized, visually acceptable, and practical for the web.</p>
+<p id="sec-end-46424">Disclosure: I maintain ToolZenHub, the website referenced in this article. This draft was prepared with AI assistance and requires editorial and technical review before publication.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-large-parcel-carriers-hit-cyber-week-record-for-on-time--46987.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Large parcel carriers hit Cyber Week record for on-time delivery</a></li><li><a href="order-clothes-online-by-your-measurements-one-brands-medium-is-an-46286.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Order Clothes Online by Your Measurements – One Brand’s Medium Is Another’s Large</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/toolzenhub/why-your-website-images-are-still-too-large-a-practical-guide-to-compression-and-resizing-9e9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-the-burger-thats-so-ridiculously-cheesy-its-served-wi-46425.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #46425. Tech Report: The Burger That&#x27;s So Ridiculously Cheesy I</a></div>
+        <div><a href="lawmakers-probe-data-security-at-id-verification-firms-46423.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #46423. Lawmakers Probe Data Security at ID Verification Firms &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-guide-your-financial-safety-net-how-to-protect-what-matt-47545.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47545. Breaking: Guide: Your financial safety net: How to protect what matters most to you
+        </a>
+        
+        <a href="tech-report-whats-next-after-a-tsunami-of-explosions-serbian-vill-47500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47500. Tech Report: What’s next? After a 'tsunami' of explosions, Serbian village still feels vulnerable
+        </a>
+        
+        <a href="average-longer-term-mortgage-rates-drop-lower-than-shorter-deals--47496.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47496. Average longer-term mortgage rates drop lower than shorter deals – website
+        </a>
+        
+        <a href="latest-update-despite-changing-search-behaviors-the-website-isnt--47434.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47434. Latest Update: Despite Changing Search Behaviors, The Website Isn't Dead
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

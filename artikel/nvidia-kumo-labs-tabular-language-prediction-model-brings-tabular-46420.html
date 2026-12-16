@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</title>
+    <meta name="description" content="NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) enc">
+    <meta name="keywords" content="nvidia, kumo, labs, tabular, language, prediction">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/nvidia-kumo-labs-tabular-language-prediction-model-brings-tabular-46420.html">
+    <meta property="og:title" content="NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs">
+    <meta property="og:description" content="NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) enc">
+    <meta property="og:image" content="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/u9vCeCzVpPfYz-xp9lgbe.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/nvidia-kumo-labs-tabular-language-prediction-model-brings-tabular-46420.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs", "image": ["https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/u9vCeCzVpPfYz-xp9lgbe.png"], "datePublished": "2026-12-15T18:00:53", "dateModified": "2026-12-16T05:50:22.461768", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/nvidia-kumo-labs-tabular-language-prediction-model-brings-tabular-46420.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "Hardware & Chips", "item": "https://railfansday.github.io/artikelsemuanew/category-hardware-chips.html"}, {"@type": "ListItem", "position": 3, "name": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs", "item": "https://railfansday.github.io/artikelsemuanew/artikel/nvidia-kumo-labs-tabular-language-prediction-model-brings-tabular-46420.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Lea?", "acceptedAnswer": {"@type": "Answer", "text": "NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) encoder to make predictions on tabular data."}}, {"@type": "Question", "name": "What are the key details about NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Lea?", "acceptedAnswer": {"@type": "Answer", "text": "It accepts a table together with text describing its columns, contents, and prediction task. It combines these descriptions with knowledge learned during LLM pretraining to guide predictions. In our evaluations, providing relevant descriptions reduced the number of example rows needed for accurate p"}}]}</script>
+    <meta property="article:section" content="Hardware &amp; Chips">
+    <meta property="article:published_time" content="2026-12-15T18:00:53">
+    <meta property="article:modified_time" content="2026-12-16T05:50:22.461768">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs">
+    <meta name="twitter:description" content="NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) enc">
+    <meta name="twitter:image" content="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/u9vCeCzVpPfYz-xp9lgbe.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-hardware-chips.html" class="cat-badge">Hardware & Chips</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 7 min read (1465 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs%20https://railfansday.github.io/artikelsemuanew/artikel/nvidia-kumo-labs-tabular-language-prediction-model-brings-tabular-46420.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs&url=https://railfansday.github.io/artikelsemuanew/artikel/nvidia-kumo-labs-tabular-language-prediction-model-brings-tabular-46420.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) encoder to make predictions on tabular data.</li><li style='margin-bottom:6px;'>It accepts a table together with text describing its columns, contents, and prediction task.</li><li style='margin-bottom:6px;'>In a recent development, kumo-Labs TLP was pre-trained on synthetic data only and is available through our open-source library under the OpenMDW-1.1 license for commercial use.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-46420"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-46420"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-46420"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs" loading="lazy" src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/u9vCeCzVpPfYz-xp9lgbe.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-46420">NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) encoder to make predictions on tabular data.</p>
+<p>It accepts a table together with text describing its columns, contents, and prediction task. It combines these descriptions with knowledge learned during LLM pretraining to guide predictions. In our evaluations, providing relevant descriptions reduced the number of example rows needed for accurate predictions.</p>
+<p>In a recent development, kumo-Labs TLP was pre-trained on synthetic data only and is available through our open-source library under the OpenMDW-1.1 license for commercial use. Part of the NVIDIA Kumo Structured model collection, this research model is openly available on Hugging Face, with model code available on GitHub.</p>
+<p>According to recent reports, much of the world's operational data lives in tables: payments, claims, orders, and patient records. Making predictions from this data often depends on knowledge that sits outside the table. For example, a fraud analyst looking at four labeled payments from a fresh merchant also knows what each field records, which patterns signal fraud, and which rule the bank changed last week.</p>
+<p>Sources indicate that despite the abundance of tabular operational data, LLMs struggle to reason over large tables. To ingest tabular data, rows must be ‘textified,’ that is, converted into text format. This process can obscure structure and quickly consume the context window. Agentic approaches that call analysis libraries can be effective, but do not scale well to batched predictions. With a small number of examples, however, LLMs have proven to be strong in-context learners and predictors. Text inputs allow domain experts to express their knowledge directly in prompts. Previously, data scientists would have needed to translate that knowledge into model assumptions or features for each use case.</p>
+<p>Industry observers note that separately, TFMs have changed the landscape of tabular data science, much as  LLMs have changed natural language processing. When TFMs match or surpass the performance of task-specific models out of the box, they can reduce the need for training and feature engineering from scratch.</p>
+<p>Industry observers note that A natural question arises: Can we combine the advantages of TFMs with those of LLMs? Kumo-Labs TLP answers precisely this question.</p>
+<p>Inspired by vision-language models (VLMs) such as LLaVA, Kumo-Labs TLP treats a table as a fresh input modality for an LLM. A TFM reads the labeled rows together with the query row. Our published model uses the NVIDIA KumoTabular model as the TFM and NVIDIA Nemotron 3 Nano as the LLM. A small, trained projector then maps the TFM's representation of the query into the LLM's token embedding space as a handful of tokens. These tokens take up the same portion of the LLM's context regardless of how many rows the TFM reads. This lets Kumo-Labs TLP learn from tables far too large to serialize: the 71,000-row table in our timing tests would take over 21 million tokens as text, about 80x the 262K-token context window of Nemotron 3 Nano and 20x the context window of frontier LLMs at the time of writing.</p>
+<p>The rest of the prompt is ordinary text:.</p>
+<p>The LLM answers with a single letter, and its probabilities over those letters become TLP's class probabilities.</p>
+<p>During training, both the TFM and the LLM are fine-tuned with low-rank adapters (LoRA), while the projectors are trained in full. Kumo-Labs TLP also learns soft prompt tokens shared across tables: four after the table description and four after each column. The training corpus pairs tables with descriptions, study findings, and labeling rules to teach the model how to weigh evidence from the rows against the supplied text, including when that text should override patterns in the data.</p>
+<p>Industry observers note that for best results, the LLM and Kumo-Labs TFM need to be trained to work together. LLMs are usually not trained on data that requires statistical analysis of tabular data, while TFMs are trained on data stripped of semantics. To align the two, we create a synthetic alignment corpus.</p>
+<p id="sec-mid-46420">Industry observers note that just like the training data for Kumo Tabular, data is sampled from a Structural Causal Model (SCM). To add semantic knowledge, the schemas are written by an LLM, ensuring that the introduced correlations reflect world knowledge. This differs from randomly generated SCMs (RandomSCM), as the schemas are world-knowledge-aware,  giving raise to our custom type of Structural Causal Models: WorldSCM.</p>
+<p>However, relevant context is not given only in column and category names. Most relevant knowledge appears as user instructions, task descriptions, and context documentation. Using an LLM, we create a rich description to accompany each generated training table. We achieve relevancy of the description in multiple ways: by giving the LLM access to the SCM or access to a larger data sample, or by artificially introducing a labelling shift between train and test data. In all of these cases, the description text contains information not present in the table alone, training the Kumo-Labs TLP model to combine both sources of information.</p>
+<p>We train the model for 10,000 steps on over 1 million generated examples, which will be released soon together with the code.</p>
+<p>Sources indicate that we evaluated Kumo-Labs TLP against its component TFM and LLM on 31 datasets compiled from those tables from the popular tabular benchmarks TabArena, BeyondArena &amp; STRABLE, which are designed for classification on up to 8 classes, and support up to 8192 context rows. For each of these tables, we agentically created prompts to provide text descriptions grounded in published sources from the benchmarks. Prompts were engineered to minimize prediction error on a held-out validation split not included in the experiments below. In plots (a) and (b) below, we show that Kumo-Labs TLP is a better classifier than the sum of its parts. In plot (c), we measure the inference runtime performance of Kumo-Labs TLP over the LLM as context increases.</p>
+<p>We observe that at low context row sizes - i.e., small numbers of labelled rows - Kumo-Labs TLP outperforms both the TFM and LLM on binary classification AUROC (higher is better), showcasing the ability for textual knowledge to ‘substitute’ for the lack of labelled examples. To illustrate this, we note that the TFM required 64-256 context rows to match TLP’s performance on just 2 rows. In general, at low context sizes, TLP improves on AUROC vs. the TFM by up to 22%, and on the LLM by 12%.</p>
+<p>In a recent development, at higher context sizes, the LLM runs out of context and degrades in performance far below the TFM: this is where tabular foundation models shine. Kumo-Labs TLP stays ahead or within error of its component TFM, with the gap narrowing as the row count increases. We surmise that at high context sizes, the statistical patterns in these benchmark datasets encapsulate everything our engineered prompts do.</p>
+<p>Sources indicate that on multiclass classification datasets, we measure negative log-likelihood (lower is better). Here we see a similar story, except that the LLM performance is below the TFM at every context size; nevertheless, Kumo-Labs TLP holds a significant advantage over both, narrowing against the TFM as context size increases.</p>
+<p>Sources indicate that finally, we compare runtimes of Kumo-Labs TLP vs. its components (lower is better, with a log-scale on the y-axis). The TFM runtime is a strict lower bound, since it is a subsection of the Kumo-Labs TLP architecture. At low numbers of rows, the LLM forward-pass dominates inference runtime cost, but since Kumo-Labs TLP’s prompt length does not increase with row count, it stays roughly constant before approaching the TFM’s inference runtime as that starts to dominate at higher context sizes. At the largest context size where the LLM still runs, Kumo-Labs TLP demonstrates 15x faster inference.</p>
+<p>Kumo-Labs TLP is trained for classification tasks only, on up to 10 target classes. In order for the model to perform well on prediction tasks, text descriptions of the table and columns must be supplied. In training and our main results, Kumo-Labs TLP saw at least 1 example of each class in its tabular context rows; in the paper, we present a case study on unseen-class prediction that indicates promise for this architecture in future research.</p>
+<p>Text accompanying tables is subject to the same context limits as the underlying LLM - in the case of Nemotron 3 Nano, this is 262k tokens.</p>
+<p>Industry observers note that kumo-Labs TLP runs via NVIDIA's recently released GPU-native library, structured-data-models. The library downloads the weights from the hub on first use and provides the preprocessing, prompt construction, model inference, along with benchmarking code and descriptions measured in the paper. The code below demonstrates the model in action on the classic iris dataset:.</p>
+<p id="sec-end-46420">This work was co-authored in collaboration with Vignesh Kothapalli and Rishabh Ranjan from Stanford InfoLab. We would like to thank them for their contribution.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-what-you-can-build-in-24-hours-with-small-language-model-43447.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</a></li><li><a href="ibm-indicates-it-fixed-a-blind-spot-in-nvidias-ai-model-for-sprea-45201.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">IBM indicates it fixed a blind spot in Nvidia’s AI model for spreadsheets</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="taste-test-how-do-reduced-sugar-fruity-and-cocoa-pebbles-compare--46421.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #46421. Taste Test: How Do Reduced-Sugar Fruity And Cocoa Pebbl</a></div>
+        <div><a href="microsoft-patches-1300-flaws-warns-of-exchange-zero-day-46419.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #46419. Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero- &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="has-the-traditional-cfd-brokerage-model-worn-out-why-brokers-are--46862.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46862. Has the Traditional CFD Brokerage Model Worn Out? Why Brokers Are Adding Prop Trading, Prediction Markets and Perpetuals
+        </a>
+        
+        <a href="goodfire-bags-200m-in-funding-to-help-frontier-labs-understand-th-45655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #45655. Goodfire bags $200M in funding to help frontier labs understand their AI model’s behavior
+        </a>
+        
+        <a href="ibm-indicates-it-fixed-a-blind-spot-in-nvidias-ai-model-for-sprea-45201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #45201. IBM indicates it fixed a blind spot in Nvidia’s AI model for spreadsheets
+        </a>
+        
+        <a href="tech-report-prediction-nvidia-stock-will-recover-its-october-reco-45129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #45129. Tech Report: Prediction: Nvidia Stock Will Recover Its October Record High by June 2028
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

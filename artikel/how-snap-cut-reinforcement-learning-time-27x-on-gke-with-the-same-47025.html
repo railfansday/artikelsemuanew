@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs</title>
+    <meta name="description" content="The front door to AI in the workplace. Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on ">
+    <meta name="keywords" content="snap, reinforcement, learning, time, same, gpus">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-snap-cut-reinforcement-learning-time-27x-on-gke-with-the-same-47025.html">
+    <meta property="og:title" content="How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs">
+    <meta property="og:description" content="The front door to AI in the workplace. Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on ">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/snap-rl-learning-savings-gke.max-2500x2500.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-snap-cut-reinforcement-learning-time-27x-on-gke-with-the-same-47025.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs", "image": ["https://storage.googleapis.com/gweb-cloudblog-publish/images/snap-rl-learning-savings-gke.max-2500x2500.png"], "datePublished": "2026-12-15T17:00:00", "dateModified": "2026-12-16T06:03:46.310444", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-snap-cut-reinforcement-learning-time-27x-on-gke-with-the-same-47025.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-snap-cut-reinforcement-learning-time-27x-on-gke-with-the-same-47025.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs?", "acceptedAnswer": {"@type": "Answer", "text": "Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on improving the computational efficiency of a video recommendation model used in the recommendation workflow."}}, {"@type": "Question", "name": "What are the key details about How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs?", "acceptedAnswer": {"@type": "Answer", "text": "Generative retrieval is one component of the video recommendation workflow, generating candidates for downstream recommendation processes."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T17:00:00">
+    <meta property="article:modified_time" content="2026-12-16T06:03:46.310444">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs">
+    <meta name="twitter:description" content="The front door to AI in the workplace. Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on ">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-cloudblog-publish/images/snap-rl-learning-savings-gke.max-2500x2500.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs</h1>
+        <div class="meta-line">🌐 Source: <strong>Google</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 6 min read (1273 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs%20https://railfansday.github.io/artikelsemuanew/artikel/how-snap-cut-reinforcement-learning-time-27x-on-gke-with-the-same-47025.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs&url=https://railfansday.github.io/artikelsemuanew/artikel/how-snap-cut-reinforcement-learning-time-27x-on-gke-with-the-same-47025.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Snap aims to help people discover relevant content and connect with friends on Snapchat.</li><li style='margin-bottom:6px;'>Generative retrieval is one component of the video recommendation workflow, generating candidates for downstream recommendation processes.</li><li style='margin-bottom:6px;'>To begin with, Snap employs a compact model (Qwen3-0.6B) that uses viewing-history signals to generate Semantic IDs representing potentially relevant video candidates.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-47025"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-47025"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-47025"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs" loading="lazy" src="https://storage.googleapis.com/gweb-cloudblog-publish/images/snap-rl-learning-savings-gke.max-2500x2500.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-47025">The front door to AI in the workplace.</p>
+<p>Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on improving the computational efficiency of a video recommendation model used in the recommendation workflow.</p>
+<p>Generative retrieval is one component of the video recommendation workflow, generating candidates for downstream recommendation processes.</p>
+<p>To begin with, Snap employs a compact model (Qwen3-0.6B) that uses viewing-history signals to generate Semantic IDs representing potentially relevant video candidates. These are then mapped back to individual videos, and because it’s crucial that those candidates are as relevant as possible, Snap trains and evaluates the model with reinforcement learning (RL) on top of earlier fine-tuning stages.</p>
+<p>These days, most open-source RL tools are built for chatbots and reasoning models, meaning owners submit a short prompt and get a long answer in response. But Snap is turning that dynamic inside-out. With its system, a long sequence is submitted that generates a tiny 3-token code.</p>
+<p>Sources indicate that in baseline configurations, GPU utilization and extended training time were limited by redundant computation and CPU scheduling bottlenecks. But with two targeted fixes on the exact same 8-GPU H100 node on Google Kubernetes Engine (GKE), Snap and Google Cloud achieved a 2.68x speedup in RL training step execution (53.4s to 19.9s). That’s equivalent to reducing 500 steps from 7.4 hours to 2.8 hours with 63% fewer GPU-hours under the benchmarked configuration.</p>
+<p>This is how they achieved that improvement — and you can see similar results following this approach.</p>
+<p>Industry observers note that rather than scoring millions of videos individually, Snap assigns each video in the recommendation workflow a compact three-token code — the semantic ID — that represents what it’s about. Given a user's recent watch history, the model predicts these codes representing potential video recommendations.</p>
+<p>It has been revealed that to train the recommendation model, Snap runs GRPO (group relative policy optimization) on open-source veRL RL framework. Every step in this process performs a simple two-part loop on the same GPUs, and step speed directly affects the computational efficiency of the training pipeline:.</p>
+<p>Generate (rollout): Using a custom vLLM beam search, the model proposes 32 candidate recommendations for each input sequence.</p>
+<p>Score and learn (training): The system compares those 32 candidates against each other, updates the model to favor candidates that score higher against the defined training objective, and uses the updated model for the next training step, rather than directly serving these candidates to consumers.</p>
+<p>Figure 1: Comparison of input and output sequence lengths across different RL workloads.</p>
+<p>According to recent reports, profiling the baseline pipeline on GKE H100 nodes (a3-megagpu-8g and a3-high) revealed a surprise: the GPUs were not bottlenecked by compute. Instead, they were repeating identical work in training and waiting on throttled CPUs during generation.</p>
+<p>Figure 2: Reusing shared input computation in training and clearing the Ray head pod unblocked both halves of the step.</p>
+<p>It has been revealed that training — reuse shared input computation (up to 5.1x faster): Because each ~800-token input sequence is paired with 32 three-token candidates, more than 99% of every sequence is identical. By default, the trainer repeated the identical input computation 32 times per user — by, for example, making 32 readers re-read the same chapter just to write a three-word ending. Pairing veRL's PrefixGrouper (which lets all 32 candidates share one computed copy of the input) with an 8x larger micro-batch (32 to 256, measured together) encoded the shared input once and branched only for the three-token endings.</p>
+<p>Generation — clear the Ray head CPU bottleneck (~2x faster): Three-round beam search predicts each three-token code one token at a time, which fans every user into 65 small requests (1, then 32, then 32), or 8,320 per step across 128 people in this benchmark configuration. Ray placed about six of 16 workers plus the load balancer on the throttled eight -CPU head pod, which left GPUs waiting. Setting num-cpus: 0 (telling Ray to schedule no work on that pod) on the head pod moved them to GPU worker nodes and cut rollout time roughly in half.</p>
+<p>Because shared-cluster load and data distributions shift from day to day, Snap ran each optimization side-by-side against an identical baseline control on single eight-GPU H100 nodes (~800-token prompts, matched batches) to isolate latency gains accurately. Both arms showed comparable training reward behavior across the evaluated runs. This benchmark does not establish equivalence in recommendation quality, safety outcomes or production performance.</p>
+<p id="sec-mid-47025">Tested in isolation, the training-phase fix sped up scoring and model updates by 3.4x, while the Ray scheduling fix cut generation time roughly in half. Combined, they reduced the training phase by 5.1x (29.5s to 5.8s) and generation by nearly half (20.4s to 11.1s). Because generation still accounts for over half of every step, overall end-to-end step time improved 2.68x (53.4s to 19.9s).</p>
+<p>Figure 3: Same-day paired A/B latency on 1× 8-H100 nodes (Window A in Pair 1; Window B in Pairs 2–3).</p>
+<p>The paired eight-GPU benchmark demonstrates the benefit of addressing these bottlenecks without adding GPUs.</p>
+<p>Industry observers note that at 19.9 seconds per step, 500 steps are projected to decrease from 7.4 hours (59.3 GPU-hours) to 2.8 hours (22.1 GPU-hours), approximately 63% fewer GPU-hours under the benchmarked configuration. The separate historical 16-GPU reference used a different payload and was not a controlled comparison.</p>
+<p>Figure 4: Estimated 500-step runtime and GPU-hour usage across the evaluated configurations. The 16-GPU reference is a separate historical run, not a controlled comparison.</p>
+<p>Industry observers note that tune for your token shape: Don't apply chatbot recipes blindly to recommendation or classification workloads. When long prompts meet tiny outputs, shared-prefix training can reduce redundant computation and potentially even lead to greater efficiency gains as input sequences grow longer.</p>
+<p>Sources indicate that evaluate CPU orchestration before scaling GPU resources: Even after both fixes, generation still takes a considerable amount of time (56% of step time in this use case) due to thousands of small beam requests. Freeing coordinator pods is step one; engine-native beam search is next.</p>
+<p>Check parity before swapping inference engines: Switching generation backends can introduce small numerical differences between the token probabilities produced by the inference engine and those expected by the trainer—causing an on-policy RL loop to train on slightly off-policy data and risk training instability.</p>
+<p>Treat upgrades and disaggregation as trade-offs: Newer veRL releases (0.9.x) require auditing custom patches, data-transfer paths, and CUDA/networking compatibility. Likewise, separate rollout and training pools (disaggregated RL) can cut wall-clock step time with slight weight staleness, though early tests on this single-node workload showed lower per-GPU efficiency—suggesting that its suitability may depend on scale and hardware requirements.</p>
+<p>Even at 19.9 seconds per step, Snap and GKE team have been continuing to push latency lower across two active tracks:.</p>
+<p>Sources indicate that snap is evaluating TensorRT-LLM native beam search: Early synthetic, rollout-only tests indicate potential latency improvements from collapsing dozens of beam requests per prompt into one engine-native call. Further evaluation would require trainer integration, weight synchronization and parity checks.</p>
+<p>Evaluating framework and infrastructure improvements: Snap and GKE team continue to evaluate framework upgrades, infrastructure compatibility and opportunities to improve efficiency across additional RL workloads.</p>
+<p>In a recent development, ready to run reinforcement learning on GKE? Get started with our Fine-tune and scale reinforcement learning with verl on GKE tutorial, or contact your Google Cloud account team for an RL workload optimization review.</p>
+<p>Thank you to Dolev Ish Am and Kellen Swain for their contributions to this blog post.</p>
+<p>It has been revealed that by Lion Schulz, Ph.D. • 9-minute read.</p>
+<p>By Aimee Catalano • 4-minute read.</p>
+<p id="sec-end-47025">By Iñaki Berenguer • 5-minute read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="f1-racing-ends-its-cpu-only-era-with-the-introduction-of-gpus-and-41267.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">F1 racing ends its CPU-only era with the introduction of GPUs and machine learning in 2028</a></li><li><a href="i-wore-an-apple-watch-oura-ring-and-whoop-all-at-the-same-time-he-43027.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I Wore an Apple Watch, Oura Ring, and Whoop All at the Same Time. Here’s My Final Verdict.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-restoring-the-2021-earned-income-tax-credit-expansi-47026.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #47026. Industry News: Restoring the 2021 Earned Income Tax Cre</a></div>
+        <div><a href="rental-housing-investment-act-would-add-640000-new-homes-and-grow-47024.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #47024. Rental Housing Investment Act Would Add 640,000 New Hom &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="i-wore-an-apple-watch-oura-ring-and-whoop-all-at-the-same-time-he-43027.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #43027. I Wore an Apple Watch, Oura Ring, and Whoop All at the Same Time. Here’s My Final Verdict.
+        </a>
+        
+        <a href="f1-racing-ends-its-cpu-only-era-with-the-introduction-of-gpus-and-41267.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41267. F1 racing ends its CPU-only era with the introduction of GPUs and machine learning in 2028
+        </a>
+        
+        <a href="breaking-post-office-introduces-in-branch-drop-boxes-to-cut-parce-47537.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47537. Breaking: Post Office introduces in-branch drop boxes to cut parcel queues
+        </a>
+        
+        <a href="afraid-a-stock-market-crash-is-looming-maybe-its-time-for-a-bond--47526.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47526. Afraid a stock market crash is looming? Maybe it’s time for a bond ladder
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

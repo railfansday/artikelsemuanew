@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System</title>
+    <meta name="description" content="Hardware wallet maker Ledger on Tuesday published a technical report on the flaw that let attackers recover private keys from Bitcoin Taproot signatures, t">
+    <meta name="keywords" content="tech, ledger, traces, bitcoin, taproot, flaw">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-ledger-traces-bitcoin-taproot-flaw-to-random-number-b-45560.html">
+    <meta property="og:title" content="Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System">
+    <meta property="og:description" content="Hardware wallet maker Ledger on Tuesday published a technical report on the flaw that let attackers recover private keys from Bitcoin Taproot signatures, t">
+    <meta property="og:image" content="https://bitcoinmagazine.com/wp-content/uploads/2026/12/Ledger-Traces-Bitcoin-Taproot-Flaw-to-Random-Number-Bug-in-Its-Operating-System.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-ledger-traces-bitcoin-taproot-flaw-to-random-number-b-45560.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System", "image": ["https://bitcoinmagazine.com/wp-content/uploads/2026/12/Ledger-Traces-Bitcoin-Taproot-Flaw-to-Random-Number-Bug-in-Its-Operating-System.jpg"], "datePublished": "2026-12-15T09:05:00-05:00", "dateModified": "2026-12-16T05:45:56.414432", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-ledger-traces-bitcoin-taproot-flaw-to-random-number-b-45560.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-ledger-traces-bitcoin-taproot-flaw-to-random-number-b-45560.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Oper?", "acceptedAnswer": {"@type": "Answer", "text": "Hardware wallet maker Ledger on Tuesday published a technical report on the flaw that let attackers recover private keys from Bitcoin Taproot signatures, tracing it to a Ledger OS function whose random numbers had their six lowest bits fixed."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Oper?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, ledger told people on Friday that anyone who sent bitcoin from a Taproot address with a Bitcoin app older than version 2.6.0 should treat the whole account as at risk and move their funds. The report gives Ledger’s first account of what went wrong inside its devices and "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T09:05:00-05:00">
+    <meta property="article:modified_time" content="2026-12-16T05:45:56.414432">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System">
+    <meta name="twitter:description" content="Hardware wallet maker Ledger on Tuesday published a technical report on the flaw that let attackers recover private keys from Bitcoin Taproot signatures, t">
+    <meta name="twitter:image" content="https://bitcoinmagazine.com/wp-content/uploads/2026/12/Ledger-Traces-Bitcoin-Taproot-Flaw-to-Random-Number-Bug-in-Its-Operating-System.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System</h1>
+        <div class="meta-line">🌐 Source: <strong>Bitcoinmagazine</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 4 min read (763 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-ledger-traces-bitcoin-taproot-flaw-to-random-number-b-45560.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-ledger-traces-bitcoin-taproot-flaw-to-random-number-b-45560.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Hardware wallet maker Ledger on Tuesday published a technical report on the flaw that let attackers recover private keys from Bitcoin Taproot signatures, tracing it to a Ledger OS function whose random numbers had their six lowest bits fixed.</li><li style='margin-bottom:6px;'>According to recent reports, ledger told people on Friday that anyone who sent bitcoin from a Taproot address with a Bitcoin app older than version 2.6.0 should treat the whole account as at risk and move their funds.</li><li style='margin-bottom:6px;'>Industry observers note that “A Ledger OS function that returns random numbers had a bias.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-45560"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-45560"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-45560"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System" loading="lazy" src="https://bitcoinmagazine.com/wp-content/uploads/2026/12/Ledger-Traces-Bitcoin-Taproot-Flaw-to-Random-Number-Bug-in-Its-Operating-System.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-45560">Hardware wallet maker Ledger on Tuesday published a technical report on the flaw that let attackers recover private keys from Bitcoin Taproot signatures, tracing it to a Ledger OS function whose random numbers had their six lowest bits fixed.</p>
+<p>According to recent reports, ledger told people on Friday that anyone who sent bitcoin from a Taproot address with a Bitcoin app older than version 2.6.0 should treat the whole account as at risk and move their funds. The report gives Ledger’s first account of what went wrong inside its devices and says the organization is working with on-chain investigators to track affected funds and freeze them where possible, but it gives no updated figure for stolen bitcoin.</p>
+<p>Industry observers note that “A Ledger OS function that returns random numbers had a bias. Its six lowest bits were always the same, so with enough signatures from the same address, an attacker could recover the private key,” the report said.</p>
+<p>Every Bitcoin signature needs a nonce, a one-time number that must be fresh and secret. The nonce acts as a mask that hides the private key inside the signature, and as long as it is random, the signature reveals nothing about the key.</p>
+<p>Industry observers note that taproot uses Schnorr signatures, which are recorded on the public blockchain. In the affected apps, the nonce came from a Ledger OS function called cx_bn_rng(), whose six lowest bits were fixed at 000001.</p>
+<p>Each signature from the same key gave away a small piece of information about that key. An attacker who collected enough of those signatures could combine them and solve for the private key without touching the device.</p>
+<p>Recent findings suggest that the bias came from a rounding step. The function needed 40 random bytes but worked with a number rounded up to 64 bytes, so it filled the first 40 bytes with random data and left the last 24 at zero. Those zeros carried through a later step, leaving the six lowest bits fixed.</p>
+<p>Ledger noted its hardware random number generator was not affected, and neither were users’ secret recovery phrases. “The blockchain protocols themselves were not impacted,” the report said.</p>
+<p id="sec-mid-45560">The flaw reached beyond Bitcoin, affecting “any Device app that used Schnorr signatures in random-nonce mode,” including Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar.</p>
+<p>For Bitcoin, the affected versions were app 2.5.1 and earlier on every Ledger device except the original Nano S, and version 2.2.9 on the Nano S.</p>
+<p>Recent findings suggest that developer Robert Clarke contacted Ledger through its bug bounty program at 2 p.m. ET on Dec. 10, the report remarked. Ledger found and fixed the root cause at 7:47 a.m. ET on Dec. 11 and released the updated Ledger OS with updated apps on all devices at 11:55 a.m. ET that day.</p>
+<p>Ledger stated the Bitcoin app update it shipped on Nov. 12 “was not a response to this matter.” That version switched to synthetic nonces, built from the private key and the transaction instead of the random-number function, and checks each signature before sending it. The change closed the attack for Taproot, and Ledger made the same update available for the Nano S on Dec. 11.</p>
+<p>It has been revealed that ledger repeated that anyone who sent bitcoin from a Taproot (bc1p) account using a Bitcoin app older than 2.6.0 may have the whole account at risk. Affected owners should update Ledger OS to the versions released on Dec. 11, reinstall their device apps and move funds from keys that have signed transactions before.</p>
+<p>Industry observers note that the fixed versions are 1.11.2 for the Stax, 1.7.2 for the Flex, 1.2.2 for the Nano Gen5, 2.8.2 for the Nano X and 1.7.2 for the Nano S Plus. Original Nano S owners should update to version 2.1.0 and move funds to a Native SegWit (bc1q) account.</p>
+<p>Owners of Ordinals, Inscriptions or Runes should first move those assets to a latest 24-word recovery phrase with an Ordinals-aware wallet, then move the remaining bitcoin, a step Ledger called “crucial” to avoid losing them.</p>
+<p>Addresses that signed before the patch remain exposed, Ledger noted, while owners of the seven other affected apps should follow the same update steps. The report does not mention compensation.</p>
+<p id="sec-end-45560">Ledger stated it will add regular statistical tests on its random-number functions and publish the results with each Ledger OS release. The report follows a year of hardware wallet security scares, including Coldcard thefts traced to weak seeds made on flawed firmware and Ledger’s fall investigation into tampered hardware wallets sold through resellers.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="critical-ledger-firmware-update-urged-over-bitcoin-taproot-privat-41487.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Critical Ledger Firmware Update Urged Over Bitcoin Taproot Private Key Vulnerability</a></li><li><a href="brain-health-is-the-operating-system-of-the-ai-era-workforce-47429.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Brain Health Is The Operating System Of The AI-Era Workforce</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="i-watched-every-denis-villeneuve-movie-before-iemdune-part-threee-45561.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #45561. I Watched Every Denis Villeneuve Movie Before &lt;i&gt;&lt;em&gt;Du</a></div>
+        <div><a href="best-self-custody-crypto-wallets-in-2027-45559.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #45559. Best Self-Custody Crypto Wallets in 2027 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="critical-ledger-firmware-update-urged-over-bitcoin-taproot-privat-41487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #41487. Critical Ledger Firmware Update Urged Over Bitcoin Taproot Private Key Vulnerability
+        </a>
+        
+        <a href="brain-health-is-the-operating-system-of-the-ai-era-workforce-47429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47429. Brain Health Is The Operating System Of The AI-Era Workforce
+        </a>
+        
+        <a href="flawed-signatures-let-researchers-recover-678-bitcoin-taproot-pri-46965.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46965. Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC
+        </a>
+        
+        <a href="tech-report-building-a-query-system-46453.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46453. Tech Report: building a query system
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce</title>
+    <meta name="description" content="In a recent development, picture a shopper on Cyber Monday morning. The order page says “delivered,” but there’s no box on the porch, so they open a chat w">
+    <meta name="keywords" content="tech, trillion, tokens, later, lessons, scaling">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-183-trillion-tokens-later-5-lessons-from-scaling-ente-47217.html">
+    <meta property="og:title" content="Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce">
+    <meta property="og:description" content="In a recent development, picture a shopper on Cyber Monday morning. The order page says “delivered,” but there’s no box on the porch, so they open a chat w">
+    <meta property="og:image" content="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/Globe-AdobeStock_2231380460.jpeg?w=5477">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-183-trillion-tokens-later-5-lessons-from-scaling-ente-47217.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce", "image": ["https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/Globe-AdobeStock_2231380460.jpeg?w=5477"], "datePublished": "2026-12-15T20:41:45+00:00", "dateModified": "2026-12-16T06:06:51.316464", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-183-trillion-tokens-later-5-lessons-from-scaling-ente-47217.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-183-trillion-tokens-later-5-lessons-from-scaling-ente-47217.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, picture a shopper on Cyber Monday morning. The order page says “delivered,” but there’s no box on the porch, so they open a chat with the retailer. The AI agent on the other end retrieves the order, interprets the store’s policy on lost packages, chooses between a replacemen"}}, {"@type": "Question", "name": "What are the key details about Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at?", "acceptedAnswer": {"@type": "Answer", "text": "During Cyber Week 2026, from the Wednesday before Thanksgiving through Cyber Monday, Salesforce’s AI platform processed 1.83 trillion tokens (the units of text a model reads and writes) across 293 million model requests."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-15T20:41:45+00:00">
+    <meta property="article:modified_time" content="2026-12-16T06:06:51.316464">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce">
+    <meta name="twitter:description" content="In a recent development, picture a shopper on Cyber Monday morning. The order page says “delivered,” but there’s no box on the porch, so they open a chat w">
+    <meta name="twitter:image" content="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/Globe-AdobeStock_2231380460.jpeg?w=5477">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce</h1>
+        <div class="meta-line">🌐 Source: <strong>Salesforce</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 6 min read (1267 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-183-trillion-tokens-later-5-lessons-from-scaling-ente-47217.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-183-trillion-tokens-later-5-lessons-from-scaling-ente-47217.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, picture a shopper on Cyber Monday morning.</li><li style='margin-bottom:6px;'>During Cyber Week 2026, from the Wednesday before Thanksgiving through Cyber Monday, Salesforce’s AI platform processed 1.83 trillion tokens (the units of text a model reads and writes) across 293 million model requests.</li><li style='margin-bottom:6px;'>Those numbers reflect more than three years of building and operating AI infrastructure across hundreds of enterprise applications, multiple providers, and agentic workloads.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-47217"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-47217"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-47217"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: 1.83 Trillion Tokens Later: 5 Lessons from Scaling Enterprise AI at Salesforce" loading="lazy" src="https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/12/Globe-AdobeStock_2231380460.jpeg?w=5477" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-47217">In a recent development, picture a shopper on Cyber Monday morning. The order page says “delivered,” but there’s no box on the porch, so they open a chat with the retailer. The AI agent on the other end retrieves the order, interprets the store’s policy on lost packages, chooses between a replacement and a refund, carries it out, and checks its reply before sending. That’s five steps, and each one can call an AI model.</p>
+<p>During Cyber Week 2026, from the Wednesday before Thanksgiving through Cyber Monday, Salesforce’s AI platform processed 1.83 trillion tokens (the units of text a model reads and writes) across 293 million model requests.</p>
+<p>Those numbers reflect more than three years of building and operating AI infrastructure across hundreds of enterprise applications, multiple providers, and agentic workloads. The harder job today is delivering the right intelligence for each business task at the scale, speed, and efficiency those applications require. Below, we share what the Cyber Week data shows about changing AI demand, followed by five engineering lessons from keeping up with it.</p>
+<p>Cyber Week tested our ability to support increased demand from customer-facing agents alongside hundreds of other AI workloads running on Salesforce.</p>
+<p>One of our biggest lessons from more than three years is that preparing for peak demand cannot be a seasonal exercise. As AI becomes more deeply embedded in enterprise workflows, capacity headroom, resilience, and regional readiness must be part of everyday operations across more than 300 Salesforce products and features.</p>
+<p>On Cyber Monday 2026, average tokens per customer request roughly doubled compared with a year earlier.</p>
+<p>Across production and sandbox environments during Thanksgiving week and Cyber Monday, the average number of actions per session nearly doubled year over year. Forecasting inference demand from session volume alone is no longer enough; AI teams must also account for how much work happens inside each session.</p>
+<p>Customer model-generation tokens on Cyber Monday broke down as follows.</p>
+<p>Agent reasoning and AI guardrails together accounted for half of customer model-generation tokens on Cyber Monday. As agents take on more complex work, a significant share of inference is devoted to reasoning and ensuring the quality and safety of that work.</p>
+<p>Other AI features and apps include Agentforce Coworker, Agentforce Vibes, Service Replies, Work Summaries, search, and document processing.</p>
+<p>Sources indicate that multi-step agent workflows create different inference requirements than single-turn prompts. Capacity planning must account for reasoning, context processing, tool orchestration, and trust checks, making the cost, quality, and speed of completing a business task a better measure than cost per million tokens alone.</p>
+<p>During Cyber Week, Salesforce-developed models, including our Koa family, served more than a quarter of paying-customer model requests.</p>
+<p>Sources indicate that not every enterprise task requires the same kind of intelligence. Operating hundreds of AI workloads across Salesforce gives us direct insight into the reasoning, decision-making, accuracy, and performance requirements of enterprise applications.</p>
+<p>Recent findings suggest that with Koa, we are building a family of enterprise AI models spanning agentic reasoning, decision-making, evaluation, and specialized tasks. Together with frontier models from OpenAI, Anthropic, and Google, Koa gives us greater flexibility to match the right intelligence to each workload.</p>
+<p id="sec-mid-47217">During Cyber Week, our AI platform supported 137 models across 30 regions, including third-party and Salesforce-hosted models. At its busiest minute, it processed 439 million tokens.</p>
+<p>Compared with last year, average model-call latency was 15% lower. P95 latency, the time within which 95% of model calls finish, dropped 24%, from 7.1 to 5.4 seconds. That slowest 5% matters particularly for agents, where a single slow call can delay an entire business task.</p>
+<p>Over the past year, we have focused on developing lower-latency Koa models, improving routing across providers and their on-demand and dedicated capacity, and bringing inference closer to the applications that consume it.</p>
+<p>Five engineering lessons shape how we build and run enterprise AI inference.</p>
+<p>We learned early that an application can look completely healthy while the model behind it hits capacity limits, slows down, or goes offline. When we left fallback logic to individual product teams, behavior varied widely, and aggressive retries often made slowdowns worse by piling traffic onto an already strained endpoint. We built one shared routing layer for both external providers and Salesforce-hosted models. It handles health checks, circuit breakers, capped retries with backoff, and automated failover. If the model behind one of the shopper’s five steps slows down, our routing layer can send that call to another deployment and keep the conversation moving.</p>
+<p>Customer data residency rules limit where requests can run, which makes global capacity pooling and failover much harder in practice. Asking every application team to enforce regional rules on its own creates compliance risk and fragile fallbacks when a region is under pressure. We chose to build policy-aware routing directly into the shared platform, so every request is filtered to eligible regional deployments before load balancing or failover takes effect. As a result, a regional slowdown doesn’t have to become a compliance question.</p>
+<p>According to recent reports, A live customer chat, a document pipeline, and a background batch job do not need the same speed or capacity. When they shared a single pool, a sudden burst of background work could queue up and slow down interactive agents. To prevent that, we separated real-time, batch, and asynchronous traffic into distinct service tiers and shifted our capacity planning from raw token volume to model throughput, regional supply, provider limits, and latency needs.</p>
+<p>In a recent development, running more than 100 models across multiple providers and regions taught us not to trust platform-wide averages. A single overloaded deployment or regional bottleneck can hurt specific features while overall dashboards still look green. We invested in fine-grained telemetry that tracks latency, throughput, error rates, capacity, and provider health for each model, region, and application. Our teams use it to spot localized issues quickly and verify that failover worked as intended.</p>
+<p>Industry observers note that running our own models in production gives us direct control over serving performance, throughput, hardware utilization, and inference efficiency, which external endpoints do not expose. In practice, that means applying model quantization, continuous request batching, prefix caching, and GPU sharing across inference components so clusters stay well utilized under bursty load. It also lets us benchmark and tune serving configurations and GPU instance types to match each workload’s latency and throughput requirements rather than forcing every service onto a single setup. That work aims to lower the cost and latency of every task our own models handle.</p>
+<p>It has been revealed that for the shopper waiting on a missing order, what matters is a resolved issue, not the tokens processed behind the scenes. Tokens measure effort; finished tasks measure value.</p>
+<p>Delivering that outcome takes strong models plus a platform that routes, governs, and optimizes every call. We continue to invest across our Koa models, the broader model ecosystem, global inference infrastructure, and embedded trust.</p>
+<p>To see one of these specialized models up close, read how Koa Decisions handles single-step decisions in milliseconds.</p>
+<p>According to recent reports, every agent in production needs an operating model behind it. The Grown-Up’s Guide to Operating an Agentic Enterprise lays out the roles you need and the metrics to watch at each stage of the agent development lifecycle.</p>
+<p id="sec-end-47217">Ashish Thapliyal is Vice President of Product Management at Salesforce, where he leads the AI platform powering Agentforce and AI capabilities across Salesforce. He focuses on developing Salesforce's Koa models, scaling global inference across first-party and third-party models, building agent... Read More						
+ safety and guardrails, and driving AI monetization. Previously, he led core platform capabilities for Salesforce Data 360.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-beyond-battery-life-why-reliable-energy-infrastructur-44313.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Beyond Battery Life: Why Reliable Energy Infrastructure Is Critical to Scaling Robotics</a></li><li><a href="lessons-from-techs-diversity-disclosures-46943.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Lessons From Tech’s Diversity Disclosures</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.salesforce.com/blog/enterprise-ai-inference/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ai-citations-vs-mentions-differences-and-how-to-track-both-47218.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #47218. AI citations vs. mentions: differences and how to track</a></div>
+        <div><a href="industry-news-announcing-workforce-management-forecast-schedule-a-47216.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #47216. Industry News: Announcing Workforce Management: Forecas &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="lessons-from-techs-diversity-disclosures-46943.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46943. Lessons From Tech’s Diversity Disclosures
+        </a>
+        
+        <a href="tech-report-three-lessons-from-legendary-investor-warren-buffett-46815.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46815. Tech Report: Three lessons from legendary investor Warren Buffett
+        </a>
+        
+        <a href="tech-report-from-clicks-to-code-ai-powered-building-for-salesforc-44326.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44326. Tech Report: From Clicks to Code: AI-Powered Building for Salesforce Admins and Developers
+        </a>
+        
+        <a href="tech-report-beyond-battery-life-why-reliable-energy-infrastructur-44313.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44313. Tech Report: Beyond Battery Life: Why Reliable Energy Infrastructure Is Critical to Scaling Robotics
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

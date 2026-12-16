@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: building a query system</title>
+    <meta name="description" content="Sources indicate that krabby’s query system, Capillary, is coming together! I’m going to explain what Capillary is, why it’s a vital part of Krabby, and ho">
+    <meta name="keywords" content="tech, building, query, system">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-building-a-query-system-46453.html">
+    <meta property="og:title" content="Tech Report: building a query system">
+    <meta property="og:description" content="Sources indicate that krabby’s query system, Capillary, is coming together! I’m going to explain what Capillary is, why it’s a vital part of Krabby, and ho">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-building-a-query-system-46453.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: building a query system", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-15T17:05:19", "dateModified": "2026-12-16T05:50:25.887293", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-building-a-query-system-46453.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: building a query system", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-building-a-query-system-46453.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: building a query system?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that krabby’s query system, Capillary, is coming together! I’m going to explain what Capillary is, why it’s a vital part of Krabby, and how I’ve designed it. The previous post covered the same topic, but was very low-level and primarily a reference for myself. I hope this post is a "}}, {"@type": "Question", "name": "What are the key details about Tech Report: building a query system?", "acceptedAnswer": {"@type": "Answer", "text": "In case you’re fresh here: Krabby is an experiment to build a Rust compiler from scratch."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T17:05:19">
+    <meta property="article:modified_time" content="2026-12-16T05:50:25.887293">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: building a query system">
+    <meta name="twitter:description" content="Sources indicate that krabby’s query system, Capillary, is coming together! I’m going to explain what Capillary is, why it’s a vital part of Krabby, and ho">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: building a query system</h1>
+        <div class="meta-line">🌐 Source: <strong>Bal-e</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 9 min read (1771 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: building a query system%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-building-a-query-system-46453.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: building a query system&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-building-a-query-system-46453.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that krabby’s query system, Capillary, is coming together!</li><li style='margin-bottom:6px;'>In case you’re fresh here: Krabby is an experiment to build a Rust compiler from scratch.</li><li style='margin-bottom:6px;'>Its premise is that the reference Rust compiler, rustc, has been locked into various high-level architectural decisions that hinder its performance.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-46453"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-46453"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-46453"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: building a query system" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-46453">Sources indicate that krabby’s query system, Capillary, is coming together! I’m going to explain what Capillary is, why it’s a vital part of Krabby, and how I’ve designed it. The previous post covered the same topic, but was very low-level and primarily a reference for myself. I hope this post is a more accessible entry to the topic.</p>
+<p>In case you’re fresh here: Krabby is an experiment to build a Rust compiler from scratch.</p>
+<p>Its premise is that the reference Rust compiler, rustc, has been locked into various high-level architectural decisions that hinder its performance. Changing rustc’s architecture would involve a prohibitive amount of refactoring, interfere with other work, and create incompatibilities. It’s hard to motivate making these changes (as an investment of contributor time and resources), especially because their benefits can’t be measured upfront.</p>
+<p>Krabby aims to be a sandbox for experimenting with high-level architecture. Krabby prioritizes the interface between the high-level components of Rust compilation (e.g. name resolution and type-checking); by learning from rustc, it tries to design these interfaces to allow newly introduced kinds of mid-level and low-level optimizations.</p>
+<p>I’ve been working on Krabby since April 2025, mostly on my own. Over the last few months several people have joined me and it’s been really lovely! Our goal is to move slowly and get things right. The query system has been a large part of that – I’ve spent six months designing and implementing it. Much of that time was spent understanding the mechanics of query systems in depth and finding ways to leverage them for faster Rust compilation. This research has significantly affected the overall architecture I envision for Krabby.</p>
+<p>If you’re interested in Krabby, check out the Codeberg repository and our Zulip chat! New contributors are very welcome, and you don’t need any experience in optimization or compiler architecture to help.</p>
+<p>Let me promptly explain what a query system is. You’ve almost certainly used something like a query system before – perhaps something that looks like this?</p>
+<p>According to recent reports, we’d usually call make a build system. A query system is also a mechanism for building / compiling things, but it has some subtle differences. In either case, the defining feature is memoization, i.e. incrementality – the reuse of intermediate results from previous computations. These systems save intermediate results, and during a later execution, try to reuse them. In the Makefile above, a change to foo.c requires recomputing foo.o, but not the intermediate bar.o: it can be reused!</p>
+<p>Incrementality is important because it can massively speed up processes. In the context of build systems, it speeds up development – you can get feedback on your code faster. In Rust, Cargo is often described as a build system, but rustc itself has the same characteristics, and they work together to compile your code faster. Likewise, the Rust LSP, rust-analyzer, uses a query system, and that’s why it can offer you feedback while you’re typing.</p>
+<p>Incrementality only works if intermediate results can be reused, and for that to be true, all the inputs and outputs of the underlying computations must be known. Computations must not cause or depend on side effects: they must be pure functions. In the example above, the rule for foo.o should not examine or modify an unrelated file like bar.o.</p>
+<p>According to recent reports, A lovely implication of this design is parallelism. An incremental system can identify independent computations (which don’t rely on / affect each other) and automatically run them in parallel! In the Makefile above, foo.o and bar.o don’t depend on each other, so even if one changes, the other doesn’t (necessarily) need to be recomputed. One can be computed before, after, or even concurrently to the other, and that’s exactly why make will automatically compute them in parallel for you!</p>
+<p>In a recent development, so what’s the difference between a build system and a query system? A build system is usually a standalone tool, which you feed a build description (e.g. a Makefile) specifying artifacts and how to compute them. A query system is usually a library embedded into your application; the artifacts can be data types and the computations can be functions. Query systems offer fine-grained control and let you define computations inline (rather than invoking externally defined programs, as you’d find in a Makefile). So Cargo and make are build systems (where Cargo.toml is a build description), but rustc_query_impl (a part of rustc) and salsa (used by rust-analyzer) are query systems.</p>
+<p id="sec-mid-46453">It has been revealed that let’s translate that prior Makefile example into a pseudo-code for a query system. Along the way, you might notice something interesting.</p>
+<p>Our Makefile’s three rules have become Rust functions. They’re annotated with a #[query] attribute, which allows the query system to inspect and manipulate them, making for a pretty convenient interface. Each function returns the file it represents – we don’t need to communicate data through the file system at all. I’ve also created secondary queries which load the original input files; Makefiles don’t need those because make is so strongly tied to the file system. There are a few basic differences, such as the ease of parameterization (queries are functions and have arguments!) and the difference in overhead (queries are cheap to evaluate, so you can break down work into smaller queries).</p>
+<p>The most important distinction between the Makefile and the Rust code, and perhaps the most subtle, is that the dependencies of our queries are not declared upfront. The query system is not given a list of queries foo() depends on; foo() will query for data dynamically, within its function body. It can call whatever queries it likes, and it can even condition whether or not to call a query based on the other data it has observed. Build systems get a lot more information upfront.</p>
+<p>Thus, build systems and query systems need to use very different algorithms for performing computations. A build system analyzes its build description, figures out a dependency graph from it, and can plan out which build steps to execute and the order to execute them in. It executes bulid steps from the leaves to the roots – leaves are build steps with no (out-of-date) dependencies, and roots produce the final artifacts requested by the user. A query system starts from the roots, begins executing queries, and discovers the dependency graph dynamically. If a query asks for something that hasn’t been computed yet, the query must be paused while the dependency is evaluated.</p>
+<p>So, Krabby has a query system now! It’s called Capillary, because data flows through queries in a compiler in much the same way blood flows through capillaries in our bodies. I spent 4-5 months designing it – building a wish list of ways Krabby could use a query system, and figuring out how those features could become a cohesive whole – and another month or two implementing and integrating it. As of November 09, 2026, Capillary has been integrated into Krabby! There’s still a lot of work to do (most of Capillary’s interesting features haven’t been implemented yet), but I’m so proud to have gotten this far and so excited to see where things go :D.</p>
+<p>Why write a query system at all? Why write a Rust compiler? Why reinvent the wheel again and again?</p>
+<p>According to recent reports, when I was introduced to programming as a child, I understood it as a tool through which I could make things better. While coding, I built a habit of asking myself: can this be better? how? As I fell in love with programming, I paid more attention to the things programmers interact with and care about: codebase quality, development infrastructure, and tools like compilers. Whether I’m reading about a library, writing a ten-line shell script, or investigating Rust compilation, I am constantly looking for ways to improve things.</p>
+<p>I began developing Krabby because I had a million ideas for speeding up Rust compilation, collected over years of interacting with the language and using rustc. Every time I thought of something upcoming, I would explore it deeper and judge its plausibility. While some ideas just couldn’t work, I learned a lot from them, often about obscure corners of the language. The remaining ideas were just too much effort to implement in rustc directly. So they sat in my head and accumulated until I felt obliged to do something about them.</p>
+<p>I fundamentally believe we can have nice things. I have endless optimism for programming. Krabby is, in some sense, my way of sharing my enthusiasm with the world – I want to concretely, irrefutably demonstrate that “nice things” can exist. That it is worthwhile to spend years slowly, carefully building software. I want to motivate others to think about optimization, and give them hope that the ideas they have are worth exploring.</p>
+<p>Perhaps you’ve had an idea for improving something like rustc, and you’ve said to yourself, “Surely someone else has thought of this already. This must have been obvious to smarter people than me, and if they haven’t been able to do it, it must not be possible.” Perhaps you don’t view the tools you use, like languages and compilers, as things you can control and affect. Perhaps these assumptions are so deeply ingrained that you don’t consciously look for ways to improve things anymore.</p>
+<p>Well, I’m here to say that you matter. Your ideas and your energy matter. It is worthwhile exploring things even if they seem obvious, even if someone else has thought of them already. A belief that you can’t improve things is self-fulfilling: you can only know what’s possible by trying. If your idea is implausible, you’ll realize that as you analyze it and implement it—and along the way you’ll learn something! Perhaps your idea is plausible, but it’s not been implemented because of a lack of energy from others—the energy you bring helps! And maybe, just maybe, nobody’s seriously considered the idea before, not even the experts—you can point the project in upcoming directions.</p>
+<p id="sec-end-46453">Recent findings suggest that A query system is a very general thing, and in designing and building Capillary, I had to understand how Krabby’s goals could be affected and progressed by it. It took a very long time to find the right ideas and insights and work out how they all fit together. I don’t yet know how to explain where those ideas come from, really. But at the very least, I can walk you through the experiences I had that had the biggest impact on Capillary and Krabby. I hope it gives you some perspective on my style of development.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-amtrust-sells-boca-office-building-to-florida-peninsu-46662.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: AmTrust Sells Boca Office Building to Florida Peninsula Firms for $18 Million</a></li><li><a href="tech-report-from-clicks-to-code-ai-powered-building-for-salesforc-44326.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: From Clicks to Code: AI-Powered Building for Salesforce Admins and Developers</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://bal-e.org/speed/krabby/2026/building-a-query-system/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="post-quantum-ssh-on-the-hub-46454.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #46454. Post-quantum SSH on the Hub</a></div>
+        <div><a href="open-standardized-reporting-for-the-eu-ai-offices-harmful-manipul-46452.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #46452. Open, Standardized Reporting for the EU AI Office’s Har &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-query-google-maps-platform-geospatial-analytics-in-bi-47023.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47023. Tech Report: Query Google Maps Platform Geospatial Analytics in BigQuery with AI agents and skills
+        </a>
+        
+        <a href="tech-report-amtrust-sells-boca-office-building-to-florida-peninsu-46662.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46662. Tech Report: AmTrust Sells Boca Office Building to Florida Peninsula Firms for $18 Million
+        </a>
+        
+        <a href="tech-report-ledger-traces-bitcoin-taproot-flaw-to-random-number-b-45560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #45560. Tech Report: Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System
+        </a>
+        
+        <a href="tech-report-from-clicks-to-code-ai-powered-building-for-salesforc-44326.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #44326. Tech Report: From Clicks to Code: AI-Powered Building for Salesforce Admins and Developers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

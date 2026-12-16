@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products</title>
+    <meta name="description" content="Industry observers note that think of an upload link as a drop slot: a customer can slide a single document into a company’s storage, but should never be a">
+    <meta name="keywords" content="security, uncovers, pickbucket, flaw, compatible, storage">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/act-security-uncovers-pickbucket-flaw-in-30-s3-compatible-storage-47028.html">
+    <meta property="og:title" content="Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products">
+    <meta property="og:description" content="Industry observers note that think of an upload link as a drop slot: a customer can slide a single document into a company’s storage, but should never be a">
+    <meta property="og:image" content="https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/act-security-uncovers-pickbucket-flaw-in-30-s3-compatible-storage-47028.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products", "image": ["https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp"], "datePublished": "2026-12-15T14:00:18+00:00", "dateModified": "2026-12-16T06:03:46.490175", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/act-security-uncovers-pickbucket-flaw-in-30-s3-compatible-storage-47028.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products", "item": "https://railfansday.github.io/artikelsemuanew/artikel/act-security-uncovers-pickbucket-flaw-in-30-s3-compatible-storage-47028.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that think of an upload link as a drop slot: a customer can slide a single document into a company’s storage, but should never be able to reach in and pull anything out. Cybersecurity company Act Security, which maps what is actually reachable inside an organization’s cloud a"}}, {"@type": "Question", "name": "What are the key details about Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products?", "acceptedAnswer": {"@type": "Answer", "text": "The tech giant’s researchers named the problem PickBucket and found it in more than 30 storage products that copy the way Amazon Web Services’ Simple Storage Service (AWS S3) works, including MinIO, Supabase Storage and the cloud providers CoreWeave, Lambda and Gcore."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T14:00:18+00:00">
+    <meta property="article:modified_time" content="2026-12-16T06:03:46.490175">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products">
+    <meta name="twitter:description" content="Industry observers note that think of an upload link as a drop slot: a customer can slide a single document into a company’s storage, but should never be a">
+    <meta name="twitter:image" content="https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products</h1>
+        <div class="meta-line">🌐 Source: <strong>Helpnetsecurity</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 5 min read (1054 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products%20https://railfansday.github.io/artikelsemuanew/artikel/act-security-uncovers-pickbucket-flaw-in-30-s3-compatible-storage-47028.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products&url=https://railfansday.github.io/artikelsemuanew/artikel/act-security-uncovers-pickbucket-flaw-in-30-s3-compatible-storage-47028.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that think of an upload link as a drop slot: a customer can slide a single document into a company’s storage, but should never be able to reach in and pull anything out.</li><li style='margin-bottom:6px;'>The tech giant’s researchers named the problem PickBucket and found it in more than 30 storage products that copy the way Amazon Web Services’ Simple Storage Service (AWS S3) works, including MinIO, Supabase Storage and the cloud providers CoreWeave, Lambda and Gcore.</li><li style='margin-bottom:6px;'>Industry observers note that act Security privately alerted the affected vendors in September 2026.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-47028"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-47028"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-47028"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Act Security uncovers PickBucket flaw in 30+ S3-compatible storage products" loading="lazy" src="https://img.helpnetsecurity.com/wp-content/uploads/2024/11/28150559/hns-large_logo.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-47028">Industry observers note that think of an upload link as a drop slot: a customer can slide a single document into a company’s storage, but should never be able to reach in and pull anything out. Cybersecurity company Act Security, which maps what is actually reachable inside an organization’s cloud and helps remove access that goes too far, has shown that on many storage systems, that slot worked in both directions.</p>
+<p>The tech giant’s researchers named the problem PickBucket and found it in more than 30 storage products that copy the way Amazon Web Services’ Simple Storage Service (AWS S3) works, including MinIO, Supabase Storage and the cloud providers CoreWeave, Lambda and Gcore.</p>
+<p>Industry observers note that act Security privately alerted the affected vendors in September 2026. According to the company, the work has produced five CVEs, the public identifiers used to track security flaws (Common Vulnerabilities and Exposures), and more than a dozen projects have shipped fixed versions. A few products still have no fix. Amazon’s own S3 service rejects the request that makes the attack work.</p>
+<p>Many apps let people upload files, such as documents, photos or spreadsheets, without sending those files through the app’s own servers. To make that possible, the app creates a presigned upload URL. The app’s server signs the link using its own storage key, which carries the app’s storage permissions, and hands the link to the user. The signature is meant to lock the link to one file in one storage location, or bucket.</p>
+<p>Recent findings suggest that the arrangement is efficient, and it is meant to be narrow. It also means that the person holding the link is, for a brief moment, acting with the authority of the app’s storage key. That detail is where PickBucket finds its opening.</p>
+<p>It has been revealed that S3 includes a feature called CopyObject that copies one stored file into another location. A copy request looks almost exactly like an upload, using the same kind of request and the same link. The only difference is a single label attached to the request, known as the x-amz-copy-source header, which names the existing file to copy.</p>
+<p>Act Security found that an attacker could take a legitimate upload link and simply add that label, naming a private file they wanted. In the firm’s illustration, a link signed only for one user’s profile photo was pointed at a payroll file in a folder named internal-secrets. On vulnerable systems, the link’s signature protected only the address it was sent to, and the system never checked the extra label.</p>
+<p>PickBucket request adding the x-amz-copy-source header to a presigned upload URL.</p>
+<p>Sources indicate that in the organization’s example, the system replied that the request succeeded and copied a file called payroll.csv into the attacker’s own upload space. The copy ran with the full permissions of the key that signed the link. The attacker could then download the file as easily as anything they had uploaded themselves.</p>
+<p id="sec-mid-47028">AWS S3 rejects the request with 403 AccessDenied while an S3-compatible server returns 200 OK.</p>
+<p>How much an attacker could reach depended on that key. Act Security reports that the exposure could cover an entire bucket or extend into other buckets, wherever the signing key had access.</p>
+<p>In a recent development, why would so many products miss the same check? Act Security points out that S3 has no formal rulebook, the kind of official standard that spells out what a server must refuse. Companies building S3-compatible storage work from Amazon’s documentation, which is written for the apps sending requests, and then test against real apps. Those apps almost never send the unprotected label PickBucket relies on, so routine testing rarely exposed the gap.</p>
+<p>The largest affected product is MinIO, a storage server companies run on their own infrastructure, which has more than 1.8 billion pulls on Docker Hub. MinIO’s code for checking signatures is found in most of the other affected products, and eleven separately written code bases, in six programming languages, have the same gap. MinIO archived its open-source version in 2026 and moved development to AIStor, its closed-source commercial product, so the open-source server gets no patch and its fix comes through other groups that maintain copies of the code: Storj, pgsty Silo, Chainguard and otterio.</p>
+<p>Supabase Storage, used by every hosted and self-hosted Supabase project, carried the bug and is now fixed in version v1.89.10. Supabase, Ceph, OpenStack, RustFS and Storj all fixed the problem after Act Security’s September report. In Ceph and OpenStack Swift, the problem showed up in a related kind of upload link that accepted a similar copy label, X-Copy-From.</p>
+<p>Industry observers note that other products with fixes available include rclone serve s3, S3Proxy, lakeFS, Incus, the s3s software library, Pydio Cells and Appwrite, along with the MinIO copies from Storj, Silo, Chainguard and otterio. Still awaiting a fix are open-source MinIO itself, NooBaa within Red Hat OpenShift Data Foundation, the JuiceFS S3 gateway, CubeFS, libreFS and Samsung dss-minio. Act Security’s research lists the exact fixed version for each product where one exists.</p>
+<p>Industry observers note that the most practical finding for business leaders is that a basic access rule stopped the attack. On the same vulnerable MinIO server, Act Security limited the signing key so it could reach only one user’s folder. The attack was refused with a 403 error, and nothing was copied. The flaw was still there, but the tighter permissions kept it away from everyone else’s files.</p>
+<p>That result matters most for organizations using a product that has no fix yet. Act Security advises those teams to restrict the key behind their upload links to the access the upload actually needs.</p>
+<p>Sources indicate that executives do not need to read code to act on PickBucket. They can ask their technology teams whether any of the company’s apps let people upload files directly to storage, which storage product sits behind those uploads and whether it is on a fixed version. They can also ask how much data the key behind those upload links can reach, and whether it could be narrowed to just the folder each upload needs.</p>
+<p id="sec-end-47028">Act Security sums up the lesson in two parts: patching fixes this vulnerability, and cutting back excessive access limits how far an attacker can go when the next one appears.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-former-us-national-security-advisor-john-r-bolton-ii-sen-46207.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act</a></li><li><a href="ai-uncovers-hidden-bladder-cancer-warning-signs-years-before-diag-43566.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AI uncovers hidden bladder cancer warning signs years before diagnosis</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.helpnetsecurity.com/2026/12/15/act-security-pickbucket-flaw/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-from-lean-to-everyday-qa-formal-methods-for-technical-47029.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #47029. Tech Report: From Lean to everyday QA: Formal methods f</a></div>
+        <div><a href="if-ai-rapidly-automates-production-tasks-expensing-will-grow-the--47027.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #47027. If AI Rapidly Automates Production Tasks, Expensing Wil &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-former-us-national-security-advisor-john-r-bolton-ii-sen-46207.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46207. Breaking: Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act
+        </a>
+        
+        <a href="tech-report-presidents-choice-gluten-free-chicken-products-sold-a-47536.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47536. Tech Report: President's Choice gluten-free chicken products sold at Loblaw stores recalled across Canada
+        </a>
+        
+        <a href="breaking-canadas-enemies-are-escalating-ai-cyberattacks-posing-a--47473.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47473. Breaking: Canada's enemies are escalating AI cyberattacks, posing a national security threat, intelligence agency warns
+        </a>
+        
+        <a href="industry-news-why-hr-should-stop-launching-programs-and-start-bui-47436.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47436. Industry News: Why HR Should Stop Launching Programs And Start Building Products
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-47564.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47564. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-47563.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47563. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="taken-out-a-latest-mortgage-make-sure-you-dont-overlook-this-vita-47562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47562. Taken out a latest mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="the-budget-2026-the-key-announcements-for-business-owners-47561.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47561. The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="early-estate-planning-4-reasons-why-peace-of-mind-could-be-the-gr-47560.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47560. Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-47559.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47559. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="mexico-leaves-g20-without-us-trade-deal-amid-threat-of-fresh-pena-47558.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47558. Mexico leaves G20 without U.S. trade deal amid threat of fresh penalties</a></li><li style="margin-bottom:5px;"><a href="latest-update-driver-pleads-guilty-to-killing-former-flames-playe-47557.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47557. Latest Update: Driver pleads guilty to killing former Flames player Gaudreau and his brother in 2024 crash</a></li><li style="margin-bottom:5px;"><a href="latest-update-finding-the-right-quarterback-a-priority-for-latest-47556.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47556. Latest Update: Finding the right quarterback a priority for latest Redblacks regime</a></li><li style="margin-bottom:5px;"><a href="alberta-lowers-threshold-at-which-data-centres-must-provide-their-47555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47555. Alberta lowers threshold at which data-centres must provide their own power generation</a></li><li style="margin-bottom:5px;"><a href="canada-brazil-and-mexico-forming-group-to-counter-trumps-influenc-47554.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47554. Canada, Brazil and Mexico forming group to counter Trump&#x27;s influence</a></li><li style="margin-bottom:5px;"><a href="tech-report-five-key-dates-all-business-owners-need-to-mark-in-th-47553.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #47553. Tech Report: Five key dates all business owners need to mark in their calendars for 2027</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

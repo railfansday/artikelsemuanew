@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git activity charts from VS Code, and the metrics I stopped trusting along the way</title>
+    <meta name="description" content="Sources indicate that I wanted to see how work is distributed across the projects I deal with, and who works on each of them. Git has all of that informati">
+    <meta name="keywords" content="activity, charts, code, metrics, stopped, trusting">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/git-activity-charts-from-vs-code-and-the-metrics-i-stopped-trusti-49007.html">
+    <meta property="og:title" content="Git activity charts from VS Code, and the metrics I stopped trusting along the way">
+    <meta property="og:description" content="Sources indicate that I wanted to see how work is distributed across the projects I deal with, and who works on each of them. Git has all of that informati">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fn3n9ymyghpqry631mw83.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/git-activity-charts-from-vs-code-and-the-metrics-i-stopped-trusti-49007.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Git activity charts from VS Code, and the metrics I stopped trusting along the way", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fn3n9ymyghpqry631mw83.png"], "datePublished": "2026-12-16T17:11:21", "dateModified": "2026-12-16T17:13:33.989038", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/git-activity-charts-from-vs-code-and-the-metrics-i-stopped-trusti-49007.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Git activity charts from VS Code, and the metrics I stopped trusting along the way", "item": "https://railfansday.github.io/artikelsemuanew/artikel/git-activity-charts-from-vs-code-and-the-metrics-i-stopped-trusti-49007.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Git activity charts from VS Code, and the metrics I stopped trusting along the w?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that I wanted to see how work is distributed across the projects I deal with, and who works on each of them. Git has all of that information, but not in a shape you can look at. [OPTIONAL, your call: Then I took the first charts to a meeting with management and found that they didn'"}}, {"@type": "Question", "name": "What are the key details about Git activity charts from VS Code, and the metrics I stopped trusting along the w?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, the result is git-activity-reports: a couple of Bash collectors that read git log, two Python scripts that draw the charts, and now a VS Code extension that runs them for you. This article covers how the pieces fit, what the charts can and can't tell you, the metrics I ended"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T17:11:21">
+    <meta property="article:modified_time" content="2026-12-16T17:13:33.989038">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Git activity charts from VS Code, and the metrics I stopped trusting along the way">
+    <meta name="twitter:description" content="Sources indicate that I wanted to see how work is distributed across the projects I deal with, and who works on each of them. Git has all of that informati">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fn3n9ymyghpqry631mw83.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Git activity charts from VS Code, and the metrics I stopped trusting along the way</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 12 min read (2378 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Git activity charts from VS Code, and the metrics I stopped trusting along the way%20https://railfansday.github.io/artikelsemuanew/artikel/git-activity-charts-from-vs-code-and-the-metrics-i-stopped-trusti-49007.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Git activity charts from VS Code, and the metrics I stopped trusting along the way&url=https://railfansday.github.io/artikelsemuanew/artikel/git-activity-charts-from-vs-code-and-the-metrics-i-stopped-trusti-49007.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that I wanted to see how work is distributed across the projects I deal with, and who works on each of them.</li><li style='margin-bottom:6px;'>In a recent development, the result is git-activity-reports: a couple of Bash collectors that read git log, two Python scripts that draw the charts, and now a VS Code extension that runs them for you.</li><li style='margin-bottom:6px;'>All screenshots come from synthetic repositories with fictional authors.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-49007"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-49007"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-49007"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Git activity charts from VS Code, and the metrics I stopped trusting along the way" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fn3n9ymyghpqry631mw83.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-49007">Sources indicate that I wanted to see how work is distributed across the projects I deal with, and who works on each of them. Git has all of that information, but not in a shape you can look at. [OPTIONAL, your call: Then I took the first charts to a meeting with management and found that they didn't answer the questions asked there.].</p>
+<p>In a recent development, the result is git-activity-reports: a couple of Bash collectors that read git log, two Python scripts that draw the charts, and now a VS Code extension that runs them for you. This article covers how the pieces fit, what the charts can and can't tell you, the metrics I ended up trusting less than I expected, and a few things I learned while turning shell scripts into an extension.</p>
+<p>All screenshots come from synthetic repositories with fictional authors.</p>
+<p>There are two independent variants, one for a single repository and one for many, and they share the same shape: a Bash collector writes JSON to stdout, a Python plotter reads it from stdin and writes a PNG.</p>
+<p>The JSON in the middle is the only contract between the two stages, so I can save it and redraw later without touching the repositories again. Each collector runs a single git log per repository and aggregates in awk. The first version ran one git log per day per author: about 2,200 invocations for eight months and ten authors.</p>
+<p>According to recent reports, the multi-repository report answers one question: where does the activity go, project by project and over time, and who works on each project. The single-repository report answers a different one: what happened in this repository during a period. They share a data format and the author aliases, but I think of them as two tools.</p>
+<p>According to recent reports, they count commits, changed lines and days with activity. That is quantity. A day spent on a hard bug and a day spent on a mechanical rename both count as one active day, and nothing in the charts says how good the result was.</p>
+<p>Industry observers note that they also can't see work that never becomes a commit. In my tech giant a good part of the job is activating services for a customer or migrating a database from one system to another. None of that leaves a trace in git, so none of it appears here.</p>
+<p>For the same reasons I don't use the numbers to rank people. LeadDev and Haystack both argue that lines of code and commit frequency are easy to game and say little about value, and after reading them I agree. They are opinion pieces, not studies, so I take them as arguments.</p>
+<p>Industry observers note that the charts follow from that. Authors are always in alphabetical order, never sorted by volume. The per-author view is a presence matrix, one cell per day, week or month, instead of bars with totals, and the summary table is per repository or per project, not per person. At the bottom of each report a box claims what the charts can't see: quantity, not quality or difficulty, work that doesn't go through commits, absences and holidays. The one exception to the ordering is ownership, the lines each author owns according to git blame, which is sorted by size because it answers a different question: how much of the code depends on one person.</p>
+<p>The questions I hear most are these. Are we working well? What are the problems? Would hiring more people fix them? Could people take on more responsibility? Why do we keep going back to projects whose requirements were never settled at the start?</p>
+<p>It has been revealed that git history answers almost none of them. It can show how thin the work is spread, which projects have a single active author, how the rhythm changes from one period to the next. It indicates nothing about whether another hire would help, and I would distrust any chart that claimed to. Counting commits to argue that people could do more is the use I like least, because that number is the easiest to inflate.</p>
+<p>A frame that fits those questions better is DORA's. According to dora.dev there are five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate. They are "meant to be applied at the application or service level", and the same page says the goal is "to improve your team's performance over time, not to compete against other teams or organizations". It also warns about turning them into targets, citing Goodhart's law.</p>
+<p>Recent findings suggest that from git history I get only the starting point of change lead time: the commit. Where the change ends up running, and whether it caused an incident, is recorded somewhere else, and I don't collect it. I'm not planning to. I mention DORA to be clear that these charts are a partial answer to bigger questions.</p>
+<p>It has been revealed that I thought about counting how often a project is picked up again after a pause, as a sign of unstable requirements. I dropped the idea. Many of our projects stay untouched for months and then get a single change, which more often means the software is stable. The case I would worry about is another one: the same functionality changed again and again soon after delivery, because it was analyzed badly at the start. Git can show repeated changes to the same files in a short time, but it can't tell a bug from a changed requirement. [I haven't built it, and I would measure it on real repositories before trusting it.].</p>
+<p>Industry observers note that similar tools rarely say why they exist. gitinspector was written to collect statistics from student projects in a university course and, in its README's words, "is used as a grading aid by universities worldwide". git-fame can estimate person-hours "based on author times" and recommends a .mailmap when one person appears under several names, the same problem I solved with aliases. git-quick-stats says that extracting this information from git "is not always trivial". [My guess: most of these start from a question about people, who did what and when. I wrote this section partly to say that I don't want mine used that way.].</p>
+<p>There is no single number for "how much work". The report reveals three metrics, ordered by how reliable they are rather than by how impressive they look:.</p>
+<p>I also had a composite index, and I took it out. It was the part of the report that looked most like a score, and a score invites a ranking. Before it went it taught me three things that I still find useful.</p>
+<p>Its last form was a sum, not a product:.</p>
+<p>It used to be ln(added) × ln(files). With a product, a day with only deletions scored zero, and a find-and-replace across 100 files scored about 6.7 times a deep fix in one file. With the sum, that ratio is about 1.4.</p>
+<p id="sec-mid-49007">The cap was applied per day. I first applied it to the total of the whole period, and it saturated for everyone: the index ended up measuring only the number of files touched.</p>
+<p>The cap value itself turned out to depend on how people write code. I set it to 1,000 lines in January 2026. When I measured again in August 2026, on repositories where we use AI coding assistants, 1,000 was the 90th percentile of daily churn: it was cutting normal days, not outliers. One real commit with 336 files and about 22,000 lines of churn ("CRUD for all the tables") was legitimate work, not noise. I raised the cap to 15,000, the observed 99th percentile. The cap left with the index, so churn in the charts has no cap at all and an extreme day indicates up in full.</p>
+<p>Every one of these produced plausible-looking charts with wrong numbers, which is the dangerous kind of bug.</p>
+<p>In a recent development, --author matches a substring. With authors "Luca" and "Luca Bianchi", git log --author=Luca returns the commits of both, so Luca got credit for Luca Bianchi's work. The collectors now match the author name exactly, after the single git log.</p>
+<p>--since and --until filter on the committer date, which a rebase rewrites. A commit written in March and rebased in May demonstrates up in May. The collectors bucket by author date instead: they start --since 31 days earlier, have no --until, and filter the exact period in awk, because git can't filter by author date.</p>
+<p>Industry observers note that pathspec exclusions broke rename detection. For a long time the collectors excluded node_modules/, dist/, vendor/, lock files and an old/ folder from git log. Then I found a file whose real diff was 431 lines reported as 6,001. When a file is renamed and modified, and the source of the rename falls under an excluded directory while the destination doesn't, git no longer sees the "before" and counts the whole destination as latest. One working day went from 2,066 to 19,973 lines of churn. I removed all exclusions. Churn now counts generated and vendored code too, which is the main reason it sits last in the list above.</p>
+<p>Recent findings suggest that author aliases must be applied before aggregating. The same person often commits with two identities (work laptop, home laptop, a typo in user.name). Mapping them with a git-activity-aliases.json file in the plotter, after computing metrics per identity, gave one developer a score about 1.5 times higher than with a single identity. The mapping now happens in the collectors, on raw data. Aliases can be keyed by email as well as by name, and the collectors honor the repository's .mailmap. I don't merge identities by matching emails alone: shared and noreply addresses would merge people who aren't the same.</p>
+<p>One limit I couldn't fix: commits created by squash or rebase merges have a single parent, so --no-merges keeps them, and they attribute other people's work to whoever merged. In one real repository that was a single commit of 139,719 lines. The charts can't tell, so I mention it in the documentation.</p>
+<p>The extension contains no analysis logic. It finds the Git repositories in the workspace, runs the same collector and plotter, and shows the PNG in a panel. From the Command Palette there are three commands: Analyze Current Project, Analyze Whole Workspace (Multi-Repo) and Analyze My Work.</p>
+<p>Analyze My Work filters the same reports to one person. The identity comes from the git-activity.author setting or, when that is empty, from git config user.email of the repository, and in a workspace with several repositories it asks whether to look at the current project or all of them. With a filter active the ownership panel is skipped, because it would show everyone else.</p>
+<p>A few decisions that took more than one attempt:.</p>
+<p>Industry observers note that the scripts ship inside the .vsix. vsce package only packages files inside the extension folder, and my scripts live one level up. The first version therefore also required the project's .deb package, so installing the extension meant installing two things. Now a prepublish step copies the four scripts into a bundled/ folder, and the extension looks there first.</p>
+<p>It has been revealed that there is no shell in between. The extension spawns the collector and the plotter as two processes and connects stdout to stdin itself. That avoids quoting paths and dates inside a bash -c string. It also means doing by hand what the shell did for free. If the plotter dies early, writing to its stdin raises EPIPE, and without an error handler on that stream it becomes an uncaught exception in the extension host. The extension also waits for both processes, because a failing collector is still a failure even if the plotter exits with 0.</p>
+<p>In a recent development, the PNG doesn't go into the repository. It used to land in the analyzed repository and show up in git status as an untracked file. Now a single-repository report goes to the extension's storage folder, a multi-repository report goes to the workspace folder, and a setting overrides both. A notification shows the path, with Save as… and Show in folder.</p>
+<p>It refuses untrusted workspaces. It runs Bash and Python on whatever is in the workspace, so package.json declares that untrusted and virtual workspaces are not supported.</p>
+<p>It has been revealed that it speaks two languages. The plotters started with Italian labels only. Now the text in the charts is English or Italian. On the command line the language comes from --lang, then GIT_ACTIVITY_LANG, then the system locale. In VS Code it follows the display language of the editor. Command titles and messages are localized with vscode.l10n.</p>
+<p>Recent findings suggest that it needs Bash, GNU date, Git, and Python 3 with pandas and matplotlib. On Linux that's usually there already. On macOS the system date is the BSD one and doesn't accept relative dates like 30 days ago, so you need GNU coreutils; I haven't tested it on a Mac. Native Windows is not supported. With the WSL extension of VS Code it should work, since everything runs on the Linux side, but I haven't tried it yet.</p>
+<p>Industry observers note that I considered rewriting the collectors in Python, which would remove Bash, awk and GNU date and make Windows and macOS straightforward. It's a significant change on code that encodes several measured fixes, so I'll do it only if people actually ask for it.</p>
+<p>Sources indicate that everything is on GitHub. There are two ways to use it, and they don't depend on each other:.</p>
+<p>Either way you need Git, Bash with GNU date, and Python 3 with pandas and matplotlib (sudo apt install python3-pandas python3-matplotlib on Debian and Ubuntu). The extension isn't on the Marketplace: it doesn't run on native Windows, and I'd rather not offer it where most people would install it and find it broken. A .vsix installed by hand doesn't update itself, so check the releases page for new versions.</p>
+<p id="sec-end-49007">If the numbers look wrong on your repositories, or you'd use it on Windows without WSL, open an problem: that's the feedback that decides what I work on next.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ryan-montgomery-is-chasing-a-world-record-and-redefining-ultrarun-46294.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Ryan Montgomery Is Chasing a World Record, and Redefining Ultrarunning Along the Way</a></li><li><a href="breaking-the-ai-reputation-disaster-when-generative-summaries-con-47415.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: The AI Reputation Disaster: When Generative Summaries Contradict Native Review Metrics</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/minnogit/git-activity-charts-from-vs-code-and-the-metrics-i-stopped-trusting-along-the-way-46fl" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="monkeyai-billing-filters-charge-is-not-a-category-49008.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #49008. MonkeyAI Billing Filters: Charge Is Not a Category</a></div>
+        <div><a href="tech-report-tokenizers-v100-faster-correct-everywhere-49006.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #49006. Tech Report: tokenizers v1.0.0: Faster. Correct. Everyw &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ryan-montgomery-is-chasing-a-world-record-and-redefining-ultrarun-46294.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46294. Ryan Montgomery Is Chasing a World Record, and Redefining Ultrarunning Along the Way
+        </a>
+        
+        <a href="why-engineers-should-stop-reviewing-every-line-of-code-49701.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49701. Why Engineers Should Stop Reviewing Every Line Of Code
+        </a>
+        
+        <a href="oracle24shell-cve-2026-127507-frequently-asked-questions-about-re-49616.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49616. Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database
+        </a>
+        
+        <a href="salesforce-named-a-leader-in-the-2026-gartner-magic-quadrant-for--49605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49605. Salesforce Named a Leader in the 2026 Gartner® Magic Quadrant™ for AI-Augmented Low-Code Application Platforms
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-49797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49797. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-49796.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49796. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-49795.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49795. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-49794.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49794. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-49793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49793. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-49792.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49792. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="industry-news-in-a-world-full-of-noise-who-is-worth-listening-to-49791.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49791. Industry News: In a world full of noise, who is worth listening to?</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-a-mindset-change-is-needed-to-achieve-regulatory--49790.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49790. Tech Report: Why a mindset change is needed to achieve regulatory readiness</a></li><li style="margin-bottom:5px;"><a href="industry-news-bts-400m-talktalk-takeover-cleared-by-government-de-49789.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49789. Industry News: BT’s £400m TalkTalk takeover cleared by government despite concerns by rivals</a></li><li style="margin-bottom:5px;"><a href="breaking-lean-22-player-roster-underscores-canadian-junior-hockey-49788.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49788. Breaking: Lean 22-player roster underscores Canadian junior hockey team&#x27;s faith in 16-year-old Schultz</a></li><li style="margin-bottom:5px;"><a href="four-us-states-sue-american-chinese-ai-giants-seek-order-to-block-49787.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49787. Four U.S. states sue American, Chinese AI giants, seek order to block new systems without oversight</a></li><li style="margin-bottom:5px;"><a href="mrzov-scores-twice-in-shootout-as-charge-defeat-sea-lions-49786.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49786. Mrázová scores twice in shootout as Charge defeat Sea Lions</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

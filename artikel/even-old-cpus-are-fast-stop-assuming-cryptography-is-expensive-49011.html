@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even old CPUs are fast. Stop assuming cryptography is expensive</title>
+    <meta name="description" content="I recently came across an article by Sylvain Kerkour entitled Modern CPUs are fast, don't listen to cryptographic advice from 2015. The premise is straight">
+    <meta name="keywords" content="even, cpus, fast, stop, assuming, cryptography">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive-49011.html">
+    <meta property="og:title" content="Even old CPUs are fast. Stop assuming cryptography is expensive">
+    <meta property="og:description" content="I recently came across an article by Sylvain Kerkour entitled Modern CPUs are fast, don't listen to cryptographic advice from 2015. The premise is straight">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive-49011.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Even old CPUs are fast. Stop assuming cryptography is expensive", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-16T09:04:45", "dateModified": "2026-12-16T17:13:34.819659", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive-49011.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Even old CPUs are fast. Stop assuming cryptography is expensive", "item": "https://railfansday.github.io/artikelsemuanew/artikel/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive-49011.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Even old CPUs are fast. Stop assuming cryptography is expensive?", "acceptedAnswer": {"@type": "Answer", "text": "I recently came across an article by Sylvain Kerkour entitled Modern CPUs are fast, don't listen to cryptographic advice from 2015. The premise is straightforward: modern processors are sufficiently powerful that some of the traditional performance arguments against stronger cryptography no longer h"}}, {"@type": "Question", "name": "What are the key details about Even old CPUs are fast. Stop assuming cryptography is expensive?", "acceptedAnswer": {"@type": "Answer", "text": "The author provides a handful of benchmarks to support his argument. Interesting stuff, but it made me wonder: how modern does a modern CPU actually need to be?"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T09:04:45">
+    <meta property="article:modified_time" content="2026-12-16T17:13:34.819659">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Even old CPUs are fast. Stop assuming cryptography is expensive">
+    <meta name="twitter:description" content="I recently came across an article by Sylvain Kerkour entitled Modern CPUs are fast, don't listen to cryptographic advice from 2015. The premise is straight">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Even old CPUs are fast. Stop assuming cryptography is expensive</h1>
+        <div class="meta-line">🌐 Source: <strong>Xpil</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 7 min read (1395 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Even old CPUs are fast. Stop assuming cryptography is expensive%20https://railfansday.github.io/artikelsemuanew/artikel/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive-49011.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Even old CPUs are fast. Stop assuming cryptography is expensive&url=https://railfansday.github.io/artikelsemuanew/artikel/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive-49011.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I recently came across an article by Sylvain Kerkour entitled Modern CPUs are fast, don't listen to cryptographic advice from 2015.</li><li style='margin-bottom:6px;'>The author provides a handful of benchmarks to support his argument.</li><li style='margin-bottom:6px;'>As it happens, I have a reasonably powerful yet almost ancient workstation under my desk.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-49011"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-49011"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-49011"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Even old CPUs are fast. Stop assuming cryptography is expensive" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-49011">I recently came across an article by Sylvain Kerkour entitled Modern CPUs are fast, don't listen to cryptographic advice from 2015. The premise is straightforward: modern processors are sufficiently powerful that some of the traditional performance arguments against stronger cryptography no longer hold water.</p>
+<p>The author provides a handful of benchmarks to support his argument. Interesting stuff, but it made me wonder: how modern does a modern CPU actually need to be?</p>
+<p>As it happens, I have a reasonably powerful yet almost ancient workstation under my desk. So I decided to run a few benchmarks of my own.</p>
+<p>The machine is an tiny little black box sitting under my desk, with the following specifications:.</p>
+<p>Recent findings suggest that the Xeon Gold 6134 was released in 2017. In other words, the silicon doing the heavy lifting will be a decade old in about a month.</p>
+<p>According to recent reports, all the tests were performed using the standard openssl speed command. No custom compilation, no exotic compiler flags, no GPU acceleration, no hand-crafted assembly. Just the version of OpenSSL supplied with the operating system.</p>
+<p>Let's start with symmetric encryption.</p>
+<p>The results, in MB/s, on a single CPU core:.</p>
+<p>Industry observers note that unlike Kerkour's x86 benchmark, where AES-256 actually came out slightly ahead of AES-128, my results show a measurable performance penalty, particularly for larger blocks. This is hardly surprising. AES-128 performs ten encryption rounds, whereas AES-256 performs fourteen. As the block size increases, the fixed overhead of each operation becomes relatively less significant, and the extra rounds become more apparent. Still, we are talking about nearly 3.7 gigabytes of authenticated encryption per second, on a single core of a processor released in 2017.</p>
+<p>Unless you are designing something with rather unusual throughput requirements, this is unlikely to be your bottleneck.</p>
+<p>Since my PC has sixteen physical cores and thirty-two hardware threads, it would be rude not to use them.</p>
+<p>Here are the aggregate results, again in MB/s:.</p>
+<p>It has been revealed that there is an interesting little subplot here concerning Hyper-Threading. The throughput improvement when going from sixteen to thirty-two workers is heavily dependent on the block size:.</p>
+<p>Sources indicate that with larger blocks, the physical cores are presumably already keeping their relevant execution units sufficiently busy, leaving progressively less room for simultaneous multithreading to improve things. I did not explicitly pin the workers to individual physical cores, so this is not a controlled SMT experiment, but the pattern is quite pronounced.</p>
+<p>The headline figure is nevertheless rather amusing: 56.3 GB/s of AES-256-GCM throughput.</p>
+<p>Sources indicate that that's roughly 450 gigabits per second. At that rate, encrypting a terabyte of data would take less than eighteen seconds.</p>
+<p>My storage subsystem would have a few things to say about it, as would the memory subsystem and whatever application was orchestrating the whole operation. OpenSSL is repeatedly processing relatively small buffers, not streaming terabytes of actual data. Which, incidentally, is precisely the point. In many real-world scenarios, something else becomes the bottleneck long before cryptography does.</p>
+<p>This is where things start getting slightly counterintuitive.</p>
+<p>Industry observers note that interesting! On this particular combination of hardware and software, P-521 is actually faster than P-384 when performing an ECDH shared secret derivation. We go from approximately 192 bits of classical security to approximately 256 bits, and the CPU rewards us by finishing the operation sooner.</p>
+<p>One possible contributing factor is the rather elegant mathematical structure of the prime underlying P-521:.</p>
+<p>This is a Mersenne prime. Modular reduction with such a prime can be implemented particularly efficiently. P-384 also uses a prime designed to facilitate efficient arithmetic, although its structure is somewhat more complicated. Without examining and profiling the actual OpenSSL implementation, I cannot establish exactly what causes the performance inversion. But at least I can measure it.</p>
+<p id="sec-mid-49011">Out of curiosity, I extended the benchmark to include a few other popular curves.</p>
+<p>Note: a second benchmark confirmed the earlier result, with less than 2% variation for either P-384 or P-521.</p>
+<p>Poor old P-384 finds itself in a rather unfortunate position. Both X448 and P-521 offer higher theoretical classical security while outperforming it on my machine. X25519, meanwhile, is ridiculously fast. The relationship between cryptographic strength and computational cost is clearly not a particularly straightforward one. The mathematical design of an algorithm and the quality of its implementation matter at least as much as the size of its parameters.</p>
+<p>I must admit that, before running the next benchmark, I had a vague assumption that post-quantum cryptography would be computationally expensive. I had never actually measured it, which, considering the subject of this article, is slightly embarrassing.</p>
+<p>OpenSSL supports ML-KEM, a lattice-based key encapsulation mechanism standardised by NIST in 2024, in three parameter sets.</p>
+<p>Those numbers are considerably larger than I expected.</p>
+<p>Converted into the time domain:.</p>
+<p>It has been revealed that now, comparing ECDH with ML-KEM is not entirely straightforward. They are different cryptographic mechanisms, involving different operations on either side of the connection.</p>
+<p>However, we can compare the combined CPU time required for all three ML-KEM operations against the time required for just one ECDH shared secret derivation.</p>
+<p>According to recent reports, note that this comparison is deliberately generous to classical cryptography. It excludes ECDH key generation and the shared secret derivation that must be performed by the other participant. And yet, even under these conditions, the strongest variant of ML-KEM outperforms P-384, P-521 and X448. My almost ten-year-old CPU can generate an ML-KEM-1024 key pair, encapsulate a shared secret and decapsulate it in roughly one five-thousandth of a second of combined CPU time.</p>
+<p>So much for computationally expensive post-quantum cryptography.</p>
+<p>The price we pay for ML-KEM becomes more apparent when we look at the amount of data being exchanged.</p>
+<p>An X25519 public key, by comparison, occupies a grand total of 32 bytes.</p>
+<p>This is where things like network latency, packet fragmentation, MTU limits, memory requirements and protocol design enter the picture. The CPU may be perfectly happy with the latest algorithms, but the rest of the infrastructure still needs to accommodate them. There are also considerations around interoperability, implementation maturity, side-channel resistance and certification. And, of course, benchmarking key encapsulation tells us nothing about the performance of post-quantum digital signatures. Nor should we confuse larger elliptic curves with quantum resistance. A sufficiently capable quantum computer running Shor's algorithm would threaten P-521 just as fundamentally as it would threaten P-256.</p>
+<p>Industry observers note that cryptography is a complicated business, and a few performance benchmarks are not sufficient grounds for making sweeping architectural decisions. They are, however, quite sufficient grounds for questioning some old assumptions.</p>
+<p>Imagine a hybrid key establishment mechanism combining X25519 and ML-KEM-768 for maximum resilience. Based on above benchmarks, the combined CPU time across both participants would look roughly like this:.</p>
+<p>It has been revealed that this is not a complete handshake benchmark. It excludes X25519 key generation, authentication, key derivation and other protocol overheads. Nevertheless, we are talking about a fraction of a millisecond of CPU time for the listed cryptographic operations. Compare that with the time it takes a packet to travel from Ireland to a server somewhere in continental Europe. Or the time it takes a typical web application to execute a database query.</p>
+<p>Suddenly, the cryptography doesn't look particularly expensive.</p>
+<p>Kerkour's article argues that modern CPUs are fast and that cryptographic advice from 2015 deserves revisiting. I'd go one step further: even some decidedly unmodern CPUs are fast enough to make many of those historical performance considerations largely irrelevant. My workstation, based on processors released in 2017, can perform authenticated AES-256 encryption at over 56 GB/s, derive thousands of elliptic curve shared secrets per second per core, and perform tens of thousands of individual post-quantum cryptographic operations per second per core.</p>
+<p>Stronger cryptography is not always slower. Post-quantum cryptography is not necessarily computationally expensive. And the fastest algorithm is not necessarily the one with the smallest parameters.</p>
+<p>Recent findings suggest that none of this means that we should blindly choose the largest available cryptographic parameters. AES-128 and X25519 remain perfectly sensible choices in many contexts. Security, compatibility, bandwidth, implementation quality and the actual threat model all deserve consideration. But if CPU performance is your principal argument against stronger cryptography, perhaps it's worth spending five minutes with openssl speed before making that argument.</p>
+<p id="sec-end-49011">Sources indicate that spodobało się? Być może warto przeczytać:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-philippines-nears-halfway-mark-of-10-gw-fast-track--49499.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Philippines nears halfway mark of 10 GW fast-track power program</a></li><li><a href="industry-news-the-hidden-cost-of-deciding-fast-why-leaders-misrea-49432.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: The hidden cost of deciding fast: why leaders misread their own pressure</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://xpil.eu/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="our-ai-app-builder-has-to-prove-each-feature-works-on-a-working-a-49012.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #49012. Our AI app builder has to prove each feature works. On </a></div>
+        <div><a href="github-tightens-security-for-development-workflows-but-threats-pe-49010.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #49010. GitHub Tightens Security for Development Workflows, but &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-lean-22-player-roster-underscores-canadian-junior-hockey-49788.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49788. Breaking: Lean 22-player roster underscores Canadian junior hockey team's faith in 16-year-old Schultz
+        </a>
+        
+        <a href="why-engineers-should-stop-reviewing-every-line-of-code-49701.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49701. Why Engineers Should Stop Reviewing Every Line Of Code
+        </a>
+        
+        <a href="latest-update-the-global-fight-against-data-centers-is-our-chance-49674.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49674. Latest Update: The Global Fight Against Data Centers Is Our Chance to Stop the AI Juggernaut
+        </a>
+        
+        <a href="as-democrats-plot-to-regulate-ai-like-nukes-major-turf-war-erupts-49657.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49657. As Democrats Plot To Regulate AI Like Nukes, Major Turf War Erupts Before They Even Take Power
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-49797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49797. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-49796.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49796. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-49795.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49795. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="could-changes-to-the-triple-lock-affect-your-retirement-from-2030-49794.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49794. Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-49793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49793. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-49792.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49792. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="industry-news-in-a-world-full-of-noise-who-is-worth-listening-to-49791.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49791. Industry News: In a world full of noise, who is worth listening to?</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-a-mindset-change-is-needed-to-achieve-regulatory--49790.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49790. Tech Report: Why a mindset change is needed to achieve regulatory readiness</a></li><li style="margin-bottom:5px;"><a href="industry-news-bts-400m-talktalk-takeover-cleared-by-government-de-49789.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49789. Industry News: BT’s £400m TalkTalk takeover cleared by government despite concerns by rivals</a></li><li style="margin-bottom:5px;"><a href="breaking-lean-22-player-roster-underscores-canadian-junior-hockey-49788.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49788. Breaking: Lean 22-player roster underscores Canadian junior hockey team&#x27;s faith in 16-year-old Schultz</a></li><li style="margin-bottom:5px;"><a href="four-us-states-sue-american-chinese-ai-giants-seek-order-to-block-49787.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49787. Four U.S. states sue American, Chinese AI giants, seek order to block new systems without oversight</a></li><li style="margin-bottom:5px;"><a href="mrzov-scores-twice-in-shootout-as-charge-defeat-sea-lions-49786.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #49786. Mrázová scores twice in shootout as Charge defeat Sea Lions</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

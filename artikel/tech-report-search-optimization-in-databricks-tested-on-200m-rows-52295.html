@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Search Optimization in Databricks: Tested on 200M Rows</title>
+    <meta name="description" content="Searching a large log table for one phrase usually means reading every file, even when the phrase appears in a tiny part of the data. Search optimization i">
+    <meta name="keywords" content="tech, search, optimization, databricks, tested, rows">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-search-optimization-in-databricks-tested-on-200m-rows-52295.html">
+    <meta property="og:title" content="Tech Report: Search Optimization in Databricks: Tested on 200M Rows">
+    <meta property="og:description" content="Searching a large log table for one phrase usually means reading every file, even when the phrase appears in a tiny part of the data. Search optimization i">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F66jmzuyo6jfzdj8ppe1m.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-search-optimization-in-databricks-tested-on-200m-rows-52295.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Search Optimization in Databricks: Tested on 200M Rows", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F66jmzuyo6jfzdj8ppe1m.png"], "datePublished": "2026-12-17T05:14:31", "dateModified": "2026-12-17T05:23:07.369070", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-search-optimization-in-databricks-tested-on-200m-rows-52295.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Search Optimization in Databricks: Tested on 200M Rows", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-search-optimization-in-databricks-tested-on-200m-rows-52295.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Search Optimization in Databricks: Tested on 200M Rows?", "acceptedAnswer": {"@type": "Answer", "text": "Searching a large log table for one phrase usually means reading every file, even when the phrase appears in a tiny part of the data. Search optimization in Databricks builds an index on a text column so that a query can skip files that cannot match. I built a 200-million-row table, ran eight kinds "}}, {"@type": "Question", "name": "What are the key details about Tech Report: Search Optimization in Databricks: Tested on 200M Rows?", "acceptedAnswer": {"@type": "Answer", "text": "Everything here was tested on a serverless SQL warehouse, Databricks SQL 2026.48."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T05:14:31">
+    <meta property="article:modified_time" content="2026-12-17T05:23:07.369070">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Search Optimization in Databricks: Tested on 200M Rows">
+    <meta name="twitter:description" content="Searching a large log table for one phrase usually means reading every file, even when the phrase appears in a tiny part of the data. Search optimization i">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F66jmzuyo6jfzdj8ppe1m.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Search Optimization in Databricks: Tested on 200M Rows</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 5 min read (1049 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Search Optimization in Databricks: Tested on 200M Rows%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-search-optimization-in-databricks-tested-on-200m-rows-52295.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Search Optimization in Databricks: Tested on 200M Rows&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-search-optimization-in-databricks-tested-on-200m-rows-52295.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Searching a large log table for one phrase usually means reading every file, even when the phrase appears in a tiny part of the data.</li><li style='margin-bottom:6px;'>Everything here was tested on a serverless SQL warehouse, Databricks SQL 2026.48.</li><li style='margin-bottom:6px;'>Sources indicate that search optimization is a per-column index that Databricks builds and maintains for you.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-52295"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-52295"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-52295"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Search Optimization in Databricks: Tested on 200M Rows" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F66jmzuyo6jfzdj8ppe1m.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-52295">Searching a large log table for one phrase usually means reading every file, even when the phrase appears in a tiny part of the data. Search optimization in Databricks builds an index on a text column so that a query can skip files that cannot match. I built a 200-million-row table, ran eight kinds of filter before and after turning it on, and wrote down what changed and what did not. The complete code for this guide is on GitHub: https://github.com/ven-nbondala-tf/databricks-release-lab/tree/main/databricks/search-optimization.</p>
+<p>Everything here was tested on a serverless SQL warehouse, Databricks SQL 2026.48.</p>
+<p>Sources indicate that search optimization is a per-column index that Databricks builds and maintains for you. You turn it on with one ALTER TABLE statement, and predictive optimization keeps it current.</p>
+<p>Use it when you filter large tables on a phrase or a word inside a text column and the phrase matches a small part of the data. Log messages, error text and event descriptions fit well. It pays off when each query would otherwise read most of the files.</p>
+<p>In a recent development, it doesn't help when the filter is an equality on a key, when the pattern is under 5 characters, or when the pattern matches a large share of the rows. In my tests those queries read every file with or without it.</p>
+<p>Industry observers note that the table needs row tracking and clustering. I clustered on the event time.</p>
+<p>Recent findings suggest that I loaded 200 million rows in batches of 5 million, then ran OPTIMIZE. The final table had 176 files and 8.9 GiB. I planted three things on purpose: one row with a known request_id, 50,000 messages containing "connection timeout after 30s" inside one 30-minute window, and a common short pattern, "err", in about 63 percent of the rows. The word "timeout" appears nowhere else. The load script is in the repository.</p>
+<p>I ran each query three times and added a unique literal to the select list, so the result cache never answered a query. Without the index, every message filter read all 176 files and took between 3.4 and 4.6 seconds.</p>
+<p>In a recent development, each statement returned in 2 to 3 seconds. SUBSTRING and WORD can both be on for the same column. The index builds in the background.</p>
+<p>DESCRIBE TABLE EXTENDED lists the indexes in an # Indexes section, and DESCRIBE INDEX shows the staleness.</p>
+<p>In a recent development, A Staleness Percentage of 100 means nothing is indexed yet. It reached 0 between 5 and 10 minutes after I enabled it on 200 million rows. A query that ran during the build returned the right count but read every file.</p>
+<p>Use the same statements and compare files read and duration in system.query.history.</p>
+<p>According to recent reports, the question was simple: which messages mention "timeout"? The answer is 50,000 rows out of 200 million. Here are the medians of three runs, before and after.</p>
+<p>Before: LIKE '%timeout%' reads all 176 files.</p>
+<p id="sec-mid-52295">After: the same query reads 12 files and skips 97 percent of them.</p>
+<p>The first run after the index was ready was slower than the next two. The first LIKE '%timeout%' took 1.9 seconds, then 0.7 seconds. I report the median and the first run separately for that reason.</p>
+<p>At 20 million rows the same queries also skipped files, 17 down to 3, but each query already took under a second, so the time barely changed. The index pays off as the table grows.</p>
+<p>The full example, including setup and cleanup, is in the databricks/search-optimization folder of the repository.</p>
+<p>Recent findings suggest that short patterns are not accelerated. LIKE '%err%' has three-characters, and the SUBSTRING mode needs five. The query still returns the right rows. Use search_word for short whole words, which works from three-characters. A pattern with two literal parts, such as LIKE '%conn%timeout%', is accelerated as long as one part has five or more characters.</p>
+<p>In a recent development, random identifiers are not helped. I enabled SUBSTRING on a request_id column filled with UUIDs. Equality, LIKE, contains and startswith all read every file. On the large table every file contains every five-character hex piece of the needle, and only one file contains the whole value, so the index has nothing to rule out. Check files read for your own data before you index identifiers. The index on request_id was 11.6 GiB, larger than the 8.9 GiB table, and it still skipped nothing.</p>
+<p>request_id with search optimization enabled: still 176 files read.</p>
+<p>Recent findings suggest that A filter that matches many files cannot skip them. search_word(message, 'error') matches 55 million rows and read all 176 files.</p>
+<p>Plan around the table rules. A row filter (tested) or a column mask (per the docs) and search optimization cannot exist on the same table, in either order. The error is ROW_COLUMN_ACCESS_POLICIES_NOT_SUPPORTED_ON_INDEXED_TABLES when the filter comes second and ROW_LEVEL_SECURITY_INDEX_CREATION_UNSUPPORTED when the index comes second. To rename an optimized column, disable search optimization on it first. Otherwise you get DELTA_UNSUPPORTED_CHANGE_ON_COLUMNS_WITH_INDEX. Enabling it on an INT or TIMESTAMP column fails with SEARCH_REQUIRES_SEARCHABLE_COLUMNS.UNSUPPORTED_COLUMN_TYPE. One case fails silently. If you create an ABAC policy on the schema or catalog after you enable search optimization, the statement succeeds and the index stays, but queries on the table are no longer accelerated (per the docs). Check files read after any policy change.</p>
+<p>Recent findings suggest that replace the old full-text search index. CREATE SEARCH INDEX now fails with INVALID_STATEMENT_OR_CLAUSE. The functions isearch and search fail with SEARCH_LEGACY_FUNCTION_UNAVAILABLE, and the message points to search_substring. For case-insensitive matching use search_substring(, , case =&gt; 'insensitive'). To migrate, list the table's indexes with DESCRIBE TABLE EXTENDED, describe each with DESCRIBE INDEX, drop the old ones, and enable SUBSTRING for an ngram index and WORD for a split index.</p>
+<p>Docs: Full-text search indexes (deprecated).</p>
+<p>LIKE '%err%' after search optimization: all 176 files are still read.</p>
+<p>In a recent development, search optimization adds a per-column index that lets Databricks skip files for substring and whole-word filters. On 200 million rows it made phrase searches 4.7x to 6.2x faster in my tests and left short patterns and random identifiers unchanged. Use it for selective phrases in large text columns, and check files read before you rely on it.</p>
+<p id="sec-end-52295">Which text filter on your biggest table would you test first?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-i-tested-several-cases-for-the-switch-2-and-these-are-49812.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: I tested several cases for the Switch 2 and these are the best</a></li><li><a href="tech-report-google-search-console-now-reports-ai-search-clicks-51312.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Google Search Console now reports AI search clicks</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nagaraju_bondala/search-optimization-in-databricks-tested-on-200m-rows-1dg7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="accelerating-colors-beta-development-with-open-models-52296.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #52296. Accelerating Color’s beta development with open models</a></div>
+        <div><a href="phonon-tts-now-speaks-15-languages-52294.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #52294. Phonon TTS now speaks 15 languages &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-google-search-console-now-reports-ai-search-clicks-51312.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51312. Tech Report: Google Search Console now reports AI search clicks
+        </a>
+        
+        <a href="tech-report-google-says-it-will-let-schools-using-its-search-tool-51070.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51070. Tech Report: Google says it will let schools using its search tool opt out of AI following a US$1B settlement
+        </a>
+        
+        <a href="tech-report-google-reverses-decision-to-disable-search-in-schools-50346.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50346. Tech Report: Google reverses decision to disable search in schools that reject its AI tools after FTC hits it with a $1 billion fine
+        </a>
+        
+        <a href="tech-report-i-tested-several-cases-for-the-switch-2-and-these-are-49812.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49812. Tech Report: I tested several cases for the Switch 2 and these are the best
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-52741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52741. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="industry-news-us-stocks-plummet-as-democrat-victory-sparks-invest-52740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52740. Industry News: US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-52739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52739. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="tech-report-plan-wisely-today-live-confidently-tomorrow-52738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52738. Tech Report: Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-52737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52737. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="breaking-ai-fuels-fastest-economic-growth-in-two-years-52736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52736. Breaking: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-52735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52735. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-52734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52734. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-52733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52733. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="breaking-data-centres-not-key-to-new-brunswicks-economic-growth-p-52732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52732. Breaking: Data centres not key to New Brunswick&#x27;s economic growth, premier claims</a></li><li style="margin-bottom:5px;"><a href="latest-update-judge-orders-security-level-review-for-quebec-city--52731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52731. Latest Update: Judge orders security level review for Quebec City mosque shooter</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-52730.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52730. Who would make decisions on your behalf if you couldn’t?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

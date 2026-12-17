@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?</title>
+    <meta name="description" content="Originally published at hafiz.dev. It has been revealed that on 10 December I ran composer audit --locked on hafiz.dev, the Laravel 12 app behind this blog">
+    <meta name="keywords" content="composer, audit, missed, december, laravel, security">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-composer-audit-missed-decembers-laravel-security-fi-52293.html">
+    <meta property="og:title" content="Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?">
+    <meta property="og:description" content="Originally published at hafiz.dev. It has been revealed that on 10 December I ran composer audit --locked on hafiz.dev, the Laravel 12 app behind this blog">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fhafiz.dev%2Fstorage%2Fblog-images%2Flaravel-december-security-fixes-composer-audit.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/latest-update-composer-audit-missed-decembers-laravel-security-fi-52293.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fhafiz.dev%2Fstorage%2Fblog-images%2Flaravel-december-security-fixes-composer-audit.webp"], "datePublished": "2026-12-17T05:15:38", "dateModified": "2026-12-17T05:23:07.018734", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-composer-audit-missed-decembers-laravel-security-fi-52293.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?", "item": "https://railfansday.github.io/artikelsemuanew/artikel/latest-update-composer-audit-missed-decembers-laravel-security-fi-52293.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: composer audit Missed December's Laravel Security Fixes. Which On?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that on 10 December I ran composer audit --locked on hafiz.dev, the Laravel 12 app behind this blog. At 14:25 UTC it found 18 advisories:."}}, {"@type": "Question", "name": "What are the key details about Latest Update: composer audit Missed December's Laravel Security Fixes. Which On?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that guzzle, Carbon, phpseclib, two Symfony components, PHPUnit and PsySH. Not one was for laravel/framework."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T05:15:38">
+    <meta property="article:modified_time" content="2026-12-17T05:23:07.018734">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?">
+    <meta name="twitter:description" content="Originally published at hafiz.dev. It has been revealed that on 10 December I ran composer audit --locked on hafiz.dev, the Laravel 12 app behind this blog">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fhafiz.dev%2Fstorage%2Fblog-images%2Flaravel-december-security-fixes-composer-audit.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 12 min read (2478 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?%20https://railfansday.github.io/artikelsemuanew/artikel/latest-update-composer-audit-missed-decembers-laravel-security-fi-52293.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?&url=https://railfansday.github.io/artikelsemuanew/artikel/latest-update-composer-audit-missed-decembers-laravel-security-fi-52293.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that on 10 December I ran composer audit --locked on hafiz.dev, the Laravel 12 app behind this blog.</li><li style='margin-bottom:6px;'>Industry observers note that guzzle, Carbon, phpseclib, two Symfony components, PHPUnit and PsySH.</li><li style='margin-bottom:6px;'>The app was on 12.74.0, and eight advisories published in December had a 12.x fix it didn't have.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-52293"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-52293"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-52293"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: composer audit Missed December's Laravel Security Fixes. Which Ones Reach a Real App?" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fhafiz.dev%2Fstorage%2Fblog-images%2Flaravel-december-security-fixes-composer-audit.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-52293">Originally published at hafiz.dev.</p>
+<p>It has been revealed that on 10 December I ran composer audit --locked on hafiz.dev, the Laravel 12 app behind this blog. At 14:25 UTC it found 18 advisories:.</p>
+<p>Industry observers note that guzzle, Carbon, phpseclib, two Symfony components, PHPUnit and PsySH. Not one was for laravel/framework.</p>
+<p>The app was on 12.74.0, and eight advisories published in December had a 12.x fix it didn't have. The audit mentioned nothing about Livewire 3.8.12 or Filament 4.17.2 either, although Livewire had shipped two releases whose notes say "security fixes" and Filament had published an advisory on 6 December.</p>
+<p>In a recent development, I updated to 12.76.0, and at 14:29 the audit came back clean. At 15:08, with nothing changed on my side, the same command on the same lock file found 33 advisories, all for laravel/framework. Packagist had started reading Laravel's advisories straight from GitHub that afternoon, and its copies of the version ranges were wrong.</p>
+<p>So this post has two parts. Which of December's fixes could actually reach the app, the same exercise I did for PHP 8.3.37's critical fixes. And what to do when composer audit is wrong, in either direction. All output below is real, captured on 10 December.</p>
+<p>It has been revealed that composer audit doesn't read GitHub. It asks Packagist's advisory API, and Packagist only knows what reaches it through its feeds. The API names a source for every advisory:.</p>
+<p>According to recent reports, laravel's old path was the slow one. An advisory published on the laravel/framework repository waited for GitHub to review it into the database, and only then did Packagist pick it up. The 18 November batch went up around 12:45 UTC and entered the database on the evening of 3 December. That's 15 days. Two advisories from 11 November took 22, and the numeric validation one from 25 November took nearly 9. None of the framework's 11 advisories from December was in the database when I checked that afternoon.</p>
+<p>According to recent reports, at 08:15 UTC that day, Packagist merged pull request #1996. It loads a repository's advisories "without waiting days for the GitHub Advisory Database", and the maintainer's copy takes precedence over the reviewed one. Packagist fetches when a package updates, so each package switched at a different time. Guzzle's were in by my 14:25 run. Laravel's arrived between 14:30 and 15:07 UTC.</p>
+<p>Filament's 28 November batch reached Packagist through FriendsOfPHP. Its 6 December advisory hadn't arrived when I last checked. Livewire is the odd one. Its December releases have no advisory at all, so no feed has anything to carry.</p>
+<p>View the interactive component on hafiz.dev.</p>
+<p>Sources indicate that this isn't the first time. In October, Filament 5.10's fixes left a Livewire scope gap, and composer audit called an affected install fine then too.</p>
+<p>Here's one of the 33 on 12.76.0:.</p>
+<p>Recent findings suggest that composer reads | as "or", so that range means anything below 13.44.1, and every 12.x release matches. Laravel's repository advisory gave the 13.x range as &lt; 13.44.1, with no lower bound. GitHub's reviewed copy has &gt;= 13.0.0, &lt; 13.44.1, but Packagist now prefers the maintainer's copy.</p>
+<p>Sources indicate that one of the 33 was right by its own range. GHSA-4829-mfp9-g3rr affected every version below 13.46.0 and had no 12.x fix that afternoon, which I cover below. The other 32 are fixed in 12.76.0.</p>
+<p>Laravel wasn't alone. The first day brought range bugs for auth0, TYPO3 and others (#2025), and Packagist merged fixes within hours. #2041 reveals the other cost. Composer 2.9 and later block versions with known advisories during upgrade by default, so two bad Laravel ranges there blocked every release, 13.46.0 included.</p>
+<p>In a recent development, as of 16 December, the ranges are corrected. The same lock file now gets one framework finding, GHSA-4829-mfp9-g3rr, and Laravel 12.77.0 fixes that one.</p>
+<p>In a recent development, when audit flags a version you believe is patched, compare the range with the advisory's patched versions. If the range is wrong, ignore that advisory by ID with a reason, and delete the entry once Packagist corrects it:.</p>
+<p>It has been revealed that on Composer 2.8.9 that took the count from 33 to 32 and listed the advisory as ignored. You don't need that entry any more, because Packagist now has the right range. Don't ignore GHSA-4829-mfp9-g3rr. Update to 12.77.0 instead.</p>
+<p>Sources indicate that here's the repository's advisory list as it looked on 10 December. The 2 and 9 December entries are at the top, and until that afternoon Packagist had none of them.</p>
+<p>Each fix needs something specific in your app before it matters. Here's what I checked:.</p>
+<p>In a recent development, for the 12.x line, eight December advisories needed 12.75.0 or 12.76.0. One of them could reach hafiz.dev at all, and only for someone who already holds a secret. A ninth got its 12.x fix in 12.77.0, on the evening of 10 December.</p>
+<p>Three of the five are about the distinct validation rule:.</p>
+<p>The precondition is a rule like this on input a stranger can send:.</p>
+<p>hafiz.dev doesn't use distinct as a validation rule. It only appears as the query builder method, which none of this touches:.</p>
+<p>Industry observers note that the other two don't apply to Laravel 12. The IP spoofing fix, GHSA-hr84-34m6-4g4j, covers only 13.20 to 13.44. The Markdown mail one, GHSA-58jq-583v-r2jw, was fixed in 12.74.0, so my lock file already had it.</p>
+<p>Three advisories cover the X-Forwarded-Prefix header:.</p>
+<p>It has been revealed that apart from those Forge and Vapor hostnames, all three need a proxy setup that trusts this header, and Laravel's default header mask does. hafiz.dev passes its own mask to trustProxies(), and HEADER_X_FORWARDED_PREFIX isn't in it, so Laravel ignores the header. If you can't enhancement today, leaving it out of your mask is the workaround GHSA-ghf7-h74p-xxrm gives.</p>
+<p>Then there's an open redirect, GHSA-fm9p-5jp3-v552. enforceSameOrigin() checked the target with an RFC 3986 parser, but browsers follow the WHATWG URL rules, which treat a backslash like a forward slash. So a crafted target could pass the check and send the browser to another host. It matters for code like this:.</p>
+<p>In 12.76.0, any target containing a backslash, a space or a control character goes to the fallback instead. hafiz.dev never calls enforceSameOrigin().</p>
+<p>The memory one, GHSA-95r9-r7qm-3h5q, needs less. Any wildcard rule like items.*.qty, on input where the attacker chooses the array keys, is enough. A key containing :ATTRIBUTE, :Attribute or :input got expanded over and over while the error message was built, until PHP hit its memory limit. The default messages contain :attribute, so no custom message is needed.</p>
+<p>hafiz.dev's only wildcard rules sit on internal endpoints that reject a request without a valid token before validation runs.</p>
+<p id="sec-mid-52293">According to recent reports, last, GHSA-4829-mfp9-g3rr. When I checked, it listed every version below 13.46.0 as affected, 12.x included, and only 13.46.0 fixed it. Laravel 12.77.0 brought the fix to 12.x at 17:31 UTC on 10 December. The two-argument forms of whereRelation(), wherePivot() and whereNot() put the second argument in the operator slot. I ran it on 12.76.0 against my own Post model:.</p>
+<p>According to recent reports, plain where() binds &lt;&gt; as a value. The other two turn it into is not null. It isn't SQL injection, since nothing reaches the query unbound. But a filter the user controls stops filtering. whereRelation() now matches every post with a publication, and whereNot() matches every post with a status when the input is =. On Laravel 12, update to 12.77.0. If you can't yet, always pass the operator, as in the last line. hafiz.dev has no calls to any of the three.</p>
+<p>In a recent development, both releases have near-identical notes. Security fixes, updating recommended, refresh open pages. Neither has an advisory, so I read the diffs. Version 3.8.15 followed on 14 December, again with security fixes and no advisory. I haven't covered it here.</p>
+<p>It has been revealed that so the apps at risk have public nested or lazy components, or a parameterised enhancement route. hafiz.dev has no Livewire component of its own. Livewire runs only inside the Filament admin panel, which canAccessPanel() limits to my own email addresses, so the only Livewire page a stranger can load is the login form.</p>
+<p>The revision still needed a second step. Alpine ships inside Livewire's JavaScript bundle, and hafiz.dev serves a published copy from public/vendor/livewire. composer update doesn't refresh it. The skeleton's post-update-cmd publishes the laravel-assets tag, and Livewire 3 registers nothing under it:.</p>
+<p>Skip the publish and the browser keeps the old Alpine while composer show reports 3.8.14. Livewire notices the mismatch, but it only logs "The published Livewire assets are out of date" to the browser console, which nobody reads in production. My deploy script runs the publish, and I ran it here as well:.</p>
+<p>Before the upgrade, that hash was eb886f5f.</p>
+<p>Filament published nine advisories on 28 November, fixed in 3.3.59, 4.17.1 and 5.12.1. hafiz.dev's 4.17.2 already had those fixes.</p>
+<p>The gap is GHSA-vj32-9gpc-86v6 from 6 December. The attachment modals of ImportAction and RichEditor didn't check file paths, so a logged-in user could get a temporary URL for a private file whose path they could guess. hafiz.dev uses neither component:.</p>
+<p>Sources indicate that laravel's first-party packages published on 9 December too. hafiz.dev has none of them installed, so this is the list to check in your own composer.lock:.</p>
+<p>composer audit checks your dependencies, not the Composer binary running the check. My Mac and the production server were both on 2.8. Two November advisories rated high cover 2.8, and every fix since then has shipped only as 2.11.x and 2.2.x LTS. The latest, 2.11.4 from 9 December, lists 11 security fixes.</p>
+<p>Recent findings suggest that GHSA-374h-4mh9-7rpm lets a project directory someone else prepared run commands as you, even on composer show. GHSA-w6hj-6587-3jh5 lets a crafted package zip from an untrusted repository write outside the package directory. Neither fits how hafiz.dev uses Composer. Every package comes from Packagist, I only run Composer in my own checkouts, and production never runs it. Upgrading is still worth doing, because the next fix won't reach 2.8 either.</p>
+<p>Steps 2 to 4 are the part composer audit can't do for you.</p>
+<p>Run composer audit --locked and keep the output, with the date and time next to it.</p>
+<p>It has been revealed that list the repository advisories for the packages that take outside input. This is the maintainer's own list, with the patched versions for each line:.</p>
+<p>Sources indicate that that's the 10 December output. GHSA-4829-mfp9-g3rr now lists 12.77.0 as well.</p>
+<p>Recent findings suggest that keep sort=published in the URL. Without it, the API orders by creation date, and GHSA-fm9p-5jp3-v552 fell off the first page when I tried. The same call with per_page=100 and no date filter is how I checked the 33. One of them, GHSA-63hm-g96r-2m2q, lists only a 13.x patch in the repository, and GitHub's reviewed copy demonstrates the 12.71.0 backport.</p>
+<p>According to recent reports, read your trustProxies() call and list your wildcard rules by hand. Those two took me longer than every grep combined.</p>
+<p>All 48 were patch or minor updates.</p>
+<p>Recent findings suggest that that was 14:29. Forty minutes later the same lock file failed with the 33 above, so check each finding against step 2 before you act on it. After the deploy I ran the checks from my daily health check by hand. That check could run composer audit too, but this week it would have stayed green for eight days and then failed on a patched app.</p>
+<p>Sources indicate that keep composer audit in CI. Since 10 December it gets Laravel's advisories the day they're published, which closes most of the gap this post started with. What it still can't see is a fix with no advisory, and what it can't check is a range nobody reviewed.</p>
+<p>The other advisory tools wait for a reviewed or curated list:.</p>
+<p>In a recent development, gitHub's docs say "Only advisories reviewed by GitHub trigger alerts", and on 10 December none of Laravel's December advisories had been reviewed. Roave rebuilds its conflict list every hour, but from the same reviewed database plus FriendsOfPHP. Its framework constraint still read &lt;12.74|&gt;=13,&lt;13.44.1. As of 16 December it reads &lt;12.76|&gt;=13,&lt;13.46, because FriendsOfPHP has added eight of the eleven.</p>
+<p>Only the tool that ignores advisories caught everything. Dependabot version updates open a pull request for every latest release, and with the default 3-day cooldown 12.76.0 would have come up from 11 December. The cost is a steady stream of PRs for releases that fix nothing you use.</p>
+<p>Sources indicate that the upcoming import also makes the trap from my Composer 2.11 cooldown post more likely. Packagist can now mark 12.75.0 insecure on the day the advisory goes up, while a 7-day cooldown holds 12.76.0 back until 15 December. I haven't run it on Laravel, but those two rules leave the same deadlock I hit with symfony/mime.</p>
+<p>In a recent development, my recommendation is narrower than a bot. Pick the few packages that take input from the outside world, here the framework, Livewire and Filament, and watch their releases on GitHub. When the notes say security, treat that as the advisory and revision that day. Leave the rest to composer audit, and check the range before you trust a finding on a version you know is patched.</p>
+<p>Industry observers note that until 10 December, Packagist took Laravel's advisories from the GitHub Advisory Database, which holds only reviewed ones. The November advisories took 9 to 22 days to get there. Since pull request #1996, Packagist reads them from Laravel's repository directly.</p>
+<p>On 10 December, Packagist's copies of Laravel's ranges had no lower bound on the 13.x side, so a range like &lt;12.74.0|&lt;13.44.1 matched every 12.x release. Two had worse errors that flagged every 13.x release too. As of 16 December those ranges are corrected, and the only framework finding left on 12.76.0 is GHSA-4829-mfp9-g3rr. That one is real, and 12.77.0 fixes it.</p>
+<p>According to recent reports, no. Laravel 11's security support ended on 12 March 2026, and every December advisory lists patches for 12.x and 13.x only. Laravel 12 gets security fixes until 24 February 2027.</p>
+<p>If you published Livewire's assets, run php artisan livewire:publish --assets and deploy the result, or the browser keeps the old JavaScript and Alpine. Then refresh open pages, as the release notes ask.</p>
+<p>Recent findings suggest that none of the December Laravel, Livewire or Filament fixes I checked reached hafiz.dev. It trusts no X-Forwarded-Prefix header, uses no distinct rule, keeps its wildcard validation behind a token and its Livewire behind a login. That's partly luck. On Laravel Cloud, the default '*' trusts the prefix header.</p>
+<p id="sec-end-52293">Packagist's change is the right one, and these were first-day bugs. Still, a clean composer audit only means Packagist knows nothing bad about your lock file. Livewire's December fixes have no advisory, and a range nobody reviewed can be wrong.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-december-2026-nodejs-security-releases-lts-upgrade--52313.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: December 2026 Node.js Security Releases: LTS Upgrade Guide</a></li><li><a href="oracle-december-2026-critical-security-patch-upgrade-addresses-28-47236.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Oracle December 2026 Critical Security Patch Upgrade Addresses 281 CVEs</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/hafiz619/composer-audit-missed-decembers-laravel-security-fixes-which-ones-reach-a-real-app-2gm8" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="phonon-tts-now-speaks-15-languages-52294.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #52294. Phonon TTS now speaks 15 languages</a></div>
+        <div><a href="industry-news-redis-recovering-after-attackers-creamed-creds-boos-52292.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #52292. Industry News: Redis recovering after attackers creamed &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-december-2026-nodejs-security-releases-lts-upgrade--52313.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #52313. Latest Update: December 2026 Node.js Security Releases: LTS Upgrade Guide
+        </a>
+        
+        <a href="microsoft-fixes-nearly-1100-security-vulnerabilities-50841.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50841. Microsoft Fixes Nearly 1,100 Security Vulnerabilities
+        </a>
+        
+        <a href="oracle-december-2026-critical-security-patch-upgrade-addresses-28-47236.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47236. Oracle December 2026 Critical Security Patch Upgrade Addresses 281 CVEs
+        </a>
+        
+        <a href="latest-update-judge-orders-security-level-review-for-quebec-city--52731.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #52731. Latest Update: Judge orders security level review for Quebec City mosque shooter
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="bank-of-england-raises-interest-rates-for-first-time-in-three-yea-52741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52741. Bank of England raises interest rates for first time in three years</a></li><li style="margin-bottom:5px;"><a href="industry-news-us-stocks-plummet-as-democrat-victory-sparks-invest-52740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52740. Industry News: US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-52739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52739. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="tech-report-plan-wisely-today-live-confidently-tomorrow-52738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52738. Tech Report: Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-52737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52737. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="breaking-ai-fuels-fastest-economic-growth-in-two-years-52736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52736. Breaking: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="turn-your-financial-ambitions-into-reality-with-cashflow-modellin-52735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52735. Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="wall-street-slides-as-nvidia-casts-shadow-over-tech-stocks-52734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52734. Wall Street slides as Nvidia casts shadow over tech stocks</a></li><li style="margin-bottom:5px;"><a href="breaking-your-retirement-your-future-your-way-52733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52733. Breaking: Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="breaking-data-centres-not-key-to-new-brunswicks-economic-growth-p-52732.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52732. Breaking: Data centres not key to New Brunswick&#x27;s economic growth, premier claims</a></li><li style="margin-bottom:5px;"><a href="latest-update-judge-orders-security-level-review-for-quebec-city--52731.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52731. Latest Update: Judge orders security level review for Quebec City mosque shooter</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-52730.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #52730. Who would make decisions on your behalf if you couldn’t?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

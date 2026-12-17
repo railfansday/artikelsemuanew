@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond retrieval: Improving document reasoning with Databricks and NVIDIA</title>
+    <meta name="description" content="According to recent reports, much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to interna">
+    <meta name="keywords" content="beyond, retrieval, improving, document, reasoning, databricks">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-56257.html">
+    <meta property="og:title" content="Beyond retrieval: Improving document reasoning with Databricks and NVIDIA">
+    <meta property="og:description" content="According to recent reports, much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to interna">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/blog_images/beyond-retrieval-improving-document-reasoning-with-databricks-blog-img-og.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-56257.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA", "image": ["https://www.databricks.com/sites/default/files/blog_images/beyond-retrieval-improving-document-reasoning-with-databricks-blog-img-og.png"], "datePublished": "Thu, 12/17/2026 - 20:00", "dateModified": "2026-12-17T22:21:17.759033", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-56257.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "Hardware & Chips", "item": "https://railfansday.github.io/artikelsemuanew/category-hardware-chips.html"}, {"@type": "ListItem", "position": 3, "name": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA", "item": "https://railfansday.github.io/artikelsemuanew/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-56257.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Beyond retrieval: Improving document reasoning with Databricks and NVIDIA?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to internal reports. As AI agents become increasingly capable of answering questions over enterprise data, we need to ensure that they can effectively reas"}}, {"@type": "Question", "name": "What are the key details about Beyond retrieval: Improving document reasoning with Databricks and NVIDIA?", "acceptedAnswer": {"@type": "Answer", "text": "At Databricks, we use benchmarks like OfficeQA Pro V2 to measure and improve document reasoning capabilities for Genie One, our AI coworker that gives every team instant access to governed data and AI, with business context built in."}}]}</script>
+    <meta property="article:section" content="Hardware &amp; Chips">
+    <meta property="article:published_time" content="Thu, 12/17/2026 - 20:00">
+    <meta property="article:modified_time" content="2026-12-17T22:21:17.759033">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Beyond retrieval: Improving document reasoning with Databricks and NVIDIA">
+    <meta name="twitter:description" content="According to recent reports, much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to interna">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/blog_images/beyond-retrieval-improving-document-reasoning-with-databricks-blog-img-og.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-hardware-chips.html" class="cat-badge">Hardware & Chips</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Beyond retrieval: Improving document reasoning with Databricks and NVIDIA</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Thu, 12/17 &bull; ⏱️ 8 min read (1536 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Beyond retrieval: Improving document reasoning with Databricks and NVIDIA%20https://railfansday.github.io/artikelsemuanew/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-56257.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Beyond retrieval: Improving document reasoning with Databricks and NVIDIA&url=https://railfansday.github.io/artikelsemuanew/artikel/beyond-retrieval-improving-document-reasoning-with-databricks-and-56257.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to internal reports.</li><li style='margin-bottom:6px;'>At Databricks, we use benchmarks like OfficeQA Pro V2 to measure and improve document reasoning capabilities for Genie One, our AI coworker that gives every team instant access to governed data and AI, with business context built in.</li><li style='margin-bottom:6px;'>In a recent development, in collaboration with NVIDIA, we explored several techniques for improving agent performance on this benchmark.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-56257"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-56257"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-56257"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Beyond retrieval: Improving document reasoning with Databricks and NVIDIA" loading="lazy" src="https://www.databricks.com/sites/default/files/blog_images/beyond-retrieval-improving-document-reasoning-with-databricks-blog-img-og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-56257">According to recent reports, much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to internal reports. As AI agents become increasingly capable of answering questions over enterprise data, we need to ensure that they can effectively reason over these documents.</p>
+<p>At Databricks, we use benchmarks like OfficeQA Pro V2 to measure and improve document reasoning capabilities for Genie One, our AI coworker that gives every team instant access to governed data and AI, with business context built in.</p>
+<p>In a recent development, in collaboration with NVIDIA, we explored several techniques for improving agent performance on this benchmark. NVIDIA developed a reference agent using NVIDIA Object-Oriented Agents (NOOA) and NVIDIA Nemotron™ Embed, building on documents parsed with Databricks’ Databricks Parse API. We then evaluated selected techniques from NVIDIA’s approach within our Genie research harness.</p>
+<p>This work illustrates a core principle behind NVIDIA Agent Knowledge Foundation: agents need enterprise knowledge with the context required to use it. For document reasoning, that means preserving the relationship between a table and its headings, explaining domain-specific conventions, and giving agents tools to inspect and calculate over the underlying evidence. Together, these capabilities help turn enterprise documents into agent-ready data.</p>
+<p>It has been revealed that by integrating these techniques into Genie, we have achieved a newly introduced state-of-the-art accuracy of 79% on OfficeQA Pro V2 (see past results here). In this blog, we walk through the techniques we explored in collaboration with NVIDIA, the results of our experiments, and what we learned about building more effective document reasoning agents.</p>
+<p>It has been revealed that officeQA Pro V2 is a benchmark consisting of 90 quantitative reasoning questions grounded in approximately 120,000 pages of U.S. Treasury reports spanning more than two centuries. We developed OfficeQA to capture many of the challenges that agents encounter when reasoning over real-world enterprise documents:.</p>
+<p>In order to improve performance on OfficeQA, we need to improve agents’ ability to perform these three steps.</p>
+<p>By partnering with NVIDIA and adapting fresh techniques from their approach via our internal autoresearch loop, we were able to improve the accuracy of the Databricks Genie harness on OfficeQA Pro V2 by 11.2 percentage points (about 16.5% relative).</p>
+<p>Each of the following improvements contributed to these gains:.</p>
+<p>Let’s walk through how each of these techniques works.</p>
+<p>One of the challenges with traditional retrieval approaches is deciding how to chunk documents.</p>
+<p>Sources indicate that larger chunks preserve more surrounding context but can reduce retrieval precision by embedding unrelated information together. Smaller chunks enable more targeted retrieval but risk losing crucial context, such as section headings or reporting periods. Fixed-length chunking can also disrupt document structure, for example by splitting a table across multiple chunks.</p>
+<p>NVIDIA explored an approach that takes advantage of the document structure extracted by Databricks Parse API. The parsed documents contain structured elements such as section headings, HTML tables, paragraphs, footnotes and captions.</p>
+<p>Recent findings suggest that rather than splitting documents into fixed-length chunks, NVIDIA indexed these individual elements, creating approximately 225,000 text and table blocks across the OfficeQA corpus. Before embedding each block with NVIDIA Nemotron 3.5 Embed 1B, the indexer enriches it with contextual information, including the report name, title and relevant section headings. In our ablation studies, both the contextual block enrichment and the NVIDIA Nemotron 3.5 Embed 1B embedding model contributed to the retrieval accuracy gain.</p>
+<p>Adding the report name and section headings to an individual table gives the retrieval system key context about what the table represents.</p>
+<p>Industry observers note that for example, a table might contain columns labeled “Account Symbol” and “Net Transfers.” On their own, these labels tell us relatively little about the data. By including the report name and surrounding headings, we can help the agent retrieve the table corresponding to the specific type of transfer and reporting year it is looking for.</p>
+<p>According to recent reports, the reference agent also supports filtering searches by year, document name and block type, as well as retrieving the most relevant block from each document. This is particularly useful when a question requires finding the same table across several years of reports.</p>
+<p>Semantic search is complemented by keyword search, which helps the agent find exact account names or other known terms.</p>
+<p>Recent findings suggest that retrieving the right table is only part of the challenge. Agents also need to understand the conventions used by the organizations that produce those documents.</p>
+<p>Industry observers note that consider the following example from OfficeQA. In the fiscal year (FY) 1990 Combined Statement, Medicare outlays for FY1990 are reported as $97,717 million. However, the FY1991 report revises that same figure to $98,102 million.</p>
+<p>According to recent reports, the same fiscal-year figure appears in two different reports. The “r” in the later report indicates that the figure has been revised.</p>
+<p>An agent that searches only the FY1990 report could find a seemingly correct answer while missing the subsequent revision.</p>
+<p id="sec-mid-56257">This is similar to challenges we see in enterprise data. Organizations have their own conventions for reporting financial metrics, handling missing values and defining business terms. Information is also frequently revised over time. These conventions may not be obvious to an agent, even when it has access to all the underlying data.</p>
+<p>NVIDIA explored a simple approach to addressing this: explicitly providing the agent with instructions about how to interpret Treasury reports. These include:.</p>
+<p>These instructions are provided directly to the agent through its prompt, without additional model training. Rather than providing answers to specific benchmark questions, they encode general conventions for interpreting this collection of documents.</p>
+<p>As we show in our experiments, these relatively simple instructions have a surprisingly large impact on agent performance.</p>
+<p>Answering complex quantitative questions can require many rounds of searching, reading documents, extracting data and performing calculations. As agents work through these tasks, they need to balance having access to sufficient information with keeping their context windows manageable.</p>
+<p>NVIDIA built its reference agent using NVIDIA Object-Oriented Agents (NOOA), which allows the model to iteratively generate and execute code in a persistent Python environment.</p>
+<p>In a recent development, the NVIDIA reference agent uses a persistent Python session to retrieve documents, inspect tables, perform calculations and iteratively verify its findings. It also gives the model control over its own context: the model decides what information to bring into the context window.</p>
+<p>Rather than passing all retrieved information into the model’s context window, the agent can store tables and search results in Python variables, access them later and perform computations directly over them. For example, if a question requires calculating the change in expenditures over a ten-year period, the agent can programmatically retrieve the relevant tables, extract the values into a data structure and perform the calculation in Python.</p>
+<p>In a recent development, this enables more efficient use of the context window through model-driven context management: the model decides what information to inspect and when to summarize earlier steps in its investigation, while retaining access to the original evidence in the Python session. In NVIDIA’s experiments, the agent used this summarization mechanism in roughly one-third of attempts, with an estimated 20% reduction in input token usage for those attempts.</p>
+<p>We ran our own autoresearch loops on top of NVIDIA’s library to take advantage of these techniques. Resulting optimizations in python tool output limits and programmatic document inspection accounted for 3 percentage points in our ablation studies.</p>
+<p>Industry observers note that every organization has its own reporting conventions, terminology and business logic. For agents to answer questions reliably, they need to not only find relevant information but also understand how that information should be interpreted in the context of the organization.</p>
+<p>Our work with NVIDIA highlights several opportunities for improving these capabilities: preserving document structure during retrieval, providing agents with relevant domain knowledge, and enabling agents to programmatically inspect and reason over the evidence they collect.</p>
+<p>According to recent reports, at Databricks, we use benchmarks like OfficeQA to continuously explore and evaluate newly introduced techniques for improving Genie’s ability to reason over enterprise data. We are excited to continue collaborating with NVIDIA and exploring how these approaches can improve performance across a broader range of enterprise document reasoning tasks.</p>
+<p>We encourage researchers and developers working on document reasoning agents to explore OfficeQA Pro V2 and use it to evaluate their own approaches. Developers can also explore NVIDIA’s ds agent repository to inspect the reference agent implementation and build on these techniques.</p>
+<p>According to recent reports, it is a benchmark of 90 quantitative questions based on 1,435 U.S. Treasury reports. It tests document retrieval, table interpretation and calculation.</p>
+<p>NVIDIA developed a reference agent combining persistent Python execution, contextual semantic retrieval, document inspection and report interpretation guidance.</p>
+<p>4. How did Databricks evaluate NVIDIA’s techniques?</p>
+<p>Databricks adapted selected techniques from NVIDIA’s reference agent within its experimental Genie harness via an internal autoresearch loop. It then conducted ablation studies to measure the impact of individual changes on OfficeQA Pro V2.</p>
+<p>Are these techniques available in every Genie product?</p>
+<p>Sources indicate that the results describe an experimental Genie configuration. They do not establish availability across the Genie product family.</p>
+<p>Where can developers get started?</p>
+<p id="sec-end-56257">Explore OfficeQA Pro V2 and use its questions to evaluate document retrieval and quantitative reasoning.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="warn-act-and-your-parking-pass-what-to-return-and-document-after--55648.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">WARN Act and Your Parking Pass: What to Return and Document After a Layoff Notice</a></li><li><a href="create-tenant-vector-collection-boundaries-for-go-document-search-55643.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Create Tenant Vector Collection Boundaries for Go Document Search in E-commerce PDFs</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="antofagasta-nears-start-up-at-44-billion-centinela-expansion-56258.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #56258. Antofagasta nears start-up at $4.4 billion Centinela ex</a></div>
+        <div><a href="west-point-extends-arizona-gold-zone-at-depth-56256.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #56256. West Point extends Arizona gold zone at depth &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56431. Beyond your working years, make your wealth work for you
+        </a>
+        
+        <a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia
+        </a>
+        
+        <a href="huang-admits-suspected-spy-applied-for-job-at-nvidia-56418.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56418. Huang admits suspected spy applied for job at Nvidia
+        </a>
+        
+        <a href="breaking-nvidias-jensen-huang-revealed-more-affairs-with-foreign--56409.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56409. Breaking: Nvidia's Jensen Huang revealed more affairs with foreign nationals to U.S. lawmakers, sources say
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

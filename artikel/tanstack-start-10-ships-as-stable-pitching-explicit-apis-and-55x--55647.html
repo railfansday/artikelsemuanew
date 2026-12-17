@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains</title>
+    <meta name="description" content="InfoQ Homepage News TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains. Dec 17, 2026 3 min read. Sources indicate tha">
+    <meta name="keywords" content="tanstack, start, ships, stable, pitching, explicit">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tanstack-start-10-ships-as-stable-pitching-explicit-apis-and-55x--55647.html">
+    <meta property="og:title" content="TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains">
+    <meta property="og:description" content="InfoQ Homepage News TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains. Dec 17, 2026 3 min read. Sources indicate tha">
+    <meta property="og:image" content="https://res.infoq.com/news/2026/12/tanstack-start-v1-stable/en/headerimage/generatedHeaderImage-1797441802790.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tanstack-start-10-ships-as-stable-pitching-explicit-apis-and-55x--55647.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains", "image": ["https://res.infoq.com/news/2026/12/tanstack-start-v1-stable/en/headerimage/generatedHeaderImage-1797441802790.jpg"], "datePublished": "2026-12-17T13:21:00", "dateModified": "2026-12-17T22:14:36.526768", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tanstack-start-10-ships-as-stable-pitching-explicit-apis-and-55x--55647.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tanstack-start-10-ships-as-stable-pitching-explicit-apis-and-55x--55647.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughp?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nNews\nTanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains."}}, {"@type": "Question", "name": "What are the key details about TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughp?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 17, 2026\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t3\n\t\t\t\t\t\t\t\t\tmin read."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T13:21:00">
+    <meta property="article:modified_time" content="2026-12-17T22:14:36.526768">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains">
+    <meta name="twitter:description" content="InfoQ Homepage News TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains. Dec 17, 2026 3 min read. Sources indicate tha">
+    <meta name="twitter:image" content="https://res.infoq.com/news/2026/12/tanstack-start-v1-stable/en/headerimage/generatedHeaderImage-1797441802790.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 3 min read (670 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains%20https://railfansday.github.io/artikelsemuanew/artikel/tanstack-start-10-ships-as-stable-pitching-explicit-apis-and-55x--55647.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains&url=https://railfansday.github.io/artikelsemuanew/artikel/tanstack-start-10-ships-as-stable-pitching-explicit-apis-and-55x--55647.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+News
+TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains.</li><li style='margin-bottom:6px;'>Dec 17, 2026
+								
+								
+								
+									
+									3
+									min read.</li><li style='margin-bottom:6px;'>Sources indicate that full-stack React and Solid framework TanStack Start has formally committed to its APIs with a 1.0 stable release.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-55647"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-55647"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-55647"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains" loading="lazy" src="https://res.infoq.com/news/2026/12/tanstack-start-v1-stable/en/headerimage/generatedHeaderImage-1797441802790.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-55647">InfoQ Homepage
+News
+TanStack Start 1.0 Ships as Stable, Pitching Explicit APIs and 5.5x SSR Throughput Gains.</p>
+<p>Dec 17, 2026
+								
+								
+								
+									
+									3
+									min read.</p>
+<p>Sources indicate that full-stack React and Solid framework TanStack Start has formally committed to its APIs with a 1.0 stable release. The release was announced by project creator Tanner Linsley on 13 October 2026.</p>
+<p>Sources indicate that the first stable line ships as @tanstack/react-start 1.169 and requires Vite 8 when building with Vite, with Rsbuild also supported. Teams moving from the RC should work through the official migration guide, which lists breaking changes including removal of the @tanstack/nitro-v2-vite-plugin package in favour of nitro() from nitro/vite, the retirement of useSession in favour of a dedicated library such as iron-session, and the renaming of .inputValidator() to .validator() on server functions and middleware.</p>
+<p>React Server Components are notably absent from the headline. Start's RSC support remains experimental and opt-in, and in the announcement Linsley described supporting RSC as feeling like "this box we had to check to be taken seriously as a React framework". He added that tanstack.com itself has stopped using RSC, having found it made the codebase "more complicated to reason about than I wanted, for us and for our AI models".</p>
+<p>In a recent development, what stays visible is the explicit-APIs stance. Rather than lean on file naming or compile-time magic to decide where code runs, Start asks developers to spell it out. The createIsomorphicFn helper, for instance, lets a single call carry separate server and client implementations side by side, with the non-matching branch stripped from each bundle.</p>
+<p>Recent findings suggest that in the team's own links-100 stress benchmark, published in March, throughput climbed from 427 to 2,357 requests per second, a 5.5x jump, with average latency falling from 424ms to 43ms. Platformatic's independent benchmark put Start ahead of React Router by 25% in throughput with 35% lower latency, while Next.js struggled at 1,000 requests per second. It also credited both the TanStack and Next.js teams with using shared flamegraphs to find and fix the bottlenecks the benchmark uncovered.</p>
+<p id="sec-mid-55647">On Hacker News, user mono442 asked whether framework details still matter:.</p>
+<p>In a recent development, I don't know if it is just me but it seems like a waste of time basically? Frontend code is almost always generated nowadays. Nobody is going to care about the framework details.</p>
+<p>It's remarkable to see the death of curiosity and ingenuity in our industry. How can you review the generated code effectively if you don't care about the framework details? It seems to me that there's a broad segment of developers out there who are happy to limit their choices, narrow their horizons and freeze their stack into a specific period of time because it's the path of least resistance for their agents.</p>
+<p>The project's own comparison page, checked against Next.js 16.3, positions Start for teams that want typed navigation, search parameters and loaders, with rendering adjustable per route through selective SSR, while Next.js remains the stronger fit for its Server Component model and built-in image, font and metadata tooling. Against React Router's framework mode, which relies on route actions and fetchers, Start offers typed server functions with a validator API and inferred types. For teams still on beta or RC builds, the migration guide is the practical starting point.</p>
+<p>Industry observers note that tanStack Start is an open-source, MIT-licensed full-stack framework for React and Solid, built on TanStack Router. Created by Tanner Linsley as part of the wider TanStack family of libraries, which includes TanStack Query and TanStack Table, it is maintained by Linsley alongside core contributors including Manuel Schiller, Florian Pellet and Christopher Horobin, and can be deployed to a range of hosting providers and runtimes through its Vite and Rsbuild builds.</p>
+<p>Run container-based applications with lower TCO, stronger security, and assured SLAs using VMware Cloud Foundation.</p>
+<p id="sec-end-55647">Industry observers note that A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-rock-is-pitching-himself-for-a-gta-movie-54888.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Rock is pitching himself for a GTA movie</a></li><li><a href="christmas-travel-season-is-off-to-a-slow-start-amid-high-fuel-cos-56424.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Christmas travel season is off to a slow start amid high fuel costs and uncertainty</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/news/2026/12/tanstack-start-v1-stable/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="warn-act-and-your-parking-pass-what-to-return-and-document-after--55648.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #55648. WARN Act and Your Parking Pass: What to Return and Docu</a></div>
+        <div><a href="pirated-book-search-index-annas-archive-sunk-after-enforcement-ac-55646.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #55646. Pirated book search index Anna&#x27;s Archive sunk after &#x27;en &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="christmas-travel-season-is-off-to-a-slow-start-amid-high-fuel-cos-56424.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56424. Christmas travel season is off to a slow start amid high fuel costs and uncertainty
+        </a>
+        
+        <a href="antofagasta-nears-start-up-at-44-billion-centinela-expansion-56258.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56258. Antofagasta nears start-up at $4.4 billion Centinela expansion
+        </a>
+        
+        <a href="meta-platforms-meta-stock-gains-4-as-muse-ai-rolls-out-in-india-f-56144.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56144. Meta Platforms (META) Stock: Gains 4% as Muse AI Rolls out in India for WhatsApp Users
+        </a>
+        
+        <a href="how-to-start-and-scale-a-forex-brokerage-in-2027-a-12-step-guide--55996.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55996. How to Start and Scale a Forex Brokerage in 2027: A 12 Step Guide for Investors and Broker Owners
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

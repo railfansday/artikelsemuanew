@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging</title>
+    <meta name="description" content="On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64 on the screen, map it onto six boxes in Three.js, and call canvas.t">
+    <meta name="keywords" content="minecraft, skin, rendering, browser, offsets, alpha">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-le-55633.html">
+    <meta property="og:title" content="Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging">
+    <meta property="og:description" content="On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64 on the screen, map it onto six boxes in Three.js, and call canvas.t">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmivkcaxpmk37dugala42.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-le-55633.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmivkcaxpmk37dugala42.png"], "datePublished": "2026-12-17T22:08:25", "dateModified": "2026-12-17T22:14:34.638005", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-le-55633.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging", "item": "https://railfansday.github.io/artikelsemuanew/artikel/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-le-55633.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcp?", "acceptedAnswer": {"@type": "Answer", "text": "On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64  on the screen, map it onto six boxes in Three.js, and call canvas.toBlob(\"image/png\") when the user hits export."}}, {"@type": "Question", "name": "What are the key details about Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcp?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that in practice, that naive pipeline produces skins that look fine in your WebGL viewport and break as soon as a player loads them into Java or Bedrock Edition. A single 64×64 PNG carries no metadata about whether its arms are 4 pixels wide or 3 pixels wide, silently embeds two"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T22:08:25">
+    <meta property="article:modified_time" content="2026-12-17T22:14:34.638005">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging">
+    <meta name="twitter:description" content="On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64 on the screen, map it onto six boxes in Three.js, and call canvas.t">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmivkcaxpmk37dugala42.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 4 min read (800 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging%20https://railfansday.github.io/artikelsemuanew/artikel/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-le-55633.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging&url=https://railfansday.github.io/artikelsemuanew/artikel/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-le-55633.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64  on the screen, map it onto six boxes in Three.js, and call canvas.toBlob("image/png") when the user hits export.</li><li style='margin-bottom:6px;'>It has been revealed that in practice, that naive pipeline produces skins that look fine in your WebGL viewport and break as soon as a player loads them into Java or Bedrock Edition.</li><li style='margin-bottom:6px;'>Here are four concrete pixel and packaging bugs I ran into while building a browser-based 3D skin pipeline in TypeScript, along with the validation logic that prevents them.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-55633"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-55633"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-55633"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmivkcaxpmk37dugala42.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-55633">On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64  on the screen, map it onto six boxes in Three.js, and call canvas.toBlob("image/png") when the user hits export.</p>
+<p>It has been revealed that in practice, that naive pipeline produces skins that look fine in your WebGL viewport and break as soon as a player loads them into Java or Bedrock Edition. A single 64×64 PNG carries no metadata about whether its arms are 4 pixels wide or 3 pixels wide, silently embeds two incompatible layout generations (64×32 vs. 64×64), and passes browser Canvas defaults—like bilinear smoothing and faint alpha residue—straight into a game renderer that treats transparent base pixels as solid black.</p>
+<p>Here are four concrete pixel and packaging bugs I ran into while building a browser-based 3D skin pipeline in TypeScript, along with the validation logic that prevents them.</p>
+<p>Minecraft supports two humanoid arm geometries on the exact same 64×64 texture layout:.</p>
+<p>Because PNG files do not store model geometry, the editor has to infer or validate which model a texture actually belongs to. On the Right Arm block (x: 40..56, y: 16..32), both models start at x = 40, but the Slim arm wraps earlier:.</p>
+<p>It has been revealed that look at columns x = 54 and x = 55 on the Right Arm (and x = 46..47 on the Left Arm at y: 48..64). In Slim mode, those 2 columns are unused dead space. In Classic mode, they are the right half of the back face.</p>
+<p>If a player paints a Classic skin with the preview accidentally set to Slim—or imports a Slim skin and exports with Classic geometry—the game either clips off 2 pixels of the back arm or renders two vertical strips of blank black pixels down the side of the arm.</p>
+<p>Industry observers note that before exporting, scan the Classic-only columns on both arms (right: x=54..55, y=20..31 and left: x=46..47, y=52..63). If the user toggled Slim mode while those columns contain opaque pixels—or toggled Classic mode while those columns are completely empty (alpha === 0) even though the adjacent Slim back column (x=53 / x=45) is painted—flag an arm-width mismatch:.</p>
+<p>In a recent development, takeaway: Never treat Classic vs. Slim as just a 3D mesh toggle—treat the difference in UV width (54..55 and 46..47) as an explicit texture invariant.</p>
+<p>WebGL materials with transparent: true are forgiving when you paint with low-opacity brushes or use an eraser carelessly. Minecraft is not.</p>
+<p id="sec-mid-55633">A third subtle UX issue is accidental face coverage: owners editing the Hat overlay (x: 32..64, y: 0..16) sometimes paint over the front hat face (x: 40..48, y: 8..16) with 100% opaque pixels, completely hiding the face they painted underneath.</p>
+<p>Instead of silently clamping everything, split the 64×64 map into explicit BASE_REGIONS and OUTER_REGIONS and surface actionable diagnostics:.</p>
+<p>Giving users one-click fixes for faintOuterPixels (zeroing alpha &lt; 16) and semiTransparentBasePixels (snapping base alpha to 255) turns silent rendering glitches into catchable pre-flight checks.</p>
+<p>Players constantly upload older 64×32 skins found online. A 64×32 PNG only stores the Head (0..32, 0..16), Hat (32..64, 0..16), Right Leg (0..16, 16..32), Torso (16..40, 16..32), and Right Arm (40..56, 16..32). The Left Leg and Left Arm do not exist in the file—the old client mirrors the right limbs at render time.</p>
+<p>Two common bugs appear during import and HD upscaling:.</p>
+<p>Takeaway: Explicitly disable imageSmoothingEnabled on every offscreen canvas used for pixel art, and treat 64×32 upgrades as per-face UV transforms rather than raw block copies.</p>
+<p>On Windows, Android, and iOS, Bedrock players expect to double-click or open an .mcpack file directly into the game. An .mcpack is just a ZIP archive, yet three packaging mistakes will make Bedrock reject it with a generic import failure:.</p>
+<p>Here is the minimal browser-side builder using JSZip:.</p>
+<p>Three rules saved the most debugging time on this pipeline:.</p>
+<p>According to recent reports, the editor these checks were built for is Skin Creator for Minecraft, a browser-based 3D and 2D Minecraft skin maker that exports for both Java and Bedrock. The pixel validator was easily the least glamorous part of the app—and the part that caught the most broken in-game exports before players ever downloaded their PNGs.</p>
+<p id="sec-end-55633">The arm-width audit is the sharpest idea here, Gabriella — treating x=54..55 and x=46..47 as an invariant instead of a mesh toggle turns a silent in-game surprise into a pre-export question. The edge I would be careful with is round-tripping: if someone paints Classic, switches to Slim to preview, then switches back, those Classic-only columns still hold their work. Does your export flag them as a warning the user can dismiss, or block until they are cleared — and do you preserve the dead columns on a Slim export so switching back later does not lose the back face?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="uk-inflation-rate-holds-steady-as-cheaper-fuel-offsets-higher-foo-56007.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">UK inflation rate holds steady as cheaper fuel offsets higher food costs</a></li><li><a href="latest-update-ford-faces-five-class-action-suits-alleging-it-with-55091.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Ford Faces Five Class Action Suits Alleging It Withheld Information About Carbon Monoxide Leaks For Years</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/gabriellaandrews/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-leaks-and-mcpack-packaging-4nk4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-mapping-the-ai-evaluation-ecosystem-expertise-access-and-55634.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #55634. Breaking: Mapping the AI Evaluation Ecosystem: Expertis</a></div>
+        <div><a href="magnolia-a-free-post-quantum-ca-operated-in-europe-55632.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #55632. Magnolia, a free post-quantum CA operated in Europe &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="uk-inflation-rate-holds-steady-as-cheaper-fuel-offsets-higher-foo-56007.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56007. UK inflation rate holds steady as cheaper fuel offsets higher food costs
+        </a>
+        
+        <a href="micron-introduces-25-billion-hbm-packaging-facility-in-latest-yor-55682.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55682. Micron introduces $25 billion HBM packaging facility in Latest York state
+        </a>
+        
+        <a href="building-a-personal-cross-browser-testing-checklist-from-hard-won-55597.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55597. Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes
+        </a>
+        
+        <a href="latest-update-ford-faces-five-class-action-suits-alleging-it-with-55091.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55091. Latest Update: Ford Faces Five Class Action Suits Alleging It Withheld Information About Carbon Monoxide Leaks For Years
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

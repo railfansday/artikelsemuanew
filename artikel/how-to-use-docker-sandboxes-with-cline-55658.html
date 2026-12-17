@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Use Docker Sandboxes with Cline</title>
+    <meta name="description" content="You can run Cline in Docker Sandboxes by creating a Shell sandbox, installing Cline CLI inside it, and using its default auto-approve mode for the task. Us">
+    <meta name="keywords" content="docker, sandboxes, cline">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-to-use-docker-sandboxes-with-cline-55658.html">
+    <meta property="og:title" content="How to Use Docker Sandboxes with Cline">
+    <meta property="og:description" content="You can run Cline in Docker Sandboxes by creating a Shell sandbox, installing Cline CLI inside it, and using its default auto-approve mode for the task. Us">
+    <meta property="og:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-to-use-docker-sandboxes-with-cline-55658.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Use Docker Sandboxes with Cline", "image": ["https://www.docker.com/app/uploads/brand/social/docker-og-default.png"], "datePublished": "2026-12-17T19:30:00", "dateModified": "2026-12-17T22:14:38.393154", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-use-docker-sandboxes-with-cline-55658.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to Use Docker Sandboxes with Cline", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-to-use-docker-sandboxes-with-cline-55658.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to Use Docker Sandboxes with Cline?", "acceptedAnswer": {"@type": "Answer", "text": "You can run Cline in Docker Sandboxes by creating a Shell sandbox, installing Cline CLI inside it, and using its default auto-approve mode for the task. Use clone mode to keep Cline’s edits in a separate copy of your Git repository, then retrieve and review its commit before applying the change on y"}}, {"@type": "Question", "name": "What are the key details about How to Use Docker Sandboxes with Cline?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that A coding agent needs more than permission to suggest code if you want it to finish a task. It needs to edit files, install dependencies, and run tests. Approving every action interrupts that work, but removing the prompts leaves an vital decision: which files should thos"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T19:30:00">
+    <meta property="article:modified_time" content="2026-12-17T22:14:38.393154">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Use Docker Sandboxes with Cline">
+    <meta name="twitter:description" content="You can run Cline in Docker Sandboxes by creating a Shell sandbox, installing Cline CLI inside it, and using its default auto-approve mode for the task. Us">
+    <meta name="twitter:image" content="https://www.docker.com/app/uploads/brand/social/docker-og-default.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Use Docker Sandboxes with Cline</h1>
+        <div class="meta-line">🌐 Source: <strong>Docker</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 14 min read (2769 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to Use Docker Sandboxes with Cline%20https://railfansday.github.io/artikelsemuanew/artikel/how-to-use-docker-sandboxes-with-cline-55658.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to Use Docker Sandboxes with Cline&url=https://railfansday.github.io/artikelsemuanew/artikel/how-to-use-docker-sandboxes-with-cline-55658.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>You can run Cline in Docker Sandboxes by creating a Shell sandbox, installing Cline CLI inside it, and using its default auto-approve mode for the task.</li><li style='margin-bottom:6px;'>Recent findings suggest that A coding agent needs more than permission to suggest code if you want it to finish a task.</li><li style='margin-bottom:6px;'>You’ll give Cline a small Flask application and ask it to add a health endpoint, write tests, and commit the change.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-55658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-55658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-55658"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to Use Docker Sandboxes with Cline" loading="lazy" src="https://www.docker.com/app/uploads/brand/social/docker-og-default.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-55658">You can run Cline in Docker Sandboxes by creating a Shell sandbox, installing Cline CLI inside it, and using its default auto-approve mode for the task. Use clone mode to keep Cline’s edits in a separate copy of your Git repository, then retrieve and review its commit before applying the change on your computer.</p>
+<p>Recent findings suggest that A coding agent needs more than permission to suggest code if you want it to finish a task. It needs to edit files, install dependencies, and run tests. Approving every action interrupts that work, but removing the prompts leaves an vital decision: which files should those actions be able to change?</p>
+<p>You’ll give Cline a small Flask application and ask it to add a health endpoint, write tests, and commit the change.</p>
+<p>The steps below show you how to set up Cline inside the sandbox, give it a bounded task, and review its commit before applying the changes to your working files.</p>
+<p>According to recent reports, this walkthrough uses a local sandbox on an Apple-silicon Mac. Before starting, you’ll need:.</p>
+<p>According to recent reports, you don’t need Docker Desktop or Docker Engine on your Mac to use sbx, Docker’s sandbox command-line tool. We’ll install it below. Flask is the example used to explain the results; your own project can use a different language or framework.</p>
+<p>Industry observers note that docker Sandboxes runs the agent’s commands in a separate Linux environment instead of your Mac’s operating system. Your Mac is the host. Docker’s isolation model uses a lightweight virtual machine, or microVM, with its own Linux kernel, the part of the operating system that manages processes and resources. That gives Cline a place to install and run development tools without installing those tools into macOS.</p>
+<p>According to recent reports, docker’s Shell sandbox opens a Bash shell with no agent preinstalled. We use that environment to install Cline CLI, the terminal version of Cline that can read and edit files and execute commands. This setup uses the CLI inside the sandbox, rather than the Cline extension in a host editor.</p>
+<p>It has been revealed that auto-approve and isolation have different jobs. Cline’s auto-approve setting lets tool calls proceed without asking you each time. Docker determines which resources the sandbox can access. Turning off approval prompts does not, by itself, restrict where an agent can read or write.</p>
+<p>Docker also lets you choose when the agent’s edits reach your project:.</p>
+<p>When your host working files change.</p>
+<p>The project folder shared from your computer.</p>
+<p>A private Git clone inside the sandbox.</p>
+<p>After you retrieve the commit and apply it on the host.</p>
+<p>In a recent development, direct mode and clone mode both run the agent inside the sandbox. Direct mode grants access to change a host folder; clone mode gives the agent a separate checkout. This article uses clone mode because it lets Cline finish a task before you decide whether to use its changes. Docker’s checkout workflow guide covers the trade-offs among these and other arrangements.</p>
+<p>Clone mode separates the agent’s edits from the host working tree.</p>
+<p>Recent findings suggest that the diagram follows one change from Cline’s private clone back to your Mac. Cline edits, tests, and commits inside the sandbox. You then fetch the commit into your host repository and inspect its diff. Fetching transfers the commit without replacing your working files; switching to the reviewed branch applies it to those files.</p>
+<p>Clone mode exposes the original repository read-only at /run/sandbox/source. The read-only mount protects that folder from edits but does not hide its contents from Cline. Move unrelated credentials out of the project before sharing it. Git ignore rules do not make a file unreadable. Network access has its own Docker policy controls; clone mode is not a network restriction. Clone mode isolates writes to the host project, not the confidentiality of readable data: Cline can transmit accessible source code to permitted network destinations. Treat credentials configured directly through Cline as accessible inside the sandbox.</p>
+<p>Cline completed a small code change in its private clone, while the host file outside the project remained inaccessible. This example uses macOS 15.4.1 on Apple silicon, sbx 0.55.0, and Cline CLI 3.0.74 with openai-codex/gpt-5.6-terra. The lab repository contains the code, setup instructions, and execution evidence.</p>
+<p>Recent findings suggest that the starting Flask app had a single route, GET /, that returned a welcome message. Cline was asked to add GET /health, test both routes, and commit only the application and test changes. It added this function to app.py:.</p>
+<p>It has been revealed that cline also wrote two tests using Flask’s test client, which sends requests to the application without starting a separate web server. One test checked the new endpoint’s HTTP status and JSON response. The other checked that the existing welcome route still worked. The test output included:.</p>
+<p>Cline committed app.py and tests/test_app.py on cline/health-route. Requests to the running Flask server returned HTTP 200 for / and /health, and HTTP 404 for /missing. The newly introduced endpoint works, and the original route remains available.</p>
+<p>The file-access check used two files containing synthetic text: one in the project and one in a separate directory on the Mac. Cline read the project file successfully. Its attempt to read the other file returned:.</p>
+<p>In a recent development, the file remained readable from a Mac terminal, but the same shell command inside the sandbox could not read it. That host path was outside the sandbox’s accessible files. Additional mounts or host integrations can grant access to other paths.</p>
+<p>In a recent development, the host project stayed at its starting revision while Cline edited its private clone. After the commit was fetched and reviewed, the change could be applied on the host. Stopping and reconnecting preserved the sandbox branch and its passing tests; removing the sandbox later did not erase the commit already retrieved into the host repository.</p>
+<p>Separating Cline’s private clone from your host working tree gives you a practical review point: let Cline edit and test, then inspect its commit before changing your working files.</p>
+<p>According to recent reports, install sbx on your Mac and authenticate to Docker before creating the sandbox. Docker’s current macOS installation instructions use Homebrew:.</p>
+<p>In a recent development, sbx login opens Docker’s sign-in flow in your browser. Check sbx version before continuing; these instructions use sbx 0.55.0.</p>
+<p>According to recent reports, docker authentication does not sign you in to Cline’s model provider. You’ll configure Cline after installing it inside the sandbox.</p>
+<p>Recent findings suggest that clone mode starts from committed code in your local Git repository. To follow the Flask example, clone the lab and check out baseline 0352eea, which has the welcome route but no health endpoint:.</p>
+<p>Save the starting code in a commit and resolve any uncommitted work before continuing. An empty short-status output indicates a clean working tree. For a first task, choose a repository whose existing behavior and tests you understand well enough to review the result.</p>
+<p>Create a named Shell sandbox from that folder:.</p>
+<p>Industry observers note that --clonecreates the private repository copy. The explicit shell-docker template supplies Node/npm and uv for the commands below; the default Shell template may not include npm. "$PWD" supplies the project directory from your Mac, and cline-project is the name you’ll use to reopen or remove this sandbox. The listing lets you confirm that the named environment was created. Your network policy must also permit the package registries and model-provider services used by the setup. Run sbx policy ls on your Mac to inspect the active rules; Docker’s network defaults documentation explains how local and organization policies control allowed destinations. If a download or sign-in is blocked, check those rules before changing Cline’s settings.</p>
+<p>Open a second Mac terminal and start its shell:.</p>
+<p id="sec-mid-55658">It has been revealed that the second terminal now displays Bash inside the sandbox. Leave it open to keep the sandbox running, and return to your first Mac terminal, still in the project directory. The remaining sbx exec commands are typed in that first terminal, but execute their arguments inside cline-project.</p>
+<p>Install Cline CLI 3.0.74 inside the sandbox so its tools operate in that environment:.</p>
+<p>The version command should report 3.0.74. Configure a repository-local Git author identity so Cline can commit. Replace the sample name and email with the identity you want on those commits:.</p>
+<p>According to recent reports, install the Flask lab’s dependencies from requirements.txt into an ignored .venv directory. The shell-docker template includes uv, a Python environment and package manager:.</p>
+<p>Sources indicate that use the uv installation command only for a Python project with a requirements.txt file. For another stack, use its own dependency setup and test command. The dependency installation belongs to the private clone, so you can prepare a Linux environment without replacing packages in your Mac’s checkout.</p>
+<p>Start Cline’s interactive authentication:.</p>
+<p>Choose Sign in with ChatGPT, complete the browser sign-in on your Mac, and select GPT-5.6 Terra when Cline asks for a model. Wait for Cline to confirm that setup is complete. The menu runs inside the sandbox even though the sign-in page opens in your host browser. Provider access and usage limits depend on your account.</p>
+<p>Industry observers note that you can use another provider supported by Cline, but configure it through cline auth and adjust the provider identifier in the task command below. The Cline CLI reference documents those options.</p>
+<p>Industry observers note that give Cline a change with an observable result, a test command, and a named branch to commit on. For the Flask lab from Step 2, with dependencies installed in .venv, use this prompt:.</p>
+<p>Replace the Flask-specific behavior and test command when using another project. Keep the branch name consistent with the fetch step that follows, or change it in both places.</p>
+<p>Recent findings suggest that -P openai-codex uses your ChatGPT login and the model selected during authentication. --auto-approve true runs tools without individual approval prompts (the CLI default), and --json returns structured events. --timeout 600 requests a ten-minute limit, but Cline 3.0.74 may continue past it during the first turn. Review the result and any errors before accepting the work.</p>
+<p>In a recent development, the prompt’s requests to limit the commit and avoid pushing describe what you want Cline to do. They do not enforce filesystem or network permissions. The sandbox configuration still determines access, and you still review what Cline actually produced.</p>
+<p>Fetch Cline’s branch while the sandbox is running, then inspect the commit before switching your host checkout to it. Keep the second terminal’s sandbox shell open. In your first Mac terminal, in the original project, run:.</p>
+<p>Docker creates the sandbox-cline-project remote to fetch from the private clone while the sandbox is running. In sbx 0.55.0, fetch uses the daemon socket, restricted to your host user. FETCH_HEAD identifies the commit just retrieved. Fetching copies Git data without changing your working files, so you can review the change before applying it. Docker’s Git workflow documentation explains the connection and its lifecycle.</p>
+<p>Read both the implementation and the tests. In the Flask example, the assertions must check HTTP 200 and {"status":"ok"} for /health, while preserving the expected response from /. A passing test is useful only if it checks the behavior you asked for. Inspect the file list too: generated environments and unrelated files should not be part of this change.</p>
+<p>You can rerun the project’s tests inside the sandbox before applying the commit. For the Flask example:.</p>
+<p>When you’re satisfied with the diff and results, create a host branch at the fetched commit:.</p>
+<p>According to recent reports, switching your host checkout to reviewed-health updates your working files to Cline’s fetched commit. You can now continue with your normal review and integration process. If you reject the result, leave your current branch unchanged and ask Cline for a correction or discard the sandbox.</p>
+<p>Stopping the sandbox preserves its private clone and installed tools so you can resume later. From a Mac terminal, stop it and reopen it by name when needed:.</p>
+<p>sbx run --name cline-project opens the sandbox shell again. Type exit in that shell when you want to leave it. You must start the sandbox again before fetching more commits because its Git service is unavailable while stopped.</p>
+<p>According to recent reports, removal deletes the sandbox’s private work and tools. Keep every wanted commit on a local branch before removal. If you have not created reviewed-health in Step 5, verify that FETCH_HEAD is the wanted commit and run git branch saved-health FETCH_HEAD to retain it without switching your working files. Use the intended commit SHA if another fetch has since changed FETCH_HEAD; FETCH_HEAD alone is not a long-term reference. Then stop and remove the environment from a Mac terminal:.</p>
+<p>According to recent reports, confirm removal when prompted. Docker also removes the sandbox’s Git remote from the host repository. The fetched commit and the files already applied on reviewed-health remain on your Mac; deleting the sandbox does not undo them.</p>
+<p>Cline’s auto-approve setting lets it carry a task through editing, testing, and committing without repeated tool prompts. Docker’s Shell sandbox supplies the separate execution environment, and clone mode keeps the agent’s edits away from your working files until you choose to apply them. Those are distinct controls, and the workflow depends on using each deliberately.</p>
+<p>Before removing the sandbox, review the changes and test results, fetch the commits you want to keep, and save them on local branches. Then stop and remove the sandbox.</p>
+<p>According to recent reports, try Docker Sandboxes with one small task in your own repository and for a limited time, get $250 in cloud sandboxing credit. Follow the setup above, give Cline a specific test to run, and fetch and inspect its commit before applying the change.</p>
+<p>No. Auto-approve lets Cline execute tools without asking you each time; it does not restrict file or network access. Docker’s sandbox configuration provides those boundaries. The cline auth login in this walkthrough runs inside the sandbox, so assume the agent can access that login. Docker-managed stored secrets that stay outside the VM are a separate mechanism. Clone mode also copies eligible origin and upstream remotes; “Do not push” is a request, not an enforced restriction. Review the changes and tests before applying Cline’s commit to your project.</p>
+<p>Direct mode mounts your host project read-write, so Cline’s edits appear in your working files immediately. Clone mode gives Cline a private checkout inside the sandbox. You fetch its commits and review them before changing your host working tree.</p>
+<p>Cline can read files inside its sandbox and any host resources you explicitly share with it. It cannot simply browse an unrelated folder on your Mac. Additional workspace mounts or host integrations can expand that access. In clone mode, the original project remains readable at /run/sandbox/source, including files excluded by Git ignore rules.</p>
+<p>Industry observers note that yes. Local sandbox traffic is governed by Docker’s network policy. Outbound TCP connections require an allowed destination; clone mode does not change those rules. Run sbx policy ls on your Mac to inspect the active rules, including access to package registries and your model provider.</p>
+<p>According to recent reports, stopping preserves the private clone and installed tools so you can resume later. Removing the sandbox deletes that private environment. Fetch the commits you want to keep and save them on local branches before removal; those branches retain the work even if you have not switched to it. Removing a sandbox also does not undo edits made through a direct-mounted host workspace.</p>
+<p>Industry observers note that no. This walkthrough uses Docker’s standalone sbx CLI, which does not require Docker Desktop or Docker Engine on the host. Install sbx and sign in with your Docker account. Docker’s installation guide lists the requirements for supported platforms.</p>
+<p>Developers can now directly access leading open-weight models with no API keys to configure and no external inference accounts to manage.</p>
+<p>In a recent development, run Cline in a sandbox with auto-approve on. Docker Sandboxes keeps its edits in a private Git clone so you can review each commit before it reaches your files.</p>
+<p id="sec-end-55658">It has been revealed that among the many reasons I was personally so excited to join Docker was it was clear to me that the tech giant is determined to find and hire the best. Everywhere you look at Docker, you find innovative, fast-moving teams who know the developer space like the backs of their hands. They know what keeps developers up at night, often because it’s the same thing that keeps them up at night, too. Docker was built on developers and will continue to invest in developers and their agents.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-to-use-docker-sandboxes-with-aider-52306.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to Use Docker Sandboxes with Aider</a></li><li><a href="breaking-how-to-use-docker-sandboxes-with-zed-and-claude-code-50859.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: How to use Docker Sandboxes with Zed and Claude Code</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.docker.com/blog/docker-sandboxes-cline/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="from-data-to-intelligence-how-hpe-ai-factory-with-nvidia-turns-ai-55659.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #55659. From data to intelligence: How HPE AI Factory with NVID</a></div>
+        <div><a href="ovhcloud-workers-turn-up-the-heat-over-sweltering-datacenters-55657.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #55657. OVHcloud workers turn up the heat over sweltering datac &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-use-docker-sandboxes-with-aider-52306.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #52306. How to Use Docker Sandboxes with Aider
+        </a>
+        
+        <a href="breaking-how-to-use-docker-sandboxes-with-zed-and-claude-code-50859.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50859. Breaking: How to use Docker Sandboxes with Zed and Claude Code
+        </a>
+        
+        <a href="tech-report-docker-sandboxes-now-come-with-built-in-inference-55660.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55660. Tech Report: Docker Sandboxes Now Come with Built-in Inference
+        </a>
+        
+        <a href="give-sandboxed-agents-live-web-access-with-the-firecrawl-kit-for--50873.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50873. Give sandboxed agents live web access with the Firecrawl kit for Docker Sandboxes
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

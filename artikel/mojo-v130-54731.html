@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mojo v1.3.0</title>
+    <meta name="description" content="In a recent development, enums and unions: two new kinds of type declaration. An enum declares a type whose value is one of a fixed set of named cases, and">
+    <meta name="keywords" content="mojo">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/mojo-v130-54731.html">
+    <meta property="og:title" content="Mojo v1.3.0">
+    <meta property="og:description" content="In a recent development, enums and unions: two new kinds of type declaration. An enum declares a type whose value is one of a fixed set of named cases, and">
+    <meta property="og:image" content="https://mojolang.org/img/mojo-social-card.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/mojo-v130-54731.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Mojo v1.3.0", "image": ["https://mojolang.org/img/mojo-social-card.png"], "datePublished": "2026-12-17T00:00:00.000Z", "dateModified": "2026-12-17T22:09:27.307888", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/mojo-v130-54731.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Mojo v1.3.0", "item": "https://railfansday.github.io/artikelsemuanew/artikel/mojo-v130-54731.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Mojo v1.3.0?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, enums and unions: two new kinds of type declaration. An enum declares\na type whose value is one of a fixed set of named cases, and a union\ndeclares a type whose cases can each carry their own data. Use match and\ncase patterns to test which case a value holds and to extract i"}}, {"@type": "Question", "name": "What are the key details about Mojo v1.3.0?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that guard statements: a guard statement exits early when a Boolean condition\nor case pattern doesn't hold. Bindings from a successful pattern stay in\nscope for the rest of the block, which keeps the normal path unindented. See\nNew syntax."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T00:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-17T22:09:27.307888">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mojo v1.3.0">
+    <meta name="twitter:description" content="In a recent development, enums and unions: two new kinds of type declaration. An enum declares a type whose value is one of a fixed set of named cases, and">
+    <meta name="twitter:image" content="https://mojolang.org/img/mojo-social-card.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Mojo v1.3.0</h1>
+        <div class="meta-line">🌐 Source: <strong>Mojolang</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 49 min read (9828 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Mojo v1.3.0%20https://railfansday.github.io/artikelsemuanew/artikel/mojo-v130-54731.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Mojo v1.3.0&url=https://railfansday.github.io/artikelsemuanew/artikel/mojo-v130-54731.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, enums and unions: two new kinds of type declaration.</li><li style='margin-bottom:6px;'>Sources indicate that guard statements: a guard statement exits early when a Boolean condition
+or case pattern doesn't hold.</li><li style='margin-bottom:6px;'>Multiple typed exception handlers: a try block can now handle each error
+type in its own except clause, with a final untyped clause for any other
+errors.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-54731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-54731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-54731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Mojo v1.3.0" loading="lazy" src="https://mojolang.org/img/mojo-social-card.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-54731">In a recent development, enums and unions: two new kinds of type declaration. An enum declares
+a type whose value is one of a fixed set of named cases, and a union
+declares a type whose cases can each carry their own data. Use match and
+case patterns to test which case a value holds and to extract its data. See
+New syntax.</p>
+<p>Sources indicate that guard statements: a guard statement exits early when a Boolean condition
+or case pattern doesn't hold. Bindings from a successful pattern stay in
+scope for the rest of the block, which keeps the normal path unindented. See
+New syntax.</p>
+<p>Multiple typed exception handlers: a try block can now handle each error
+type in its own except clause, with a final untyped clause for any other
+errors. Mojo reports unhandled error types at compile time and warns about
+unreachable clauses. See Error handling.</p>
+<p>Lambda type inference: a lambda can leave out its parameter,
+argument, and result types, and Mojo infers them from context, as in
+sort(list, lambda (a, b): a &gt; b). See
+Parameters and type inference.</p>
+<p>According to recent reports, interior origin support in the standard library: Many standard library
+APIs now return references, spans, and pointers that carry interior origins. An interior origin identifies a reference that may be invalidated when the
+parent container is mutated. For example, appending to a list may force the
+list to allocate a new, larger buffer and move its list items. So a reference
+to a list item like ref item = list[index] is invalidated by a call to
+list.append(value). For more information, see
+Interior origins.</p>
+<p>Industry observers note that standard library performance enhancements: Extensive performance
+improvements across the standard library. For more information, see
+Library performance improvements.</p>
+<p>Compiler performance improvements: Significant reductions in compile
+time for heavily parameterized code. For more information, see
+Tooling changes.</p>
+<p>Added a Tour of Mojo, a hands-on, step-by-step
+introduction to the language, replacing the old Language basics section.</p>
+<p>Expanded the compound statements
+reference with cases and patterns, and the guard statement.</p>
+<p>Expanded the error handling page with
+information on handling multiple error types in a try statement.</p>
+<p>Rewrote Calling Mojo from Python with
+expanded coverage of what Mojo functions and methods you can expose to Python.</p>
+<p>Rewrote the debugging guide and added a upcoming
+debugging reference page.</p>
+<p>Added newly introduced pages on interoperability with C and other languages: an
+interoperability overview, plus
+pages on libraries and safety.</p>
+<p>Added a section on value destruction to the
+lifecycle documentation.</p>
+<p>Expanded and reorganized the
+constraints page in the Mojo
+Manual, including new coverage of custom error messages with the where  else "" syntax and of when the compiler can and can't
+prove a constraint.</p>
+<p>Recent findings suggest that added enum declarations, and
+case patterns that match an enum's values. An enum declares a type whose
+value is one of a fixed set of named cases:.</p>
+<p>It has been revealed that enum is now a keyword: a variable, parameter, field, case, keyword argument,
+free function, or module named enum must be renamed or written
+`enum`, while a method can still be named enum. What an enum
+desugars to remains unstable and may change: the traits the compiler gives
+it, such as __Enum and EnumLike, the members it generates, and its
+layout.</p>
+<p>Added union declarations, and
+case patterns that destructure a union's values. A union declares a type
+whose value is one of a fixed set of cases, each of which can carry its own
+data:.</p>
+<p>union is now a keyword: a variable, parameter, field, case, keyword
+argument, free function, or module named union must be renamed or written
+`union`, while a method can still be named union, as Set.union()
+is. What a union desugars to remains unstable and may change: the traits
+the compiler gives it, such as __Union and EnumLike, the members it
+generates, and its layout.</p>
+<p>Added the
+guard statement for
+early exits from Boolean conditions and case patterns. Its else body must
+not fall through, so bindings from a successful pattern remain in scope on the
+normal path. This is analogous to features in Rust and Swift, and it also
+supports comptime guard.</p>
+<p>Industry observers note that try blocks now support
+multiple typed except clauses. This allows try blocks to handle errors where recovery differs:.</p>
+<p>Mojo selects the first handler whose type accepts the raised error. A final
+untyped handler catches remaining errors. When an untyped handler catches
+different error types, Mojo selects a common type when one exists; otherwise,
+it uses Error. Mojo reports a compile-time
+error for unhandled error types and warns about unreachable except clauses.</p>
+<p>It has been revealed that try blocks now also unify heterogeneous raised error types rather than
+selecting the first raised type. Mojo selects a common type when one exists,
+otherwise uses Error, and emits a compile-time error when the raised types
+cannot be unified.</p>
+<p>__exit__(self, error: E) now also supports var self and
+deinit self, similar to the non-error __exit__() method.</p>
+<p>with statements no longer copy when passed a reference to a context
+manager, as in with foo: pass.</p>
+<p>You can bind a non-Movable payload from an rvalue enum or tuple subject
+with a var case binding, enabling case .some(var value): and
+case (var x, var y): without copies. This allows match and if case
+statements to work with non-movable and linear types, and reduces copies in
+general.</p>
+<p>It has been revealed that you can destructure a tuple of transferred non-copyable values into a var
+pattern without copies, such as var (x, y) = (a^, b^). This includes
+movable types that aren't Copyable.</p>
+<p>Added element-specific origins for tuple and variadic pack indexing, allowing
+distinct elements to be passed simultaneously as mutable arguments.</p>
+<p>Recent findings suggest that the ref argument convention with a parametrically-mutable origin now
+promises read-only access to the referenced value. Previously, Mojo assumed
+that such a ref could mutate whenever it was instantiated with a mutable
+origin. In practice, though, function bodies were disallowed from mutating
+such a reference, even when a compile-time condition proved that the
+instantiated origin was mutable. Call analysis now reflects that existing
+restriction, so these calls no longer unnecessarily invalidate references
+derived from the borrowed value. Mutable origins embedded in the value remain
+mutable and can still invalidate references into the storage they describe.</p>
+<p>A lambda can now leave out the types in
+its signature. Mojo can infer the missing parameter types, argument types, and
+result type from a contextual type. An untyped argument list can also drop its
+parentheses.</p>
+<p>A conditional type A if c else B now refines to the selected arm inside a
+comptime if c: branch, its else branch, and after a comptime assert c. You can call the arm's methods and read its fields without a rebind:.</p>
+<p>A value of the selected arm also converts to the conditional type, so you can
+return or pass it without a rebind:.</p>
+<p>A Boolean comptime guard refines conditional types the same way: the else
+body sees the condition as false and the code after the guard sees it as true,
+so a value of type A if c else B resolves to the selected arm without a
+comptime assert or rebind.</p>
+<p>Sources indicate that A call to a function that takes a variadic pack (*args: *Ts) can now mix
+arguments and unpacked packs. The callee receives one pack with all the
+elements in order:.</p>
+<p>Unpacking the same pack twice into a mut pack argument, such as
+update(*args, *args), is an aliasing error.</p>
+<p>Auto-parameterization now reaches _ holes nested inside other parameterized
+types, so an unbound parameter at any depth of an argument's type becomes
+an implicit parameter of the function:.</p>
+<p>Recent findings suggest that mojo now allows a parameter that has a default depending on other
+parameters to stay unbound. The compiler refines the default once you
+provide the parameters it depends on:.</p>
+<p>The error for converting a function to an invalid function type now explains
+why the conversion cannot be made, such as a mismatch in argument counts,
+argument conventions, or effects:.</p>
+<p>The error for abandoning a value of a type that doesn't conform to
+Deinitable now adds a note at each of the type's deinit self methods, such
+as call 'close()' to explicitly destroy 'Linear', when the struct gives no
+message of its own.</p>
+<p>The "cannot return origin" error now suggests a ref argument with a
+MutOrigin for a mut argument, or an
+ImmOrigin for a read-only one.</p>
+<p>The "is not concrete, use '[]' to bind missing parameters" error now includes
+a note naming each unbound parameter.</p>
+<p>Industry observers note that comptime code can now call functions in a prebuilt shared library through
+external_call(), so expensive compile-time
+computation can run as compiled code instead of in the comptime interpreter. Load a library with the new experimental --interpreter-libs option (repeat
+it to load several). Library functions can take at most six pointer or 64-bit
+integer arguments and return a 64-bit integer or nothing. Compile results are
+cached by each library's file name and contents, so put a version in the
+library name and bump it when its dependencies change.</p>
+<p>It has been revealed that the abi() function effect now takes a
+CallingConvention,
+so you can write abi(.c) or abi(.mojo). The operand can be any
+compile-time expression that folds to a concrete value, such as a comptime
+alias. It can't depend on a parameter, because the calling convention is part
+of the function type. CallingConvention converts implicitly from the string
+literals "C", "c", "Mojo", and "mojo", so abi("C") and abi("Mojo")
+still work.</p>
+<p>Comparisons now try the reflected method on the right operand when the left
+operand doesn't support the comparison. For example, 0 &lt; value can call
+value.__gt__(0).</p>
+<p>In a recent development, A comptime member of a struct, trait, or extension can now name a sibling
+member in @deprecated(use=...) and
+@unavailable(use=...), as methods already could. Uses of the deprecated
+member get a fix-it that renames it.</p>
+<p>Precompiled packages no longer leak names and provide the same surface as
+the same packages compiled from source. This may break your code (especially
+from std):.</p>
+<p>Mojo no longer searches the plain subdirectories (directories that aren't
+packages) under an import search path for modules. You can no longer
+import a module in such a directory by its bare name; import it through a
+package instead.</p>
+<p>The compiler-generated flags that tell whether a type's destructor, move
+constructor, and copy constructor are
+trivial are renamed to match their
+traits, with an unsafe prefix because overriding them is unsafe:.</p>
+<p>Sources indicate that the compiler ignores a struct member that still uses an old name, so rename any
+override. To read a flag, use
+is_trivially_deinitable[T],
+is_trivially_movable[T], or
+is_trivially_copyable[T].</p>
+<p>It has been revealed that @explicit_destroy("") on a struct is deprecated and now emits a
+warning. Give the message on the struct's Deinitable conformance instead
+(see
+custom error messages):.</p>
+<p>Industry observers note that the message on a conditional Deinitable where  else ""
+conformance is now reported when a value is abandoned for parameters that
+don't satisfy the condition. Previously, only an always-false conformance's
+message was reported.</p>
+<p>Industry observers note that @explicit_destroy("") on a trait is also deprecated and now emits a
+warning. Only structs support a custom linear type error message.</p>
+<p>Recent findings suggest that the lifetime checker now catches more uses of invalidated interior references,
+including references formed before a loop or in nested if blocks. A struct
+field type can no longer name an interior origin that the struct's own type
+doesn't also name.</p>
+<p>The compiler now rejects materializing a compile-time value into a runtime
+value when the value's type carries an origin of compile-time memory, such as
+a Span that points into a comptime
+value.</p>
+<p>match now warns when it has no catch-all pattern, such as case _, in these
+cases:.</p>
+<p>Sources indicate that A closure that captures a value with an
+UnsafeAnyOrigin in its type, such as a
+Pointer[Int, MutUnsafeAnyOrigin], now produces a warning. A closure doesn't
+keep the value behind such a capture alive, so Mojo can destroy that value
+before the closure runs. Capture a value with a tracked origin instead.</p>
+<p>A closure that captures by value ({var^}) is now Copyable when all of its
+captures are Copyable, so a closure that captures a
+List can be copied. It is
+ImplicitlyCopyable only
+when all of its captures are ImplicitlyCopyable.</p>
+<p>Using a positional initializer-list pattern, such as case .range({0, 5}):,
+against a struct subject now produces a clear error explaining that
+initializer-list patterns require field names, and suggests the struct's field
+names.</p>
+<p>It has been revealed that subscript assignment on a type that defines __setitem__() but no
+__getitem__() now reports the missing __getitem__(), even when the type
+defines __getitem_param__(). Before, it reported a confusing error about
+using a dynamic value in a parameter list.</p>
+<p>The error for materializing a
+comptime value that isn't ImplicitlyCopyable now also suggests
+global_constant() for types
+with trivial copy and destroy, which reads the value from static memory
+instead of copying it onto the stack.</p>
+<p>Reduced the size of Optional[T] to the size of T when T is one of the
+following types, so code that stores them in an
+Optional uses less memory:.</p>
+<p>Sources indicate that don't depend on this size. It relies on bit patterns that each type's current
+representation never uses, and that representation could change in the
+future.</p>
+<p>It has been revealed that signed integer floor division (//) is faster. Division by a constant divisor
+that isn't a power of two now compiles to a multiply-high sequence (1.26x to
+2.46x geomean speedup across CPUs and GPUs), and on CPU, division of 8- to
+32-bit integers by a runtime divisor is also up to 1.6x faster.</p>
+<p>Sources indicate that unsafe_memmove() evaluated at
+compile time is now much faster for overlapping copies. Shifting a large
+buffer by a few bytes no longer adds seconds to a build.</p>
+<p>Improved the performance of short byte and string operations on the CPU:
+String and StringSpan equality is 2.4x to 5.9x faster for strings of 7 to
+31 bytes, unsafe_memset() fills of
+up to about 1 KB are 1.1x to 2.5x faster, appending a
+Codepoint to a short
+String is about 6x faster, and runtime
+String.format() and
+atol() are 1.1x to 1.5x faster.</p>
+<p>BlockingSpinLock is now much
+faster, especially when uncontended: acquiring the lock no longer allocates
+memory, and it uses weaker atomic memory orderings.</p>
+<p>Sources indicate that more standard library APIs now return references, pointers, spans, and
+iterators that carry an interior origin of the value they point into,
+instead of the value's own origin. Reassigning the value, or calling a
+mut self method on it, invalidates them. Code that uses one afterward is now
+a compile-time error; before, it compiled and read freed or destroyed memory. These APIs now return interior origins:.</p>
+<p>Most code that no longer compiles matches one of these patterns:.</p>
+<p>A pointer or span held across a mutation, such as
+append(), that can reallocate.</p>
+<p>A reference used after its owner is reassigned.</p>
+<p>A string mutated while one of its iterators is in use.</p>
+<p>A span of a List or String whose type names the owner's own origin,
+such as Span[Byte, origin_of(list)], StringSpan[origin_of(s)], or a
+Span[T, o] return type where o is the origin of a ref[o] list
+argument. Leave the origin unbound (Span[Byte, _]), take a Span argument
+instead of the list, or declare the type as type_of(Span(list)).</p>
+<p>Industry observers note that an assignment to a string from an expression that reads a span of the same
+string, such as s = "0" + s. Assign the result to a fresh variable first.</p>
+<p>Recent findings suggest that standard library names now follow the naming conventions in the stdlib
+style guide. Most old names remain as deprecated
+aliases, so the compiler warns and names the replacement. The renames you're
+most likely to hit are:.</p>
+<p>A match pattern must use the latest case name, as in case .shared:, because
+patterns don't accept the deprecated aliases. A parameter passed by keyword
+must also use its new name, as in rebind[DestType=Int](x), because renamed
+parameters have no deprecated alias.</p>
+<p>ParameterList.size is now ParameterList.length.</p>
+<p>The OptionalPointer, OptionalMutPointer, and OptionalImmPointer
+aliases are deprecated. Write Optional[Pointer[T, origin]],
+Optional[MutPointer[T, origin]], or Optional[ImmPointer[T, origin]]
+instead. An _ origin nested inside the Optional makes the function
+generic over it, as it did with the aliases:.</p>
+<p>The StringSlice, ImmStringSpan, and ImmStringSlice aliases are
+deprecated. Use StringSpan instead. StringSpan is always immutable, so
+the Imm variants are redundant.</p>
+<p>ImmutAnyOrigin is deprecated. Use
+ImmAnyOrigin instead, which matches the
+Imm prefix of the other immutable origin aliases.</p>
+<p>In a recent development, unsafeUntrackedOrigin,
+ImmUnsafeUntrackedOrigin, and
+MutUnsafeUntrackedOrigin are
+new names for UntrackedOrigin, ImmUntrackedOrigin, and
+MutUntrackedOrigin. An untracked origin is the empty origin, so a reference
+with one keeps no value alive, and you must make sure that the memory it
+points to outlives every use. The Unsafe prefix makes that visible wherever
+the origin appears. The old names still work.</p>
+<p>In a recent development, these names are leaving the prelude, so using them without an import is
+deprecated. Import them from std.memory:.</p>
+<p>OpaquePointer,
+MutOpaquePointer, and
+ImmOpaquePointer:.</p>
+<p>alloc(), along with Layout and
+dealloc():.</p>
+<p>A heap buffer that one function owns is usually better as a List, which
+needs no import and frees itself.</p>
+<p>According to recent reports, maybeUninit now conforms to
+Copyable instead of ImplicitlyCopyable when its element type is trivially
+copyable and movable. Copy it explicitly with copy():.</p>
+<p>In a recent development, on a CPU, Pointer(unsafe_from_address=...) now aborts when the address is
+0, in every build mode, and the message names the line that builds the
+pointer. Pointer is non-nullable, so a
+null address was already undefined behavior. Use Optional[Pointer] to
+represent a pointer that can be null.</p>
+<p>Sources indicate that layout now names its element count length, matching Span and List. Construct one with Layout[T](length=n) and read the count back with
+len(layout): Layout and ManagedAllocation now conform to
+Sized. The Layout(count=) initializer and
+the Layout.count() method are deprecated.</p>
+<p>ArcPointer element types no longer need to be Deinitable or Movable:.</p>
+<p>Added an OwnedPointer(init_with=) initializer that constructs the value in
+place, so the element type doesn't need to be Movable, and an
+OwnedPointer.deinit_with()
+method that destroys an OwnedPointer whose element type isn't Deinitable. The initializers that copied a value into the allocation are now deprecated.</p>
+<p>An optional mutable pointer now implicitly converts to an optional
+immutable pointer, as Pointer does.</p>
+<p>It has been revealed that dict and
+Set now take a
+HasherBuilder parameter instead of a
+Hasher. HasherBuilder is a fresh trait used to build Hasher instances from
+some initialization state. The default for Dict and Set is
+DefaultHashBuilder[DefaultHasher], which is zero-sized and zero-initializes
+the hasher. This change will allow randomly seeding the hasher state in the
+future to avoid DoS attacks.</p>
+<p>List.shrink() now aborts when the
+newly introduced length is negative, as it already did for a length greater than the
+current one. (by @chiliec).</p>
+<p>According to recent reports, indexing a Tuple with a negative or
+out-of-bounds index is now a compile-time error with a clear message. (by
+@martinvuyk).</p>
+<p>Sources indicate that tuple element types no longer need to be Movable. A Tuple is now
+Movable only when all of its elements are. Tuple has a new
+Tuple(init_with=) initializer, which constructs each element in place from a
+closure parameterized on the element index:.</p>
+<p>Dict has a new keep_if()
+method, which removes in place every entry for which a predicate returns
+False. The predicate gets each key and a mutable reference to its value, so
+it can also update the entries it keeps:.</p>
+<p>Iterator has upcoming methods that consume the
+iterator:.</p>
+<p>List(length=, fill_with=) and Array(fill_with=) now accept a function
+that raises. If it raises, the initializer destroys the elements it already
+wrote and propagates the error.</p>
+<p>Added
+Span[Scalar].map_reduce(),
+which maps each element with a vectorized function, reduces each SIMD chunk,
+and accumulates the results into one scalar. (by @martinvuyk).</p>
+<p>Span now conforms to Equatable
+when its element type does.</p>
+<p>VariadicPack now conforms to
+Writable when all of its element types do, so
+a pack can be passed to print(), String(), and
+repr().</p>
+<p>A Tuple whose element types are all trivially copyable, movable, or
+destructible, such as Tuple[Int, Float64], is now trivially copyable,
+movable, or destructible too, so containers copy and move it bitwise.</p>
+<p>These APIs now take their function as an argument instead of a compile-time
+parameter, so it can be a closure that
+captures values:.</p>
+<p>Added a builtin filter(), which takes an iterable
+and a predicate closure and yields the elements the predicate accepts:
+filter(items, lambda (x: Int) -&gt; Bool: x &gt; 0).</p>
+<p>find() and
+rfind() on String,
+StringSpan, and
+StringLiteral now return
+Optional[Int], holding None when the substring isn't found, instead of
+-1. Use x in s to test for a substring, or bind the offset with a pattern:.</p>
+<p>Ordered checks such as s.find(x) &gt;= 0 and arithmetic on the result no longer
+compile. Two old patterns still compile but now give the wrong answer, with no
+error or warning, so search your code for them:.</p>
+<p>Sources indicate that ord() and the
+Codepoint(string) initializer on a runtime string (StringSpan, String)
+now raise an Error instead of aborting when the string is empty. They also
+raise when the string holds more than one codepoint; previously they silently
+returned the first codepoint unless assertions were enabled. Callers must now
+handle the error with try or a raises function. On a string literal, both
+never raise, and a literal that isn't exactly one codepoint is a compile-time
+error. The Codepoint(string) initializer replaces the Codepoint.ord()
+method. (by @Tharun-Kumar-McW).</p>
+<p>Codepoint.ord() is deprecated. Use the Codepoint(string) constructor
+instead. (by @martinvuyk).</p>
+<p>According to recent reports, raising an integral SIMD value (including Int) or a
+SIMDLength to a negative power
+now aborts at run time instead of silently returning 0. Use a floating-point
+base instead.</p>
+<p>Raising an IntLiteral to a
+negative IntLiteral power now computes the exact result as a float literal,
+the reciprocal of the positive power, instead of evaluating to 0. The result
+is a float literal even when the base is 1 or -1, so var x = (-1)**-3 is
+now a Float64 holding -1.0. Zero to a negative
+power evaluates to nan.</p>
+<p>String(from_utf8=) and StringSpan(from_utf8=) now raise
+UTF8Error, whose
+valid_up_to()
+returns the byte index where the invalid UTF-8 starts.</p>
+<p>SIMD.try_cast() converts between integer
+types, raising TryCastSIMDError if any
+element is out of range. SIMD.cast() wraps
+instead, so Int(-1).cast[.uint8]() is 255.</p>
+<p>pow() now takes a modulus as a third argument,
+like Python's pow(): pow(base, exp, mod) computes base ** exp % mod for
+integers of up to 64 bits without overflowing. The result has the sign of
+mod, and a negative exp uses the modular inverse of base, so
+pow(3, -1, 7) is 5.</p>
+<p>FastMathFlag now conforms to Writable, so
+you can print a flag or pass it to String() and repr(). (by @msaelices).</p>
+<p>Sources indicate that fileHandle now owns its descriptor through
+a FileDescriptor and always
+refers to an open file. It is no longer
+Defaultable, and
+close() consumes the handle
+(f^.close()) instead of leaving it in an invalid state. It still raises if
+the close fails. Use Optional[FileHandle], which is the same size as
+FileHandle, for a file that may not be open. NamedTemporaryFile
+follows the same rules: it always holds an open file, close() consumes it,
+and Optional[NamedTemporaryFile] is the same size as NamedTemporaryFile.</p>
+<p>stdin, stdout, and stderr are now
+BorrowedFileDescriptor
+values, and the file argument of print() takes a BorrowedFileDescriptor
+instead of a
+RawFileDescriptor. You
+can pass a FileHandle or FileDescriptor directly, since both convert
+implicitly:.</p>
+<p>Sources indicate that added IOError and
+IOErrorKind to std.io. An IOError reports the operation that failed and, where relevant, the path
+or socket address involved, and kind()
+returns an IOErrorKind, such as .not_found or .connection_reset, so you
+can match on what went wrong.</p>
+<p>File and directory functions in std.os, such as
+mkdir(), remove(),
+and listdir(), so you can check what went
+wrong with e.kind():.</p>
+<p>open(), FileHandle, and the
+Path methods that read, write, or list
+files. Invalid UTF-8 from
+FileHandle.read() or
+Path.read_text() raises an
+IOError of kind invalid_data.</p>
+<p>It has been revealed that rawFileDescriptor.read_bytes(),
+RawFileDescriptor.fchdir(),
+RawFileDescriptor.close(),
+FileDescriptor.close(),
+and FileDescriptor(copy_borrowed=). Code in a plain raises function
+still compiles unchanged.</p>
+<p>Added FileDescriptor to std.io, an owning wrapper around
+RawFileDescriptor. It is a linear type: close it explicitly with
+fd^.close(), which raises if the close fails. It is movable but not
+copyable, and Optional[FileDescriptor] is the size of a single
+descriptor. RawFileDescriptor gains a raising close() method. FileDescriptor(copy_borrowed=) duplicates a descriptor with
+close-on-exec set, so child processes don't inherit the copy.</p>
+<p>Added BorrowedFileDescriptor to std.io, a copyable, non-owning view
+of a FileDescriptor that carries the owner's origin, so it can be
+passed around without closing the descriptor or outliving its owner.</p>
+<p>Sources indicate that added normpath() to
+std.os.path, matching Python's os.path.normpath(). (by @BlueDestination).</p>
+<p>Added Path.devnull(), which returns
+the path to the platform's null device (/dev/null on Linux and macOS), so
+code doesn't need to hardcode it. (by @Tharun-Kumar-McW).</p>
+<p>According to recent reports, assert_raises() can now check
+the type and the value of the raised error. assert_raises[T]() passes when
+the block raises an error of type T. assert_raises(error=...) passes when
+the block raises an Equatable error equal to the expected one. assert_raises(check=...) passes when the block raises an error of the type
+check takes, and check returns True for it, so the error type doesn't
+need to be Equatable. An error that doesn't match propagates out of the
+with block:.</p>
+<p>assert_equal() can now compare an
+Optional with a plain value, as in assert_equal(opt, 5), and fails when
+the Optional is empty.</p>
+<p>Bool, Scalar
+(including Int), String, StringSpan, and StringLiteral now conform to
+ConvertibleToPython, so
+they can be passed to generic code bounded on that trait. The dedicated
+PythonObject constructors
+for these types are removed; implicit conversion still works through the
+single ConvertibleToPython constructor. ConvertibleToPython gains an
+associated ConversionToPythonErrorType (default
+Never), so conversions that cannot
+fail, such as Bool and Scalar, stay non-raising, while String
+conversions keep raising Error. This is a breaking change. If a conversion
+is non-raising, you can remove the raises effect from the
+ConvertibleToPython constructor. If a conversion is raising, you must assign
+an error type to ConversionToPythonErrorType. (by @christoph-schlumpf).</p>
+<p>The default
+Equatable.__eq__() and
+Hashable.__hash__() implementations now work for EnumLike types, comparing
+and hashing the active case and its payload, provided every payload type
+conforms.</p>
+<p>According to recent reports, the derived == and hash() for enums now
+generate less code, which speeds up compilation of programs that compare or
+hash many enums. Comparing or hashing a value of an open (non-exhaustive) enum
+whose discriminant matches no case now uses the discriminant instead of
+aborting.</p>
+<p>Sources indicate that compile_options now reports an error for LLVM codegen flags such as
+frame-pointer=all, which it accepted before without effect. The only
+codegen flag that had an effect, denormal-fp-math-f32=, still sets
+the f32 denormal mode of NVIDIA GPU kernels, and other targets now reject it.</p>
+<p>Industry observers note that added the apple-m6 and apple-m6-metal4 accelerator targets, and
+CompilationTarget.is_apple_m6()
+to std.sys. Apple M6 GPUs are now detected automatically,
+so you no longer need to pass --target-accelerator=apple-m5 on M6 hardware.</p>
+<p>Industry observers note that mojo can now build Apple GPU (Metal) kernels on hosts without the Metal
+toolchain installed: it packages the metallib itself when xcrun metal is
+unavailable. Set MODULAR_METAL_INTREE_METALLIB=1 to use this path even when
+the toolchain is present.</p>
+<p>Since the last release, Mojo compilation for six MAX
+models became 1.75x to 7.34x faster on a 128-vCPU machine. Kimi K2.5's
+Mojo compile time fell from 461.2 seconds to 62.8 seconds. The compiler now
+runs more of its work in parallel and caches results it needs more than
+once. Part of the gain comes from MAX handing the compiler less code for
+each model.</p>
+<p>Compiling and precompiling Mojo code is faster: the compiler now skips
+parameter rewrites that can't change a value, which made mojo precompile of
+the standard library and kernel packages about 1.21x faster with identical
+output.</p>
+<p>In a recent development, code completion and signature help in the Mojo language server are now much
+faster in large files. For example, dot completion in a 60-function file
+dropped from about 316 ms to 20 ms.</p>
+<p>It has been revealed that mojo precompile now accepts a --namespace option that bakes the provided
+namespace into the package. A package pkg built with --namespace foo.bar must be placed at foo/bar/pkg.mojoc and imported as foo.bar.pkg. While precompiling, the package may refer to itself both by pkg and by
+foo.bar.pkg. Both paths resolve to the source being compiled.</p>
+<p>According to recent reports, you can now import a precompiled (.mojoc) package from a namespace, if
+it was precompiled with that namespace. mojo doc also accepts --namespace, so you can document a package that
+imports itself through a namespace (for example, foo.bar.pkg). Generated doc
+paths include the namespace.</p>
+<p>mojo build and mojo run can now report what elaboration produced, to
+show which compile-time code makes a compile slow. --elaboration-stats
+lists each comptime for loop with its iteration count and the operations
+its unrolled iterations produced. It also lists the calls that compile-time
+evaluation made to the interpreter, summed by function and by call site,
+with their cache hits and the CPU time spent interpreting. The
+report has one part for each pipeline that elaborated: the host and each
+accelerator target. This option is hidden; use --help-hidden to list it.</p>
+<p>In a recent development, like the timing reports, the report prints as text to stderr by default. --timing-json prints it as JSON instead, under an elaboration key, and
+--timing-file writes it to a file instead of stderr. If the compilation
+hits the cache, elaboration is skipped and nothing is reported. Clear
+the compilation cache or point MODULAR_CACHE_DIR at an empty directory
+to get a full report.</p>
+<p>mojo build and mojo run have a fresh hidden --parser-stats option that
+reports the time the parser spends to resolve each declaration, to show
+which declarations make parsing slow. Each declaration's time excludes the
+resolutions it caused, so the times add up to the total parse time. The
+report uses the same output options as --elaboration-stats.</p>
+<p>It has been revealed that deeply nested expressions, such as thousands of nested parentheses or a
+generated sum with thousands of terms, no longer crash the compiler or the
+language server with a stack overflow. The compiler now reports an error past
+1,000 levels of nesting; the new --max-expr-nesting-depth option changes the
+limit.</p>
+<p>Error messages and generated API docs now keep type aliases instead of
+expanding them, so signatures that use large aliases stay readable.</p>
+<p>When a program run with mojo run crashes, mojo now terminates with the
+program's signal instead of exiting with status 1, so the caller sees which
+signal ended the program.</p>
+<p>On macOS, a Mojo program that crashes, whether built with mojo build or
+run with mojo run, no longer leaves a system crash report in
+~/Library/Logs/DiagnosticReports. Under mojo run the report named
+mojo and held none of the program's frames. To get reports back, set the
+max-debug.macos-crash-report config key, for example with
+MODULAR_DEBUG=macos-crash-report or
+MODULAR_MAX_DEBUG_MACOS_CRASH_REPORT=true.</p>
+<p>Legacy closures are removed. The capturing function effect and the
+@__parameter (and @parameter), @__copy_capture, and @__move_capture
+decorators are now errors. Declare a nested function's captures in a
+capture list instead, and pass the closure
+as a value:.</p>
+<p>A function passed as a compile-time parameter must now be thin, for example
+[f: def(Int) thin -&gt; Int].</p>
+<p>A closure's __call__() method is no longer marked capturing, so
+type_of(closure).__call__ can now be passed where a thin function type is
+expected.</p>
+<p>According to recent reports, compiledFunctionInfo no
+longer has num_captures, capture_sizes, or populate members. Kernels can
+no longer capture implicitly, so these were always empty.</p>
+<p>Removed APIs that were deprecated in Mojo 1.1 or earlier. Use the
+replacement in each case:.</p>
+<p>The UnsafePointer alias and the std.memory.unsafe_pointer module that
+defined it. Use Pointer.</p>
+<p>The Pointer methods load(), store(), strided_load(),
+strided_store(), gather(), scatter(), free(), bitcast(),
+address_space_cast(), and take_pointee(). Use their unsafe_-prefixed
+spellings, such as
+unsafe_load().</p>
+<p>It has been revealed that pointer.mut_cast(). Spell the mutability in the pointer type
+(ImmPointer or
+MutPointer), or use
+unsafe_mut_cast().</p>
+<p>Subtracting an integer from a Pointer and the += and -= operators. Use
+unsafe_offset(). Adding
+an integer and positional indexing such as ptr[i] remain deprecated.</p>
+<p id="sec-mid-54731">Recent findings suggest that memmove(). Use unsafe_memmove().</p>
+<p>The alloc[T](count) overload. Use alloc(Layout[T](length=count)), which
+returns an Allocation, or
+unsafe_alloc[T](count) for a raw
+pointer.</p>
+<p>Industry observers note that is_trivially_movable(), is_trivially_copyable(), and
+is_trivially_deletable(). Use the std.traits predicates
+is_trivially_movable[T], is_trivially_copyable[T], and
+is_trivially_deinitable[T], without call parentheses.</p>
+<p>The CStringSlice alias and as_c_string_slice() on String,
+StringSlice, and StringLiteral. Use
+CStringSpan and
+as_c_string_span().</p>
+<p>It has been revealed that unsafe_ptr() on ArcPointer, OwnedPointer, CStringSpan, and
+StringLiteral. Use ptr().</p>
+<p>String.capacity() and String.reserve(). Use
+capacity_bytes()
+and
+reserve_bytes().</p>
+<p>It has been revealed that tuple.element_types and VariadicPack.element_types. Use Ts.</p>
+<p>Industry observers note that the AnyType and Deinitable aliases
+in std.builtin.anytype, and the Movable, Copyable, and
+ImplicitlyCopyable aliases in std.builtin.value. These traits live in
+std.traits and are still exported from the prelude.</p>
+<p>Industry observers note that removed APIs that were deprecated in Mojo 1.2. Use the replacement in each
+case:.</p>
+<p>The std.sys.info functions is_triple(), is_little_endian(), and
+is_big_endian(). Use
+CompilationTarget.is_triple(),
+and compare Endian.native() with
+.little or .big.</p>
+<p>In a recent development, the pointer-and-length hash() overload. Use
+hash_bytes(), which takes an
+ImmSpan[Byte].</p>
+<p>String.isspace() and StringSpan.isspace(). Use
+is_ascii_whitespace().</p>
+<p>EnumLike, an unstable trait, moved from std.builtin.enum_like (with
+KGENString) to the private module std.builtin._enum, and the prelude no
+longer exports it. A type that conforms to it by hand imports it from there:.</p>
+<p>The Powable and CeilDivableRaising traits are removed. A type that defines
+__pow__() still supports the ** operator without conforming to a trait,
+and pow() now takes SIMD values only. Nothing conformed to
+CeilDivableRaising, so the raising
+ceildiv() overload is removed too.</p>
+<p>Recent findings suggest that SIMD.shuffle() no longer takes its mask as
+an IndexList. Pass the lane indices as
+parameters, as in v.shuffle[3, 2, 1, 0](), or pass a mask computed at
+compile time as an Array[SIMDLength, N]:.</p>
+<p>According to recent reports, the AMD-only intrinsics readfirstlane(), sendmsg(), and
+implicitarg_ptr() moved from std.sys.intrinsics to
+max.gpu.intrinsics,
+next to the other vendor-specific GPU intrinsics. Import them from there
+instead. std.sys.intrinsics.ballot() is removed; use
+max.gpu.primitives.warp.vote(),
+which works on every GPU vendor.</p>
+<p>Removed default_accelerator() from std.sys, along with
+CompilationTarget.default_accelerator(), CompilationTarget.from(), and
+CompilationTarget.from_gpu_arch(). The
+max.gpu.host package now
+resolves the --target-accelerator target.</p>
+<p>Industry observers note that #7759 - A variable whose
+last use in a loop is an assignment to one of its fields (v.field = x) is
+now destroyed once, after the loop. Previously, it was destroyed at the end of
+every iteration and again after the loop, so later iterations wrote into a
+destroyed value, and a struct that owns memory, such as one with a List
+field, was freed more than once.</p>
+<p>#7918 - The compiler now
+rejects initializing or assigning a value from a call whose result has a
+wider origin than the destination.</p>
+<p>#7819 - An error raised in a
+try body, except handler, or finally block now keeps its original type
+as it propagates through finally, so enclosing typed except clauses catch
+it and a function declared raises E can raise E from a finally block.</p>
+<p>#7767 - A pattern that mixes
+ref and var bindings on a temporary tuple no longer leaves the ref
+bindings pointing at uninitialized storage. Owned elements are copied when the
+type supports it; otherwise, Mojo reports an error.</p>
+<p>#7614 - var patterns in
+while case conditions can now move non-copyable payloads out of a temporary
+subject, instead of requiring a copy.</p>
+<p>#7830 - A value refined by a
+compile-time condition or assertion is now destroyed correctly when only one
+of its fields is accessed. Previously, Mojo could skip the destructor when
+that field's type was trivial.</p>
+<p>#7296 - A struct whose field
+type refers back to the struct no longer fails to compile depending on the
+order in which the structs are defined.</p>
+<p>#7435 - A parametric
+comptime alias whose body is an unbound type is now consistently reported as
+an error.</p>
+<p>The compiler now rejects a call that passes a container immutably along with
+one of its elements mutably, such as f(items, items[0]) where the second
+argument is mut. This was unsound and could be used to read dangling data.</p>
+<p>Sources indicate that #7840 - References to enum
+or union payloads bound by match or if case, including Optional's, are
+now invalidated when the subject is reassigned. The compiler now rejects a use
+of such a reference afterward; before, it compiled and read a destroyed or
+replaced payload.</p>
+<p>#7551 - Fixed the lifetime
+checker so it invalidates uses of an interior reference after its owner is
+mutated through a type holding the origin as a parameter. This includes
+closures that capture mut data.</p>
+<p>#7459 - Fixed a bug where a
+function that modified the elements of a mut variadic pack
+(mut *args: *Ts), or of a VariadicPack with mutable elements, could leave
+the values passed to it unchanged.</p>
+<p>It has been revealed that #7300 - Fixed rejection of
+negative integer and floating-point literals in match patterns. (by
+@a-tarasyuk).</p>
+<p>#7844,
+#7957 - List patterns in
+match and if case now accept nested subpatterns, such as
+case [{f0 = 1, f1 = x}]. Previously, anything other than a literal or
+capture inside a list pattern crashed the compiler.</p>
+<p>#7636 - A closure that
+returns a value whose type isn't Movable now compiles.</p>
+<p>It has been revealed that #7887 - A closure can now
+mutate a trivially copyable value it captures by copy, such as n in
+def closure() {var n} -&gt; Int: n += 1. Previously, the compiler rejected the
+mutation.</p>
+<p>#7552 - Fixed a false
+compile error when a closure captures a value whose type carries an interior
+origin, such as a Span returned by
+String.as_bytes().</p>
+<p>#7473 - conforms_to() now
+returns the correct result for closure types.</p>
+<p>#7291 - A
+comptime if conforms_to(T, Deinitable) guard now correctly refines T and
+deinits it after its last use.</p>
+<p>A witness lookup guarded by conforms_to(), such as conforms_to(T, Movable) and downcast[T, Movable].x, no longer fails to compile for a type that
+doesn't conform. Branches that fold away are no longer diagnosed for missing
+conformances.</p>
+<p>Recent findings suggest that A @deprecated method that satisfies a trait requirement no longer emits a
+deprecation warning at the struct's conformance list. The warning now fires
+only where the method is called directly.</p>
+<p>#6856,
+#7508 - Building a SIMD
+value from a list literal with the wrong number of elements is now a
+compile-time error. Previously, var x: Int = [1, 2, 3, 4] compiled and kept
+only the first element.</p>
+<p>A function whose variadic pack is followed by keyword-only arguments, such as
+def f(*args: *Ts, tag: Int), can now be converted to a matching function
+type.</p>
+<p>#7471 - Passing a function
+where a closure type expects arguments that name an associated comptime value
+through a parameter, such as def(T.E) -&gt; Int, no longer fails to compile.</p>
+<p>Calling a static method through a parametric comptime alias, such as
+A.foo(Tag[2]()) where comptime A[a: Int] = S[a, a + 1], now infers the
+alias parameters correctly.</p>
+<p>Sources indicate that A type that names an origin through a named
+Origin parameter now converts to the same type
+spelled with an equivalent origin_of() expression, and vice versa. Previously, this failed, for example when returning an iterator from an
+associated type.</p>
+<p>#7530,
+#7581 - Fixed false
+"uninitialized value" errors on struct fields whose type is an associated
+type, and on a nested origin through such a field after a sibling subfield is
+moved.</p>
+<p>#7488 - Code after an early
+return inside a comptime if is no longer instantiated when it is nested in
+another scope. Previously, it could fail constraints or recurse on unreachable
+code.</p>
+<p>Parameters created by auto-parameterizing a parametric struct type now inherit
+the constraints that the struct defines on those parameters, like other
+auto-parameterized parameters.</p>
+<p>Fixed a compiler error when calling a trait method through a trait bound when
+the method takes a Tuple whose length or element types depend on both Self
+and one of the method's own parameters; the call now finds the conforming
+type's implementation.</p>
+<p>#7398 - A struct that
+contains itself through a conditionally Deinitable type, such as a field of
+type ArcPointer[Self] or List[Self], now gets a synthesized destructor. Previously, the compiler rejected the field as not Deinitable unless the
+struct defined an empty __deinit__(). Mutually recursive types that hold an
+ArcPointer to each other also compile.</p>
+<p>An integer stored over a function value at compile time, for example in a
+List[Variant[Callback, Int]], now reads back correctly in a later comptime
+evaluation instead of reading as 0.</p>
+<p>It has been revealed that get_function_name() now
+returns the name of the original function when that function is passed through
+a parameter of variadic function type such as def(*args: *Ts) thin. Previously, it returned a generated thunk name that spelled out the variadic
+signature.</p>
+<p>#7016 - The compiler no
+longer warns that a self-recursive call causes an infinite loop when the
+function ends the recursion with a for or while loop. (by @ethqnol).</p>
+<p>Industry observers note that #6545 - Shifting by a
+constant amount outside the operand's bit width now produces an error that
+names the shift amount, the valid range, and the type, instead of an internal
+elaborator error. (by @0xamlab).</p>
+<p>A bare raise in an except block no longer crashes the compiler when
+building with debug info.</p>
+<p>#7229 - Fixed a compiler
+crash in __functions_in_module(), used by
+TestSuite.discover_tests(),
+that could appear or disappear after unrelated edits to a test file.</p>
+<p>Importing a precompiled package that was built under a different output name
+or with --namespace no longer crashes the compiler when the package uses
+trait compositions.</p>
+<p>Forwarding a local VariadicPack with f(*p) no longer crashes the compiler
+when p was reassigned or initialized through an out argument.</p>
+<p>#7813 - A raise in
+unreachable code inside a try body, such as if False: _ = g(), no longer
+crashes the compiler.</p>
+<p>A default function parameter that refers to an associated comptime value no
+longer crashes the compiler.</p>
+<p>A trait that refines another trait and supplies a default for one of its
+associated comptime values no longer crashes the compiler.</p>
+<p>Integer division or remainder by zero during compile-time evaluation now
+reports an error instead of crashing the compiler.</p>
+<p>Fixed an intermittent "concretized parameter expression in attribute is null"
+error when compiling with --debug-level full.</p>
+<p>Fixed a compiler crash that hid a failed comptime assert. The compiler now
+reports the failed constraint.</p>
+<p>Fixed a compiler crash when the same value is passed to more than one argument
+of a call.</p>
+<p>#7554 - Calling copy() on
+a closure in generic code no longer fails with
+failed to locate witness entry 'copy($0)'.</p>
+<p>Fixed a compiler crash when a function in a call cycle failed to compile. The
+compiler now reports the error.</p>
+<p>Fixed a compiler crash on an if or match branch that runs a loop and then
+exits with break, continue, or return.</p>
+<p>#7257 - Fixed a compiler
+crash when awaiting a coroutine that raises.</p>
+<p>Fixed a compiler crash when a struct stores a field whose type is a function
+type parameter, such as struct Holder[F: def(var Int) -&gt; Int] with var f: Self.F.</p>
+<p>Fixed a compiler crash when a trait method takes a compile-time parameter
+whose type is a struct with parameters that other parameter types depend on.</p>
+<p>The compiler no longer hangs on a struct that contains itself by value through
+a generic wrapper. It now reports that the struct must not contain itself by
+value and suggests storing the recursive field behind a pointer.</p>
+<p>A match on an EnumLike type whose _enum_case_names cannot be evaluated
+now reports the evaluation error instead of crashing the compiler.</p>
+<p>Fixed a compiler crash when an error message printed an origin that came from
+a trait's comptime origin member, such as Self.o in a generic function.</p>
+<p>Fixed a compiler crash that could occur when reporting a diagnostic whose
+source range pointed outside the source file. The compiler now prints the
+original error message.</p>
+<p>#6845 - The compiler now
+reports an error instead of crashing when an empty parameter list is applied
+to a parametric comptime declaration whose inferred variadic parameter
+depends on an unbound parameter. (by @YidaWeng).</p>
+<p>Tuple patterns over a parametric Tuple[*Ts] in generic code, such as
+comptime (a, b) = t or comptime for (a, b) in ..., now report an error
+instead of crashing the compiler. (by @Shiyas-N).</p>
+<p>It has been revealed that #7322 - The compiler now
+reports an error instead of crashing when a user-defined trait is used as a
+variadic type. (by @a-tarasyuk).</p>
+<p>#7715 - Optimized builds no
+longer read an undefined value from a
+TrivialRegisterPassable
+variable after a store to one of its fields.</p>
+<p>#7962 - MaybeUninit no
+longer lets the optimizer assume its storage is initialized, which could
+miscompile code that holds uninitialized memory in a MaybeUninit.</p>
+<p>#7716 - Fixed a
+miscompilation in optimized builds where a loop that updated state, such as
+appending to a List, before a conditional break could write to freed
+memory. (by @winding-lines).</p>
+<p>Fixed a miscompile where a call that passes a locally built variadic argument
+could read freed stack memory.</p>
+<p>Fixed a miscompilation of closures that return a reference.</p>
+<p>#7527 - Fixed incorrect code
+generation when an elif branch that can never run ends in an abort.</p>
+<p>It has been revealed that #7368 - An awaited coroutine
+that suspends more than once no longer resumes at its first suspension point
+again and loops forever. (by @Mr-Leshiy).</p>
+<p>Sources indicate that #7380 - An if statement
+whose branches are all empty no longer skips evaluating its elif conditions,
+so side effects in those conditions now run. (by @a-tarasyuk).</p>
+<p>#7377 - In optimized builds,
+the else clause of a for loop over a
+range() no longer gets skipped when the
+loop body has code before a break. (by @a-tarasyuk).</p>
+<p>It has been revealed that A nested match statement no longer crashes at run time after one of its
+cases matches. (by @a-tarasyuk).</p>
+<p>Optimized builds no longer lose the over-alignment that
+@align gives a struct when the struct
+is stored in a local variable.</p>
+<p>Storing an over-aligned struct no longer emits stores that assume too high an
+alignment, which could crash or miscompile on some targets. (by
+@bgreni).</p>
+<p>#7345,
+#7347,
+#7357,
+#7493,
+#7494,
+#7710,
+#7874 - Fixed several
+mismatches with the C calling convention in external_call() and abi("C")
+functions that could make C code read garbage values. Variadic arguments now
+get C's default argument promotions (a Float32 is
+passed as a double), integers narrower than int are sign- or
+zero-extended, empty structs no longer take an argument slot, and structs that
+don't fit in the remaining registers, unions, and structs with trailing
+padding are now passed the way C passes them on x86-64 and arm64 (including
+variadic float aggregates on macOS).</p>
+<p>Fixed a miscompile where a call that passed a struct by memory through the C
+ABI could free the argument's copy before the callee read it.</p>
+<p>According to recent reports, on macOS arm64, passing a C struct of 1 to 4 bytes on the stack to an external
+C function no longer shifts the arguments that follow it. (by
+@SultanovAR).</p>
+<p>#7346,
+#7517 - On x86-64, passing a
+C struct of up to 16 bytes to or from an external C function now uses the same
+registers as C for struct members such as float arrays, empty structs, and
+integer SIMD fields. (by @SultanovAR).</p>
+<p>Sources indicate that #7546 - Fixed a "does not
+dominate this use" compile error in optimized builds for some loops whose exit
+code destroys a value, such as a PythonObject, inside an if statement. (by
+@Muhammed-Shiyas-MCW).</p>
+<p>#7363 - Compile time no
+longer grows quadratically with program size when lowering direct calls.</p>
+<p>#5632 - Compile time no
+longer grows quadratically with the size of a list literal.</p>
+<p>#7529 - Fixed exponential
+compile time for an @inline(.always)
+function whose signature uses a chain of comptime aliases.</p>
+<p>Industry observers note that fixed slow compilation of code that uses deeply nested parametric types, when
+overload resolution rejects candidates. Diagnostics for rejected overloads no
+longer add compile time unless they are reported.</p>
+<p>Compiling code that uses large unions, such as deeply nested Optional types,
+is much faster, especially on arm64 macOS. (by @bodiam).</p>
+<p>#7761 - A float literal
+between half the smallest subnormal and the smallest subnormal of its target
+type, such as Float32(1e-45) or Float64(4.9e-324), now rounds to the
+smallest subnormal instead of to zero. (by @Robertboy18).</p>
+<p>Industry observers note that #7566,
+#7570 - Printing a Float32
+or Float64 now produces the shortest decimal that rounds back to the same
+value, with ties rounded to even. Previously, about one Float32 in 200
+printed a decimal that parsed back to a neighboring value (for example,
+33560532.0 printed as 33560530.0), and values exactly halfway between two
+shortest decimals, such as 3.37890625, rounded up instead of to even.</p>
+<p>#7367 - ** with an integer
+exponent no longer truncates the exponent to 32 bits, so
+Float64(2.0) ** Int64(4294967296) is now inf instead of 1.0, and
+Float64(2.0) ** Int32.min is now 0.0 instead of 1.0. (by
+@jayhemnani9910).</p>
+<p>According to recent reports, #7768 - Floating-point
+divmod(x, 0.0) now returns (inf, nan),
+(-inf, nan), or (nan, nan), matching x // 0.0 and x % 0.0, instead of
+(0.0, 0.0). Integer divmod() with a zero divisor still returns (0, 0). (by @Antony-mcw).</p>
+<p>It has been revealed that floating-point != and SIMD.ne() now return
+True when either operand is NaN, so ne() always matches ~eq(), and
+Bool() of a NaN scalar is now True. (by @ethqnol).</p>
+<p>Fixed sinh() and
+cosh() returning NaN or infinity for large
+finite inputs, and improved their accuracy for float16, bfloat16,
+float32, and float64 inputs.</p>
+<p>Fixed exp() for float64 inputs of large
+magnitude, which was accurate to only about 10 significant digits.</p>
+<p>#7743 -
+tanh() now returns correctly rounded results
+for every bfloat16 and float16 input on CPU and AMD GPUs. Previously, up
+to 70% of 16-bit results were off on some hardware.</p>
+<p>Sources indicate that sqrt(),
+rsqrt(),
+recip(),
+exp2(), exp(), tanh(),
+sin(), and cos()
+can now be evaluated at compile time inside NVIDIA and AMD GPU kernels, as in
+comptime scale = rsqrt(Float32(128)). Compile-time evaluation of sqrt(),
+sin(), cos(), and other math functions now also works for
+Float16 and
+BFloat16 values.</p>
+<p>#7880 -
+hypot(),
+gamma(), j1(),
+scalb(), and
+remainder() can now be evaluated at
+compile time in Apple GPU kernels.</p>
+<p>According to recent reports, #7799 -
+modf() and floating-point ** now work at
+compile time for large values (at least 2**53 for Float64 or 2**24 for
+Float32), instead of failing to compile. (by @Antony-mcw).</p>
+<p>It has been revealed that #7665 -
+min() and max() of
+Int or UInt values now work at compile time when
+one value fits in 32 bits and the other doesn't, as in
+comptime a = min(11, 1 &lt;&lt; 40), instead of failing to compile. (by
+@Muhammed-Shiyas-MCW).</p>
+<p>Recent findings suggest that #7904 -
+lcm() on a list or variadic arguments now
+returns a non-negative result when the only value is negative, as in
+lcm(-4). (by @LokeshReddyOVS-MCW).</p>
+<p>SIMD.slice() no longer passes
+llvm.vector.extract an offset that isn't a multiple of the output width,
+which LLVM rejects. A wide slice at such an offset, like
+slice[16, offset=8]() on a 32-element vector, now takes the element-wise
+path, and aligned slices narrower than the target's native vector width, such
+as the halves split() returns for small
+vectors, now use the intrinsic.</p>
+<p>Recent findings suggest that #7746 - The halves that
+SIMD.split() returns now have a concrete width, so they compare with a plain
+SIMD type such as SIMD[DType.int32, 2]. To support this, SIMDLength now
+has a // operator that returns a SIMDLength. (by @Mani-offl).</p>
+<p>It has been revealed that building a SIMD[DType.int, N] or SIMD[DType.uint, N] from values at
+compile time, as in comptime v = SIMD[DType.int, 2](3, 4), no longer fails
+to compile. (by @Muhammed-Shiyas-MCW).</p>
+<p>#7158 - On Apple GPUs,
+building a SIMD from device-buffer elements in a kernel, as in
+SIMD[DType.float32, 2](src[i], src[i]), no longer reads zeros.</p>
+<p>Fixed a compiler crash on Apple GPUs when a kernel floor-divided a 64-bit
+Int by a constant, which also caused every Metal kernel that printed an
+Int to fail at pipeline creation.</p>
+<p>Industry observers note that #5366,
+#7375 -
+Pointer.unsafe_gather(),
+unsafe_scatter(),
+unsafe_strided_load(),
+and
+unsafe_strided_store()
+no longer fail with CUDA_ERROR_ILLEGAL_ADDRESS on pointers to GPU shared
+memory. (by @khushidahi, @hardikkgupta).</p>
+<p>#7397 - On Apple GPUs,
+kernels built with -O0 and debug info no longer fail to launch. (by
+@a-tarasyuk).</p>
+<p>Industry observers note that #7669 - unsafe_memmove()
+now works correctly at compile time. List.insert() evaluated at compile time
+no longer repeats the element at the insertion point, and List.insert() and
+List.pop(i) now work on lists such
+as List[String].</p>
+<p>#7935 -
+input() no longer drops the last character of the
+input when it doesn't end with a newline. (by @helehex, @soraros).</p>
+<p>#3961,
+#7198 - input() no longer
+raises EOF after the first line when stdin is a pipe or redirected file. (by
+@Alex-Wengg).</p>
+<p>According to recent reports, #7563 -
+Process.run() now passes the child
+process the arguments it was given. Previously, arguments built at run time,
+such as String("a") + String(i), reached the child as repeated copies of the
+last argument or as freed memory.</p>
+<p>According to recent reports, #7557 - Dict,
+StringDict,
+Deque,
+LinkedList, and
+List.insert() now accept elements whose type names a mutable origin, such as
+Pointer[Int, origin_of(x)], as
+List.append() already did. Previously, inserting one was rejected as aliasing the collection.</p>
+<p>Industry observers note that #7515 - Appending to a copy
+of a String no longer doubles its capacity each time the buffer is shared,
+which could make repeated appends to copies request huge allocations and
+abort. (by @amarbarosys).</p>
+<p>#7446,
+#7643 - find() and
+rfind() on String, StringSpan, and StringLiteral now honor start
+when the substring is empty. "abc".find("", 2) returns 2 instead of 0,
+and both methods return None when start is past the end of the string. (by
+@dhruvilmehta, @Antony-mcw).</p>
+<p>#7571 - atol() now rejects
+a number that ends in an underscore when whitespace follows it, as it already
+did without the whitespace. Previously, atol("9_ ") returned 90.</p>
+<p>Recent findings suggest that #7583 - A NUL byte (\0) in
+the literal text of a t-string is now kept as text. Previously, it ended the
+literal segment early, so t"a\0b{x}" with x = "ls" produced alsb instead
+of a\0bls. (by @quetion667).</p>
+<p>#7567 -
+upper() and
+lower() now apply all
+unconditional Unicode special-casing mappings, so "á¾³".upper() is "ÎÎ" and
+"Ä°".lower() keeps its combining dot above. isupper() and
+islower() now return
+False for titlecase letters.</p>
+<p>splitlines() no
+longer treats a tab character as a line break, matching Python's
+str.splitlines(). (by @jayhemnani9910).</p>
+<p>#7528 - Converting a
+non-empty OptionalReg[T] to Optional[T] no longer produces an empty
+Optional for element types such as Int.</p>
+<p>In a recent development, #7297 -
+std.sys.exit() is now declared -&gt; Never,
+so a function with a return type can end in a call to exit() without a
+trailing return. (by @Alex-Wengg).</p>
+<p>In a recent development, #7548,
+#7748 - std.ffi.c_pid_t is
+now c_int instead of Int, matching the 32-bit C
+pid_t on Linux and macOS. As an Int, a -1 returned by a function such as
+waitpid() read back as a large positive number, so checks for -1 or a
+negative result never fired.</p>
+<p>Industry observers note that #7616 - FileHandle can now
+read and write more than 2 GiB at once on macOS, instead of raising
+Invalid argument or aborting. (by @Alex-Wengg).</p>
+<p>Errors from reading a file with
+Path.read_bytes() now include the
+file's path, as errors from opening it already did.</p>
+<p>According to recent reports, #7778 -
+TemporaryDirectory now
+removes symbolic links inside the directory when it cleans up, instead of
+failing to delete the directory. (by @obadafidii).</p>
+<p>Fixed BitSet[0] reporting a length of 64 after
+set_all(),
+toggle_all(), or a
+truncating resize to size 0. It now stays empty.</p>
+<p>It has been revealed that #7414 -
+BitSet.set(),
+clear(),
+toggle(), and
+test() now abort on a negative
+index, as documented, instead of accessing memory before the set's storage. (by @0xamlab).</p>
+<p>It has been revealed that #7808 - A Deque built from
+a list literal or variadic arguments with a power-of-two number of elements,
+64 or more, now works. Previously, len() returned 0 and the elements were
+lost. (by @Mani-offl).</p>
+<p>Recent findings suggest that deque.extend(),
+Deque.extendleft(), and
+Deque(elements=) no longer crash when given an empty List. (by
+@jayhemnani9910).</p>
+<p>#7565 -
+Span.reverse() now reverses
+spans of every length correctly. Previously, lengths such as 2, 5, and 6 gave
+wrong results. (by @jayhemnani9910).</p>
+<p>#7855 -
+IntervalTree.search()
+no longer misses intervals that overlap the query. (by @Mani-offl).</p>
+<p>#7339 - Mojo now keeps
+compilation caches that another installed Mojo or MAX still uses. MAX, the mojo CLI, and projects on different Mojo versions can now share one
+cache directory. A process can still lose its cache if its Mojo install is
+replaced while it runs.</p>
+<p>#7644 - On Apple silicon,
+mojo run no longer crashes with a "Duplicate external symbol" error when two
+functions call the same runtime library routine, such as memset.</p>
+<p>#6919,
+#7511 - --march and
+--mcpu now set the CPU and features used to generate code. Previously, code
+generation still used the host CPU and features. (by @Robertorosmaninho).</p>
+<p>Fixed several mojo CLI options that were accepted but ignored: mojo debug
+now forwards target options such as --target-cpu and --target-accelerator
+to the program it runs, mojo run now handles --print-effective-target,
+--print-supported-targets, --print-supported-cpus, and
+--print-supported-accelerators, and mojo precompile now honors
+--warn-on-unstable-apis.</p>
+<p>#7252 - Executables built
+with mojo build --sanitize thread no longer abort before main(), and
+ThreadSanitizer no longer reports false races in the Mojo runtime.</p>
+<p>#7545 - Fixed a crash
+(SIGABRT on macOS) when a program run with mojo run forks and the child
+process returns from main(). The child now exits with the program's result
+without running the compiler's teardown.</p>
+<p>A program that crashes under mojo run no longer makes mojo send a crash
+report of itself to Modular.</p>
+<p>Fixed mojo doc on precompiled (.mojoc) packages, which could crash when
+the package's docstrings had warnings, or report a spurious "invalid
+redefinition" error.</p>
+<p>In a recent development, #7518 - The Mojo language
+server no longer crashes on code completion when a function with arguments
+from a precompiled package's __init__.mojo is in scope. (by @obadafidii).</p>
+<p>Sources indicate that mojo format no longer inserts spaces after * in function-type expressions,
+so *args: *Ts stays unchanged. (by @a-tarasyuk).</p>
+<p>Special thanks to our community contributors:.</p>
+<p id="sec-end-54731">A&amp;W (@Alex-Wengg), ABDUL AHAD KHAN
+(@101-AbdulKhan), Alex Pozhylenkov
+(@Mr-Leshiy), amarbaro
+(@amarbarosys), Angel Marinov
+(@0xamlab), Antony-mcw
+(@Antony-mcw), Artem Chevychelov
+(@not-heavychevy), Azat Sultanov
+(@SultanovAR), BlueDestination
+(@BlueDestination), Brian Grenier
+(@bgreni), Christoph Schlumpf
+(@christoph-schlumpf), David Dada
+(@obadafidii), Dhruvil Mehta
+(@dhruvilmehta), Elia Cereda
+(@EliaCereda), Erik Pragt
+(@bodiam), Ethan Wu
+(@ethqnol), Hardik Gupta
+(@hardikkgupta), Helehex
+(@helehex), Jaroslav Cerman
+(@antivirak), Jay Hemnani
+(@jayhemnani9910), khayyam
+(@khayyamsaleem), khushidahi
+(@khushidahi), LokeshReddyOVS-MCW
+(@LokeshReddyOVS-MCW), Manii
+(@Mani-offl), Manuel Saelices
+(@msaelices), Marius S
+(@winding-lines), martinvuyk
+(@martinvuyk), Michael GrÃ¼ner
+(@michaelgruner), MSedge
+(@MSedgeMC), Muhammed Shiyas N
+(@Shiyas-N), Muhammed-Shiyas-MCW
+(@Muhammed-Shiyas-MCW), Neuregex
+(@neuregex), Oleksandr Tarasiuk
+(@a-tarasyuk), Piper
+(@piperchester), PMukund219
+(@PMukund219), quetion667
+(@quetion667), rd4com
+(@rd4com), Reshi-Krish
+(@Reshi-Krish), Robert Joseph
+(@Robertboy18), Roberto Rosmaninho
+(@Robertorosmaninho), rvijayc
+(@rvijayc), soraros
+(@soraros), Tharun-Kumar-McW
+(@Tharun-Kumar-McW), Tolga CangÃ¶z
+(@mtolgacangoz), Vladimir Babin
+(@chiliec), Yida Weng
+(@YidaWeng).</p>
+<p style="margin-top: 25px;">
+<a href="https://mojolang.org/releases/v1.3.0/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-5-funniest-far-side-comics-about-the-meaning-of-lif-54732.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #54732. Industry News: 5 Funniest ‘Far Side’ Comics About the M</a></div>
+        <div><a href="you-can-get-googles-latest-pixel-watch-5-for-100-off-right-now-54730.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #54730. You Can Get Google’s Latest Pixel Watch 5 for $100 Off  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56436. Latest Update: How can you build financial freedom together?
+        </a>
+        
+        <a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56435. 2027 pension tax changes and your legacy
+        </a>
+        
+        <a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56434. Are your finances as secure as you think in your 50s?
+        </a>
+        
+        <a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

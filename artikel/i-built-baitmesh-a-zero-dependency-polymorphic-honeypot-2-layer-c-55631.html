@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh</title>
+    <meta name="description" content="In a recent development, automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock. Traditional cana">
+    <meta name="keywords" content="built, baitmesh, zero, dependency, polymorphic, honeypot">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-c-55631.html">
+    <meta property="og:title" content="I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh">
+    <meta property="og:description" content="In a recent development, automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock. Traditional cana">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fakiztriqbtqjxrzqjo3i.jpeg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-c-55631.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Wor", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fakiztriqbtqjxrzqjo3i.jpeg"], "datePublished": "2026-12-17T22:08:33", "dateModified": "2026-12-17T22:14:34.213134", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-c-55631.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Wor", "item": "https://railfansday.github.io/artikelsemuanew/artikel/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-c-55631.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyr?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock. Traditional canary tokens are easy for modern scanners to fingerprint because they reuse static domains, predictable paths, or obvious keywords."}}, {"@type": "Question", "name": "What are the key details about I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyr?", "acceptedAnswer": {"@type": "Answer", "text": "To solve this, I built BaitMesh — an open, zero-dependency Python CLI & SDK (pip install baitmesh / uvx baitmesh) backed by an edge deception relay running on Cloudflare Workers Free ($0/mo, 100k req/day) + Upstash Redis."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T22:08:33">
+    <meta property="article:modified_time" content="2026-12-17T22:14:34.213134">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh">
+    <meta name="twitter:description" content="In a recent development, automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock. Traditional cana">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fakiztriqbtqjxrzqjo3i.jpeg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 2 min read (305 words, 📖 Standard, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh%20https://railfansday.github.io/artikelsemuanew/artikel/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-c-55631.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh&url=https://railfansday.github.io/artikelsemuanew/artikel/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-c-55631.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock.</li><li style='margin-bottom:6px;'>To solve this, I built BaitMesh — an open, zero-dependency Python CLI & SDK (pip install baitmesh / uvx baitmesh) backed by an edge deception relay running on Cloudflare Workers Free ($0/mo, 100k req/day) + Upstash Redis.</li><li style='margin-bottom:6px;'>Polymorphic Dual-Bait + 2-Layer Castnet Labyrinth ("Chest inside a Chest")
+Instead of one obvious fake key, each ticket mints industry-matched decoys (fintech, saas_ai, ecommerce, devops, real_estate, generic):.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-55631"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-55631"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-55631"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I built BaitMesh: a zero-dependency polymorphic honeypot &amp; 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fakiztriqbtqjxrzqjo3i.jpeg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-55631">In a recent development, automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock. Traditional canary tokens are easy for modern scanners to fingerprint because they reuse static domains, predictable paths, or obvious keywords.</p>
+<p>To solve this, I built BaitMesh — an open, zero-dependency Python CLI &amp; SDK (pip install baitmesh / uvx baitmesh) backed by an edge deception relay running on Cloudflare Workers Free ($0/mo, 100k req/day) + Upstash Redis.</p>
+<p>Polymorphic Dual-Bait + 2-Layer Castnet Labyrinth ("Chest inside a Chest")
+Instead of one obvious fake key, each ticket mints industry-matched decoys (fintech, saas_ai, ecommerce, devops, real_estate, generic):.</p>
+<p>Zero Telltale Fingerprinting
+Every generated trap URL, header, and decoy payload is strictly checked against a hard denylist so no telltale security terms leak to the attacker.</p>
+<p>CPU-First HMAC Gating (Zero Redis Waste on Internet Noise)
+Random internet 404 scanners never touch the database: the Cloudflare Worker verifies opaque HMAC-SHA256 path tokens in-memory first (0 Redis reads on invalid probes).</p>
+<p id="sec-mid-55631">Burn-on-Sight &amp; Ed25519 Signed Evidence
+Creating tickets, planting decoys, checking live status, and receiving real-time HTTPS webhooks are 100% free. Only unlocking full Ed25519-notarized forensics after a confirmed catch uses pay-per-catch micro-settlement ($0.05–$0.50 USDC on Base via x402).</p>
+<p>Source (MIT thin client): https://github.com/adamgraymon/baitmesh
+PyPI: https://pypi.org/project/baitmesh/.</p>
+<p>Our broader agentic infrastructure (VERITAS-8183 + ProofMarket + QuantGap + QuantWhile) is crossing 500,000 external M2M actions today (with live Base Mainnet x402 USDC settlements).</p>
+<p>To celebrate without opening the doors to anonymous scrapers, any developer or agent builder who completes 2 quick conditions unlocks 72 hours of full trial access to both QuantGap (multi-asset arbitrage/macro telemetry) and QuantWhile (black-box Crypto BTC &amp; ETH 7-day swing context + SHA-256 Commit-Reveal Museum, plus 3× 50% OFF renewals):.</p>
+<p id="sec-end-55631">Would love blunt engineering feedback on the CPU-first HMAC edge architecture and the 2-layer Castnet approach!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-map-a-large-typescript-codebase-with-a-dependency-graph-50897.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Map a Large TypeScript Codebase with a Dependency Graph</a></li><li><a href="why-taking-a-break-from-running-can-make-you-come-back-faster-and-55531.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Why Taking a Break From Running Can Make You Come Back Faster and Fitter</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/adamgraymon/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-castnet-labyrinth-running-on-1k78" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="magnolia-a-free-post-quantum-ca-operated-in-europe-55632.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #55632. Magnolia, a free post-quantum CA operated in Europe</a></div>
+        <div><a href="granite-switch-412-augmenting-frontier-models-with-granite-switch-55630.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #55630. Granite Switch 4.1.2: Augmenting Frontier Models with G &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="surprise-jump-in-unemployment-ahead-of-labours-workers-rights-ove-56382.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56382. Surprise jump in unemployment ahead of Labour’s workers’ rights overhaul
+        </a>
+        
+        <a href="introducing-unity-ontology-the-open-governed-context-layer-for-en-56273.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56273. Introducing Unity Ontology: the open, governed context layer for enterprise AI
+        </a>
+        
+        <a href="ai-for-investment-research-built-on-your-own-data-56265.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56265. AI for investment research, built on your own data
+        </a>
+        
+        <a href="what-the-afge-v-trump-settlement-does-and-doesnt-do-for-federal-w-56232.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56232. What the AFGE v. Trump Settlement Does — and Doesn’t — Do for Federal Workers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

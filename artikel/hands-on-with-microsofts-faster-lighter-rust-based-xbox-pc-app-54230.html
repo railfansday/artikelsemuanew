@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app</title>
+    <meta name="description" content="According to recent reports, I set out to test the new Rust rewrite on my Asus ROG Xbox Ally. The original one—not any of the other confusing model names t">
+    <meta name="keywords" content="hands, microsoft, faster, lighter, rust, based">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app-54230.html">
+    <meta property="og:title" content="Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app">
+    <meta property="og:description" content="According to recent reports, I set out to test the new Rust rewrite on my Asus ROG Xbox Ally. The original one—not any of the other confusing model names t">
+    <meta property="og:image" content="https://cdn.arstechnica.net/wp-content/uploads/2026/12/ASUS_ROG_Xbox_Ally_New_Rust_Client-1152x648.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app-54230.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app", "image": ["https://cdn.arstechnica.net/wp-content/uploads/2026/12/ASUS_ROG_Xbox_Ally_New_Rust_Client-1152x648.jpg"], "datePublished": "2026-12-17T14:10:45+00:00", "dateModified": "2026-12-17T22:07:17.924040", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app-54230.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app", "item": "https://railfansday.github.io/artikelsemuanew/artikel/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app-54230.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, I set out to test the new Rust rewrite on my Asus ROG Xbox Ally. The original one—not any of the other confusing model names that have come since. The Ally is good hardware and a perfect testing ground for our purposes. It just never got much love with a Steam Deck at my"}}, {"@type": "Question", "name": "What are the key details about Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that noticeable drops in memory use would be a huge plus for the ROG Xbox Ally. Considering that the handheld only has 16GB of RAM and Windows 11 can occupy as much as a quarter of that at any given time, we’ll take the savings wherever they can be found."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T14:10:45+00:00">
+    <meta property="article:modified_time" content="2026-12-17T22:07:17.924040">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app">
+    <meta name="twitter:description" content="According to recent reports, I set out to test the new Rust rewrite on my Asus ROG Xbox Ally. The original one—not any of the other confusing model names t">
+    <meta name="twitter:image" content="https://cdn.arstechnica.net/wp-content/uploads/2026/12/ASUS_ROG_Xbox_Ally_New_Rust_Client-1152x648.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app</h1>
+        <div class="meta-line">🌐 Source: <strong>Ars Technica</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 5 min read (949 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app%20https://railfansday.github.io/artikelsemuanew/artikel/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app-54230.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app&url=https://railfansday.github.io/artikelsemuanew/artikel/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app-54230.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, I set out to test the new Rust rewrite on my Asus ROG Xbox Ally.</li><li style='margin-bottom:6px;'>Sources indicate that noticeable drops in memory use would be a huge plus for the ROG Xbox Ally.</li><li style='margin-bottom:6px;'>In a recent development, microsoft’s Xbox Labs page doesn’t include any methodology in its memory measurements or benchmarking beyond the hardware used, so we’ll measure our own numbers on the base install on this ROG Xbox Ally against the latest update.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-54230"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-54230"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-54230"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app" loading="lazy" src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/ASUS_ROG_Xbox_Ally_New_Rust_Client-1152x648.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-54230">According to recent reports, I set out to test the new Rust rewrite on my Asus ROG Xbox Ally. The original one—not any of the other confusing model names that have come since. The Ally is good hardware and a perfect testing ground for our purposes. It just never got much love with a Steam Deck at my house. Windows is what brings the ROG down a peg or two—you’re constantly fighting to feel like you’re using a handheld and not just some portable Windows 11 unit. Hopefully this Rust update can cut some jank and make things feel a little more fluid. And hey, there’s always Bazzite if this whole thing doesn’t work out.</p>
+<p>Sources indicate that noticeable drops in memory use would be a huge plus for the ROG Xbox Ally. Considering that the handheld only has 16GB of RAM and Windows 11 can occupy as much as a quarter of that at any given time, we’ll take the savings wherever they can be found.</p>
+<p>In a recent development, microsoft’s Xbox Labs page doesn’t include any methodology in its memory measurements or benchmarking beyond the hardware used, so we’ll measure our own numbers on the base install on this ROG Xbox Ally against the latest update. Since Microsoft’s numbers compared performance against the November update, we should at least see gains similar to what Microsoft reported.</p>
+<p>I wouldn’t call this the most scientific method, but it works for our purposes. After powering on the system, I turned off automatic updating from Windows Revision and the Microsoft Store to preserve the old build, then tested three different versions. I tested the version installed in August after a factory restore (I purposely kept the Internet disconnected during Windows setup), the latest Xbox app update from the Microsoft Store, and the upcoming Rust build from the Xbox Insider program. For each, I used a stopwatch to measure how long it took from clicking launch to a fully rendered, running app. Once the last image populated on the page, I hit stop. Again, it’s not the most precise method, but the results were consistent.</p>
+<p id="sec-mid-54230">In a recent development, I ran five launches per build, recorded the times, and used the median result. Between each launch test, I closed the Xbox application and any remaining processes in Task Manager. All of the tests were completed with an active Internet connection, but automatic Windows and Microsoft Store updates were turned off. All tests were completed on Windows 11 25H2, build 26200.8655 and the desktop Xbox app, rather than the Xbox Full Screen Experience that comes with the ROG Xbox Ally. I kept the handheld on a powered dock in desktop mode through all of the tests, and the Armoury Crate software that comes on the handheld was set to Performance Mode for all tests.</p>
+<p>In a recent development, the difference in startup times between the legacy client and the current standard client wasn’t particularly interesting. They were better, but only by 9.4 percent. Then there’s the Rust build. I was crossing my fingers that we might see something close to Microsoft’s advertised numbers between the oldest version of the client and the Rust version, but that wasn’t the case. Rust actually smashed the performance of the other two builds, showing an 81.6 percent improvement in startup time between the oldest client and the Rust preview, and a difference of 79.6 percent between the newer client and the preview. Microsoft’s own Rust testing on the newer ROG Ally X20 was logged at 1.7 seconds, so a time of 1.84 seconds on this hardware is right in the pocket.</p>
+<p>To measure differences in RAM usage, I launched the program, left the Xbox app to do its thing for 60 seconds, then checked the running processes in Task Manager and recorded the results for each build. To measure any differences in post-navigation RAM consumption, I completed the same set of tasks in the same order on each build. From the home screen, I navigated to Library, Game Pass, Store, back to Library, opened two individual game detail pages, and then headed back to home. At the end of each round, I again recorded the readings from Task Manager.</p>
+<p>According to recent reports, both the old August client and the current standard client seemed to perform similarly, while the Rust application consumed 87.6 percent less memory at idle and 83 percent less following navigation. Coupled with the loading-time results we already recorded, these are massive efficiency gains for the Xbox PC suite. Interestingly, the footprint from WebView2 remained practically the same following navigation on the traditional clients. Almost all the added memory consumption occurred within the Xbox process itself, meaning the improvements go beyond gains from removing WebView2. Both of the old clients spawned eight WebView2 processes, while the Rust client didn’t create any.</p>
+<p id="sec-end-54230">The performance and resource upgrades are a massive quality-of-life improvement on hardware like the ROG Xbox Ally. The removal of loading lag goes a long way toward improving the overall user experience. I can’t say I’ll reach for it over my Steam Deck just yet, but it is encouraging to see results that exceeded my expectations. It’s a good step toward making this dedicated handheld feel more like a dedicated device and less like a Windows 11 box with controls slapped on the sides, but without a specific mobile version of the OS, I think there’s always going to be a little bit of a square peg in a round hole feeling. While I haven’t had the time for extended stability testing, I never had any hangs or issues when exploring around in the new program or launching games.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-halide-camera-app-is-now-faster-at-capturing-photos-54242.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Halide camera app is now faster at capturing photos</a></li><li><a href="breaking-oracle-mentioned-it-immediately-sold-microsofts-abandone-55999.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Oracle mentioned it immediately sold Microsoft’s abandoned GPUs</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://arstechnica.com/gadgets/2026/12/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="an-american-accused-of-hacking-motorola-vanished-in-a-plane-we-fo-54231.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #54231. An American Accused of Hacking Motorola Vanished in a P</a></div>
+        <div><a href="lgs-newly-introduced-45-inch-5k2k-oled-gaming-monitor-has-an-ai-a-54229.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #54229. LG&#x27;s newly introduced 45-inch 5K2K OLED gaming monitor  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-halide-camera-app-is-now-faster-at-capturing-photos-54242.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #54242. The Halide camera app is now faster at capturing photos
+        </a>
+        
+        <a href="breaking-swiss-private-banks-hit-cost-wall-as-wealth-shifts-hands-56179.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56179. Breaking: Swiss private banks hit cost wall as wealth shifts hands
+        </a>
+        
+        <a href="eba-eiopa-and-esma-designate-19-ict-third-party-providers-as-crit-56082.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56082. EBA, EIOPA and ESMA designate 19 ICT third-party providers as critical based on their 2026 DORA designation process
+        </a>
+        
+        <a href="latest-update-introducing-schedule-based-autoscaling-and-latency--56075.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56075. Latest Update: Introducing Schedule-Based Autoscaling and Latency Tiers in Dataflow Streaming
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

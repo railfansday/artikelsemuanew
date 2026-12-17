@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn to control your animation rig</title>
+    <meta name="description" content="This is a part of our series of features on the basics of 3D art and animation. You might want to see the previous pieces on how to make things move in a 3">
+    <meta name="keywords" content="learn, control, animation">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/learn-to-control-your-animation-rig-55617.html">
+    <meta property="og:title" content="Learn to control your animation rig">
+    <meta property="og:description" content="This is a part of our series of features on the basics of 3D art and animation. You might want to see the previous pieces on how to make things move in a 3">
+    <meta property="og:image" content="https://cdn.mos.cms.futurecdn.net/dgGsxivRLHjXGKvYxUyiBh-1000-80.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/learn-to-control-your-animation-rig-55617.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Learn to control your animation rig", "image": ["https://cdn.mos.cms.futurecdn.net/dgGsxivRLHjXGKvYxUyiBh-1000-80.jpg"], "datePublished": "2026-12-16T08:00:00Z", "dateModified": "2026-12-17T22:14:27.624262", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/learn-to-control-your-animation-rig-55617.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Learn to control your animation rig", "item": "https://railfansday.github.io/artikelsemuanew/artikel/learn-to-control-your-animation-rig-55617.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Learn to control your animation rig?", "acceptedAnswer": {"@type": "Answer", "text": "This is a part of our series of features on the basics of 3D art and animation. You might want to see the previous pieces on how to make things move in a 3D scene and how to fix an unnatural joint rotation in your 3D model and the use of blend shapes in 3D animation."}}, {"@type": "Question", "name": "What are the key details about Learn to control your animation rig?", "acceptedAnswer": {"@type": "Answer", "text": "If you need the tools to get started, see our guides to the best 3D modelling software and the best laptops for 3D modelling."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T08:00:00Z">
+    <meta property="article:modified_time" content="2026-12-17T22:14:27.624262">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Learn to control your animation rig">
+    <meta name="twitter:description" content="This is a part of our series of features on the basics of 3D art and animation. You might want to see the previous pieces on how to make things move in a 3">
+    <meta name="twitter:image" content="https://cdn.mos.cms.futurecdn.net/dgGsxivRLHjXGKvYxUyiBh-1000-80.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Learn to control your animation rig</h1>
+        <div class="meta-line">🌐 Source: <strong>Creativebloq</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 3 min read (596 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Learn to control your animation rig%20https://railfansday.github.io/artikelsemuanew/artikel/learn-to-control-your-animation-rig-55617.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Learn to control your animation rig&url=https://railfansday.github.io/artikelsemuanew/artikel/learn-to-control-your-animation-rig-55617.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This is a part of our series of features on the basics of 3D art and animation.</li><li style='margin-bottom:6px;'>If you need the tools to get started, see our guides to the best 3D modelling software and the best laptops for 3D modelling.</li><li style='margin-bottom:6px;'>It has been revealed that there are a number of concerns with using joints as a deformer – the main one being that they usually maintain their positional values, meaning the transform and rotation values are not zero, which is not ideal when animating them directly.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-55617"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-55617"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-55617"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Learn to control your animation rig" loading="lazy" src="https://cdn.mos.cms.futurecdn.net/dgGsxivRLHjXGKvYxUyiBh-1000-80.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-55617">This is a part of our series of features on the basics of 3D art and animation. You might want to see the previous pieces on how to make things move in a 3D scene and how to fix an unnatural joint rotation in your 3D model and the use of blend shapes in 3D animation.</p>
+<p>If you need the tools to get started, see our guides to the best 3D modelling software and the best laptops for 3D modelling.</p>
+<p>It has been revealed that there are a number of concerns with using joints as a deformer – the main one being that they usually maintain their positional values, meaning the transform and rotation values are not zero, which is not ideal when animating them directly. There are ways around this depending on the application you are using, but when working with a skeleton to be used in a game engine, those values are an essential part of the animation data.</p>
+<p>It has been revealed that another problem with animating joints directly is that they can often be hidden inside of the model, making them difficult to find and select. On top of this, a joint hierarchy doesn’t lend itself to create poses easily because you have to work from the parent first, down to the child joints, which can be frustrating. This is where a rig comes into play.</p>
+<p>A rig is an extra layer of controls and systems that lie on top of the joints, allowing for more user-friendly, natural animation while keeping the animator away from the base skeleton. As we move on to explore the basics of rigging, let's begin by looking at control.</p>
+<p>Sources indicate that pretty much anything can be used as a control so long as it is clearly visible and easily selectable. Traditionally, NURBS shapes are used because they are easy to create and fully customisable, so you can shape them to better match the area that control will influence.</p>
+<p>The quickest and easiest control to create is a NURBS circle. It can fit around a limb, for example, and be easily selected from any angle, but a character full of circles can make the rig confusing. What we can do is edit the Control Vertices (CVs) to reshape each to make each control more unique.</p>
+<p id="sec-mid-55617">Once the control is created and put into position, the translate and rotate attributes can be “frozen”, meaning they maintain their position but the values are reset to zero. This gives the animators a clean slate to begin with, while maintaining the all-important values on the joints.</p>
+<p>See below for today's best deals on drawing tablets.</p>
+<p>It has been revealed that this article originally appeared in ImagineFX. You can order back issues.</p>
+<p>Creative Bloq is now easier to access than ever before with our on-the-go app, which brings you all the content you know and love from our website, but in a super-streamlined design.Download the Creative Bloq app for iOSDownload the Creative Bloq app for Android.</p>
+<p>Since the early 90s, Antony has worked for many of today’s top game and VFX studios. He has written three technical manuals on Game Character Development in Maya, Game Character Development and 3D Modeling in Silo, all of which have been translated into multiple languages. He is the owner of antcgi.com, and regularly produces both written and video tutorials on technical aspects of game development and VFX.</p>
+<p>You must confirm your public display name before commenting.</p>
+<p id="sec-end-55617">Please logout and then login again, you will then be prompted to enter your display name.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="remixable-scrollytelling-with-animation-timelines-55667.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Remixable Scrollytelling With Animation Timelines</a></li><li><a href="paramount-animation-developing-kate-dicamillo-emily-krempholtz-bo-54347.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Paramount Animation Developing Kate DiCamillo, Emily Krempholtz Books for Two Female-Led Features (Exclusive)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.creativebloq.com/how-to/learn-to-control-your-animation-rig" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-should-you-live-your-life-55618.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #55618. How Should You Live Your Life</a></div>
+        <div><a href="the-dune-logo-evolved-from-design-disaster-to-genius-55616.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #55616. The Dune logo evolved from design disaster to genius &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="introducing-ontology-manager-the-control-plane-for-your-enterpris-56277.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56277. Introducing Ontology Manager: The control plane for your enterprise ontology
+        </a>
+        
+        <a href="tysons-trial-law-and-co-counsel-file-suits-for-41-women-over-alle-56200.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56200. Tysons Trial Law and co-counsel file suits for 41 women over allegedly counterfeit or unapproved birth control devices
+        </a>
+        
+        <a href="breaking-wallet-login-is-not-the-same-as-wallet-control-in-crypto-56160.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56160. Breaking: Wallet Login Is Not the Same as Wallet Control in Crypto Gaming
+        </a>
+        
+        <a href="which-adk-runtime-control-to-choose-and-when-56077.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56077. Which ADK runtime control to choose and when
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-how-can-you-build-financial-freedom-together-56436.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56436. Latest Update: How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-56435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56435. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-56434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56434. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="latest-update-could-changes-to-the-triple-lock-affect-your-retire-56433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56433. Latest Update: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-56432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56432. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-56431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56431. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-56430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56430. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="ex-rbc-employee-who-viewed-carneys-personal-data-sentenced-to-six-56429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56429. Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail</a></li><li style="margin-bottom:5px;"><a href="wall-street-stocks-soar-as-jensen-huang-returns-to-nvidia-56428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56428. Wall Street stocks soar as Jensen Huang returns to Nvidia</a></li><li style="margin-bottom:5px;"><a href="arca-secures-high-profile-carbon-removal-buyers-for-quebec-projec-56427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56427. Arca secures high-profile carbon-removal buyers for Quebec project</a></li><li style="margin-bottom:5px;"><a href="anthropic-falls-below-stock-market-listing-price-56426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56426. Anthropic falls below stock market listing price</a></li><li style="margin-bottom:5px;"><a href="federal-banking-regulator-maintains-domestic-stability-buffer-at--56425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #56425. Federal banking regulator maintains domestic stability buffer at 3%</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

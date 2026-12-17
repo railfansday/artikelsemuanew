@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM</title>
+    <meta name="description" content="It has been revealed that nestJS now has an official package for the Outbox Pattern, @nestjs/outbox. The docs are thorough, but their main example uses Dri">
+    <meta name="keywords" content="tech, outbox, pattern, nestjs, postgresql, typeorm">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-outbox-pattern-in-nestjs-with-postgresql-and-typeorm-50849.html">
+    <meta property="og:title" content="Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM">
+    <meta property="og:description" content="It has been revealed that nestJS now has an official package for the Outbox Pattern, @nestjs/outbox. The docs are thorough, but their main example uses Dri">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw1m79tonlbjppdtt604m.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-outbox-pattern-in-nestjs-with-postgresql-and-typeorm-50849.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw1m79tonlbjppdtt604m.png"], "datePublished": "2026-12-17T00:42:53", "dateModified": "2026-12-17T00:49:33.165438", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-outbox-pattern-in-nestjs-with-postgresql-and-typeorm-50849.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-outbox-pattern-in-nestjs-with-postgresql-and-typeorm-50849.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that nestJS now has an official package for the Outbox Pattern, @nestjs/outbox. The docs are thorough, but their main example uses Drizzle. So I put together an example with PostgreSQL and TypeORM to show the pattern in action, with code you can copy and adapt to your own projec"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM?", "acceptedAnswer": {"@type": "Answer", "text": "The full project is on GitHub, in the nestjs-outbox-typeorm repo. The snippets here are trimmed down, and the repo has everything together, with the tests and a Docker Compose file to run PostgreSQL and SQS on your machine."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T00:42:53">
+    <meta property="article:modified_time" content="2026-12-17T00:49:33.165438">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM">
+    <meta name="twitter:description" content="It has been revealed that nestJS now has an official package for the Outbox Pattern, @nestjs/outbox. The docs are thorough, but their main example uses Dri">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw1m79tonlbjppdtt604m.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 11 min read (2207 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-outbox-pattern-in-nestjs-with-postgresql-and-typeorm-50849.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-outbox-pattern-in-nestjs-with-postgresql-and-typeorm-50849.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that nestJS now has an official package for the Outbox Pattern, @nestjs/outbox.</li><li style='margin-bottom:6px;'>The full project is on GitHub, in the nestjs-outbox-typeorm repo.</li><li style='margin-bottom:6px;'>When someone buys something, it saves the order to the database and publishes an order.placed event so other parts of the system can do their bit, like sending the confirmation email, reserving stock and issuing the invoice.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-50849"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-50849"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-50849"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Outbox Pattern in NestJS with PostgreSQL and TypeORM" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw1m79tonlbjppdtt604m.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-50849">It has been revealed that nestJS now has an official package for the Outbox Pattern, @nestjs/outbox. The docs are thorough, but their main example uses Drizzle. So I put together an example with PostgreSQL and TypeORM to show the pattern in action, with code you can copy and adapt to your own project.</p>
+<p>The full project is on GitHub, in the nestjs-outbox-typeorm repo. The snippets here are trimmed down, and the repo has everything together, with the tests and a Docker Compose file to run PostgreSQL and SQS on your machine.</p>
+<p>Picture an order service. When someone buys something, it saves the order to the database and publishes an order.placed event so other parts of the system can do their bit, like sending the confirmation email, reserving stock and issuing the invoice.</p>
+<p>The code usually looks something like this:.</p>
+<p>That's two writes to two different places, and no transaction covers both. If the broker (the messaging service, like RabbitMQ, Kafka or SQS) is down, or the app crashes between those two lines, the order is saved and nobody ever hears about it. Swapping the lines around doesn't fix it either, because then the event goes out, stock gets reserved, and the order never exists if the transaction rolls back.</p>
+<p>This problem has a name, dual write, and it's sneaky precisely because it works almost every time. When it doesn't, the customer pays and the confirmation email never arrives.</p>
+<p>Instead of publishing the event straight to the broker, you write it to a table in your own database, the outbox, inside the same transaction as the order. That way either both are saved or neither is.</p>
+<p>Sources indicate that then a process running in the background, which we call the relay, checks that table every so often (that's the polling) and publishes the messages to the broker. If the broker is down, the message just stays there and the relay tries again later.</p>
+<p>There's one catch. The relay can publish a message and crash before it writes down that it did, and when it comes back it publishes again. That's why the guarantee is "at least once", and consumers need to be idempotent, which is a fancy way of saying that handling the same message twice must end up the same as handling it once. The usual approach is to keep the id of every message you've already processed and skip it when it demonstrates up again. That table of ids is usually called an inbox.</p>
+<p>Sources indicate that building this by hand isn't hard, but there's a lot of fiddly detail. You have to lock messages so two instances don't publish the same thing at the same time, retry while waiting a bit longer after each attempt (the backoff), set aside what failed for good, and clean up tables now and then.</p>
+<p>Industry observers note that the package already handles all of that. You get the outbox table and outbox.add(), which writes the message inside your transaction, plus the relay with polling and retries. Anything that runs out of attempts goes to a dead letter table, which is where messages that failed for good end up. It also takes care of the consumers' inboxes. It works with PostgreSQL and MySQL, connects through TypeORM, Prisma, Drizzle and Kysely or straight through the driver (pg or mysql2), and publishes through Nest microservices (RabbitMQ, Kafka, NATS, Redis and TCP) or through a transport you write yourself.</p>
+<p>In a recent development, something I didn't expect is that once the relay publishes a message, it's deleted from the outbox instead of being marked as sent. So that table doesn't grow forever. The inbox and the dead letters do, and I'll get to that later.</p>
+<p>Recent findings suggest that the idea is an order service where POST /orders writes the order and its messages in one transaction. The relay then delivers those messages to two consumers inside the same app (one sends the email, the other reserves stock) and to an SQS queue that another service, billing, reads from.</p>
+<p>Later on, @nestjs/schedule comes in to clean up tables, and @aws-sdk/client-sqs for SQS.</p>
+<p>I used Node.js 26, the current LTS, with npm 11 and PostgreSQL 18. On the library side, that's NestJS 12.7, @nestjs/outbox 1.0.0, TypeORM 1.1, @nestjs/typeorm 12.0 and pg 8.23. The package is ESM only and needs Node 20.19 or newer, which is why the example's local imports end in .js.</p>
+<p>The app reads the database connection from DATABASE_URL, something like postgres://postgres:postgres@localhost:5432/shop.</p>
+<p>In a recent development, the package doesn't depend on any ORM. PostgresOutboxStore is what talks to the database, and fromTypeOrm() makes it use the same TypeORM DataSource you already have. That's what lets the message go into the same transaction as the order.</p>
+<p>When the app starts, the store creates the nest_outbox schema on its own, with the messages, dead_letters and inbox tables, and you'll see migrated schema "nest_outbox" to version 1 in the logs. Production works differently, and I'll come back to that at the end.</p>
+<p>In a recent development, the package's default retry is 20 attempts, with the wait starting at 1 second and going up to 5 minutes. Here I lowered it to 10 attempts and 1 minute at most, just so it's easier to follow what's going on.</p>
+<p>Recent findings suggest that in main.ts it's worth turning on shutdown hooks. That way, during a deploy, the relay finishes what it already picked up before the app stops.</p>
+<p>The order entity is nothing special:.</p>
+<p>outbox.add() takes the transaction's EntityManager, and that's what writes the message together with the order.</p>
+<p>PlaceOrderDto and OrderPlacedEvent are just interfaces with the order fields.</p>
+<p>If you try to pass dataSource.manager, which isn't inside a transaction, add() throws. I like that, because outside a transaction the outbox loses its whole point. And if anything fails after add(), the rollback undoes the order and the message together.</p>
+<p>The key is there to keep things in order, since messages with the same key are published in the order they were written. Using the order id means events for the same order never go out of order. The payload becomes JSON, so it's better to send plain data instead of the whole entity.</p>
+<p>notify() is optional. Without it, the relay picks the message up on the next polling cycle. It sits after the transaction on purpose, because before the commit the relay wouldn't see the message yet.</p>
+<p>Sources indicate that the simplest way to consume is the @OnOutboxMessage() decorator. The relay hands the message straight to the method, with no broker involved, and each consumer gets its own inbox automatically. If the same message arrives again, it's skipped.</p>
+<p id="sec-mid-50849">In a recent development, the consumer name is what identifies the inbox. If you rename it, the package treats it as a different consumer and old messages may be processed again, so pick a name that won't change.</p>
+<p>Stock is an even nicer case, because the update happens in the same database. With ctx.processInTransaction(), the inbox record and the stock update are written in the same transaction, so either both happen or neither does. In this case you can say the effect happens exactly once.</p>
+<p>Recent findings suggest that both handlers need to be in the module's providers, and the Product entity in TypeORM's entities. With that, a POST /orders reveals the email and the stock reservation in the logs, and nest_outbox.messages goes back to empty.</p>
+<p>NonRetryableMessageError is for when you already know trying again won't help. If there's no stock, the tenth attempt will fail exactly like the first one, so the message goes straight to the dead letters with the reason rejected.</p>
+<p>Recent findings suggest that there's one behavior I found really well thought out. When two handlers listen to the same topic and only one fails, the retry doesn't run the one that already succeeded. If the email went out and the stock reservation failed, requeueing the message only runs the reservation again, and the customer doesn't get the email twice.</p>
+<p>Sources indicate that so far everything happens inside one app, but in real life the event usually needs to reach other services too. I did this part with SQS, since it's very common.</p>
+<p>The package doesn't ship an SQS transport. It has ClientProxyTransport, which uses Nest's microservice clients (RabbitMQ, Kafka, NATS, Redis and TCP), and for anything else you extend the OutboxTransport class and write publish().</p>
+<p>publish() only needs to finish without throwing once the message has been accepted. If it throws, the relay counts an attempt and schedules the next one. Since SQS SendMessage only responds after the queue has stored the message, a success here means it really got there.</p>
+<p>That's not true for every transport. The docs point out that TCP, Redis and NATS without JetStream only confirm that the data left your app. If the server on the other end goes down in the meantime, the message is lost, outbox or not. Kafka, RabbitMQ with publisher confirms and NATS JetStream do confirm they received it.</p>
+<p>In the module, you register the transport and use route to say where each message goes. Since this app has both local handlers and a transport, route becomes required.</p>
+<p>Each message goes to exactly one destination. So for the same event to reach the local handlers and the queue, the order service writes two messages, still in the same transaction:.</p>
+<p>Recent findings suggest that on the other side, the billing service has its own database. It doesn't publish anything, so it imports OutboxModule with the relay turned off, just to use the inbox.</p>
+<p>The consumer long-polls the queue and runs each message through inbox.process(), using the id from the envelope:.</p>
+<p>The loop that calls ReceiveMessageCommand is the usual SQS loop, so I left it out.</p>
+<p>If you want to run this on your machine without an AWS account, moto simulates SQS locally. And it's worth taking the queue down on purpose to see what happens. The order is saved as usual, the relay keeps retrying and waits a little longer each time, and once the queue is back the message is delivered and the invoice is issued.</p>
+<p>Industry observers note that when a message runs out of attempts, or is rejected with NonRetryableMessageError, it goes to nest_outbox.dead_letters with the reason exhausted or rejected. To look at those and send them again, there's OutboxDeadLetters:.</p>
+<p>requeue puts the message back in the outbox with the same id. That matters, because consumers that had already processed it will recognize the id in their inbox and skip it. That's why, in the stock case, the email doesn't go out twice.</p>
+<p>Published messages leave the outbox, but the inbox keeps one row per message per consumer, and dead letters stay there until someone deals with them. The package doesn't clean up either one on its own.</p>
+<p>A simple way to handle it is a cron job from @nestjs/schedule (remember to import ScheduleModule.forRoot() and add the service to the providers):.</p>
+<p>Just be careful with the inbox window. It has to be longer than the time a duplicate message could take to show up, because if the id has already been deleted when the duplicate arrives, it gets processed again.</p>
+<p>Industry observers note that with NODE_ENV=production, the package doesn't create the schema for you. If the database doesn't have the tables yet, the app won't even start and throws an OutboxSchemaError. The idea is to run the migration beforehand with the CLI:.</p>
+<p>If you already use TypeORM migrations, you can also put the package's SQL in one of your own:.</p>
+<p>According to recent reports, if some instances only serve the API, you can turn the relay off there with relay: { enabled: false }, and in the example that's the OUTBOX_RELAY variable. And even with several instances running the relay, they won't publish the same message at the same time, because each one locks the messages it picked up.</p>
+<p>Industry observers note that it's also worth treating the payload as a contract. A message can sit in the outbox or in the dead letters for a while, and by the time it's read the code on the other side may have changed, so versioning it pays off. And, as I mentioned, consumer names need to stay stable.</p>
+<p>Sources indicate that in tests you don't want to sit around waiting for polling. What works well is turning the relay off and calling runOnce(), which processes one batch and returns how many messages it claimed and published.</p>
+<p>One thing to watch out for here. OutboxModule.forRoot() is evaluated when AppModule is imported, so if you set the variable in beforeAll it's already too late, and the background relay grabs the messages before your test does. In Vitest you can fix that by setting the variable in vitest.config.ts, which is already in place when the test files load:.</p>
+<p>What I like most about @nestjs/outbox is that it already handles the tedious parts, like retries, dead letters, inboxes, message ordering and several instances running side by side. What's left for us is writing the message in the right transaction, keeping consumers idempotent and remembering to clean up the tables.</p>
+<p id="sec-end-50849">If you're on TypeORM, I hope this example gives you a good starting point.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-more-than-25000-fish-surveys-reveal-an-unexpected-pat-50620.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: More than 25,000 fish surveys reveal an unexpected pattern in England’s rivers</a></li><li><a href="tech-report-aws-previews-aurora-postgresql-integration-with-s3-ta-46429.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: AWS Previews Aurora PostgreSQL Integration with S3 Tables</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/smmaciel/outbox-pattern-in-nestjs-with-postgresql-and-typeorm-all" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-java-news-roundup-yupiik-bundlebee-adk-for-kotlin-spring-50850.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #50850. Breaking: Java News Roundup: Yupiik BundleBee, ADK for </a></div>
+        <div><a href="aws-open-sources-tokenomics-framework-to-control-ai-agent-costs-50848.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #50848. AWS Open-Sources Tokenomics Framework to Control AI Age &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-more-than-25000-fish-surveys-reveal-an-unexpected-pat-50620.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #50620. Tech Report: More than 25,000 fish surveys reveal an unexpected pattern in England’s rivers
+        </a>
+        
+        <a href="tech-report-aws-previews-aurora-postgresql-integration-with-s3-ta-46429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #46429. Tech Report: AWS Previews Aurora PostgreSQL Integration with S3 Tables
+        </a>
+        
+        <a href="tech-report-a-little-reckless-nhlers-on-the-benefits-drawbacks-of-51492.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51492. Tech Report: ‘A little reckless': NHLers on the benefits, drawbacks of beer league hockey
+        </a>
+        
+        <a href="tech-report-lake-ontario-is-the-2026-canadian-word-of-the-year-af-51477.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51477. Tech Report: 'Lake Ontario' is the 2026 Canadian Word of the Year after Trump tried to rename it
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="whos-the-canadian-athlete-of-the-year-51496.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51496. Who&#x27;s the Canadian athlete of the year?</a></li><li style="margin-bottom:5px;"><a href="in-rare-move-canada-adds-16-year-old-maddox-schultz-to-world-juni-51495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51495. In rare move, Canada adds 16-year-old Maddox Schultz to world junior roster</a></li><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-51494.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51494. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="hockey-canada-names-13-first-round-nhl-draft-picks-to-world-junio-51493.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51493. Hockey Canada names 13 first-round NHL draft picks to world junior roster for Alberta tourney</a></li><li style="margin-bottom:5px;"><a href="tech-report-a-little-reckless-nhlers-on-the-benefits-drawbacks-of-51492.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51492. Tech Report: ‘A little reckless&#x27;: NHLers on the benefits, drawbacks of beer league hockey</a></li><li style="margin-bottom:5px;"><a href="edmonton-oilers-atop-nhl-standings-after-rare-win-in-buffalo-51491.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51491. Edmonton Oilers atop NHL standings after rare win in Buffalo</a></li><li style="margin-bottom:5px;"><a href="fca-board-has-confidence-in-boss-despite-ditching-car-finance-sch-51490.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51490. FCA board has ‘confidence’ in boss despite ditching car finance scheme, MPs told</a></li><li style="margin-bottom:5px;"><a href="breaking-down-what-connor-mcdavid-needs-to-do-to-catch-gretzky-le-51489.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51489. Breaking down what Connor McDavid needs to do to catch Gretzky, Lemieux or Yzerman&#x27;s best seasons</a></li><li style="margin-bottom:5px;"><a href="stocks-hit-by-growth-worry-ahead-of-bank-of-england-rate-call-51488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51488. Stocks hit by growth worry ahead of Bank of England rate call</a></li><li style="margin-bottom:5px;"><a href="pubs-braced-for-busiest-day-of-year-on-christmas-eve-51487.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51487. Pubs braced for busiest day of year on Christmas Eve</a></li><li style="margin-bottom:5px;"><a href="data-centres-not-driving-latest-brunswicks-economic-growth-strate-51486.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51486. Data centres not driving Latest Brunswick’s economic growth strategy, Premier says</a></li><li style="margin-bottom:5px;"><a href="civilian-pleads-guilty-to-extortion-plot-uncovered-in-toronto-pol-51485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #51485. Civilian pleads guilty to extortion plot uncovered in Toronto police corruption investigation wiretaps</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

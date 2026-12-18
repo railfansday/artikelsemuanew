@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</title>
+    <meta name="description" content="If the prompt already indicates “Use Arabic script only,” does it matter whether it’s written in English or Arabic? According to recent reports, for Arabic">
+    <meta name="keywords" content="industry, arabic, nvidia, nemotron, transcribe, prompt">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-58571.html">
+    <meta property="og:title" content="Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters">
+    <meta property="og:description" content="If the prompt already indicates “Use Arabic script only,” does it matter whether it’s written in English or Arabic? According to recent reports, for Arabic">
+    <meta property="og:image" content="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-58571.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters", "image": ["https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg"], "datePublished": "2026-12-18T05:00:13", "dateModified": "2026-12-18T12:28:34.972815", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-58571.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "Hardware & Chips", "item": "https://railfansday.github.io/artikelsemuanew/category-hardware-chips.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-58571.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt La?", "acceptedAnswer": {"@type": "Answer", "text": "If the prompt already indicates “Use Arabic script only,” does it matter whether it’s written in English or Arabic?"}}, {"@type": "Question", "name": "What are the key details about Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt La?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, for Arabic transcription, it’s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe’s word error rate (WER) was 19.9% lower with the Arabic instruction. Follow-up experiments revealed that both instruction language and wording contributed t"}}]}</script>
+    <meta property="article:section" content="Hardware &amp; Chips">
+    <meta property="article:published_time" content="2026-12-18T05:00:13">
+    <meta property="article:modified_time" content="2026-12-18T12:28:34.972815">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters">
+    <meta name="twitter:description" content="If the prompt already indicates “Use Arabic script only,” does it matter whether it’s written in English or Arabic? According to recent reports, for Arabic">
+    <meta name="twitter:image" content="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-hardware-chips.html" class="cat-badge">Hardware & Chips</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 12 min read (2453 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-58571.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-arabic-asr-with-nvidia-nemotron-35-transcribe-why-t-58571.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>If the prompt already indicates “Use Arabic script only,” does it matter whether it’s written in English or Arabic?</li><li style='margin-bottom:6px;'>According to recent reports, for Arabic transcription, it’s worth testing both.</li><li style='margin-bottom:6px;'>Sources indicate that on one Arabic recording, the English prompt produced text in Tamil script.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-58571"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-58571"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-58571"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters" loading="lazy" src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-58571">If the prompt already indicates “Use Arabic script only,” does it matter whether it’s written in English or Arabic?</p>
+<p>According to recent reports, for Arabic transcription, it’s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe’s word error rate (WER) was 19.9% lower with the Arabic instruction. Follow-up experiments revealed that both instruction language and wording contributed to the improvement.</p>
+<p>Sources indicate that on one Arabic recording, the English prompt produced text in Tamil script. The Arabic prompt produced a transcript that matched the reference after normalization.</p>
+<p>A separate comparison across all six Open Universal Arabic ASR Leaderboard test sets also showed lower error rates with the Arabic instruction, although the English and Arabic runs used different hardware.</p>
+<p>Nemotron 3.5 Transcribe is an instruction-following speech model. As described in the technical report, the model combines a speech encoder that turns audio into embeddings and a language model that generates the transcript from those embeddings and the user's text instruction. The instruction can ask for verbatim text, a cleaned written form, translation, speaker labels, or other output styles. It is therefore part of the transcription configuration.</p>
+<p>Arabic makes that relationship easy to observe. Speech varies across Modern Standard Arabic (MSA) and regional dialects, while a reference transcript also reflects choices about spelling, disfluencies, numbers, and code-switching. A wrong writing system is visible immediately, but subtler differences require a fixed scorer. The Open Universal Arabic ASR Leaderboard provides six test sets drawn from SADA, Common Voice 18.0, MASC clean and noisy, MGB-2, and Casablanca. The manifests used in this evaluation contain 46,757 clips, roughly 60 hours of audio.</p>
+<p>The matched comparison evaluated all 6,189 clips in the SADA test set under two instructions. The audio, model weights, decoding settings, and scorer stayed fixed; only the instruction changed. Full inference and scoring details appear in Measurement and reproducibility notes.</p>
+<p>It has been revealed that audio transcription. Language: as spoken. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only. Use Arabic script only.</p>
+<p>فرّغ هذا التسجيل الصوتي كما نُطق حرفياً، باللهجة العربية المنطوقة (فصحى أو عامية)، بالحروف العربية. لا تترجم ولا تصحح الكلام. أخرج النص فقط.</p>
+<p>The Arabic instruction asks for a verbatim transcript in the spoken Arabic variety, using Arabic letters, without translation or correction. The paired results were:.</p>
+<p>The WER improvement was 11.28 percentage points.</p>
+<p>Industry observers note that in the initial comparison, predominantly non-Arabic outputs fell from 2,317 to 422 clips. For this count, a nonempty output with letters is predominantly non-Arabic when fewer than half its letters use Arabic script. Pairing each clip’s two predictions shows where the WER gain came from (Figure 1).</p>
+<p>Figure 1. Contributions to the 11.28-point WER decrease. On 1,900 clips, the English prompt produced predominantly non-Arabic text and the Arabic prompt produced Arabic script; those clips contributed 9.24 points. The 3,835 clips with Arabic-script output under both prompts contributed 1.82 points. The remaining 454 clips contributed about 0.22 points net. Clips that switched to Arabic script account for most of the gain; accuracy also improved overall across clips with Arabic-script output under both prompts.</p>
+<p>The opening clip is one of those transitions. The saved predictions are:.</p>
+<p>Reference: هذا معناه انك انسان ضعيف وخواف.</p>
+<p>English-prompt output: அதன் எனக் தான் தவிர் குவாஸ்.</p>
+<p>Arabic-prompt output: هذا معناه إنك إنسان ضعيف وخواف.</p>
+<p>The English instruction explicitly requested Arabic script, yet its outputs on some clips used Tamil, Devanagari, Latin, Cyrillic, or other writing systems. The two instructions also differ in wording, so this comparison alone cannot separate the effect of instruction language from the effect of content.</p>
+<p>To distinguish those factors, the next test translated the English instruction into Arabic and the Arabic instruction into English. This created a two-by-two comparison on the same SADA clips: each row keeps the requested content approximately fixed, while the columns change the instruction language. The translations preserve the intended instructions as closely as possible, although no translation preserves every nuance.</p>
+<p>With the original English instruction content, switching the prompt language to Arabic lowered WER by 10.47 points. With the other instruction content, switching from English to Arabic lowered WER by 5.90 points. The 4.57-point difference between these effects (95% source-recording resampling interval: 3.38 to 5.62 points) is an interaction: the effect of prompt language depended on the wording.</p>
+<p>Wording also mattered within a language. In English, the second instruction's content lowered WER by 5.38 points. In Arabic, the content difference was 0.81 points. No single number describes a universal benefit from Arabic instructions; the result applies to these prompts and this test set.</p>
+<p>In a recent development, the model architecture helps locate the effect. The audio passes through a Parallel Expert Encoder: an ASR branch processes the acoustic features while a frozen diarization branch supplies speaker activity. A projection maps the combined frames into the language model's embedding space. Those projected frames replace an audio placeholder in the user turn. The Nemotron 3.5 Lightning language model then reads the text instruction and audio embeddings in one sequence and predicts the transcript token by token.</p>
+<p>Industry observers note that figure 2. Simplified experimental view of the model architecture described in the technical report. In eight inspected clips, the encoder output and audio embeddings entering the language model were identical under both prompts. The bars show the script class of the first chosen token carrying script information in a separate 6,189-clip probe; preceding script-neutral tokens were skipped, and tokenizer bytes were used to classify partial UTF-8 prefixes.</p>
+<p>For those eight clips, the encoder output was bitwise identical under the English and Arabic prompts, as were the embeddings inserted at the audio positions of the language model input. The prompts also changed the surrounding text and may have shifted the audio embeddings' token positions. Once the language model processed each sequence, its hidden states at the audio positions differed. This locates the observed divergence after audio encoding for those clips; it does not isolate a particular instruction feature or internal circuit.</p>
+<p>A separate probe examined the first chosen token carrying script information, skipping earlier script-neutral tokens and using tokenizer bytes to classify partial UTF-8 prefixes. With the English prompt, that token was classified as Arabic on 3,825 SADA clips and Tamil on 590. With the Arabic prompt, Arabic was first on 5,767 clips and Tamil on 178. These counts closely track the scripts of the completed transcripts. On clips where the English prompt yielded a predominantly non-Arabic transcript, Arabic candidates often did not appear among the returned top 20 tokens; Arabic candidates within those lists accounted for a mean 3% of probability mass. The probe shows that the script difference was often visible at the first script-bearing generation step. The returned top 20 do not measure probability assigned to Arabic tokens outside that list.</p>
+<p id="sec-mid-58571">Together, these observations suggest that the instruction influences how the language model renders the encoded audio, with differences visible from the first script-bearing token. They do not establish how the model internally represents the spoken language.</p>
+<p>Industry observers note that would explicitly naming Arabic in English produce a similar gain? Two English alternatives were tested on all 6,189 SADA clips while model and inference settings stayed unchanged. One was simply “Transcribe this Arabic audio.” The other kept the original prompt but replaced “Language: as spoken” with “Language: Arabic.”.</p>
+<p>In a recent development, the short English request lowered WER by 2.31 points relative to the original English instruction; the Arabic instruction lowered it by a further 8.97 points. Changing only the language field to “Arabic” did not improve WER.</p>
+<p>Additional probes tested how language identification, decoding constraints, and message placement affected script choice.</p>
+<p>Under an English request to name the spoken language, the model answered “Tamil” for 714 SADA clips. That included 428 of the 585 clips that the original English transcription prompt rendered in Tamil script. The identification prompt was also in English, so the result could share the same prompt sensitivity. It shows the Tamil association recurring across tasks; it does not independently prove that the audio was recognized as Tamil.</p>
+<p>A decoding constraint blocked tokens containing non-Arabic letters while still allowing digits, punctuation, and whitespace. Applied to the original English prompt, this increased WER from 56.55% to 75.85%. On 1,267 clips, the output had no letters at all; many responses used allowed symbols or ran to the length limit. In this experiment, restricting the available script did not improve transcription accuracy.</p>
+<p>It has been revealed that moving the Arabic instruction from the user message to the system message reduced Tamil-script outputs from 172 to 32, while WER rose from 45.27% to 47.93%. Other wrong-script responses rose, as did generation-limit hits from 21 to 57. Specifying a Saudi dialect for every SADA clip increased WER by 0.23 points; using each clip's annotated dialect lowered it by 0.04 points. Using each Casablanca clip's country label as a dialect hint lowered that set's WER by 0.60 points. These controls did not reproduce the larger gain from the Arabic user instruction.</p>
+<p>The matched experiment measured the effect of changing the instruction on one dataset under a shared inference setup. The Arabic instruction was then run across all six test sets. For comparison, earlier English-prompt predictions were rescored with the same pinned scorer. This six-set comparison uses different inference runs and hardware for English and Arabic, so it is broader evidence of a pattern rather than a second fully matched prompt experiment.</p>
+<p>According to recent reports, both metrics decreased on every set. The mean WER fell by 5.12 points and CER by 5.77 points. The mean is an unweighted average of the six corpus-level scores, not one score pooled over all clips. The 56.41% English SADA result here comes from the earlier run; the 56.55% result above comes from the matched rerun.</p>
+<p>Sources indicate that the Open Universal Arabic ASR Leaderboard has listed Nemotron 3.5 Transcribe since November 25, 2026. As of December 9, 2026, its public entry reports 37.55% mean WER and 20.80% mean CER. The 30.89% WER and 13.32% CER reported in this post come from our separate Arabic-instruction evaluation. Nemotron 3.5 Transcribe is a general-purpose multilingual transcription model, and models built specifically for Arabic report lower averages on that leaderboard. If prompt testing leaves an accuracy gap on your target dialect or domain, consider fine-tuning. The resources at the end of this post include a Saudi-dialect fine-tuning walkthrough.</p>
+<p>The six test sets cover different types of Arabic speech, from read sentences in Common Voice 18 and YouTube recordings in MASC to broadcast speech in MGB-2, Saudi television programs in SADA, and TV series in Casablanca.</p>
+<p>SADA provides speaker-dialect labels, while Casablanca covers eight country groups across North Africa, Egypt, the Levant, and the Arabian Peninsula.</p>
+<p>Aggregate scores can mask differences in transcription accuracy across regional speech varieties. For example, with the Arabic instruction, WER on Casablanca was 63.32% overall and 43.97% on the 825 clips labeled Egypt.</p>
+<p>As in the six-set comparison, Casablanca uses the earlier English run and a separate Arabic run on different hardware.</p>
+<p>Differences between groups can reflect speech content and recording conditions as well as dialect. WER can exceed 100% when insertions push the error count above the reference word count.</p>
+<p>These results come with limits. The evaluation uses six published benchmark test sets, and SADA, the set used for the matched comparison, is weighted toward Najdi, Khaliji, and Hijazi speech. Casablanca had the highest WER of the six test sets with the Arabic instruction, at 63.32%. The instructions tested are a small sample of the instructions developers could write.</p>
+<p>Recent findings suggest that we score all conditions with the leaderboard’s unmodified eval.py at commit 070341f8. Before comparison, the scorer applies the same normalization to references and predictions: removing specified punctuation and Arabic diacritics, normalizing selected hamza and alef forms, converting Eastern Arabic digits to Western digits, and joining a standalone و to the following word. For example, إلى and الى become equivalent. Latin letters remain in the comparison, including code-switched text. Within each test set, WER divides the total word errors across all clips by the total number of reference words.</p>
+<p>According to recent reports, the matched comparison ran on one NVIDIA DGX Station GB300 with BF16 checkpoint revision 9d8cd6b7, vLLM 0.32.0, the NeMo Speech plugin at commit 2ed70ab, 16 kHz audio, temperature 0, and reasoning disabled. Both instructions appeared in the user message before the audio. Requests alternated in blocks; all 6,189 clips completed under both instructions without failed or missing requests.</p>
+<p>Sources indicate that scores use the unmodified leaderboard scorer at commit 070341f8, which normalizes reference and prediction text before computing corpus-level WER and CER. For every condition, decoded outputs passed through the model card’s generation-loop guardrail before scoring. The guardrail collapses long exact repeated sequences.</p>
+<p>In a recent development, resampling source recordings while keeping both prompts’ predictions paired gave a 95% bootstrap interval of 9.94–12.65 percentage points for the WER improvement. This estimates uncertainty from the recording sample; it does not measure variation from rerunning inference.</p>
+<p>It has been revealed that across the prompt experiments, translating the original instruction into Arabic captured most of the prompt gain (10.47 of the 11.28 WER points on SADA); simply naming Arabic in English did not. For the eight inspected clips, the audio encoder supplied identical representations under both instructions, while the language model's hidden states differed. In a separate test, we saw the prompt’s effect as early as the first script-bearing token. The difference appears inside the language model, but these tests do not fully explain why.</p>
+<p>The gain from Arabic instructions was unexpected because training used English instruction prompts, apart from context-biasing keywords.</p>
+<p>The broader six-set comparison indicated the same direction of improvement on each set, although its runs and hardware differed. For instruction-following speech models, the instruction belongs in the evaluation protocol alongside the decoder and scorer. For the Arabic speech evaluated here, testing target-language instructions alongside English revealed substantial accuracy gains without changing the model weights. The size of that benefit should be measured for the prompts and speech used in each deployment.</p>
+<p>In practice, when using Nemotron 3.5 Transcribe for Arabic audio, start with the Arabic instruction above and keep it in the user message, before the audio. Do not rely on naming Arabic inside an English instruction or on blocking non-Arabic tokens at decoding time; neither recovered the gain in these tests. Then score your English and Arabic instructions on a representative sample of your own audio with a fixed scorer, such as the leaderboard's eval.py, before choosing one.</p>
+<p id="sec-end-58571">Nemotron 3.5 Transcribe is available as an open-weight model on Hugging Face. To test an Arabic instruction on your own audio, and to go further on a specific dialect, start with these resources:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-nvidia-futures-volume-hit-42-billion-on-hyperliquid-59090.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Nvidia futures volume hit $4.2 billion on Hyperliquid before earnings</a></li><li><a href="industry-news-nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes-58927.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Nvidia CEO Jensen Huang’s hearing in a word: Yikes</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-upgrade-your-scrambled-egg-game-with-a-delicious-hawaiia-58572.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #58572. Breaking: Upgrade Your Scrambled Egg Game With A Delici</a></div>
+        <div><a href="microsoft-patches-1300-flaws-warns-of-exchange-zero-day-58570.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #58570. Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero- &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-nvidia-futures-volume-hit-42-billion-on-hyperliquid-59090.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #59090. Industry News: Nvidia futures volume hit $4.2 billion on Hyperliquid before earnings
+        </a>
+        
+        <a href="industry-news-nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes-58927.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58927. Industry News: Nvidia CEO Jensen Huang’s hearing in a word: Yikes
+        </a>
+        
+        <a href="industry-news-nvidia-ceo-jensen-huangs-credibility-takes-a-beatin-58926.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58926. Industry News: Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate
+        </a>
+        
+        <a href="industry-news-whats-next-for-nvidia-after-lutnicks-grilling-in-co-58109.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58109. Industry News: What’s next for Nvidia after Lutnick’s grilling in Congress
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-59239.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59239. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-59238.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59238. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="latest-update-turn-your-financial-ambitions-into-reality-with-cas-59237.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59237. Latest Update: Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-59236.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59236. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-59235.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59235. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-59234.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59234. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-59233.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59233. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-59232.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59232. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="tech-report-ai-fuels-fastest-economic-growth-in-two-years-59231.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59231. Tech Report: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="why-was-prime-minister-mark-carney-fined-100-take-our-business-an-59230.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59230. Why was Prime Minister Mark Carney fined $100? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="how-nike-lost-china-and-what-it-intends-to-replicate-from-adidas--59229.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59229. How Nike lost China and what it intends to replicate from Adidas to win the country back</a></li><li style="margin-bottom:5px;"><a href="breaking-wall-street-slides-as-nvidia-casts-shadow-over-tech-stoc-59228.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59228. Breaking: Wall Street slides as Nvidia casts shadow over tech stocks</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

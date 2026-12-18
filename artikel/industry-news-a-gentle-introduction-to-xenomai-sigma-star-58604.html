@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: A Gentle Introduction to Xenomai (Sigma Star)</title>
+    <meta name="description" content="Xenomai places its own realtime kernel, called Cobalt, inside the Linux kernel and lets it run side by side with Linux. Both kernels share the same hardwar">
+    <meta name="keywords" content="industry, gentle, introduction, xenomai, sigma, star">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-a-gentle-introduction-to-xenomai-sigma-star-58604.html">
+    <meta property="og:title" content="Industry News: A Gentle Introduction to Xenomai (Sigma Star)">
+    <meta property="og:description" content="Xenomai places its own realtime kernel, called Cobalt, inside the Linux kernel and lets it run side by side with Linux. Both kernels share the same hardwar">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-a-gentle-introduction-to-xenomai-sigma-star-58604.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: A Gentle Introduction to Xenomai (Sigma Star)", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-16T15:07:32", "dateModified": "2026-12-18T12:28:38.410239", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-a-gentle-introduction-to-xenomai-sigma-star-58604.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: A Gentle Introduction to Xenomai (Sigma Star)", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-a-gentle-introduction-to-xenomai-sigma-star-58604.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: A Gentle Introduction to Xenomai (Sigma Star)?", "acceptedAnswer": {"@type": "Answer", "text": "Xenomai places its own realtime kernel, called Cobalt, inside the\n\tLinux kernel and lets it run side by side with Linux. Both kernels share the same hardware, so somebody has to decide who\n\tgets to handle an interrupt first. That's the job of the interrupt\n\tpipeline. It's what makes realtime happen "}}, {"@type": "Question", "name": "What are the key details about Industry News: A Gentle Introduction to Xenomai (Sigma Star)?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, both kernels share the same hardware, so somebody has to decide who\n\tgets to handle an interrupt first. That's the job of the interrupt\n\tpipeline. It's what makes realtime happen on a Xenomai system."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T15:07:32">
+    <meta property="article:modified_time" content="2026-12-18T12:28:38.410239">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: A Gentle Introduction to Xenomai (Sigma Star)">
+    <meta name="twitter:description" content="Xenomai places its own realtime kernel, called Cobalt, inside the Linux kernel and lets it run side by side with Linux. Both kernels share the same hardwar">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: A Gentle Introduction to Xenomai (Sigma Star)</h1>
+        <div class="meta-line">🌐 Source: <strong>Lwn</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 8 min read (1610 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: A Gentle Introduction to Xenomai (Sigma Star)%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-a-gentle-introduction-to-xenomai-sigma-star-58604.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: A Gentle Introduction to Xenomai (Sigma Star)&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-a-gentle-introduction-to-xenomai-sigma-star-58604.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Xenomai places its own realtime kernel, called Cobalt, inside the
+	Linux kernel and lets it run side by side with Linux.</li><li style='margin-bottom:6px;'>In a recent development, both kernels share the same hardware, so somebody has to decide who
+	gets to handle an interrupt first.</li><li style='margin-bottom:6px;'>We have heard Xenomai for years, and there has been conference talks etc.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-58604"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-58604"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-58604"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: A Gentle Introduction to Xenomai (Sigma Star)" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-58604">Xenomai places its own realtime kernel, called Cobalt, inside the
+	Linux kernel and lets it run side by side with Linux. Both kernels share the same hardware, so somebody has to decide who
+	gets to handle an interrupt first. That's the job of the interrupt
+	pipeline. It's what makes realtime happen on a Xenomai system.</p>
+<p>In a recent development, both kernels share the same hardware, so somebody has to decide who
+	gets to handle an interrupt first. That's the job of the interrupt
+	pipeline. It's what makes realtime happen on a Xenomai system.</p>
+<p>We have heard Xenomai for years, and there has been conference talks etc.</p>
+<p>Sources indicate that what I miss is a comparison between similar projects or projects with similar goals. It seems for every real-time microkernel out there, there is indeed a project which as ported Linux to run inside it/paravirtualized/alongside it, always with the caveat that the microkernel of course is at highest priority. So there is:.</p>
+<p>In a recent development, to name but a few. Some of these even seem to occupy the same operating niche, why? Which one is dominant really or is all this diversity really necessary? That's something I'd like to know more about.</p>
+<p>It has been revealed that I have already asked an AI to do the comparison, I'd like to hear from a human with insights into the people involved, and with real emotion-backed opinions on the design choices made. Which of these technologies are really better than the others, quantitiatively speaking (as in: best at meeting deadlines), or most elegant?</p>
+<p id="sec-mid-58604">Therefore, I do not think rtai is part of any current diversity in the real time realm.</p>
+<p>I can't offer a comprehensive reply, just a couple of unreliable, human thoughts. Xenomai always struck me as approaching real-time head-on in an "engineering" manner. It was designed to take as much as it could from Linux but accepted that real-time code would have to look quite different (newly introduced APIs, drivers, etc) in order to chase the lowest possible latencies. I'd view the L4Linux designs took a more elegant (but less real-time centric) "computer-science" route focused on the L4 microkernel. Here L4Linux was a pragmatic addition offering things like good drivers and a comms stack. In L4Linux based designs the real-time components are other L4 residents meaning L4 feels something a bit like a para-virtual hypervisor in these systems. And "feels like a hypervisor" is an notable because we now have pervasive access to hardware virtualisation: with hardware virtualisation we start to see component-based solutions entering the space: "real" Linux and "real" Zephyr run virtually on top of a type 1 hypervisor (Xen? Project ACRN?). This is attractive because Zephyr, like Linux, has an ecosystem around it that is large enough for companies to cooperate on driver writing (plus projects like OpenAMP to facilitate communication between RTOS and Linux). This is IMHO a "social" sweet spot since it allows each ecosystem (Linux, Zephyr, hypervisor) to be minimally fragmented broad churches for contributors. I've always felt that co-kernels like Xenomai were already squeezed into a very narrow niche. PREEMPT_RT for good enough for several use cases and "just run an RTOS on the real-time co-processor and run Linux on the SMP cluster" is often an easy way to meet real-time deadlines (and to simplify your kernel maintenance strategy). The introduction of real-time hypervisors makes the squeeze even worse. It means co-kernels only get to run on old hardware (no virtualisation) or for use cases where it's technical advantages (one-stage address translations, lower co-existence overhead) matter just enough to prevent a hypervisor based design but not enough to require a design based on a real-time co-processor!</p>
+<p>Xenomai always struck me as approaching real-time head-on in an "engineering" manner. It was designed to take as much as it could from Linux but accepted that real-time code would have to look quite different (new APIs, drivers, etc) in order to chase the lowest possible latencies. I'd view the L4Linux designs took a more elegant (but less real-time centric) "computer-science" route focused on the L4 microkernel. Here L4Linux was a pragmatic addition offering things like good drivers and a comms stack. In L4Linux based designs the real-time components are other L4 residents meaning L4 feels something a bit like a para-virtual hypervisor in these systems. And "feels like a hypervisor" is an important because we now have pervasive access to hardware virtualisation: with hardware virtualisation we start to see component-based solutions entering the space: "real" Linux and "real" Zephyr run virtually on top of a type 1 hypervisor (Xen? Project ACRN?). This is attractive because Zephyr, like Linux, has an ecosystem around it that is large enough for companies to cooperate on driver writing (plus projects like OpenAMP to facilitate communication between RTOS and Linux). This is IMHO a "social" sweet spot since it allows each ecosystem (Linux, Zephyr, hypervisor) to be minimally fragmented broad churches for contributors. I've always felt that co-kernels like Xenomai were already squeezed into a very narrow niche. PREEMPT_RT for good enough for several use cases and "just run an RTOS on the real-time co-processor and run Linux on the SMP cluster" is often an easy way to meet real-time deadlines (and to simplify your kernel maintenance plan). The introduction of real-time hypervisors makes the squeeze even worse. It means co-kernels only get to run on old hardware (no virtualisation) or for use cases where it's technical advantages (one-stage address translations, lower co-existence overhead) matter just enough to prevent a hypervisor based design but not enough to require a design based on a real-time co-processor!</p>
+<p>It has been revealed that I'd view the L4Linux designs took a more elegant (but less real-time centric) "computer-science" route focused on the L4 microkernel. Here L4Linux was a pragmatic addition offering things like good drivers and a comms stack. In L4Linux based designs the real-time components are other L4 residents meaning L4 feels something a bit like a para-virtual hypervisor in these systems. And "feels like a hypervisor" is an important because we now have pervasive access to hardware virtualisation: with hardware virtualisation we start to see component-based solutions entering the space: "real" Linux and "real" Zephyr run virtually on top of a type 1 hypervisor (Xen? Project ACRN?). This is attractive because Zephyr, like Linux, has an ecosystem around it that is large enough for companies to cooperate on driver writing (plus projects like OpenAMP to facilitate communication between RTOS and Linux). This is IMHO a "social" sweet spot since it allows each ecosystem (Linux, Zephyr, hypervisor) to be minimally fragmented broad churches for contributors. I've always felt that co-kernels like Xenomai were already squeezed into a very narrow niche. PREEMPT_RT for good enough for several use cases and "just run an RTOS on the real-time co-processor and run Linux on the SMP cluster" is often an easy way to meet real-time deadlines (and to simplify your kernel maintenance plan). The introduction of real-time hypervisors makes the squeeze even worse. It means co-kernels only get to run on old hardware (no virtualisation) or for use cases where it's technical advantages (one-stage address translations, lower co-existence overhead) matter just enough to prevent a hypervisor based design but not enough to require a design based on a real-time co-processor!</p>
+<p>And "feels like a hypervisor" is an key because we now have pervasive access to hardware virtualisation: with hardware virtualisation we start to see component-based solutions entering the space: "real" Linux and "real" Zephyr run virtually on top of a type 1 hypervisor (Xen? Project ACRN?). This is attractive because Zephyr, like Linux, has an ecosystem around it that is large enough for companies to cooperate on driver writing (plus projects like OpenAMP to facilitate communication between RTOS and Linux). This is IMHO a "social" sweet spot since it allows each ecosystem (Linux, Zephyr, hypervisor) to be minimally fragmented broad churches for contributors. I've always felt that co-kernels like Xenomai were already squeezed into a very narrow niche. PREEMPT_RT for good enough for several use cases and "just run an RTOS on the real-time co-processor and run Linux on the SMP cluster" is often an easy way to meet real-time deadlines (and to simplify your kernel maintenance plan). The introduction of real-time hypervisors makes the squeeze even worse. It means co-kernels only get to run on old hardware (no virtualisation) or for use cases where it's technical advantages (one-stage address translations, lower co-existence overhead) matter just enough to prevent a hypervisor based design but not enough to require a design based on a real-time co-processor!</p>
+<p>It has been revealed that I've always felt that co-kernels like Xenomai were already squeezed into a very narrow niche. PREEMPT_RT for good enough for several use cases and "just run an RTOS on the real-time co-processor and run Linux on the SMP cluster" is often an easy way to meet real-time deadlines (and to simplify your kernel maintenance plan). The introduction of real-time hypervisors makes the squeeze even worse. It means co-kernels only get to run on old hardware (no virtualisation) or for use cases where it's technical advantages (one-stage address translations, lower co-existence overhead) matter just enough to prevent a hypervisor based design but not enough to require a design based on a real-time co-processor!</p>
+<p id="sec-end-58604">Industry observers note that the introduction of real-time hypervisors makes the squeeze even worse. It means co-kernels only get to run on old hardware (no virtualisation) or for use cases where it's technical advantages (one-stage address translations, lower co-existence overhead) matter just enough to prevent a hypervisor based design but not enough to require a design based on a real-time co-processor!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-natron-prime-reveals-the-introduction-of-natron-pri-53926.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Natron Prime Reveals the Introduction of Natron Prime Capsules With Eight Active Ingredients</a></li><li><a href="industry-news-kawhi-leonards-latest-knee-surgery-pushes-his-retur-57429.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Kawhi Leonard’s latest knee surgery pushes his return past the All-Star break</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://lwn.net/Articles/1114418/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="when-changing-a-windows-network-setting-could-set-your-laptop-on--58605.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #58605. When changing a Windows network setting could set your </a></div>
+        <div><a href="industry-news-podcast-clear-relevant-actionable-practical-tips-fo-58603.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #58603. Industry News: Podcast: Clear, Relevant, Actionable: Pr &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-kawhi-leonards-latest-knee-surgery-pushes-his-retur-57429.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57429. Industry News: Kawhi Leonard’s latest knee surgery pushes his return past the All-Star break
+        </a>
+        
+        <a href="industry-news-star-alliance-lounge-seoul-incheon-airport-opens-in-57032.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57032. Industry News: Star Alliance Lounge Seoul Incheon Airport Opens, In Former Asiana Space
+        </a>
+        
+        <a href="industry-news-rpgs-like-baldurs-gate-3-stand-on-the-shoulders-of--54883.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #54883. Industry News: RPGs like Baldur's Gate 3 "stand on the shoulders of what BioWare helped build," says Mass Effect and Dragon Age star
+        </a>
+        
+        <a href="industry-news-star-trek-head-alex-kurtzman-to-depart-as-skydance--54335.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #54335. Industry News: 'Star Trek' head Alex Kurtzman to depart, as Skydance eyes HBO to develop new prestige Trek series
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-59239.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59239. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-59238.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59238. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="latest-update-turn-your-financial-ambitions-into-reality-with-cas-59237.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59237. Latest Update: Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-59236.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59236. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-59235.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59235. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-59234.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59234. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-59233.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59233. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-59232.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59232. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="tech-report-ai-fuels-fastest-economic-growth-in-two-years-59231.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59231. Tech Report: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="why-was-prime-minister-mark-carney-fined-100-take-our-business-an-59230.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59230. Why was Prime Minister Mark Carney fined $100? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="how-nike-lost-china-and-what-it-intends-to-replicate-from-adidas--59229.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59229. How Nike lost China and what it intends to replicate from Adidas to win the country back</a></li><li style="margin-bottom:5px;"><a href="breaking-wall-street-slides-as-nvidia-casts-shadow-over-tech-stoc-59228.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59228. Breaking: Wall Street slides as Nvidia casts shadow over tech stocks</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

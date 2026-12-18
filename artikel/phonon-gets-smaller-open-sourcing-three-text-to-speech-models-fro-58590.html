@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</title>
+    <meta name="description" content="On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network. Many of you told us 31M parameters is still ">
+    <meta name="keywords" content="phonon, gets, smaller, open, sourcing, three">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/phonon-gets-smaller-open-sourcing-three-text-to-speech-models-fro-58590.html">
+    <meta property="og:title" content="Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB">
+    <meta property="og:description" content="On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network. Many of you told us 31M parameters is still ">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/phonon-small/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/phonon-gets-smaller-open-sourcing-three-text-to-speech-models-fro-58590.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB", "image": ["https://huggingface.co/blog/assets/phonon-small/thumbnail.png"], "datePublished": "2026-12-15T00:00:00", "dateModified": "2026-12-18T12:28:36.555634", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/phonon-gets-smaller-open-sourcing-three-text-to-speech-models-fro-58590.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB", "item": "https://railfansday.github.io/artikelsemuanew/artikel/phonon-gets-smaller-open-sourcing-three-text-to-speech-models-fro-58590.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 ?", "acceptedAnswer": {"@type": "Answer", "text": "On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network. Many of you told us 31M parameters is still too much for microcontrollers, wearables, toys, cars, browsers and older phones. Today we open-source three much smaller English models, down to "}}, {"@type": "Question", "name": "What are the key details about Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 ?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that you can design custom voices from a text description or clone one from a short recording in Gradium Studio, then download it for Phonon. No other model this small lets you choose your own voice with that much flexibility (as far as we know)."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T00:00:00">
+    <meta property="article:modified_time" content="2026-12-18T12:28:36.555634">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB">
+    <meta name="twitter:description" content="On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network. Many of you told us 31M parameters is still ">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/phonon-small/thumbnail.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 5 min read (904 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB%20https://railfansday.github.io/artikelsemuanew/artikel/phonon-gets-smaller-open-sourcing-three-text-to-speech-models-fro-58590.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB&url=https://railfansday.github.io/artikelsemuanew/artikel/phonon-gets-smaller-open-sourcing-three-text-to-speech-models-fro-58590.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network.</li><li style='margin-bottom:6px;'>Industry observers note that you can design custom voices from a text description or clone one from a short recording in Gradium Studio, then download it for Phonon.</li><li style='margin-bottom:6px;'>Smaller, and better: on our hard sentences (numbers, dates, currencies, names), Phonon 13M makes fewer errors than the October Phonon 31M (1.83% vs 2.08% word error rate), and it sounds more natural too: in our blind listening test, listeners preferred it over the 31M model in 89 of 152 head-to-head comparisons (Elo 1563 vs 1512).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-58590"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-58590"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-58590"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB" loading="lazy" src="https://huggingface.co/blog/assets/phonon-small/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-58590">On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network. Many of you told us 31M parameters is still too much for microcontrollers, wearables, toys, cars, browsers and older phones. Today we open-source three much smaller English models, down to an 11.5 MB download, more than 5x smaller.</p>
+<p>Industry observers note that you can design custom voices from a text description or clone one from a short recording in Gradium Studio, then download it for Phonon. No other model this small lets you choose your own voice with that much flexibility (as far as we know).</p>
+<p>Smaller, and better: on our hard sentences (numbers, dates, currencies, names), Phonon 13M makes fewer errors than the October Phonon 31M (1.83% vs 2.08% word error rate), and it sounds more natural too: in our blind listening test, listeners preferred it over the 31M model in 89 of 152 head-to-head comparisons (Elo 1563 vs 1512).</p>
+<p>A much smaller codec. Each model generates speech with its main network, then a codec decoder turns that output into the audio you hear. The model names count only the main network. The codec shrank too: from 10.3M parameters in the October release to 2.7M today, almost 4x smaller, and all three models use a decoder of that size (Phonon 6.8M and 13M share this one). This is a major part of why the downloads are so small: the full Phonon 4.5M is 7.2M parameters, codec included.</p>
+<p>All models are open-weight and available on the Hugging Face Hub.</p>
+<p>It has been revealed that method: blind pairwise listening tests, December 2026, where every model meets every other: the three new models, Phonon 31M (released), Kokoro (82M) and Magpie (357M). 2,851 votes in total, 60 to 160 per pair, 20 English sentences; Phonon models in 9 voices, Kokoro and Magpie in their own voices matched by gender. Elo: Bradley-Terry fit, 1500 = average.</p>
+<p>According to recent reports, LLM-judged word error rate, lower is better. Hard sentences: numbers, dates, currencies, abbreviations and names, published on Hugging Face as gradium/tts-hard-sentences-202610. Seed-TTS: the English test set. Each model reads in its default voice. Measured December 2026.</p>
+<p>The 9 built-in voices of Phonon 4.5M 9 voices: one sample per voice, each its clearest win in the blind listening test.</p>
+<p>It has been revealed that RTF here is how many times faster than real time the model generates audio: higher is better, and 175x means one second of compute produces 175 seconds of speech. TTFA (time to first audio) is how long until the first sound can play.</p>
+<p>Each cell: speed x real time / TTFA.</p>
+<p id="sec-mid-58590">Recent findings suggest that small does not mean lower quality. On the Hugging Face Open TTS Leaderboard, the new models still rank among the top 10 models in particular with voice cloning, while being optimised for size: they are a fraction of the size of the models around them.</p>
+<p>Industry observers note that phonon builds on earlier research at Kyutai on Continuous Audio Language Models, which led to the development of Pocket TTS and demonstrated real-time, high-quality speech synthesis on consumer CPUs, including latest developments that push miniaturization even further [Orsini, 2026]. The three upcoming models continue this line of work: at Gradium, we are extending this research towards accurate, controllable on-device speech synthesis for real-world applications, at a size small enough for microcontrollers and browsers.</p>
+<p>Like the larger Phonon models, the small ones use a causal transformer backbone that reads raw text through a SentencePiece tokenizer, generates a latent vector for each 80 ms frame, and turns it into audio with a flow-matching head and a smaller variant of the Mimi decoder. Two changes make them this small: fewer and narrower backbone layers, distilled from a larger Phonon teacher, and a newly introduced codec decoder of 2.7M parameters instead of 10.3M. In Phonon 4.5M 9 voices, the 9 voices are embedded in the weights.</p>
+<p>All three models are on Hugging Face under the CC BY-NC 4.0 license: free for research and non-commercial use. Each model contains config.json, model.safetensors, model.q8.gguf and tokenizer.json; Phonon 6.8M and 13M also include their built-in voice (default-voice.safetensors).</p>
+<p>Recent findings suggest that you only need uv. One line downloads the model and writes a WAV:.</p>
+<p>Open out.wav to hear the result, or run afplay out.wav on macOS. For the other models, use hf://gradium/phonon-6.8m-en or hf://gradium/phonon-4.5m-en-9voices.</p>
+<p>For Python, browser, Swift, Android or C integration, follow the README: github.com/gradium-ai/xn-ptts.</p>
+<p>Paste this prompt into your agent:.</p>
+<p>Want a version tuned for your product? The open weights are a starting point. We also build small models with companies for their own products: your voices built in, designed from a description or cloned with the speaker's consent; quality tuned on your own texts and vocabulary; the languages you ship in; and a size and speed matched to your hardware, from a microcontroller to a car's cockpit computer.</p>
+<p>This is how we work with FORVIA, our design partner for Phonon in the car. Together we fine-tune Phonon and build custom models for automotive use cases, from cockpit assistants and navigation prompts to brand signature voices. The voice runs fully inside the vehicle, so it works the same in a tunnel, in an underground car park or on a rural road with no coverage, and in-cabin conversations stay in the car.</p>
+<p id="sec-end-58590">If you have a device and a use case in mind, tell us about it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-after-three-years-of-development-hell-toxic-crusaders-54840.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: After Three Years of Development Hell, Toxic Crusaders Gets a Very Silly Release Date</a></li><li><a href="open-models-had-a-moment-this-year-heres-what-you-need-to-know-ab-57841.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Open models had a moment this year: Here&#x27;s what you need to know about them.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/phonon-small" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="presentation-uselifetimes-forwhat-58591.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #58591. Presentation: Use&lt;’lifetimes&gt; For&lt;’what&gt;</a></div>
+        <div><a href="industry-news-i-tested-my-python-security-scanner-against-trivy-o-58589.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #58589. Industry News: I tested my Python security scanner agai &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="open-models-had-a-moment-this-year-heres-what-you-need-to-know-ab-57841.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57841. Open models had a moment this year: Here's what you need to know about them.
+        </a>
+        
+        <a href="clutch-is-a-triple-threat-three-racing-games-in-one-eccentric-sto-55700.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55700. Clutch is a triple-threat: three racing games in one eccentric, story-led, open-world racing game - but is that enough to stand out from the pack?
+        </a>
+        
+        <a href="tech-report-after-three-years-of-development-hell-toxic-crusaders-54840.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #54840. Tech Report: After Three Years of Development Hell, Toxic Crusaders Gets a Very Silly Release Date
+        </a>
+        
+        <a href="mistral-previews-mistral-5-two-open-weight-models-built-with-nvid-54683.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #54683. Mistral previews Mistral 5, two open-weight models built with Nvidia
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="plan-wisely-today-live-confidently-tomorrow-59239.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59239. Plan wisely today. Live confidently tomorrow</a></li><li style="margin-bottom:5px;"><a href="your-future-starts-with-what-youve-built-today-59238.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59238. Your future starts with what you’ve built today</a></li><li style="margin-bottom:5px;"><a href="latest-update-turn-your-financial-ambitions-into-reality-with-cas-59237.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59237. Latest Update: Turn your financial ambitions into reality with cashflow modelling</a></li><li style="margin-bottom:5px;"><a href="your-retirement-your-future-your-way-59236.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59236. Your retirement, your future, your way</a></li><li style="margin-bottom:5px;"><a href="who-would-make-decisions-on-your-behalf-if-you-couldnt-59235.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59235. Who would make decisions on your behalf if you couldn’t?</a></li><li style="margin-bottom:5px;"><a href="us-stocks-plummet-as-democrat-victory-sparks-investor-panic-59234.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59234. US stocks plummet as Democrat victory sparks investor panic</a></li><li style="margin-bottom:5px;"><a href="for-richer-or-poorer-59233.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59233. For richer or poorer?</a></li><li style="margin-bottom:5px;"><a href="white-house-postpones-tech-boss-meeting-after-ai-crash-59232.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59232. White House postpones tech boss meeting after AI crash</a></li><li style="margin-bottom:5px;"><a href="tech-report-ai-fuels-fastest-economic-growth-in-two-years-59231.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59231. Tech Report: AI fuels fastest economic growth in two years</a></li><li style="margin-bottom:5px;"><a href="why-was-prime-minister-mark-carney-fined-100-take-our-business-an-59230.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59230. Why was Prime Minister Mark Carney fined $100? Take our business and investing news quiz</a></li><li style="margin-bottom:5px;"><a href="how-nike-lost-china-and-what-it-intends-to-replicate-from-adidas--59229.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59229. How Nike lost China and what it intends to replicate from Adidas to win the country back</a></li><li style="margin-bottom:5px;"><a href="breaking-wall-street-slides-as-nvidia-casts-shadow-over-tech-stoc-59228.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #59228. Breaking: Wall Street slides as Nvidia casts shadow over tech stocks</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

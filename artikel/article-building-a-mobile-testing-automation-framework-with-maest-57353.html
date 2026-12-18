@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article: Building a Mobile Testing Automation Framework with Maestro and MCP</title>
+    <meta name="description" content="InfoQ Homepage Articles Building a Mobile Testing Automation Framework with Maestro and MCP. Dec 15, 2026 21 min read. Consider a common pattern in mobile ">
+    <meta name="keywords" content="article, building, mobile, testing, automation, framework">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/article-building-a-mobile-testing-automation-framework-with-maest-57353.html">
+    <meta property="og:title" content="Article: Building a Mobile Testing Automation Framework with Maestro and MCP">
+    <meta property="og:description" content="InfoQ Homepage Articles Building a Mobile Testing Automation Framework with Maestro and MCP. Dec 15, 2026 21 min read. Consider a common pattern in mobile ">
+    <meta property="og:image" content="https://res.infoq.com/articles/building-mobile-test-automation-maestro/en/headerimage/header-1796904593243.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/article-building-a-mobile-testing-automation-framework-with-maest-57353.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Article: Building a Mobile Testing Automation Framework with Maestro and MCP", "image": ["https://res.infoq.com/articles/building-mobile-test-automation-maestro/en/headerimage/header-1796904593243.jpg"], "datePublished": "2026-12-15T09:00:00", "dateModified": "2026-12-18T04:46:29.348292", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/article-building-a-mobile-testing-automation-framework-with-maest-57353.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Article: Building a Mobile Testing Automation Framework with Maestro and MCP", "item": "https://railfansday.github.io/artikelsemuanew/artikel/article-building-a-mobile-testing-automation-framework-with-maest-57353.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Article: Building a Mobile Testing Automation Framework with Maestro and MCP?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nArticles\nBuilding a Mobile Testing Automation Framework with Maestro and MCP."}}, {"@type": "Question", "name": "What are the key details about Article: Building a Mobile Testing Automation Framework with Maestro and MCP?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 15, 2026\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t21\n\t\t\t\t\t\t\t\t\tmin read."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T09:00:00">
+    <meta property="article:modified_time" content="2026-12-18T04:46:29.348292">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Article: Building a Mobile Testing Automation Framework with Maestro and MCP">
+    <meta name="twitter:description" content="InfoQ Homepage Articles Building a Mobile Testing Automation Framework with Maestro and MCP. Dec 15, 2026 21 min read. Consider a common pattern in mobile ">
+    <meta name="twitter:image" content="https://res.infoq.com/articles/building-mobile-test-automation-maestro/en/headerimage/header-1796904593243.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Article: Building a Mobile Testing Automation Framework with Maestro and MCP</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 18 min read (3656 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Article: Building a Mobile Testing Automation Framework with Maestro and MCP%20https://railfansday.github.io/artikelsemuanew/artikel/article-building-a-mobile-testing-automation-framework-with-maest-57353.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Article: Building a Mobile Testing Automation Framework with Maestro and MCP&url=https://railfansday.github.io/artikelsemuanew/artikel/article-building-a-mobile-testing-automation-framework-with-maest-57353.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+Articles
+Building a Mobile Testing Automation Framework with Maestro and MCP.</li><li style='margin-bottom:6px;'>Dec 15, 2026
+								
+								
+								
+									
+									21
+									min read.</li><li style='margin-bottom:6px;'>Consider a common pattern in mobile apps: What a screen indicates depends on who is signed in, what role and permissions they have for the screen, and the state of its controls.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-57353"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-57353"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-57353"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Article: Building a Mobile Testing Automation Framework with Maestro and MCP" loading="lazy" src="https://res.infoq.com/articles/building-mobile-test-automation-maestro/en/headerimage/header-1796904593243.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-57353">InfoQ Homepage
+Articles
+Building a Mobile Testing Automation Framework with Maestro and MCP.</p>
+<p>Dec 15, 2026
+								
+								
+								
+									
+									21
+									min read.</p>
+<p>Consider a common pattern in mobile apps: What a screen indicates depends on who is signed in, what role and permissions they have for the screen, and the state of its controls. As soon as you have multiple roles, multiple screens, and controls that behave differently depending on who is signed in, the number of combinations starts to multiply significantly.</p>
+<p>Sources indicate that take a simple example. A toggle that turns a shared thermostat on or off in a mobile app. Different users see it in completely different states:.</p>
+<p>It has been revealed that now consider a scenario where the toggle was working on the Landing screen and is introduced on the Dashboard screen under the same rules as above, with each platform implementing it separately. Suppose that on Android the read-only user loses the toggle entirely, while on iOS the toggle indicates up for everyone, ignoring permissions.</p>
+<p>Equal Experts helps organizations harness AI, modernize technology, and build better software through expert engineering, collaboration, and innovative delivery practices. Learn more.</p>
+<p>Next consider that a tester sees the Landing screen, where the toggle is working fine and assumes the Dashboard screen is fine too. Failing this check, nothing else catches the bug. Backend tests pass. Unit tests pass, because they're all running with mocks and never see the UI. Manual regression testing can't realistically cover every role × screen × control combination as the app grows. So none of the usual safety nets turn red. This simple scenario shows clearly that we need a more systematic approach to prevent such disasters from happening.</p>
+<p>This article walks you through a hybrid approach I have been exploring for this kind of problem and what I learned from building a small sample app to try it out. It uses Maestro flows to check what people actually see, generating those flows from rules through an MCP server. However, it keeps native tests for anything that happens below the UI, and adds a few guardrails so a green test result actually means something.</p>
+<p>Recent findings suggest that maestro runs mobile UI flows written in YAML. Each flow is just a list of steps, like launching the app, tapping something, typing, or checking what is on the screen. Conveniently, Maestro can run the same flow on both Android and iOS, which makes it a good fit for screens that change based on user roles.</p>
+<p>Sources indicate that one thing I like about this setup is that you only need one rule for one flow. Many teams already keep a spreadsheet of manual test cases. A row like "read-only user, Dashboard screen, toggle visible and disabled" can turn directly into a flow that signs in as that user, opens the Dashboard, and checks exactly that. Later in the article, I show how to generate these flows automatically.</p>
+<p>Recent findings suggest that another benefit of Maestro is that the same flow runs on both platforms. In the earlier scenario, the toggle broke in different ways on Android and iOS because each platform implemented it separately. A single Maestro flow checks the same states on both platforms and fails on each.</p>
+<p>Here is what this test looks like in code. First, the Android-only version in Espresso:.</p>
+<p>Here is the same check as a Maestro flow that runs on both Android and iOS:.</p>
+<p>Industry observers note that in the sample app, both versions passed when the app was correct and failed when I broke it. The flow passes testRole as a launch argument and the app reads it at startup to sign in.</p>
+<p>Another advantage offered by Maestro is that more people can write these flows. A Maestro flow reads a lot like the spreadsheet row it came from, so QA and the product manager can review it, not just engineers. When a upcoming control arrives, its rules can already be written down.</p>
+<p>Maestro can also check a screen by how it looks. The assertScreenshot command compares the current screen, or a cropped part of it, with a saved reference image. This approach works well for simple screens or for content the view hierarchy doesn't describe well, like WebViews, maps, media, or custom-drawn views. Keep in mind that it can only carry through checks. It can't find or tap an element by matching an image. The flow still uses selectors, like the id in the examples above, to navigate to the right screen, and assertScreenshot then confirms the screen looks the way it should.</p>
+<p>It's easy to write a test that finds a control on the screen and indicates it's visible. Espresso, XCUITest, and Maestro can all do that. At first glance it feels like a reasonable check, but in practice, it misses the real problem.</p>
+<p>A visibility check only answers one question. It tells you the control is on the screen, but it doesn't tell you whether the user can actually use it. A full-permission user and a read-only user both see the toggle, but only one of them should be able to toggle it. If your test only checks visibility, it finds the right toggle, so it goes green even when the read-only user gets an enabled switch.</p>
+<p>Test looks often fall into the same trap. They assume a user either can use the toggle or can't see it at all. It's common to write tests for full permission and no permission and forget the read-only case, which is the one state where visible and usable come apart.</p>
+<p>Recent findings suggest that to show this problem clearly, I built a small sample app and then introduced a bug on purpose, so that a read-only user sees an enabled switch. I first ran a visibility-only Maestro flow, which only checks that the toggle is on the screen. It passed, which was not the expected outcome. I then added one line to the same flow so that it also checks the toggle is disabled (enabled: false). I will refer to this as the corrected flow. Both versions are shown below. The corrected flow failed, which is exactly what it should do. Once I fixed the bug in the app, it passed.</p>
+<p>Recent findings suggest that the code examples in this article come from a small sample app I built to test the approach. The full sample, with the app, tests, flows and tools, is on GitHub.</p>
+<p>The fix to the initial flow is to assert each state explicitly, for every role, on every screen the control appears on.</p>
+<p>Using Maestro doesn't mean you stop writing native tests. The separation line between Maestro and native tests is clear. If you want to check something the user can actually see on the screen, Maestro is a good fit. If you need to check something that happens inside the app, you still need Espresso on Android or whatever native option you use on iOS, such as XCTest.</p>
+<p>Sources indicate that going back to the shared toggle, when a full-permission user switches the toggle on, two things happen. The app has to send that change to the other shared consumers of the thermostat, usually through a silent push notification. Then each user's screen has to update and show the right state. Maestro can check the screen, but it can't reach into the app to trigger or inspect the silent push handling. That part belongs in native tests.</p>
+<p>Espresso runs inside the Android app's process, so it can call the app's own code, fake backend responses, and check internal state that never reaches the UI. It can also tell the difference between a control that was never added and one that was added and then hidden. Here is a simple example:.</p>
+<p>According to recent reports, in the sample app, the doesNotExist check failed when the toggle was hidden instead of removed, and the GONE check passed. Those two checks look similar, but they mean different things, and Espresso can tell them apart.</p>
+<p>According to recent reports, maestro, Espresso and XCUITest each have their place. Maestro is great for checking what consumers see. Espresso is great for anything inside the Android app. XCUITest can handle iOS system prompts and permissions, but it still runs outside the app, so it can't see internal state. The trick is to use each tool for what it's good at and avoid duplicating tests across platforms when you don't need to.</p>
+<p>Here is how they compare side by side:.</p>
+<p>In a recent development, android and iOS don't give you the same testing tools, which changes how you check role-based screens. On Android, Espresso runs inside the app, so it can call your own code, fake backend responses, and look at internal state. XCUITest doesn't allow that. It runs outside the app, so it can only see what the user sees on the screen.</p>
+<p>Because of that design, some checks you can do natively on Android simply aren't possible with XCUITest. You can't ask the app whether a control was added or hidden. You can't trigger a silent push or inspect how the app handles it. You can only check the final UI.</p>
+<p>This situation is where Maestro helps. A Maestro flow runs the same steps on both platforms and checks the same states. If a read-only user should see a disabled toggle, the flow checks that on Android and iOS. It keeps the rule in one place instead of splitting it across two test suites.</p>
+<p>In the sample app on Android, the flow failed when the read-only user got an enabled toggle. The same flow is designed to run there unchanged.</p>
+<p>Native tests still matter on each platform, but on iOS you need fewer than on Android. On Android, Espresso runs inside the app, so it can check things Maestro cannot, like how the app handles the silent push when another user turns the thermostat on. Those tests stay native. XCUITest on iOS runs outside the app, just like Maestro, so most of what it can check is already covered by the Maestro flows.</p>
+<p>Recent findings suggest that rules like the ones I described above usually live in a spreadsheet, the one manual testers already work from. Rather than translate rows into flows by hand, an AI agent can generate them through MCP, the protocol layer I used in the sample to generate Maestro flows. When a requirement is added or updated, the matching row is added or updated with it, so the rule stays together with the requirement.</p>
+<p>Recent findings suggest that each row describes one check: the screen, the user's role, the element and how to find it, the action to take, any input, and what should happen. A row for the toggle claims, in effect: Dashboard screen, read-only user, the thermostat toggle, no action, visible and disabled.</p>
+<p id="sec-mid-57353">For the row above, this generation produces exactly the Maestro flow shown in the first section, One Flow, Both Platforms.</p>
+<p>I would keep one clear boundary: The agent generates the flow and Maestro runs it. It can be tempting to let an agent look at the screen, tweak selectors, and regenerate a flow until it passes. If a flow is rewritten by the agent just to make it pass, it isn't really checking the rule anymore. When a flow fails, a person should look at why.</p>
+<p>Two things follow. First, the spreadsheet stops being documentation that goes stale and becomes the source of the tests. When a rule changes, the row changes, and the flow is regenerated from it. Second, the Expected column carries real weight. It becomes the assertion in the generated flow and the flow generator refuses a row that doesn't have one. More on that in the next section, Green Is Not Proof.</p>
+<p>Industry observers note that the core of the approach is still the flow generator. Its job is simple. Take a row from the spreadsheet and turn it into a Maestro flow. That part should stay predictable. Given the same input, it should always produce the same output.</p>
+<p>It has been revealed that for a clean spreadsheet with defined rules, a script on its own can do that job perfectly well. If every row is complete, every selector is present, and every expected result follows the same format, a script is all you need.</p>
+<p>Real scenarios are not always that well-defined. Someone writes "greyed out" instead of "visible, disabled". A selector is left empty. A permission rule is described in the problem management system where the product requirements are kept, such as Jira, but never makes it into the spreadsheet. A product owner updates the requirement in the issue management system, but the spreadsheet is not updated to match, or the upcoming set of rules is written in a way the flow generator doesn't expect. Faced with situations like these, a script has two choices: Reject them or generate the wrong flow.</p>
+<p>It has been revealed that an agent can help bridge that gap. The flow generator tells the agent which expected results are allowed, so it can read "greyed out" and map it to "visible, disabled". It can find a missing selector by looking in the app's source code or existing flows, or by inspecting the screen. When a rule is unclear or incomplete, it asks the rule owner instead of assuming, for example by adding a comment on that row in the spreadsheet.</p>
+<p>Sources indicate that any change it suggests goes back into the spreadsheet for a person to approve. The agent's job is to make the rule clear. The flow generator still writes the flow.</p>
+<p>According to recent reports, this situation is where MCP helps. It gives agents a standard way to work with tools. Once the flow generator is exposed through MCP, any agent can use it, whether it's running in an IDE, a chat client, or continuous integration (CI). The important part is that the rules stay in the generator. A row with no expected result does not become a flow and every generated flow still has to pass the checks in the next section.</p>
+<p>In a fuller setup, the agent can gather context from several MCP servers at once. It might read the rule from a spreadsheet or problem management system, pull design details from Figma, and inspect the current screen through Maestro's MCP server. Figma, for example, can show which control a rule refers to and how a disabled state is supposed to look. A traditional script would need a separate integration for each of those sources. With MCP, the agent can work across them through a common interface. Whatever context it gathers, the flow still comes from the flow generator, which applies the same rules every time.</p>
+<p>According to recent reports, figure 1. The agent gathers context from four sources, but only the flow generator, a custom MCP server, writes the Maestro flow. (Source: created by author with AI assistance.).</p>
+<p>The spreadsheet is still the source of truth. MCP just makes it easier for people and tools to use it.</p>
+<p>It has been revealed that maestro already comes with its own MCP server. You start it with maestro mcp and it gives an agent direct access to a mobile device, such as an Android phone, an Android emulator or an iOS simulator. The agent can inspect the screen, take screenshots, run flows, and look up Maestro commands. It is built for exploring an app and figuring out what is happening on the device.</p>
+<p>It has been revealed that the flow generator, which is a custom MCP server, does not replace Maestro's MCP server. Maestro's server helps an agent understand and work with the app. The flow generator takes an agreed rule and turns it into a test.</p>
+<p>This difference matters for the approach described in this article.</p>
+<p>Sources indicate that imagine an app mistakenly indicates an enabled toggle to a read-only user. An agent looking only at the screen could see that toggle, write a flow that checks for an enabled toggle, and the test would pass. The app is wrong, but the test matches what the agent saw.</p>
+<p>Recent findings suggest that the flow generator works differently. It gets the expected state from the rule. If the spreadsheet says the toggle should be disabled, the generated flow checks for a disabled toggle, no matter what the screen at the moment demonstrates.</p>
+<p>In practice, the two work well together. An agent can use Maestro's MCP server to inspect the screen and find the right selector, use the flow generator to create the flow, and then run that flow with Maestro.</p>
+<p>In a recent development, generating flows solves one problem and creates another. When a person writes a flow, someone has already thought about what it checks. When an agent generates flows from a spreadsheet, nobody reviews them closely. A flow that only taps through a screen and never asserts anything will pass every time as long as nothing crashes and it looks exactly like a flow that is doing real work. That happens more easily than it sounds. A rule might describe an action but leave the Expected column empty. An AI agent writing the YAML might navigate correctly but leave out the final check. Additionally, someone might comment out a failing assertion to get a build green and never put it back.</p>
+<p>According to recent reports, green should mean the flow earned it. The sample uses two checks to make sure of that.</p>
+<p>The first check happens at generation. Every row needs an expected result and that result becomes the assertion at the end of the flow. For example, "visible, disabled" becomes an assertVisible with enabled: false. A row without an expected result is not turned into a flow. Whoever writes the rule has to say what should be true, or there is no test.</p>
+<p>The second check runs before a generated flow is accepted into the suite. A short script reads each flow and rejects any that has no assertion step:.</p>
+<p>Industry observers note that in a team setting, this script runs in CI before any flow reaches a device. The build stops when a flow is rejected, so nothing runs until the rule owner gives it something to check.</p>
+<p>These checks have a limit. They prove that a flow asserts something, not that it asserts the right thing. For example, the script would accept the "Before" flow from the section, Why Visibility Checks Aren’t Enough.</p>
+<p>Recent findings suggest that it has an assertion, but it never checks that the toggle is disabled. This failure to check is why the Expected column matters so much. The quality of a test is set where the rule is written, by the person who knows what the screen should do.</p>
+<p>Two more steps help close the gap. One is to run each flow once against a wrong role or a broken build. If it still passes, it is not testing anything. That is how the sample was verified and it is what exposed the visibility-only check. The other is a quick human read of what each new flow asserts before it joins the suite.</p>
+<p>According to recent reports, maestro should cover all the UI cases. The MCP server generates the flows from the spreadsheet rules and the validity checks make sure each one asserts something. Native tests on Android and iOS cover only what happens below the UI. The majority of the testing is still covered by Maestro.</p>
+<p>According to recent reports, on iOS, the few cases that need XCUITest can be left to manual testing if there are only a handful of them. That manual testing avoids maintaining a different set of tests on one platform just for a few checks.</p>
+<p>These cases don't change with every new role or control, so a few manual checks can keep up with them.</p>
+<p>Automating mobile UI screens with Maestro gives teams a level of consistency and coverage that manual testing cannot match. Mobile apps change often and screens behave differently for different roles. A person tapping through the UI can miss small details and those misses add up. A generated flow does the same check every time, on every build, and it never forgets what the rule claims.</p>
+<p>In a recent development, once rules live in a spreadsheet and flows are generated from them, the test suite becomes predictable. A new control gets a new row and that row becomes a new test. A permission change updates the Expected value and the flow updates with it. Nothing waits for someone to rewrite a test by hand. The suite stays aligned with the product as long as the spreadsheet does.</p>
+<p>This approach doesn't solve everything. The checks prove that a flow asserts something, not that it asserts the right thing. The tests that belong underneath the screen still have to be written. A green test only means something if you know what it checked. The spreadsheet row is still where that is decided.</p>
+<p>According to recent reports, maestro makes this approach practical. It can launch the app, navigate through screens, and assert what should be visible or not visible. It works across platforms and across roles. Instead of long manual passes, the device runs the flows for you. Instead of checking one control at a time, the suite checks all of them on every build.</p>
+<p>This is the strength of automation. It removes the repetitive parts of mobile testing and ties every check to a rule that someone wrote down. It gives teams confidence that the UI behaves the way it should, for every role, on every platform. It turns the spreadsheet into something more powerful, a single place where the product's behavior is defined, updated, and verified.</p>
+<p id="sec-end-57353">Industry observers note that A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-article-building-privacy-aware-mcp-servers-an-engineerin-55669.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Article: Building Privacy-Aware MCP Servers: An Engineering Runbook</a></li><li><a href="building-a-personal-cross-browser-testing-checklist-from-hard-won-55597.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/articles/building-mobile-test-automation-maestro/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="i-trained-a-17b-model-to-explain-what-your-wallet-is-about-to-sig-57354.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #57354. I trained a 1.7B model to explain what your wallet is a</a></div>
+        <div><a href="colovore-secures-up-to-600m-preferred-equity-for-ai-data-centers-57352.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #57352. Colovore Secures Up to $600M Preferred Equity for AI Da &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-article-building-privacy-aware-mcp-servers-an-engineerin-55669.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55669. Breaking: Article: Building Privacy-Aware MCP Servers: An Engineering Runbook
+        </a>
+        
+        <a href="building-a-personal-cross-browser-testing-checklist-from-hard-won-55597.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #55597. Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes
+        </a>
+        
+        <a href="breaking-building-a-non-agency-lending-model-for-growth-in-2027-57616.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57616. Breaking: Building a Non-Agency Lending Model for Growth in 2027
+        </a>
+        
+        <a href="latest-update-upcoming-csa-framework-puts-identity-policy-enforce-57169.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57169. Latest Update: Upcoming CSA Framework Puts Identity, Policy Enforcement, and Human Oversight at the Center of AI Agent Security
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-57831.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57831. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="breaking-whos-the-canadian-athlete-of-the-year-57830.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57830. Breaking: Who&#x27;s the Canadian athlete of the year?</a></li><li style="margin-bottom:5px;"><a href="in-rare-move-canada-adds-16-year-old-maddox-schultz-to-world-juni-57829.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57829. In rare move, Canada adds 16-year-old Maddox Schultz to world junior roster</a></li><li style="margin-bottom:5px;"><a href="industry-news-hockey-canada-names-13-first-round-nhl-draft-picks--57828.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57828. Industry News: Hockey Canada names 13 first-round NHL draft picks to world junior roster for Alberta tourney</a></li><li style="margin-bottom:5px;"><a href="a-little-reckless-nhlers-on-the-benefits-drawbacks-of-beer-league-57827.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57827. ‘A little reckless&#x27;: NHLers on the benefits, drawbacks of beer league hockey</a></li><li style="margin-bottom:5px;"><a href="edmonton-oilers-atop-nhl-standings-after-rare-win-in-buffalo-57826.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57826. Edmonton Oilers atop NHL standings after rare win in Buffalo</a></li><li style="margin-bottom:5px;"><a href="breaking-down-what-connor-mcdavid-needs-to-do-to-catch-gretzky-le-57825.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57825. Breaking down what Connor McDavid needs to do to catch Gretzky, Lemieux or Yzerman&#x27;s best seasons</a></li><li style="margin-bottom:5px;"><a href="industry-news-canadiens-look-for-answers-about-demidovs-health-57824.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57824. Industry News: Canadiens look for answers about Demidov’s health</a></li><li style="margin-bottom:5px;"><a href="raptors-assign-leonard-to-g-league-affiliate-57823.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57823. Raptors assign Leonard to G League affiliate</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-some-sports-are-in-and-others-remain-on-the-bubbl-57822.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57822. Tech Report: Why some sports are in and others remain on the bubble for the 2032 Olympics</a></li><li style="margin-bottom:5px;"><a href="fifa-reveals-netflix-wins-us-broadcast-rights-to-the-2030-2034-me-57821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57821. FIFA reveals Netflix wins US broadcast rights to the 2030, 2034 men&#x27;s World Cups</a></li><li style="margin-bottom:5px;"><a href="ryan-getzlaf-returns-to-world-juniors-over-20-years-later-as-a-co-57820.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57820. Ryan Getzlaf returns to world juniors over 20 years later as a coach</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

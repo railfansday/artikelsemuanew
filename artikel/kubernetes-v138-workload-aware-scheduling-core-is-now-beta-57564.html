@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta</title>
+    <meta name="description" content="According to recent reports, AI/ML training, batch processing and other distributed workloads need the scheduler to treat a group of Pods as one unit: plac">
+    <meta name="keywords" content="kubernetes, workload, aware, scheduling, core, beta">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/kubernetes-v138-workload-aware-scheduling-core-is-now-beta-57564.html">
+    <meta property="og:title" content="Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta">
+    <meta property="og:description" content="According to recent reports, AI/ML training, batch processing and other distributed workloads need the scheduler to treat a group of Pods as one unit: plac">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/kubernetes-v138-workload-aware-scheduling-core-is-now-beta-57564.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-17T10:30:00-08:00", "dateModified": "2026-12-18T04:49:13.988391", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/kubernetes-v138-workload-aware-scheduling-core-is-now-beta-57564.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta", "item": "https://railfansday.github.io/artikelsemuanew/artikel/kubernetes-v138-workload-aware-scheduling-core-is-now-beta-57564.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, AI/ML training, batch processing and other distributed workloads need the scheduler\nto treat a group of Pods as one unit:\nplace all of it or none of it, keep it close together on the network,\nand preempt it as a whole rather than Pod by Pod. Since Kubernetes v1.35, the W"}}, {"@type": "Question", "name": "What are the key details about Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta?", "acceptedAnswer": {"@type": "Answer", "text": "In Kubernetes v1.38, topology-aware scheduling and the CompositePodGroup API graduate to Beta. They join gang scheduling and workload-aware preemption, which got there in v1.37,\nso for the first time the entire WAS core is in Beta. Workload controllers get a common language for these features, too:\n"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T10:30:00-08:00">
+    <meta property="article:modified_time" content="2026-12-18T04:49:13.988391">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta">
+    <meta name="twitter:description" content="According to recent reports, AI/ML training, batch processing and other distributed workloads need the scheduler to treat a group of Pods as one unit: plac">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 13 min read (2625 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta%20https://railfansday.github.io/artikelsemuanew/artikel/kubernetes-v138-workload-aware-scheduling-core-is-now-beta-57564.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta&url=https://railfansday.github.io/artikelsemuanew/artikel/kubernetes-v138-workload-aware-scheduling-core-is-now-beta-57564.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, AI/ML training, batch processing and other distributed workloads need the scheduler
+to treat a group of Pods as one unit:
+place all of it or none of it, keep it close together on the network,
+and preempt it as a whole rather than Pod by Pod.</li><li style='margin-bottom:6px;'>In Kubernetes v1.38, topology-aware scheduling and the CompositePodGroup API graduate to Beta.</li><li style='margin-bottom:6px;'>Sources indicate that this release is less about new concepts and more about making the existing ones dependable.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-57564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-57564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-57564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-57564">According to recent reports, AI/ML training, batch processing and other distributed workloads need the scheduler
+to treat a group of Pods as one unit:
+place all of it or none of it, keep it close together on the network,
+and preempt it as a whole rather than Pod by Pod. Since Kubernetes v1.35, the Workload-Aware Scheduling (WAS) effort has been building
+these capabilities into kube-scheduler, one release at a time.</p>
+<p>In Kubernetes v1.38, topology-aware scheduling and the CompositePodGroup API graduate to Beta. They join gang scheduling and workload-aware preemption, which got there in v1.37,
+so for the first time the entire WAS core is in Beta. Workload controllers get a common language for these features, too:
+the building blocks they embed in their own APIs graduate alongside the core,
+so gang scheduling or a topology constraint looks the same on a Job, a Deployment,
+or any other workload whose controller adopts them. The Job integration built on them is Beta, and the Deployment integration debuts in Alpha.</p>
+<p>Sources indicate that this release is less about new concepts and more about making the existing ones dependable. kube-apiserver and kube-scheduler now enforce the same consistency rules at every level of a workload,
+scheduling failures are reported on the objects you would check first,
+preemption prefers cheaper victims,
+and topology-aware scheduling stays fast in large clusters because it no longer evaluates every possible placement.</p>
+<p>All of these feature gates are disabled by default, and so is the scheduling.k8s.io/v1beta1 API group;
+Getting started lists what to enable.</p>
+<p>Sources indicate that the strategy for this release originally included graduating the Workload and PodGroup APIs,
+gang scheduling and workload-aware preemption to General Availability (GA). With work on preemption still in progress, they stay in Beta for one more release,
+and GA is now targeted for v1.39.</p>
+<p>If you tried any of these features in v1.37, each area section below ends with
+the behavior changes to check before you upgrade.</p>
+<p>Sources indicate that the Workload and PodGroup APIs, together with gang scheduling, remain in Beta in v1.38. Most of the work in this release went into the extension point that gang scheduling is built on,
+and into making it obvious why a group is not being scheduled.</p>
+<p>Sources indicate that during a PodGroup scheduling cycle,
+kube-scheduler evaluates the Pods of a PodGroup one by one against a single snapshot of the cluster. After each Pod, PlacementFeasible plugins check whether the PodGroup meets its requirements,
+or can still meet them, so the scheduler can give up early when it can't. The GangScheduling plugin uses this to enforce minCount. For a CompositePodGroup, the same check runs after each of its child groups is evaluated,
+which is how GangScheduling enforces minGroupCount.</p>
+<p>Starting with v1.38, you can configure placementFeasible in
+KubeSchedulerConfiguration
+like any other extension point, so out-of-tree plugins can add their own feasibility rules for PodGroups. Because it now covers what gang scheduling previously used Permit for,
+the GangScheduling plugin no longer implements Permit;
+it works only through PreEnqueue and PlacementFeasible.</p>
+<p>When a PodGroup fails as a whole, its Pods no longer repeat the group's failure details. Their PodScheduled condition just points at the group
+(parent pod group "training-workers" is unschedulable),
+and the details are reported once, in the PodGroupInitiallyScheduled condition of the PodGroup. For a gang that can't reach its minCount, that condition now says how close the gang got:
+how many Pods were scheduled, how many were found unschedulable, and how many weren't evaluated yet.</p>
+<p>A newly introduced PodGroupError reason separates configuration problems from capacity problems. If the Pods of a group don't all use the same schedulerName,
+or don't match the group's priority or preemptionPolicy,
+the scheduler reports PodGroupError on the PodGroup instead of trying to schedule it.</p>
+<p>kube-scheduler identifies a PodGroup by its namespace and name. If a controller replaces a PodGroup with a new one that has the same name but a different scheduling policy,
+Pods can be placed according to the wrong policy. Use a new name for every runtime PodGroup instance, for example by deriving it from the UID of the owning object.</p>
+<p>The PodGroup scheduling and queue metrics now distinguish between PodGroups and CompositePodGroups:.</p>
+<p>Industry observers note that workload-aware preemption lets kube-scheduler evict lower-priority Pods and groups
+across many nodes at once to make room for a whole PodGroup,
+while honoring the disruptionMode of the groups it preempts. It remains in Beta in v1.38 as part of the GenericWorkload feature gate,
+and it got considerably better at choosing what to preempt.</p>
+<p>To find room for a preemptor PodGroup, the scheduler simulates removing all potential victims,
+runs the PodGroup scheduling algorithm once, and then reprieves as many victims as it can. Until now, all nodes looked equally empty during that simulated pass,
+so the Pods of the preemptor could scatter across nodes with expensive victims
+even when free nodes, or nodes already being cleared for the same group, were available.</p>
+<p>In v1.38, the DefaultPreemption plugin ranks candidate nodes by preemption cost during that pass,
+before filtering and scoring is performed for each Pod of the group. When a Pod of the group is tentatively placed on a node, all potential victims on that node become condemned. This simplification keeps ranking fast, but a condemned victim can still be reprieved at the end. The ranking works as follows:.</p>
+<p>Industry observers note that as a result, the scheduler packs the preemptor onto free nodes and already-disrupted victim groups first,
+minimizing unnecessary evictions across the rest of the cluster. To track condemned victims, DefaultPreemption now also implements the Reserve extension point,
+which is enabled by default when the GenericWorkload feature gate is enabled.</p>
+<p>According to recent reports, in v1.37, PodGroups, CompositePodGroups and Workload templates gained a preemptionPolicy field,
+gated by the separate Alpha PodGroupPreemptionPolicy feature gate. In v1.38 that feature gate is removed, and the field is part of the Beta API,
+gated by GenericWorkload (and by CompositePodGroup for CompositePodGroups).</p>
+<p>The field works like preemptionPolicy on Pods: when a PodGroup or
+CompositePodGroup is created and the field is omitted,
+the priority admission controller fills it in from the group's PriorityClass
+or from the global default class. It is authoritative for the whole group. A PodGroup with preemptionPolicy: Never never triggers workload-aware preemption,
+and every Pod in the group must use the same policy as the group:.</p>
+<p>Two consistency rules come with it:.</p>
+<p>PodGroups created in v1.37 without preemptionPolicy keep working:
+for them, the scheduler falls back to the previous behavior,
+which requires all Pods in the group to share the same preemptionPolicy and uses it for the group.</p>
+<p>Workload-aware preemption metrics now tell PodGroup and CompositePodGroup
+preemptors apart, and report what kind of victims were evicted:.</p>
+<p>Topology-aware scheduling (TAS) keeps the Pods of a group within a single topology domain,
+such as a rack or a zone, which matters for distributed training
+and other workloads that are sensitive to network latency between their Pods. You request it with a topology constraint on a PodGroup, or on its template in a Workload:.</p>
+<p>For such a group, kube-scheduler generates candidate placements, one for each value of the rack label,
+checks whether the group fits into each of them, and picks the best feasible one. In v1.38, TAS graduates to Beta, behind the TopologyAwareWorkloadScheduling feature gate. The Beta focuses on predictable performance in large clusters
+and on working well with the rest of the WAS core.</p>
+<p>In a recent development, checking a placement means simulating the whole group on that placement's nodes,
+so in large clusters with fine-grained topology keys, checking every candidate placement gets expensive. Similar to how percentageOfNodesToScore limits node scoring for individual Pods,
+the newly introduced percentageOfPlacementsToScore setting limits how many feasible placements the scheduler looks for
+before it stops searching and scores the ones it found. For example, if 500 placements are generated and the value is 30,
+the scheduler stops after finding 150 feasible placements. You can set it globally or per scheduling profile:.</p>
+<p>It has been revealed that when the setting is unset or 0, the scheduler adapts the percentage to the size of the problem. It decreases linearly from 100% when the generated placements contain few nodes in total,
+to 10% when they contain 5,000 nodes, and keeps decreasing beyond that, down to a minimum of 5%. The scheduler always tries to find at least one feasible placement.</p>
+<p>It has been revealed that TAS works together with workload-aware preemption:
+if no topology domain has enough free capacity,
+the scheduler can preempt lower-priority workloads to make room for the group within a single domain. After a preemption, the Pods of the group are nominated to the nodes being freed up. Placement selection now respects these nominations and evaluates the placement
+that contains the nominated nodes first,
+so the group doesn't end up in a different domain than the one where victims were just evicted. This also applies within CompositePodGroup hierarchies.</p>
+<p>Industry observers note that you can now configure more than one PlacementGenerate plugin. The scheduler runs them independently and intersects their results,
+so you can combine topology-based placements with placements produced by another plugin,
+for example an out-of-tree one.</p>
+<p>According to recent reports, the CompositePodGroup API, introduced in v1.37, lets you express multi-level scheduling requirements
+by organizing a workload in a tree-shaped hierarchy consisting of CompositePodGroups (which group
+other groups) and PodGroups (which group Pods). kube-scheduler treats such a tree as a single
+scheduling unit and attempts to satisfy the scheduling requirements specified at every level.</p>
+<p id="sec-mid-57564">In v1.38, the CompositePodGroup API graduates to Beta and is now served in scheduling.k8s.io/v1beta1
+behind the CompositePodGroup feature gate. The Beta brings improvements in elasticity, performance,
+observability and validation mechanisms of the feature.</p>
+<p>In v1.38, kube-scheduler populates status.conditions on every CompositePodGroup in a hierarchy. After each scheduling attempt, the scheduler sets the CompositePodGroupInitiallyScheduled condition
+with an appropriate reason, indicating if the group has been initially scheduled. Once set to True,
+the condition does not revert to False if Pods or child groups are later evicted or fail in
+subsequent scheduling cycles.</p>
+<p>Scheduling failures are also propagated down the group tree. When an ancestor CompositePodGroup
+cannot be scheduled, descendant groups that fit on their own (or were skipped, once the ancestor's
+policy could no longer be satisfied) cannot be bound either. The scheduler marks those descendant
+groups Unschedulable with a message naming the failed ancestor.</p>
+<p>minGroupCount field in the gang scheduling policy of CompositePodGroup and
+CompositePodGroupTemplate is now mutable, matching the mutability of minCount in the PodGroup API. A workload controller can now lower its value to fit a smaller portion of a multi-level workload or
+raise it as the workload grows.</p>
+<p>Sources indicate that changes apply to future scheduling cycles and don't affect Pods that are already scheduled. When
+minGroupCount is decreased, the scheduler re-queues the pending hierarchy for another scheduling
+attempt.</p>
+<p>Finding a valid placement for a multi-level workload is an NP-hard problem, so kube-scheduler
+evaluates sibling groups greedily, in a single pass without backtracking. When sibling groups with
+different resource or scheduling requirements compete for the same nodes, the order of evaluation
+can determine whether a placement is found - for example, a more flexible group placed first can
+consume the capacity needed by a sibling with stricter requirements.</p>
+<p>The documentation now includes
+workload design recommendations
+to improve the chances of successfully placing a workload in a resource-constrained cluster.</p>
+<p>Most customers do not create Workload and PodGroup objects by hand. They expect workload controllers, such as Job, JobSet, or a training operator, to create those objects for them. Kubernetes v1.37 introduced the controller integration APIs. These APIs give controller authors two tools:.</p>
+<p>In v1.38, the controller integration APIs graduate to Beta. For example, this Job uses the building blocks in its spec.scheduling field:.</p>
+<p>The Job controller compiles spec.scheduling into a Workload and a PodGroup, and kube-scheduler places all 8 Pods in a single rack, or none of them.</p>
+<p>According to recent reports, controllers embed the building blocks directly into stable v1 APIs, such as spec.scheduling on a batch/v1 Job or an apps/v1 Deployment. Moving embedded types through a temporary v1beta1 package breaks client code, so the building blocks move directly into k8s.io/api/scheduling/v1. This example highlights how the Job API composes them:.</p>
+<p>Industry observers note that the types in k8s.io/api/scheduling/v1alpha3 remain as Go type aliases of the v1 types. Existing controllers continue to compile while their maintainers patch imports. The leaf (WorkloadPodGroupSchedulingConstraints) and composite (WorkloadCompositePodGroupSchedulingConstraints) constraint blocks now share a single WorkloadTopologyConstraint type. CompositePodGroup does not support ResourceClaims yet, so there is no composite ResourceClaims building block. The building blocks are not standalone API resources and have no feature gate of their own. Owners interact with them only through the controllers that embed them.</p>
+<p>In v1.38, the workloadbuilder library adds several improvements:.</p>
+<p>When the scheduling inputs do not change on an enhancement, skip Validate. This ratcheting validation pattern makes sure that stricter checks in future releases never break already-persisted objects.</p>
+<p>It has been revealed that when a feature gate is disabled, kube-apiserver silently drops the compiled fields that depend on that gate. If TopologyAwareWorkloadScheduling is off, kube-apiserver drops schedulingConstraints without an error. Therefore, a successful create call does not guarantee that kube-apiserver stored every field.</p>
+<p>According to recent reports, some controllers create intermediate objects that lower-level controllers turn into Pods. For example, a Kubeflow TrainJob creates a JobSet, and that JobSet creates Jobs. The TrainJob controller can compile the Workload for the full training run. However, it cannot create a PodGroup for each Job because it does not create those Jobs.</p>
+<p>In these chains, the parent controller passes scheduling metadata down through well-known annotations on the child object:.</p>
+<p>According to recent reports, the parent controller must set scheduling.k8s.io/workload-name and scheduling.k8s.io/group-template-name together as non-empty, immutable values without inline spec.scheduling. The lower-level controller reads these annotations, fetches the Workload, and passes it to NewBuilderFromExistingWorkload. It then calls NewPodGroup or NewCompositePodGroup to create the runtime groups without recompiling the Workload. The built-in Job, Deployment, and ReplicaSet controllers honor the Workload and template annotations, and the Job controller also honors the parent annotation.</p>
+<p>In a recent development, built on these building blocks and workloadbuilder, the
+Job controller integration
+graduates to Beta in v1.38 behind the WorkloadWithJob feature gate. Key behavior updates since v1.37 include:.</p>
+<p>In v1.38, the
+Deployment and ReplicaSet controllers
+add an Alpha integration behind the WorkloadWithDeployment feature gate. A Deployment can declare spec.scheduling with the same building blocks as a Job. The Deployment controller compiles spec.scheduling into one Workload and passes the delegation annotations to each ReplicaSet. The ReplicaSet controller then creates one PodGroup per active ReplicaSet before it creates Pods. Gang scheduling on a Deployment requires the Recreate strategy. When a Deployment omits spec.scheduling, the controllers create no Workload or PodGroup objects.</p>
+<p>Several out-of-tree workload controllers already use the building blocks and workloadbuilder:.</p>
+<p>With the entire core in Beta, the focus of the
+Workload-Aware Scheduling Working Group
+shifts to maturity and adoption:.</p>
+<p>The priority and order of this work are subject to change.</p>
+<p>Sources indicate that the scheduling features in this article are disabled by default. To try them out in a test cluster:.</p>
+<p>For example, to enable all of them:.</p>
+<p>If you maintain a workload controller, the building blocks are in the k8s.io/api/scheduling/v1 package,
+and the workloadbuilder library, together with usage examples, is in
+k8s.io/component-helpers. Neither needs a feature gate of its own, but the objects that the library compiles
+are only served when the API group and feature gates above are enabled.</p>
+<p>We encourage you to try out workload-aware scheduling in your test clusters
+and share your experiences to help shape the future of Kubernetes scheduling. You can send your feedback by:.</p>
+<p>To learn how to use these features, read the documentation:.</p>
+<p id="sec-end-57564">To dive deeper into the architecture and design of these features, read the KEPs:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-kueue-now-works-with-karpenter-capacity-aware-admis-52538.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Kueue Now Works with Karpenter: Capacity-Aware Admission with CapacityBuffers</a></li><li><a href="kubernetes-v138-the-lotus-of-the-heart-56046.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Kubernetes v1.38: The Lotus of the Heart</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-oracle-patches-a-98-severity-authentication-hole-in-57565.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #57565. Latest Update: Oracle patches a 9.8 severity authentica</a></div>
+        <div><a href="weaving-interfaces-that-blend-chat-and-gui-57563.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #57563. Weaving interfaces that blend chat and GUI &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-kueue-now-works-with-karpenter-capacity-aware-admis-52538.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #52538. Latest Update: Kueue Now Works with Karpenter: Capacity-Aware Admission with CapacityBuffers
+        </a>
+        
+        <a href="things-changed-canadas-core-ally-is-nato-not-the-us-carney-indica-57803.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57803. ‘Things changed’: Canada’s ‘core’ ally is NATO, not the U.S., Carney indicates
+        </a>
+        
+        <a href="island-that-disappeared-then-reappeared-in-northern-bc-now-fallin-57793.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57793. Island that disappeared then reappeared in northern B.C. now falling apart, says B.C. Hydro
+        </a>
+        
+        <a href="japan-core-inflation-hits-one-year-high-but-the-bojs-underlying-g-57691.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57691. Japan core inflation hits one-year high, but the BoJ's underlying gauge hasn't moved
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-57831.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57831. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="breaking-whos-the-canadian-athlete-of-the-year-57830.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57830. Breaking: Who&#x27;s the Canadian athlete of the year?</a></li><li style="margin-bottom:5px;"><a href="in-rare-move-canada-adds-16-year-old-maddox-schultz-to-world-juni-57829.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57829. In rare move, Canada adds 16-year-old Maddox Schultz to world junior roster</a></li><li style="margin-bottom:5px;"><a href="industry-news-hockey-canada-names-13-first-round-nhl-draft-picks--57828.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57828. Industry News: Hockey Canada names 13 first-round NHL draft picks to world junior roster for Alberta tourney</a></li><li style="margin-bottom:5px;"><a href="a-little-reckless-nhlers-on-the-benefits-drawbacks-of-beer-league-57827.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57827. ‘A little reckless&#x27;: NHLers on the benefits, drawbacks of beer league hockey</a></li><li style="margin-bottom:5px;"><a href="edmonton-oilers-atop-nhl-standings-after-rare-win-in-buffalo-57826.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57826. Edmonton Oilers atop NHL standings after rare win in Buffalo</a></li><li style="margin-bottom:5px;"><a href="breaking-down-what-connor-mcdavid-needs-to-do-to-catch-gretzky-le-57825.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57825. Breaking down what Connor McDavid needs to do to catch Gretzky, Lemieux or Yzerman&#x27;s best seasons</a></li><li style="margin-bottom:5px;"><a href="industry-news-canadiens-look-for-answers-about-demidovs-health-57824.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57824. Industry News: Canadiens look for answers about Demidov’s health</a></li><li style="margin-bottom:5px;"><a href="raptors-assign-leonard-to-g-league-affiliate-57823.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57823. Raptors assign Leonard to G League affiliate</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-some-sports-are-in-and-others-remain-on-the-bubbl-57822.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57822. Tech Report: Why some sports are in and others remain on the bubble for the 2032 Olympics</a></li><li style="margin-bottom:5px;"><a href="fifa-reveals-netflix-wins-us-broadcast-rights-to-the-2030-2034-me-57821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57821. FIFA reveals Netflix wins US broadcast rights to the 2030, 2034 men&#x27;s World Cups</a></li><li style="margin-bottom:5px;"><a href="ryan-getzlaf-returns-to-world-juniors-over-20-years-later-as-a-co-57820.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57820. Ryan Getzlaf returns to world juniors over 20 years later as a coach</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical analysis of the November 2026 security incident</title>
+    <meta name="description" content="On November 17, a threat actor began using a stolen GitHub token to access and download 1Password source code and data. On November 19, they used the same ">
+    <meta name="keywords" content="technical, analysis, november, security, incident">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/technical-analysis-of-the-november-2026-security-incident-57406.html">
+    <meta property="og:title" content="Technical analysis of the November 2026 security incident">
+    <meta property="og:description" content="On November 17, a threat actor began using a stolen GitHub token to access and download 1Password source code and data. On November 19, they used the same ">
+    <meta property="og:image" content="https://images.ctfassets.net/3091ajzcmzlr/3yu0DTU3edoU7HK8MxkW54/c5e7801fb8c0d7d52295da96af7e8013/business_2x.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/technical-analysis-of-the-november-2026-security-incident-57406.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Technical analysis of the November 2026 security incident", "image": ["https://images.ctfassets.net/3091ajzcmzlr/3yu0DTU3edoU7HK8MxkW54/c5e7801fb8c0d7d52295da96af7e8013/business_2x.webp"], "datePublished": "2026-12-17T00:00:00.000Z", "dateModified": "2026-12-18T04:46:34.862512", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/technical-analysis-of-the-november-2026-security-incident-57406.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Technical analysis of the November 2026 security incident", "item": "https://railfansday.github.io/artikelsemuanew/artikel/technical-analysis-of-the-november-2026-security-incident-57406.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Technical analysis of the November 2026 security incident?", "acceptedAnswer": {"@type": "Answer", "text": "On November 17, a threat actor began using a stolen GitHub token to access and download 1Password source code and data. On November 19, they used the same token to push malicious code that our release process deployed to a backend service. The threat actor used the compromised backend service to dow"}}, {"@type": "Question", "name": "What are the key details about Technical analysis of the November 2026 security incident?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, 1Password took immediate action, disabling the compromised GitHub account, revoking the stolen token, and removing the access the threat actor had created, which prevented any further attempts to make unauthorized changes to our infrastructure and data. We have engaged Crowd"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T00:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-18T04:46:34.862512">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Technical analysis of the November 2026 security incident">
+    <meta name="twitter:description" content="On November 17, a threat actor began using a stolen GitHub token to access and download 1Password source code and data. On November 19, they used the same ">
+    <meta name="twitter:image" content="https://images.ctfassets.net/3091ajzcmzlr/3yu0DTU3edoU7HK8MxkW54/c5e7801fb8c0d7d52295da96af7e8013/business_2x.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Technical analysis of the November 2026 security incident</h1>
+        <div class="meta-line">🌐 Source: <strong>1password</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 26 min read (5281 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Technical analysis of the November 2026 security incident%20https://railfansday.github.io/artikelsemuanew/artikel/technical-analysis-of-the-november-2026-security-incident-57406.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Technical analysis of the November 2026 security incident&url=https://railfansday.github.io/artikelsemuanew/artikel/technical-analysis-of-the-november-2026-security-incident-57406.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>On November 17, a threat actor began using a stolen GitHub token to access and download 1Password source code and data.</li><li style='margin-bottom:6px;'>In a recent development, 1Password took immediate action, disabling the compromised GitHub account, revoking the stolen token, and removing the access the threat actor had created, which prevented any further attempts to make unauthorized changes to our infrastructure and data.</li><li style='margin-bottom:6px;'>Industry observers note that we’re sharing what we learned from our investigation so other security teams can learn from what happened and take proactive steps to reduce their own risk.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-57406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-57406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-57406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Technical analysis of the November 2026 security incident" loading="lazy" src="https://images.ctfassets.net/3091ajzcmzlr/3yu0DTU3edoU7HK8MxkW54/c5e7801fb8c0d7d52295da96af7e8013/business_2x.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-57406">On November 17, a threat actor began using a stolen GitHub token to access and download 1Password source code and data. On November 19, they used the same token to push malicious code that our release process deployed to a backend service. The threat actor used the compromised backend service to download certain data. Your vault data, the items in them, and the keys that protect them were not downloaded and are safe.</p>
+<p>In a recent development, 1Password took immediate action, disabling the compromised GitHub account, revoking the stolen token, and removing the access the threat actor had created, which prevented any further attempts to make unauthorized changes to our infrastructure and data. We have engaged Crowdstrike to validate our investigation and containment efforts, including the containment and remediation steps outlined in this report.</p>
+<p>Industry observers note that we’re sharing what we learned from our investigation so other security teams can learn from what happened and take proactive steps to reduce their own risk. This analysis answers four questions:.</p>
+<p>What information did the threat actor obtain?</p>
+<p>Why did customer vault contents and the keys that protect them remain secure?</p>
+<p>How did we break the attack chain, and what remediation have we completed?</p>
+<p>The goal of this section is to describe the threat actor’s techniques and capabilities. Detection and response activities are included only where necessary for context.</p>
+<p>In a recent development, in early November 2026, a “recruiter” approached a 1Password developer on LinkedIn about a backend development role for a large European fintech company. The developer agreed to participate in the application process and a “live coding challenge." On November 14, they downloaded a repository onto their personal computer and completed the coding challenge. That download also included the threat actor’s malicious code.</p>
+<p>While exploitation occurred on a personal device, our investigation indicates that the threat actor leveraged an established SSH connection to pivot to the developer’s 1Password Linux device which only had partial security tooling deployed.* This compromise enabled the threat actor to steal the developer’s 1Password GitHub CLI OAuth token for our internal GitHub organization.</p>
+<p>*See ‘How we’ve broken the attack chain’ for more information.</p>
+<p>Start: November 17, 20:35:39 UTC.</p>
+<p>Industry observers note that initial access with the stolen GitHub CLI OAuth token began on November 17. Appearing from 45[.]155[.]39[.]82,  the threat actor used their own device and began investigating access:.</p>
+<p>GET /user
+GET /user/orgs
+GET /user/repos?affiliation=owner,collaborator,organization_member
+User-Agent: credential-audit/1.0.</p>
+<p>With permissions  gist, read:org, read:packages, repo, workflow, the threat actor paged through repositories:.</p>
+<p>GET /organizations/{org_id}/repos?type=private
+GET /organizations/{org_id}/repos?type=all
+User-Agent: repo-inventory/1.0.</p>
+<p>Sources indicate that then, the threat actor completed initial git clone operations, downloading their first repositories in less than nine minutes from initial access. After a cooldown period of about two days, the threat actor returned on November 19 to clone additional repositories.</p>
+<p>Start: November 19, 04:23:14 UTC.</p>
+<p>The threat actor exploited a credential hard-coded in one of the stolen repositories.* The credential, an AWS service account access key, did not belong to the compromised developer. Logs demonstrated the threat actor tested the credential. This key held very limited permissions. The key could only list file names in one non-production bucket:.</p>
+<p>sts:GetCallerIdentity             success
+tagging:GetResources              AccessDenied
+s3:ListBuckets                    AccessDenied
+lambda:ListFunctions              AccessDenied
+ec2:DescribeInstances             UnauthorizedOperation
+ec2:DescribeRegions               UnauthorizedOperation
+iam:GetUser                       AccessDenied
+iam:ListAttachedUserPolicies      AccessDenied
+iam:ListUserPolicies              AccessDenied
+s3:ListObjects (one bucket)       success.</p>
+<p>*See ‘How we’ve broken the attack chain’ for more information.</p>
+<p>Start: November 19, 12:31:33 UTC.</p>
+<p>The threat actor returned to GitHub with a newly introduced user agent, repository-audit-readonly, and completed broad REST API requests.</p>
+<p>GET /repositories/{id}/environments
+GET /repositories/{id}/environments/{environment}/secrets
+GET /repositories/{id}/environments/{environment}/variables
+GET /repositories/{id}/actions/secrets
+GET /repositories/{id}/actions/workflows.</p>
+<p>Industry observers note that the threat actor then narrowed their focus to infrastructure repositories. Under the user agent dump-assessment, the threat actor listed each repository’s secret names and read their rulesets in detail.</p>
+<p>GET /repositories/{id}/actions/secrets
+GET /repositories/{id}/rulesets
+GET /repositories/{id}/rulesets/{ruleset_id}.</p>
+<p>We concluded that the threat actor was building a target list: which repositories held deployment credentials, under what names, and which branches and tags were protected.</p>
+<p>It has been revealed that reading rulesets first allowed the threat actor to avoid protected branches and tags, limiting failed attempts in logs. Combined with the tool-like user agent names, we assessed this activity as deliberate defense evasion.</p>
+<p>Start: November, 19 13:40:28 UTC*.</p>
+<p>Within minutes of gathering the targeting list from Stage Three, the threat actor used three steps to steal the repository’s secrets:.</p>
+<p>Sources indicate that the threat actor downloaded the existing workflow (e.g. deploy.yml) to acquire the SHA of the workflow file being replaced. The workflow did not contain any hard-coded credentials, only secret names discovered in Stage Three.</p>
+<p>GET /repositories/{id}/contents/.github/workflows/{existing}.yaml    200.</p>
+<p>It has been revealed that the threat actor created a upcoming branch, audit--, from the latest commit on main. Branch protection only covered main and release branches, so the new branch was unprotected.</p>
+<p>On the newly introduced branch, the threat actor replaced the workflow with their own version. The new version encoded the workflow’s secrets and printed them to the job log.</p>
+<p>POST /repositories/{id}/git/refs                          201   upcoming branch.</p>
+<p>PUT  /repositories/{id}/contents/.github/workflows/{existing}.yaml   200   overwrite.</p>
+<p>The threat actor then triggered the workflow using two techniques:.</p>
+<p>In a recent development, technique 1 (Manual run): Where the workflow could be started manually, the threat actor ran it from the newly introduced branch with an API call. POST /repositories/{id}/actions/workflows/{existing}.yaml/dispatches   204.</p>
+<p>Recent findings suggest that technique 2 (Pull Request): Where the workflow only ran on pull requests, the threat actor opened a pull request from the new branch into main. Because the branch was in our own repository rather than a fork, GitHub treated it as trusted. POST /repositories/{id}/pulls    201.</p>
+<p>In both cases, GitHub passed the workflow’s secrets to the job, and the threat actor’s code printed them in an encoded form. GitHub’s secret masking does not detect encoded secrets.</p>
+<p>The threat actor polled the workflow’s run until the run completed and downloaded the log archive containing the encoded secrets.</p>
+<p>GET /repositories/{id}/actions/workflows/{existing}.yaml/runs   200   (repeated).</p>
+<p>GET /repositories/{id}/actions/runs/{run_id}/logs               302   (redirect to the log archive).</p>
+<p>According to recent reports, *Stages Four to Seven overlap. The threat actor began the production deployment (Stage Six) seconds after creating their first branch to steal secrets. The threat actor tested the stolen secrets (Stage Five) while the code was already running in production and exporting data (Stage Six and Seven).</p>
+<p>Start: November 19 13:40:50 UTC.</p>
+<p>The stolen secrets from Stage Four enabled the threat actor to test and expand access.</p>
+<p>Bot account token: The threat actor tried a bot account's personal access token against several repositories. All repositories returned 404, and the threat actor never tried the token again. Earlier in 2026 we disabled GitHub classic personal access token for this organization access in favor of fine‑grained access tokens.</p>
+<p>Sources indicate that second AWS access key: The threat actor used this key two seconds after downloading the encoded secret from the workflow log (Stage Four). The threat actor ran the same checks as in Stage Two. The threat actor could assume one read-role, all other actions were denied. sts:AssumeRole    session name: read-only-inventory         success
+ec2:DescribeInstances                         UnauthorizedOperation
+lambda:ListFunctions                                   AccessDenied.</p>
+<p>The threat actor did not use the second AWS Key again.</p>
+<p>Three GitHub App Private Keys: Exposed as a result of Stage Four (not used or tested until Stage Eight) the keys gave the threat actor write access to code and releases.</p>
+<p>Start: November 19, 13:40:41 UTC.</p>
+<p>Recent findings suggest that the threat actor targeted production directly in our internal GitHub organization. In a backend service’s repository, dubbed Repository 1, the threat actor pushed a tag that matched the release pattern, which our pipeline built into a container image and deployed to production:.</p>
+<p>Author:  dump-bot.</p>
+<p>Tag:     release/2026.11.19.dump-git.</p>
+<p>Message: Add streaming offline dump.</p>
+<p>It has been revealed that misconfigured tag protection rules allowed the bypassing of our deployment and approval processes and let the threat actor's code reach production.* The commit added a database export and altered an existing API path to retrieve it. The commit also rewrote the service’s release workflow, stripping out steps not needed to deploy, such as tests.</p>
+<p>The first release failed. The threat actor downloaded the failed job’s logs and 30 seconds later, pushed a fix that restored a supporting container the deployment needed. The next build was successfully deployed to production.</p>
+<p>The threat actor continued pushing releases to optimize the export and fixed each failure. Overall, within 21 minutes the threat actor pushed code to this repository five times with three successful deployments.</p>
+<p>In a recent development, the threat actor’s deployments were built to export data (Stage Seven). The code ran only on our servers. The deployments did not change any 1Password apps or browser extensions or modify customer data.</p>
+<p>*See ‘How we’ve broken the attack chain’ for more information.</p>
+<p>Start: November 19, 13:46:50 UTC.</p>
+<p>Recent findings suggest that the threat actor never connected to the database or the storage directly. The code ran inside the production service and used that service's own cloud role.</p>
+<p>Deploy: The threat actor deployed their modified code to production (Stage Six).</p>
+<p>Read: The modified code ran `SELECT *` on database tables, using the service’s own production database credentials.</p>
+<p>Sources indicate that stage: It wrote the rows in chunks as files into the customer file-attachments bucket. Each file went under its own made-up account ID.</p>
+<p>In a recent development, serve: The code took over an existing route (GET /api/v2/template/default/{uuid}) and returned 24-hour TTL download links. The links were signed with the service’s own CDN signing key.</p>
+<p>Request: The threat actor polled that route from 45[.]155[.]39[.]82 and received the signed links.</p>
+<p>Download: The threat actor never accessed the bucket directly. Every file came through the CDN in front of it (f.1passwordusercontent.com). The threat actor downloaded staged files holding user records and file-reference rows.*.</p>
+<p>*See ‘The Data Taken and What It Means’ for more information.</p>
+<p>Recent findings suggest that 24 minutes after the malicious version went live responders rolled back the service and suspended our continuous delivery tool. Therefore, no further releases were able to make it to production. The following were failed attempts by the threat actor to re-deploy the code from Stage Six to production.</p>
+<p>Repository 1: The threat actor retried the same technique in Stage Six. The workflow ran successfully, but because of the suspension, it had no impact on production.</p>
+<p>It has been revealed that repository 2: The threat actor authored and pushed a workflow in another repository (Repository 2). This attempted lateral movement workflow was designed to re-tag a previous malicious release of the original service for production.</p>
+<p>Repository 3: The threat actor added the Stage Six service’s release to Repository 3’s Kubernetes manifests in an attempt to deploy across namespace boundaries.</p>
+<p>It has been revealed that as responders revoked access, the threat actor pivoted from the GitHub OAuth token (Stage One) to the GitHub App private keys (exposed in Stage Four and listed in Stage Five). The threat actor also tried to restore access, attempting to unsuspend one of the Apps eleven times in under two minutes.</p>
+<p>In the following days, the threat actor continued attempting access across the environment.</p>
+<p>Probing the removed dump route, including encoded variants
+GET /api/v2/template/default/offline/
+GET /api/v2/template/default/off%256cine.</p>
+<p>Polling dead routes with repeated user agents
+offline-mail-monitor/1.0
+offline-direct-mail-monitor/1.0
+offline-slack-email-monitor/1.0
+offline-lcl-monitor/1.0
+offline-dump-downloader.</p>
+<p>Attempting credentials, keys, tokens and accounts already blocked or rotated across our environment.</p>
+<p>It has been revealed that sign-in attempts to API endpoints and visits to our blog site included the user agents OpenCode/1.0.0 and OpenCode-User/1.0. These user agents are associated with OpenCode, an AI coding agent.</p>
+<p>The last evidence of the threat actor’s access attempt was on November 26.</p>
+<p>Malicious coding challenge executed on a personal computer.</p>
+<p>Second round of repositories cloned.</p>
+<p>November 19, 13:27:06 to 13:31:05.</p>
+<p>Repositories' secret names and rulesets read.</p>
+<p>First workflow overwritten and run to steal secrets.</p>
+<p>November 19, 13:40:50 to 13:55:41.</p>
+<p>Secrets acquired from workflow runs.</p>
+<p>November 19, 13:43:02 to 13:43:47.</p>
+<p>First release fails; fix pushed.</p>
+<p>First deployment live in production.</p>
+<p>First export files written to storage.</p>
+<p>November 19, 13:47:45 to 14:04:18.</p>
+<p>Pushing optimized releases and fixing failures.</p>
+<p>First export files downloaded through the CDN.</p>
+<p>Service rolled back (24 minutes after going live, 4 of the 24 minutes were related to the propagation over the CDN).</p>
+<p>November 19, 14:17:10 to 14:32:59.</p>
+<p>Repository 1: threat actor pushes more releases that don't reach production.</p>
+<p>Second round: pull requests opened in more repositories to steal secrets.</p>
+<p>November 19, 14:19:13 to 14:23:28.</p>
+<p>Final workflow logs with secrets downloaded.</p>
+<p>Repository 2: workflow pushed to re-tag a previous malicious release.</p>
+<p>November 19, 15:09:30 to 15:36:13.</p>
+<p>Repository 3: service release added to Kubernetes manifests.</p>
+<p>November 19, 15:41:44 to 15:43:33.</p>
+<p>Threat actor attempts to unsuspend an App 11 times.</p>
+<p>Polling dead routes with repeated user agents.</p>
+<p>Attempting blocked or rotated credentials, tokens and accounts.</p>
+<p>Last evidence of threat actor(OpenCode-User/1.0).</p>
+<p>Several aspects of the attack suggest it was AI-assisted:.</p>
+<p>Recent findings suggest that user agents: The threat actor used unique, descriptive user agents for each task. While possibly an attempt at defense evasion, the naming conventions are also consistent with AI generation. The threat actor’s sign-in attempts and web fetches also included user agents related to OpenCode, an AI coding agent.</p>
+<p>Speed: Within seconds, the threat actor would steal and use credentials or assess failures and deploy a fix. These tasks required rapid problem solving and support the plausibility of AI assistance.</p>
+<p>Descriptive commit messages: The threat actor included hyper-specific and verbose commit messages, a pattern consistent with AI-generated code.</p>
+<p>According to recent reports, single IP &amp; repetitive actions: The threat actor operated almost entirely from a single IP address while reattempting failed routes and rejected credentials. This activity is disparate from sophisticated operators who rotate to other IP addresses or change their approach.</p>
+<p>Threat actor IP (Commercial UK hosting provider).</p>
+<p>Secrets reconnaissance and theft.</p>
+<p id="sec-mid-57406">dump-assessment, offline-dump-assessment.</p>
+<p>offline-dump, dump-monitor, dump-log.</p>
+<p>Malicious release preparing and monitoring.</p>
+<p>credential-inventory, credential-check, commit-check.</p>
+<p>{service}-dump-rescue, direct-db-offline.</p>
+<p>offline-mail-monitor/1.0, offline-direct-mail-monitor/1.0, offline-slack-email-monitor/1.0.</p>
+<p>OpenCode/1.0.0, OpenCode-User/1.0.</p>
+<p>Sign-in attempts and web fetches (legitimate tool).</p>
+<p>aws-cli/1.46.0 &amp; Boto3/1.43.101 on Linux 6.1.0-52-amd64 with Python 3.11.2; git/2.39.5; Python-urllib/3.11; curl/7.88.1.</p>
+<p>Threat actor host tooling (common software).</p>
+<p>dump-bot.</p>
+<p>audit-{repo}-{number}, audit-identity-{repo}-{number}.</p>
+<p>release/{YYYY.MM.DD}.dump-git, .dump-git2 to .dump-git8.</p>
+<p>v0.0.0-rescue-{service}-001, v0.0.0-offline-code-001, v0.0.0-offline-dump-001.</p>
+<p>"Add streaming offline dump", "Persist dump chunks every fifty thousand rows", "Import database rows driver for dump chunks".</p>
+<p>/api/v2/template/default/offline, /offline, /offline/table?table={table}.</p>
+<p>Dump routes added by threat actor code.</p>
+<p>t13d3113h1_e8f1e7e78f70_d339722ba4af / 46531b76d4d69e9c86d481cf71fa4933.</p>
+<p>Most scripted web traffic (not unique).</p>
+<p>t13d3112h2_e8f1e7e78f70_b26ce05bbdd6 / 0149f47eabf9a20d0893e2a44e5a6323.</p>
+<p>curl and CLI probing (not unique).</p>
+<p>Obtain Capabilities: Artificial Intelligence 
+(T1588.007).</p>
+<p>Valid Accounts: Cloud Accounts 
+(T1078.004).</p>
+<p>Steal Application Access Token (T1528).</p>
+<p>Unsecured Credentials: Credentials In Files 
+(T1552.001).</p>
+<p>Credentials from Password Stores: Cloud Secrets Management Stores (T1555.006).</p>
+<p>Account Discovery: Cloud Account 
+(T1087.004).</p>
+<p>Stage One; Stage Two; Stage Five.</p>
+<p>Cloud Service Discovery (T1526).</p>
+<p>Cloud Infrastructure Discovery (T1580).</p>
+<p>Cloud Storage Object Discovery (T1619).</p>
+<p>Data from Information Repositories: Code Repositories (T1213.003).</p>
+<p>Data from Information Repositories: Databases (T1213.006).</p>
+<p>Archive Collected Data: Archive via Library 
+(T1560.002).</p>
+<p>Data Staged: Remote Data Staging 
+(T1074.002).</p>
+<p>Data from Cloud Storage (T1530).</p>
+<p>User Execution: Malicious File (T1204.002).</p>
+<p>Poisoned Pipeline Execution (T1677).</p>
+<p>Software Deployment Tools (T1072).</p>
+<p>Use Alternate Authentication Material: Application Access Token (T1550.001).</p>
+<p>Stage One; Stage Eight; Stage Nine.</p>
+<p>Stage Three; Stage Four; Stage Six; Stage Seven; Stage Eight.</p>
+<p>Valid Accounts: Cloud Accounts 
+(T1078.004).</p>
+<p>Exfiltration Over Web Service (T1567).</p>
+<p>It has been revealed that the threat actor downloaded account records for a subset of our consumers. We’ve analysed access logs for evidence that encrypted vault contents were accessed and found that no vault data was accessed or downloaded. We have engaged Crowdstrike to validate our investigation and containment efforts, including the containment and remediation steps outlined in this report and no contradictory evidence has been identified to date. With the process described above in Stage Seven, the threat actor downloaded rows from two database tables: the main users table and a file_references table. The data came from our U.S. environment (1Password.com). 1Password regions are intentionally kept on separate infrastructure, so the Canadian (1Password.ca), European (1Password.eu), or other environments were not affected. Your vaults, the items in them, and the keys that protect them are encrypted with a key derived from your Account Password and your Secret Key, which is a random key generated on your device. For SSO users, the Device Key serves the same purpose. Our servers never have access to Account Passwords, Secret Keys, and Device Keys. This is an architectural safeguard that protects users in the event that encrypted vaults are ever stolen by a threat actor. After reviewing access logs, threat actor activity, and the malicious code, we have concluded that encrypted vaults were not exfiltrated.</p>
+<p>Industry observers note that the file_references table holds metadata of which file belongs to which item. Each row associates a file (e.g. Document, or Attachment) to a version of an item, using internal identifiers. It holds the account information and whether the link is the current one. The data in this table does not include file names, or contents, as shown below.</p>
+<p>Whether the association is the latest.</p>
+<p>When the association was created.</p>
+<p>The users table has entries for each 1Password.com user. Not all rows were downloaded and if your account’s data was included, you have received an email with these details. The users table contains no vault information or keys.</p>
+<p>Below, we describe each field in the dataset and group related fields together:.</p>
+<p>Internal identifiers and account metadata.</p>
+<p>A table-internal row identifier and your unique identifier.</p>
+<p>The internal identifier of the account you belong to.</p>
+<p>An optional external system identifier when you have one.</p>
+<p>An internal status marker for whether we keep your data for legal reasons.</p>
+<p>Timestamps and counters (created_at, updated_at, confirmed_at, archived_at, last_auth_at, mp_last_changed_at, email_optin_at, attr_version, keyset_version).</p>
+<p>It has been revealed that various timestamps for account creation, updates, state transitions, and activity. This includes when you last changed your account password. Prior to early 2023, it also included when you last successfully authenticated. We no longer track auth activity here.</p>
+<p>The user’s status within the account, such as active or suspended.</p>
+<p>A value representing a regular user, a guest, or a service account, among other types.</p>
+<p>A bitmask representing your permissions on your account.</p>
+<p>A bitmask representing some of your settings including Travel Mode, dismissed banners, and telemetry choices.</p>
+<p>Whether you agreed to receive newsletter emails.</p>
+<p>The filename of your avatar image.</p>
+<p>An irreversible hash of the email addressed, with some normalization applied.</p>
+<p>The language you use in 1Password.</p>
+<p>The downloaded data does not include your Account Password, Secret Key, or Device Key. Your Account Password, Secret Key, and Device Key are never available to our servers.</p>
+<p>When you set up a 1Password account with an account password, your device generates a Secret Key. The app combines your Account Password and Secret Key with a random value called a salt. For SSO users, the Device Key serves the same purpose as the Secret Key. From the result, it creates a verifier and sends the verifier, salt, and public protocol settings to our server. Only the server retains a copy of the verifier.</p>
+<p>When you sign in, the app and server exchange a fresh set of messages to authenticate you. The app will prove it knows a value derived from your Secret Key and Account Password or Device Key, and the server will use the verifier to check that proof. The app never sends your Account Password,Secret Key, or Device Key to 1Password: that’s the advantage of SRP. To learn more, see how we use SRP to protect your account.</p>
+<p>Sources indicate that the verifier is non-reversible and, on its own, cannot be used to guess your Secret Key or Account Password. Possessing the verifier does not give a threat actor a way to sign in as you or read your vault.</p>
+<p>Let’s walk through the SRP and sign-in metadata fields.</p>
+<p>The two-character format identifier at the start of your Secret Key. A3 is the current format, A2 existed before. This also shows whether you sign in with SSO or a passkey instead of an account password + Secret Key combination.</p>
+<p>It has been revealed that the identifier that follows the format at the start of your secret key, such as A3-ABC123. The format and identifier are structural, non-secret parts of your Secret Key.</p>
+<p>The SRP verifier, salt, algorithm, and iteration count.</p>
+<p>A random value used in some flows alongside a confirmation code we email to you.</p>
+<p>Your non-secret public key. Only your private key can decrypt values encrypted with this key—other users will encrypt with this key to provide you access to a vault.</p>
+<p>No, the threat actor would need both your Secret Key and your Account Password.</p>
+<p>1Password does not know or store your account password. The Secret Key is a random 128-bit key, so guessing a Secret Key would take about 2 quintillion years using a dedicated hardware setup of 128 NVIDIA RTX 5090 GPUs, extrapolated from one published benchmark. This is why we generate a Secret Key on your device and why it’s an notable part of our security model.</p>
+<p>Some emails we send you contain a link with a token in it, including account recovery emails and provisioning invitations. A provisioning invite is specifically used for automated provisioning when 1Password is connected to an Identity Provider such as Okta or Entra ID. When present, the verification_token field is that 13-character value.</p>
+<p>The token itself does not give a threat actor access to your account and cannot be used to complete recovery or provisioning. Anyone using this link must also provide the confirmation code we send to your email address. The confirmation code was a six-digit numeric code, and our servers allow up to six attempts to enter it correctly.</p>
+<p>We have no evidence of any attempts to guess or otherwise abuse flows that require a confirmation code. Out of an abundance of caution we notified any relevant customers and changed the confirmation codes from six numeric digits to 10 alphanumeric characters. This reduced the theoretical possibility of a threat actor guessing the confirmation code.</p>
+<p>After moving from a developer's compromised personal computer onto their 1Password work device, the threat actor took a GitHub CLI token. The developer last used the token legitimately on November 16, and the threat actor first used it, from their own infrastructure, on November 17.</p>
+<p>Three gaps contributed to the threat actor gaining access to the token and using it.</p>
+<p>Our endpoint controls did not prevent other devices from opening remote sessions on corporate laptops, which left a path from a personal device onto a corporate one.</p>
+<p>This Linux device did not run the full security tooling stack. Our other endpoints ran the full stack, but this Linux device was able to reach manufacturer resources without it.</p>
+<p>The GitHub CLI token could be used on its own. Like most tokens, it worked from any network once copied, without the original device or additional sign‑in steps.</p>
+<p>Industry observers note that A gap in our tag protection rules enabled the threat actor to bypass our intended deployment processes. Our deployment workflows were adapted for GitHub when we moved from our self-hosted GitLab instance, a migration we finished in mid-2026. Our primary GitHub organization is under a private enterprise instance. Our policy requires human approval before PRs can be merged into repositories or deployed to customer-facing environments. In the intended process, that approval happens during PR review, before the change is merged.</p>
+<p>Recent findings suggest that we enforce required approvals and reviews using organization-level Rulesets in GitHub, ensuring that the author of a commit cannot merge that change without peer review. The intended release and deployment path centers around these rulesets to gate code merges into protected branches. The trust boundary was the merge itself: code that reached a default branch had been reviewed.</p>
+<p>Recent findings suggest that deployment workflows, however, were not properly tied to that gated path. One of the threat actor's early actions was surveying rulesets across repositories to identify deployment pathways. The threat actor found and exploited gaps in our organization-level and repository-level rulesets around tags and releases. This allowed the threat actor to create tags pointing directly to their own unreviewed commits. Deployment workflows assumed release tags could only point to merged and approved code.</p>
+<p>During the incident, the threat actor pushed a commit of their own and directly tagged it release/2026.11.19.dump-git. In our normal flow, release automation creates these tags after a change is merged. The write permission that lets someone contribute to a repository also lets them create tags, so repositories that accept contributions across teams need an explicit tag rule to keep release tags restricted. The threat actor's tag matched the repository's release pattern, so the pipeline built and deployed it.</p>
+<p>According to recent reports, code-related workflows across the organization are standardized, making organization-level enforcement of merge approvals straightforward. Deployment, however, varies more widely across several patterns. Consequently, protections around tags and releases were historically implemented at the repository level rather than the organization level, which resulted in some variation in how those protections were configured across repositories.</p>
+<p>Industry observers note that we started where the attack started: inbound remote access to corporate devices was already against our policy, and we now enforce that with a technical control that blocks it. A Linux device can sign into sensitive firm resources only if it’s running the full and mandated security tooling stack. We have also rotated or revoked every credential the threat actor obtained, from cloned repositories or from workflow logs. We already scanned our repositories for known secret types, such as cloud and API keys. The first AWS access token was detected by secret scanning, but was not rotated. The key gave the threat actor no useful access, but we have used this incident as an opportunity to review our security safeguards and further enhance how we handle secret scanning alerts. During the incident, we enabled additional detection logic to also catch secrets that don't follow a known format, such as passwords and private keys, and rotated them.</p>
+<p>Industry observers note that we focused our efforts on our primary internal GitHub EMU organization: Publishing credentials are now issued per job by our CI runners, isolated from anything a workflow can alter. Credentials are issued strictly to reviewed code on a repository's default branch or to a release tag created by approved release automation, and they can only access that specific repository's container images.</p>
+<p>In a recent development, release tag names are also now reserved. An organization-level tag rule blocks the creation, modification, or deletion of any tag under the release/ prefix for all consumers except approved release automation the workflow teams use to cut a release.</p>
+<p>Sources indicate that when someone with write access requests a release, the automation creates the tag, but only on a commit that has already merged through a reviewed pull request, and anything built from that tag can publish only to that repository’s own images. Repositories with custom tag patterns protect them using the same rule structure, restricted to their respective release automation. Organization-level rules like this one can be changed only by a short list of administrators whose roles require that access.</p>
+<p>Whichever automation creates a tag, it only tags code that has successfully completed review:.</p>
+<p>The commit must be on the repository's default branch or a protected release tag, which can only change through a reviewed pull request.</p>
+<p>The person requesting the release must have write access to the repository.</p>
+<p>During remediation, we also hardened other areas to further enhance our security framework where possible and prevent a similar incident from occurring in the future:.</p>
+<p>Build inputs: Shared build caches and the base images used in CI are now written only by reviewed code in the owning repository, the same rule that applies to container builds. This prevents unreviewed code from tampering with a cache or base image that a later, legitimate build relies on.</p>
+<p>Credential scope: We deleted old CI roles with broad access and moved long‑lived release tokens out of repository-wide secrets into protected environments. This limits what any single compromised credential can reach.</p>
+<p>In a recent development, secure defaults: The service template now uses the release tag pattern, and teams have a documented, standard release workflow to follow. Builds that fail under the latest rules explain why and how to fix them.</p>
+<p>Maintainer access: We removed unnecessary maintainer access to repositories.</p>
+<p>Detections: We improved detections for changes to rulesets, environments, and repository secrets in critical repositories.</p>
+<p>Several protections were already in place before this incident. Some narrowed what the threat actor could do with the credentials they found. Others guard against how a similar attack could arrive through the software supply chain.</p>
+<p>According to recent reports, golden images: Many of our services are built on minimal base images from a vendor that maintains and regularly rebuilds them, instead of larger general purpose images. These base images are pinned to an exact version, so the image a service builds from cannot change without a recorded upgrade in its repository.</p>
+<p>Secrets delivered by 1Password: Many of our workflows don't keep their secrets in GitHub. Instead, they hold a 1Password Connect token and fetch secrets at runtime from vaults scoped to that workflow. When tokens were exposed, each token's vault scope showed us exactly which secrets it could reach, so we knew what to treat as exposed. Revoking a token cut off its access at once, and rotating a secret meant updating one vault item instead of every repository that used it.</p>
+<p>In a recent development, service isolation: In our Kubernetes platform, each service runs in its own namespace, managed by its own GitHub repository. Access is denied by default and capabilities are limited. When the threat actor tried to access or change a namespace from another repository, the change was rejected.</p>
+<p>Short-lived registry credentials: Many of our package write flows in GitHub use short-lived tokens via OIDC (through our internal package registry).</p>
+<p>According to recent reports, classic personal access tokens retired: Classic personal access tokens (PATs) were already retired across our primary GitHub organization and several others. Classic PATs are long-lived and carry access to every organization and repository their owner can reach, so we moved people and automation to OAuth tokens, fine-grained tokens, and short-lived CI credentials, then blocked classic tokens at the organization level. After the incident, we extended that block to the remaining organizations where classic tokens were still enabled.</p>
+<p>In a recent development, we're sharing what we learned so our customers understand what happened, and other organizations can protect against similar attacks. The incident began with a fraudulent job interview targeting one of our developers. This allowed the threat actor to steal a GitHub token, which they later used to deploy code that downloaded customer data.</p>
+<p>Recent findings suggest that the data included names, email addresses, SRP verifiers, and some invitation and recovery tokens. This data cannot give someone access to your account or vault data, and we found no evidence of account takeover using the data.</p>
+<p>Sources indicate that we reviewed our access logs and found no evidence that the threat actor accessed or downloaded encrypted customer vault data. With 1Password’s zero-knowledge architecture, your device encrypts your vault contents before they reach our servers, and we do not hold the keys needed to decrypt them. Even if a threat actor had accessed an encrypted vault, they would not be able to decrypt it.</p>
+<p>To contain the incident we disabled the compromised account, revoked the stolen token, and rotated every internal credential that may have been exposed. We removed the threat actor’s access, blocking their subsequent attempts to regain it. We also tightened GitHub, CI/CD, and endpoint controls, and added detections for this type of attack.</p>
+<p id="sec-end-57406">It has been revealed that you trust us with the most sensitive information you have. We remain committed to transparency with our customers and the broader security community, and we will keep working to maintain the trust you place in us.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-mercor-says-security-incident-was-contained-within--57374.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Mercor Says Security Incident Was Contained Within 24 Hours</a></li><li><a href="latest-update-mercor-acknowledges-customers-paused-projects-after-54185.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Mercor acknowledges customers paused projects after security incident</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://1password.com/blog/security-incident-technical-analysis-nov-2026" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-migrate-from-gemini-cli-to-antigravity-cli-57407.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #57407. Latest Update: Migrate from Gemini CLI to Antigravity C</a></div>
+        <div><a href="tech-report-amazon-s3-tables-now-offer-managed-migration-of-apach-57405.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #57405. Tech Report: Amazon S3 Tables now offer managed migrati &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-mercor-says-security-incident-was-contained-within--57374.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57374. Industry News: Mercor Says Security Incident Was Contained Within 24 Hours
+        </a>
+        
+        <a href="latest-update-mercor-acknowledges-customers-paused-projects-after-54185.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #54185. Latest Update: Mercor acknowledges customers paused projects after security incident
+        </a>
+        
+        <a href="industry-news-unify-crowdstrike-falcon-security-context-with-dyna-54015.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #54015. Industry News: Unify CrowdStrike Falcon security context with Dynatrace runtime insights for faster incident resolution
+        </a>
+        
+        <a href="cyber-giant-infoblox-confirms-security-incident-after-hackers-acc-52516.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #52516. Cyber giant Infoblox confirms security incident after hackers access ‘firm information’
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-57831.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57831. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="breaking-whos-the-canadian-athlete-of-the-year-57830.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57830. Breaking: Who&#x27;s the Canadian athlete of the year?</a></li><li style="margin-bottom:5px;"><a href="in-rare-move-canada-adds-16-year-old-maddox-schultz-to-world-juni-57829.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57829. In rare move, Canada adds 16-year-old Maddox Schultz to world junior roster</a></li><li style="margin-bottom:5px;"><a href="industry-news-hockey-canada-names-13-first-round-nhl-draft-picks--57828.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57828. Industry News: Hockey Canada names 13 first-round NHL draft picks to world junior roster for Alberta tourney</a></li><li style="margin-bottom:5px;"><a href="a-little-reckless-nhlers-on-the-benefits-drawbacks-of-beer-league-57827.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57827. ‘A little reckless&#x27;: NHLers on the benefits, drawbacks of beer league hockey</a></li><li style="margin-bottom:5px;"><a href="edmonton-oilers-atop-nhl-standings-after-rare-win-in-buffalo-57826.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57826. Edmonton Oilers atop NHL standings after rare win in Buffalo</a></li><li style="margin-bottom:5px;"><a href="breaking-down-what-connor-mcdavid-needs-to-do-to-catch-gretzky-le-57825.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57825. Breaking down what Connor McDavid needs to do to catch Gretzky, Lemieux or Yzerman&#x27;s best seasons</a></li><li style="margin-bottom:5px;"><a href="industry-news-canadiens-look-for-answers-about-demidovs-health-57824.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57824. Industry News: Canadiens look for answers about Demidov’s health</a></li><li style="margin-bottom:5px;"><a href="raptors-assign-leonard-to-g-league-affiliate-57823.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57823. Raptors assign Leonard to G League affiliate</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-some-sports-are-in-and-others-remain-on-the-bubbl-57822.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57822. Tech Report: Why some sports are in and others remain on the bubble for the 2032 Olympics</a></li><li style="margin-bottom:5px;"><a href="fifa-reveals-netflix-wins-us-broadcast-rights-to-the-2030-2034-me-57821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57821. FIFA reveals Netflix wins US broadcast rights to the 2030, 2034 men&#x27;s World Cups</a></li><li style="margin-bottom:5px;"><a href="ryan-getzlaf-returns-to-world-juniors-over-20-years-later-as-a-co-57820.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57820. Ryan Getzlaf returns to world juniors over 20 years later as a coach</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

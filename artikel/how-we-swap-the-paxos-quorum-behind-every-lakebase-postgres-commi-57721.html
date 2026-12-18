@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How we swap the Paxos quorum behind every Lakebase Postgres commit</title>
+    <meta name="description" content="In a recent development, in Lakebase Postgres, high availability starts in storage. Every commit is written to a quorum of safekeepers before it returns to">
+    <meta name="keywords" content="swap, paxos, quorum, behind, every, lakebase">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/how-we-swap-the-paxos-quorum-behind-every-lakebase-postgres-commi-57721.html">
+    <meta property="og:title" content="How we swap the Paxos quorum behind every Lakebase Postgres commit">
+    <meta property="og:description" content="In a recent development, in Lakebase Postgres, high availability starts in storage. Every commit is written to a quorum of safekeepers before it returns to">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/how-we-swap-the-paxos-quorum-behind-every-lakebase-postgres-commi-57721.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How we swap the Paxos quorum behind every Lakebase Postgres commit", "image": ["https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png"], "datePublished": "Thu, 12/17/2026 - 22:04", "dateModified": "2026-12-18T04:52:50.060809", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/how-we-swap-the-paxos-quorum-behind-every-lakebase-postgres-commi-57721.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How we swap the Paxos quorum behind every Lakebase Postgres commit", "item": "https://railfansday.github.io/artikelsemuanew/artikel/how-we-swap-the-paxos-quorum-behind-every-lakebase-postgres-commi-57721.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How we swap the Paxos quorum behind every Lakebase Postgres commit?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, in Lakebase Postgres, high availability starts in storage. Every commit is written to a quorum of safekeepers before it returns to the client. Safekeepers are the storage nodes that hold Postgres's write-ahead log (WAL), and each database's safekeepers are spread across avai"}}, {"@type": "Question", "name": "What are the key details about How we swap the Paxos quorum behind every Lakebase Postgres commit?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that with three safekeepers, a database can keep committing while one of them is down. But at that point, it can no longer tolerate another failure. To restore redundancy, we need to replace the missing safekeeper while the database is still serving writes. Failures aren't th"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Thu, 12/17/2026 - 22:04">
+    <meta property="article:modified_time" content="2026-12-18T04:52:50.060809">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How we swap the Paxos quorum behind every Lakebase Postgres commit">
+    <meta name="twitter:description" content="In a recent development, in Lakebase Postgres, high availability starts in storage. Every commit is written to a quorum of safekeepers before it returns to">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How we swap the Paxos quorum behind every Lakebase Postgres commit</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Thu, 12/17 &bull; ⏱️ 17 min read (3481 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How we swap the Paxos quorum behind every Lakebase Postgres commit%20https://railfansday.github.io/artikelsemuanew/artikel/how-we-swap-the-paxos-quorum-behind-every-lakebase-postgres-commi-57721.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How we swap the Paxos quorum behind every Lakebase Postgres commit&url=https://railfansday.github.io/artikelsemuanew/artikel/how-we-swap-the-paxos-quorum-behind-every-lakebase-postgres-commi-57721.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, in Lakebase Postgres, high availability starts in storage.</li><li style='margin-bottom:6px;'>Industry observers note that with three safekeepers, a database can keep committing while one of them is down.</li><li style='margin-bottom:6px;'>Recent findings suggest that for a stateless service, replacing a machine is routine: bring the service up somewhere else and carry on.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-57721"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-57721"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-57721"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How we swap the Paxos quorum behind every Lakebase Postgres commit" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-57721">In a recent development, in Lakebase Postgres, high availability starts in storage. Every commit is written to a quorum of safekeepers before it returns to the client. Safekeepers are the storage nodes that hold Postgres's write-ahead log (WAL), and each database's safekeepers are spread across availability zones. Losing a machine, or even a whole zone, doesn't lose committed data. Together with redundant pageservers, which serve database pages, this makes storage in Lakebase Postgres zone-redundant whether or not you turn on high availability for compute.</p>
+<p>Industry observers note that with three safekeepers, a database can keep committing while one of them is down. But at that point, it can no longer tolerate another failure. To restore redundancy, we need to replace the missing safekeeper while the database is still serving writes. Failures aren't the only reason to replace one, either: hosts need patching, hardware is retired, and load has to be rebalanced.</p>
+<p>Recent findings suggest that for a stateless service, replacing a machine is routine: bring the service up somewhere else and carry on. For the machines that hold a database's write-ahead log, it's anything but routine, especially since each safekeeper holds the WAL for many databases at once.</p>
+<p>A safekeeper can fail, a network partition can leave two writers with different views of the membership, or the entire cluster can go down halfway through the switch. The hard part isn't copying bytes. It's changing who gets a vote on each commit while transactions keep committing. Get the handover wrong and two writers can each believe they have a quorum, leaving two valid but conflicting histories of the same database.</p>
+<p>The lakebase architecture adds another constraint. In Raft and in many Multi-Paxos systems, the membership change runs through the consensus leader and is recorded in the consensus log. In Lakebase Postgres, that leader is the Postgres compute, and many computes are scaled to zero. We didn't want to wake up or restart every database just to replace one machine.</p>
+<p>It has been revealed that so we took the change out of the leader's hands. Safekeeper live migration is driven by a separate service, the Storage Controller. It puts membership changes in order itself, outside the consensus log, and carries each one out directly against the safekeepers, using joint consensus. A database that has scaled to zero stays asleep while its WAL moves to a newly introduced set of safekeepers; a running one follows along without restarting. At every step, the migration keeps the promise that matters most: no committed WAL record is ever lost.</p>
+<p>Lakebase Postgres is a serverless Postgres, available via Databricks and via Neon. It's built on the lakebase architecture, which separates compute from storage and keeps long-term data in cloud object storage. The storage engine is described here.</p>
+<p>According to recent reports, the core principle of this architecture is that Postgres's write-ahead log (WAL) defines the database. The WAL captures every change to the database, and the database can be fully rebuilt from it. Every other part of the system relies on this, including the pageservers (the storage nodes that turn the WAL into the database pages Postgres reads) and object storage. That makes agreeing on exactly the right WAL sequence, even when failures happen, the most critical consensus problem in Lakebase Postgres.</p>
+<p>If we follow a single write through the system, it starts in the compute, which runs Postgres, serves queries, and produces WAL. The compute keeps no persistent local state: everything it needs to remember lives in storage. That's what lets Lakebase Postgres computes scale to zero.</p>
+<p>Inside the compute, a component called the WAL proposer streams each new WAL record to a set of safekeepers, which persist the WAL and agree on which records are committed. Postgres reports a transaction as committed once a majority of them has persisted it. With the default set of three, that's two.</p>
+<p>It has been revealed that we call the WAL history of a database branch a timeline (Lakebase can branch a database instantly; for this post, think of a timeline as one database's WAL), and each timeline gets its own set of safekeepers, spread across availability zones. The timeline is also the unit that moves when that set changes. The Storage Controller, the scheduler for storage, decides which safekeepers host each timeline and coordinates any change to that set.</p>
+<p>It has been revealed that the majority quorum is what makes the write path durable. This is the D in ACID (durability): once Postgres confirms a transaction to the client, that transaction survives a node failure. The quorum also lets the database keep running while a minority of its safekeepers is unavailable, for example after a hardware failure or while a new safekeeper version rolls out.</p>
+<p>Agreeing on the WAL also means agreeing on who writes it. Normally one compute writes to a timeline, but two can be alive at once: a fresh compute may start while the old one, cut off by a network partition, is still running. Each may believe it is the writer; what must never happen is that they commit conflicting WAL. Safekeepers rule that out with a Paxos protocol that elects one WAL proposer for a term, a leadership epoch that only increases. A proposer has to collect votes from a majority before it can append and commit WAL. A safekeeper refuses messages from an older term, and moves to a newer term when it sees one. Once a newer proposer is elected, anything the old one may ever regard as committed is already part of the new one's history. Any two majorities of a fixed membership overlap, so at least one safekeeper always carries what it learned from one election or commit into the next.</p>
+<p>In a recent development, importantly, we run the Paxos election once per term, not on every transaction commit. Once elected, the proposer streams WAL to the safekeepers, and each commit only has to wait for a majority to persist its WAL. There's no additional election round on the commit path.</p>
+<p>Sources indicate that safekeepers are built to get WAL onto disk as fast as possible, which is normally all a commit waits for. Once the WAL is durable, pageservers take over, asynchronously and off the commit path. They ingest the WAL, build an index that makes database pages quick to read, and store the long-term history in object storage. That lets them rebuild any database page at any requested log sequence number (LSN), Postgres's byte position in the WAL stream. Safekeepers hold only the tail of the WAL that hasn't reached object storage yet. That keeps the fleet needed for consensus cheap to run, and migrations fast.</p>
+<p>Suppose a timeline lives on safekeepers A, B, and C, and we want to replace A with D.</p>
+<p>It's unsafe to simply enhancement a service-discovery list from {A, B, C} to {B, C, D}. A proposer still using the old list could commit through A and B, while another proposer using the new list commits through C and D. Those two majorities don't overlap, so both writers could believe they had a quorum.</p>
+<p>Here's why that's bad. Suppose a customer has $1,000 in their bank account. A stale compute that hasn't noticed the membership change processes a transfer of $750 to Bob and commits it at LSN 42 through A and B. At the same moment, the new compute processes a transfer of $750 from the same account to Alice and commits it at LSN 42 through C and D.</p>
+<p>Sources indicate that both computes see a balance of $1,000, so both transfers pass the balance check. Both have a quorum, and both report success to the application. The bank has now confirmed $1,500 in transfers from an account that only held $1,000.</p>
+<p>According to recent reports, each WAL history is internally consistent, but the two contradict each other. Whichever history the system chooses to keep, one transaction that was already confirmed as committed disappears.</p>
+<p>It has been revealed that stopping writes during the swap would avoid most of the race, but it would turn routine storage maintenance into downtime for customers, and in some failures it isn't even possible. Additionally, the migration must be resilient to failures during the migration itself. A process restart, a network outage, a stale compute cut off by a network partition, or another safekeeper going down can all happen halfway through. At every point, the system must be able to answer two questions: which membership is the current one, and when is it safe to switch to a new one?</p>
+<p>The challenge is to hand over authority without ever letting the old and fresh memberships make independent decisions.</p>
+<p>According to recent reports, compared with, say, fusion power, membership change is a solved problem. Solved multiple times, in fact, and described in the literature from both the theoretical and the engineering side. Still, it takes a while to get your head around.</p>
+<p>Start with the first question: which membership is the current one? Every component must be able to tell, including components that are stale, cut off by a network partition, just restarted, or racing each other. The current membership is always the latest one, so memberships need an order.</p>
+<p>We get that order by making the membership an explicit configuration and versioning it with a counter, the generation, which goes up with every change. Distributed systems call such a counter a logical clock: machines can't trust each other's wall clocks, so they number events and ask which number is higher. The idea dates back to Lamport's 1978 paper. Paxos terms, which we met earlier, are another logical clock.</p>
+<p>The Storage Controller decides the order, in its own database, but no component has to look the configuration up there. Instead, a newer configuration spreads: each member that receives one moves to it, and safekeepers refuse to work with any other.</p>
+<p>Every timeline has a membership configuration with three fields:.</p>
+<p>Generations fence off old configurations. The generation works as a fencing token. A newer generation supersedes every older one, and two different configurations never share a generation. Safekeepers persist the configuration and refuse vote requests and WAL from any generation other than their own.</p>
+<p>It has been revealed that generations come before terms. They add a second dimension to terms: the term answers "who is the current writer?", and the generation "who are the current members?". The members elect the writer, so they have to be settled first. On every received message, a safekeeper checks the generation first, and only then the term.</p>
+<p>Sources indicate that compare-and-swap gives every change a single order. The Storage Controller keeps the authoritative configuration in a strongly consistent database. It changes the configuration with an atomic compare-and-swap (CAS): write the next value only if the previous value is still the one we expect. Two concurrent migration attempts can't both create the next generation, so configuration changes have a single durable order even if several controller instances race.</p>
+<p>So versioning settles which configuration wins whenever components disagree: the newer one. It can't make them all switch at the same moment, though. Each learns about a upcoming configuration in its own time, so for a while some of them still act on the old one. That leaves the second question: when is it safe to switch to a new one?</p>
+<p id="sec-mid-57721">If the Storage Controller jumped straight from a generation with {A, B, C} to one with {B, C, D}, we'd be back to the naive swap. For a moment, a proposer that has seen the upcoming generation and one that hasn't yet could each commit through majorities that don't overlap.</p>
+<p>According to recent reports, so a safe switch has two phases: the newly introduced configuration is confirmed first, and the switch completes only once two conditions hold, in this order. Together they form a barrier:.</p>
+<p>Here's how live migration meets both conditions. The step "Fence the old configuration" below establishes condition 1, and the generation check keeps it: fenced safekeepers never go back to the old generation. Meanwhile, joint consensus applies for a short period: every election and every commit needs a majority of the old set and a majority of the new one. That keeps writes going during the migration, and it means anything committed from then on is already on a majority of the new set. What's left for condition 2 is the WAL the old configuration committed alone, before the fence, and the step "Wait for the new quorum to catch up" makes sure the new set has it.</p>
+<p>Take a migration from {A, B, C} to {B, C, D}: Phase 1 enters the joint configuration, and Phase 2 finalizes the new one.</p>
+<p>1. Create the joint configuration. The Storage Controller uses CAS to write a newly introduced generation whose current set is {A, B, C} and whose new set is {B, C, D}.</p>
+<p>Recent findings suggest that 2. Fence the old configuration. The controller sends the joint configuration to a majority of the old set. Once that succeeds, a proposer using only the old generation can no longer collect an old-set majority: every possible old majority intersects the majority that has moved forward to the next generation. From the safekeeper responses, the controller records a sync position, a conservative upper bound on how far the old configuration could have committed WAL.</p>
+<p>3. Seed the new member. Safekeeper D pulls a copy of the timeline from the old set. Writes may still be arriving at this point, so D can be slightly behind by the time the copy finishes. We don't need to copy the whole WAL history, though: pageservers continuously ingest WAL and store the result in object storage such as Amazon S3, Azure Blob Storage, or Google Cloud Storage, and WAL that has made it there isn't needed anymore. So only the most recent records, which pageservers haven't uploaded yet, have to be copied to the new safekeeper. This usually takes well under a second.</p>
+<p>4. Make D reachable. Once D has its copy, the controller gives the compute-management service the addresses for {A, B, C, D}, so compute can connect to every member of either set. Its timing affects only how soon writes can use D, not safety: votes count only from members of the configuration, whatever addresses compute has.</p>
+<p>5. Wait for the new quorum to catch up. The controller does not finalize until a majority of {B, C, D} has reached the sync position. Copying the timeline starts the transfer; proving that the new majority has caught up is the safety condition. The controller also raises the new set's term to the highest one the old majority reported, so that two writers can never be elected with the same term, one in each configuration.</p>
+<p>It has been revealed that once the WAL proposer has learned the joint configuration, every newly introduced election and commit needs both an old-set majority and a new-set majority. In this example, B and C form a majority of both sets, so WAL can continue flowing during the joint period even if A is unavailable.</p>
+<p>The switch itself has a small cost: commits pause briefly while the WAL proposer moves to the new configuration. That's not a Postgres or compute restart: client sessions stay connected. Avoiding a compute restart is what makes live migration suitable for planned maintenance and rebalancing without downtime.</p>
+<p>6. Commit the final configuration. Once the sync condition holds, the Storage Controller does another CAS. It writes the next generation with {B, C, D} as the current set and no fresh set.</p>
+<p>7. Publish and reconcile. The controller sends the final configuration to a majority of the new set and tells the compute-management service that compute no longer needs A. A background reconciler loop removes the timeline from A if it becomes reachable.</p>
+<p>Cleanup is generation-aware. A delayed request from the past can't delete a timeline that has since migrated back to the same safekeeper. The same fencing rule protects every delayed copy or removal request.</p>
+<p>Recent findings suggest that the protocol is designed to stop safely at every step. Safety doesn't mean every migration can always make progress: finalizing still needs a reachable majority of both the old and fresh sets. It means a timeout, a restart, or an unavailable destination never loses committed WAL, and never lets it split into two conflicting histories.</p>
+<p>Several properties make recovery practical:.</p>
+<p>For readers who want the gory details, the full protocol, including the corner cases this post skips, is in our design RFC, and its core is model-checked in TLA+.</p>
+<p>Sources indicate that membership change has been solved many times, in different ways. Underneath, every solution does the same two things we do: put configurations in order, and hold the switch at a barrier until it's safe.</p>
+<p>That brings us back to where we started: replacing a machine without waking up or restarting its databases. Joint consensus lets us move a timeline to any configuration in one change, as in Raft; MongoDB needs two changes to replace A with D. Generations let us do it without a live compute. In Raft and MongoDB, the leader drives the change. In Vertical Paxos, an external master orders configurations, but each one belongs to a leader term, whose leader carries out the change. Ours belong to no term, so the Storage Controller carries out the change itself.</p>
+<p>Each migration moves a single timeline. The operational goal is bigger: draining an entire safekeeper when it fails or is scheduled for retirement.</p>
+<p>Recent findings suggest that to drain a node, the Storage Controller stops assigning latest timelines to it, picks replacement safekeepers that preserve the intended spread across failure domains, and migrates the affected timelines, many at a time. Because each timeline's migration stage is durable, an interrupted drain picks up where it left off: finished timelines stay finished, and half-done ones are resumed or safely aborted.</p>
+<p>According to recent reports, this turns replacing a safekeeper into a controller operation instead of a coordinated database outage. The same mechanism is the building block for failure recovery, maintenance, hardware rotation, and capacity rebalancing.</p>
+<p>According to recent reports, live migration can also detach a timeline from safekeepers entirely. This is useful when a customer's database has scaled to zero and its timeline is idle for a long time. Keeping local files and in-memory bookkeeping on several safekeepers still uses resources, and it makes future node drains take longer.</p>
+<p>It has been revealed that detaching is a special case of the same membership-change protocol. The timeline first enters a joint configuration whose destination is object storage instead of another safekeeper set. Compute can't speak the safekeeper consensus protocol to object storage, so it can't reach the destination quorum, and writes are effectively frozen. For an idle, scaled-to-zero timeline, no compute is expected to exist anyway. The freeze also protects against a stale compute, hidden behind a network partition, that is still trying to write WAL.</p>
+<p>Sources indicate that the most up-to-date source safekeeper uploads the remaining WAL to object storage, along with the metadata needed to restore the timeline later. An atomic final configuration makes the uploaded state in object storage authoritative. Generation-fenced cleanup then removes the timeline's local and in-memory state from every safekeeper. From then on, object storage is the only source of truth until the timeline is reattached.</p>
+<p>Recent findings suggest that when the customer's database starts again, the inverse operation picks a fresh safekeeper set, restores the WAL and metadata from object storage, and only then enables writes. The same generation and CAS safeguards make detach and attach retryable across failures, and safe even if several computes exist at once.</p>
+<p>The result is that idle databases leave no timeline state on safekeeper nodes. That shrinks the safekeepers' steady-state footprint and the amount of work needed when one of them is drained or replaced.</p>
+<p>Industry observers note that dynamic membership is easy to describe as "replace A with D." The real operation is a carefully ordered transfer of authority. Versioning puts the configurations in a single order and fences off stale ones. The switch barrier makes it safe to move from one to the next, and joint consensus keeps writes going while it waits.</p>
+<p>First, the old quorum learns that the fresh quorum is required. Then the new quorum proves it contains every WAL record that might already be committed. Only then can the system retire the old membership. At no point can a committed WAL record be lost.</p>
+<p>That ordering is what makes Lakebase Postgres storage durable and highly available. Safekeepers become replaceable infrastructure. They can be swapped out for failures, patching, hardware retirement, or rebalancing without restarting or waking up the databases that live on them, and without treating any of those databases as disposable.</p>
+<p id="sec-end-57721">Nodes can come and go; the meaning of a committed transaction does not change.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-a-controversial-federal-land-swap-would-privatize-som-57239.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: A Controversial Federal Land Swap Would Privatize Some of Colorado’s Best Public Hunting</a></li><li><a href="russia-and-ukraine-conduct-their-biggest-prisoner-swap-to-date-57005.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Russia and Ukraine Conduct Their Biggest Prisoner Swap to Date</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="singapore-non-oil-exports-growth-plunges-in-november-missing-expe-57722.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #57722. Singapore non-oil exports growth plunges in November, m</a></div>
+        <div><a href="seed-banks-face-112-year-backlog-as-funding-staff-fall-57720.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #57720. Seed banks face 112-year backlog as funding, staff fall &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="aws-reinvent-2026-not-every-bet-will-land-but-the-ambition-is-rea-57551.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57551. AWS re:Invent 2026: Not every bet will land, but the ambition is real
+        </a>
+        
+        <a href="latest-update-how-to-evaluate-dividend-safety-key-metrics-every-i-57485.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57485. Latest Update: How to Evaluate Dividend Safety: Key Metrics Every Investor Should Know
+        </a>
+        
+        <a href="stanford-scientists-discover-3-hidden-brain-types-behind-adhd-and-57297.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57297. Stanford scientists discover 3 hidden brain types behind ADHD and anxiety
+        </a>
+        
+        <a href="the-fishing-gifts-every-angler-wants-this-year-57240.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57240. The Fishing Gifts Every Angler Wants This Year
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-57831.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57831. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="breaking-whos-the-canadian-athlete-of-the-year-57830.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57830. Breaking: Who&#x27;s the Canadian athlete of the year?</a></li><li style="margin-bottom:5px;"><a href="in-rare-move-canada-adds-16-year-old-maddox-schultz-to-world-juni-57829.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57829. In rare move, Canada adds 16-year-old Maddox Schultz to world junior roster</a></li><li style="margin-bottom:5px;"><a href="industry-news-hockey-canada-names-13-first-round-nhl-draft-picks--57828.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57828. Industry News: Hockey Canada names 13 first-round NHL draft picks to world junior roster for Alberta tourney</a></li><li style="margin-bottom:5px;"><a href="a-little-reckless-nhlers-on-the-benefits-drawbacks-of-beer-league-57827.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57827. ‘A little reckless&#x27;: NHLers on the benefits, drawbacks of beer league hockey</a></li><li style="margin-bottom:5px;"><a href="edmonton-oilers-atop-nhl-standings-after-rare-win-in-buffalo-57826.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57826. Edmonton Oilers atop NHL standings after rare win in Buffalo</a></li><li style="margin-bottom:5px;"><a href="breaking-down-what-connor-mcdavid-needs-to-do-to-catch-gretzky-le-57825.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57825. Breaking down what Connor McDavid needs to do to catch Gretzky, Lemieux or Yzerman&#x27;s best seasons</a></li><li style="margin-bottom:5px;"><a href="industry-news-canadiens-look-for-answers-about-demidovs-health-57824.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57824. Industry News: Canadiens look for answers about Demidov’s health</a></li><li style="margin-bottom:5px;"><a href="raptors-assign-leonard-to-g-league-affiliate-57823.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57823. Raptors assign Leonard to G League affiliate</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-some-sports-are-in-and-others-remain-on-the-bubbl-57822.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57822. Tech Report: Why some sports are in and others remain on the bubble for the 2032 Olympics</a></li><li style="margin-bottom:5px;"><a href="fifa-reveals-netflix-wins-us-broadcast-rights-to-the-2030-2034-me-57821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57821. FIFA reveals Netflix wins US broadcast rights to the 2030, 2034 men&#x27;s World Cups</a></li><li style="margin-bottom:5px;"><a href="ryan-getzlaf-returns-to-world-juniors-over-20-years-later-as-a-co-57820.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57820. Ryan Getzlaf returns to world juniors over 20 years later as a coach</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

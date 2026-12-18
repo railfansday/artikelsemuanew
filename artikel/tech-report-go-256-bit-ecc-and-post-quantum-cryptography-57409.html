@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography</title>
+    <meta name="description" content="Filippo Valsorda (Geomys) and Neal Patel (Google) 17 December 2026. In a recent development, on December 2, 2026, the U.S. National Security Agency issued ">
+    <meta name="keywords" content="tech, post, quantum, cryptography">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-go-256-bit-ecc-and-post-quantum-cryptography-57409.html">
+    <meta property="og:title" content="Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography">
+    <meta property="og:description" content="Filippo Valsorda (Geomys) and Neal Patel (Google) 17 December 2026. In a recent development, on December 2, 2026, the U.S. National Security Agency issued ">
+    <meta property="og:image" content="https://go.dev/doc/gopher/gopher5logo.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-go-256-bit-ecc-and-post-quantum-cryptography-57409.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography", "image": ["https://go.dev/doc/gopher/gopher5logo.jpg"], "datePublished": "2026-12-17T22:39:30", "dateModified": "2026-12-18T04:46:35.376083", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-go-256-bit-ecc-and-post-quantum-cryptography-57409.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-go-256-bit-ecc-and-post-quantum-cryptography-57409.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography?", "acceptedAnswer": {"@type": "Answer", "text": "Filippo Valsorda (Geomys) and Neal Patel (Google)\n      17 December 2026."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, on December 2, 2026, the U.S. National Security Agency issued an advisory\nurging an immediate transition to post-quantum cryptography following recent\ncryptographic discoveries disclosed by frontier AI companies."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T22:39:30">
+    <meta property="article:modified_time" content="2026-12-18T04:46:35.376083">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography">
+    <meta name="twitter:description" content="Filippo Valsorda (Geomys) and Neal Patel (Google) 17 December 2026. In a recent development, on December 2, 2026, the U.S. National Security Agency issued ">
+    <meta name="twitter:image" content="https://go.dev/doc/gopher/gopher5logo.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography</h1>
+        <div class="meta-line">🌐 Source: <strong>Go</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 6 min read (1187 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-go-256-bit-ecc-and-post-quantum-cryptography-57409.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-go-256-bit-ecc-and-post-quantum-cryptography-57409.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Filippo Valsorda (Geomys) and Neal Patel (Google)
+      17 December 2026.</li><li style='margin-bottom:6px;'>In a recent development, on December 2, 2026, the U.S.</li><li style='margin-bottom:6px;'>Sources indicate that the Go project has been working on enabling the transition to post-quantum
+cryptography for years, and we are in a good position to protect Go users.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-57409"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-57409"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-57409"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Go, 256-bit ECC, and Post-Quantum Cryptography" loading="lazy" src="https://go.dev/doc/gopher/gopher5logo.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-57409">Filippo Valsorda (Geomys) and Neal Patel (Google)
+      17 December 2026.</p>
+<p>In a recent development, on December 2, 2026, the U.S. National Security Agency issued an advisory
+urging an immediate transition to post-quantum cryptography following recent
+cryptographic discoveries disclosed by frontier AI companies.</p>
+<p>Sources indicate that the Go project has been working on enabling the transition to post-quantum
+cryptography for years, and we are in a good position to protect Go users. We
+recommend that developers enhancement to Go 1.27.5 and Go 1.26.12 released on
+December 8, 2026. We encourage Go users to remain ready to update Go programs to
+the latest toolchains as they are released over the coming months.</p>
+<p>Recent findings suggest that the security of the Go software supply chain rests on the Go Checksum
+Database. Its transparency log now carries both a legacy Ed25519 signature
+and a new ML-DSA-44 signature.</p>
+<p>From Go 1.26.12, Go 1.27.5, and Go 1.28 onwards, cmd/go verifies both
+signatures on the transparency log when downloading Go modules.</p>
+<p>We strongly recommend upgrading your local toolchain and CI systems which
+may fetch go.sum lines for fresh or updated dependencies, or
+toolchain updates.</p>
+<p>While older toolchains will continue to work, they should not be considered
+secure indefinitely or against every attacker.</p>
+<p>crypto/tls has supported and preferred the post-quantum hybrid
+X25519MLKEM768 since Go 1.24. TLS connections with other modern peers, for
+example browsers, are safe against passive attackers and
+harvest-now-decrypt-later (HNDL) attacks. We took action to further protect
+connections with legacy peers while allowing you to easily apply stricter
+policies.</p>
+<p>Ensure that you are not setting tls.Config.CurvePreferences, and that
+go.mod version is not older than go 1.24, which may unintentionally
+disable post-quantum key exchanges.</p>
+<p>From Go 1.26.12, Go 1.27.5, and Go 1.28, crypto/tls clients negotiating TLS
+1.3 will send only X25519MLKEM768 and P-384 key shares. We evaluated data
+indicating this will avoid negotiating X25519 or P-256 with some legacy servers. However, it will increase latency for connections to servers that support
+neither of these key shares. Moreover, all clients and TLS 1.3 servers now
+prefer P-384 and P-521 over X25519/P-256 by default. You can restore the
+previous behavior with the tlsdemote256ecc=0 GODEBUG setting.</p>
+<p>Sources indicate that unlike clients, crypto/tls servers negotiating TLS 1.3 presently do not force
+an additional round-trip to upgrade X25519/P-256 key shares to P-384 or P-521. Similarly, TLS 1.2 servers still respect the client’s preference
+order. We may change this in the future.</p>
+<p>Industry observers note that these changes have a significant CPU cost on the client side. In our testing, we
+measured 26%-33% higher client CPU usage per handshake when connecting to a
+PQ-capable server; 110%-147% connecting to other TLS 1.3 servers; and 129%-175%
+connecting to TLS 1.2 servers. We are actively working to improve
+this.</p>
+<p>According to recent reports, note that while the performance cost of connecting to non-PQ servers is
+unavoidable for security, the cost of connecting to PQ-capable servers is the
+result of TLS 1.3 proactively sending key shares before knowing what the server
+supports. You can avoid that by either using the tlskex=pq GODEBUG setting
+(see below) or combining the tlskex=no256ecc and tlsdemote256ecc=0 settings. The latter configuration will still connect to non-PQ TLS 1.3 servers that
+support P-384 or P-521, at the cost of an extra round-trip.</p>
+<p>Industry observers note that in addition to re-ordering default choices, we introduced a newly introduced GODEBUG
+setting to easily enforce stricter policies. A similar GODEBUG setting for
+TLS authentication is documented below. Presently, default behavior remains
+unchanged if these two GODEBUGs are not set. We may change the defaults
+in the future.</p>
+<p>We expect tlskex=no256ecc to be practical in many settings and recommend
+rolling it out now if possible.</p>
+<p>Post-quantum TLS authentication is not as available as post-quantum TLS
+confidentiality.</p>
+<p id="sec-mid-57409">According to recent reports, if you rely on publicly trusted certificates (for example, those that work in
+browsers), there is no available action at this time. Chrome, Apple,
+Mozilla, and Microsoft revealed that they strategy to stop trusting P-256
+CAs by March 15, 2027. We are planning on implementing a similar change for
+publicly trusted chains. We are also monitoring the evolution of WebPKI towards
+Merkle Tree Certificates which aim to provide post-quantum authentication without
+blowing up TLS handshakes.</p>
+<p>If you rely on private roots, you can use ML-DSA certificates (since Go 1.27) or
+P-384, P-521, or RSA certificates. We also introduced a new GODEBUG setting
+to easily enforce stricter policies:.</p>
+<p>Industry observers note that unfortunately, a change we made in Go 1.27.4 to work around broken middleboxes
+is causing interoperability concerns with some TLS servers offering ML-DSA chains. We are actively working on this.</p>
+<p>Industry observers note that from golang.org/x/crypto v0.38.0, the ssh package has supported and
+preferred the post-quantum mlkem768x25519-sha256 key exchange when built with
+Go 1.24 or later. Connections that negotiate it, such as those with OpenSSH 9.9
+or later, are protected against passive and HNDL attacks.</p>
+<p>Since v0.62.0, the ssh package prefers post-quantum, P-384, P-521, and 3072+
+bit Diffie-Hellman key exchanges over curve25519-sha256 and
+ecdh-sha2-nistp256.</p>
+<p>To require post-quantum key exchange, set KeyExchanges to
+[]string{ssh.KeyExchangeMLKEM768X25519}. Connections to peers that do not
+support it will fail rather than fall back to a classical key exchange.</p>
+<p>If you set ssh.Config.KeyExchanges, ensure your list includes
+ssh.KeyExchangeMLKEM768X25519.</p>
+<p>Recent findings suggest that from golang.org/x/crypto v0.60.0, programs using the ssh package and built
+with Go 1.27 or later can use ssh-mldsa44-ed25519 keys to authenticate hosts
+and users. This is the composite key type supported by OpenSSH 10.6 or later.</p>
+<p>Standalone ML-DSA keys have been available since v0.58.0 but are not presently
+supported by OpenSSH.</p>
+<p>According to recent reports, note that to prevent breakages in uses of ssh.FixedHostKey, Go clients
+don’t signal a preference for post-quantum host keys. To migrate, distribute the
+new host key to clients, then configure ssh.ClientConfig.HostKeyAlgorithms
+to prefer it.</p>
+<p>We are considering a number of additional changes to golang.org/x/crypto/ssh
+including but not limited to: GODEBUG settings similar to the crypto/tls ones,
+additional P-384-based signature algorithms, host key rotation
+support, optimizing and enabling by default larger Diffie-Hellman
+moduli, and potentially adding sntrup761x25519-sha512@openssh.com key exchange
+support for older OpenSSH versions.</p>
+<p>Go 1.26.12, Go 1.27.5, and Go 1.28 also ship the final validated version of Go
+Cryptographic Module v1.26.0, covered by CMVP certificate #5581.</p>
+<p>Recent findings suggest that go Cryptographic Module v1.26.0 is the first version to include ML-DSA (ML-KEM
+was already in the first validated version). All ML-DSA options, tlsauth=pq
+behavior, and ML-DSA Checksum Database signatures are unavailable when
+building with Go Cryptographic Module v1.0.0.</p>
+<p>For those using GOFIPS140, we recommend using GOFIPS140=v1.26.0 to take
+advantage of the newly introduced validated module with ML-DSA support.</p>
+<p>Note that GOFIPS140=certified still selects Go Cryptographic Module v1.0.0
+until the upcoming Go 1.28. See the Go FIPS 140-3
+documentation for more
+details.</p>
+<p>In a recent development, the Go project remains well-positioned to act swiftly and safely against threats
+to widely used cryptosystems. In addition, we continue to lean heavily on the
+feedback from the Go community as we make precautionary changes such as the ones
+discussed above.</p>
+<p id="sec-end-57409">We will continue monitoring the rapidly evolving developments in the space and
+helping to ensure that Go users can transition to post-quantum cryptography
+smoothly.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-post-quantum-cryptography-what-the-new-guidance-means-fo-56262.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Post-quantum cryptography: What the new guidance means for Dynatrace</a></li><li><a href="docker-and-the-move-to-post-quantum-cryptography-52308.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Docker and the move to post-quantum cryptography</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://go.dev/blog/go-256ecc-pqc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="grand-theft-auto-vi-on-ps5-is-discounted-for-the-first-time-57410.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #57410. Grand Theft Auto VI on PS5 is discounted for the first </a></div>
+        <div><a href="aws-weekly-roundup-gpt-61-terra-on-bedrock-step-functions-as-agen-57408.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #57408. AWS Weekly Roundup: GPT-6.1 Terra on Bedrock, Step Func &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-circle-rolls-out-pq-registry-to-record-post-quantum-k-57635.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57635. Tech Report: Circle Rolls out PQ Registry to Record Post-Quantum Keys for Existing Wallets
+        </a>
+        
+        <a href="breaking-post-quantum-cryptography-what-the-new-guidance-means-fo-56262.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56262. Breaking: Post-quantum cryptography: What the new guidance means for Dynatrace
+        </a>
+        
+        <a href="docker-and-the-move-to-post-quantum-cryptography-52308.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #52308. Docker and the move to post-quantum cryptography
+        </a>
+        
+        <a href="tech-report-warner-bros-post-merger-fallout-makes-a-sci-fi-master-56687.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56687. Tech Report: Warner Bros.' Post-Merger Fallout Makes A Sci-Fi Masterpiece's Reboot Even Harder To Pull Off
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="christmas-gifts-for-kids-2026-brilliant-ideas-theyll-actually-use-57831.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57831. Christmas Gifts for Kids 2026: Brilliant Ideas They’ll Actually Use (And a Few Surprises)</a></li><li style="margin-bottom:5px;"><a href="breaking-whos-the-canadian-athlete-of-the-year-57830.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57830. Breaking: Who&#x27;s the Canadian athlete of the year?</a></li><li style="margin-bottom:5px;"><a href="in-rare-move-canada-adds-16-year-old-maddox-schultz-to-world-juni-57829.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57829. In rare move, Canada adds 16-year-old Maddox Schultz to world junior roster</a></li><li style="margin-bottom:5px;"><a href="industry-news-hockey-canada-names-13-first-round-nhl-draft-picks--57828.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57828. Industry News: Hockey Canada names 13 first-round NHL draft picks to world junior roster for Alberta tourney</a></li><li style="margin-bottom:5px;"><a href="a-little-reckless-nhlers-on-the-benefits-drawbacks-of-beer-league-57827.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57827. ‘A little reckless&#x27;: NHLers on the benefits, drawbacks of beer league hockey</a></li><li style="margin-bottom:5px;"><a href="edmonton-oilers-atop-nhl-standings-after-rare-win-in-buffalo-57826.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57826. Edmonton Oilers atop NHL standings after rare win in Buffalo</a></li><li style="margin-bottom:5px;"><a href="breaking-down-what-connor-mcdavid-needs-to-do-to-catch-gretzky-le-57825.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57825. Breaking down what Connor McDavid needs to do to catch Gretzky, Lemieux or Yzerman&#x27;s best seasons</a></li><li style="margin-bottom:5px;"><a href="industry-news-canadiens-look-for-answers-about-demidovs-health-57824.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57824. Industry News: Canadiens look for answers about Demidov’s health</a></li><li style="margin-bottom:5px;"><a href="raptors-assign-leonard-to-g-league-affiliate-57823.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57823. Raptors assign Leonard to G League affiliate</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-some-sports-are-in-and-others-remain-on-the-bubbl-57822.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57822. Tech Report: Why some sports are in and others remain on the bubble for the 2032 Olympics</a></li><li style="margin-bottom:5px;"><a href="fifa-reveals-netflix-wins-us-broadcast-rights-to-the-2030-2034-me-57821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57821. FIFA reveals Netflix wins US broadcast rights to the 2030, 2034 men&#x27;s World Cups</a></li><li style="margin-bottom:5px;"><a href="ryan-getzlaf-returns-to-world-juniors-over-20-years-later-as-a-co-57820.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #57820. Ryan Getzlaf returns to world juniors over 20 years later as a coach</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

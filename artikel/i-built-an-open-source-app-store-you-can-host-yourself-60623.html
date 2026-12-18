@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I built an open-source app store you can host yourself</title>
+    <meta name="description" content="According to recent reports, every team I've worked with builds small tools for itself: a flashing utility, a config script, a VS Code extension, a desktop">
+    <meta name="keywords" content="built, open, source, store, host, yourself">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/i-built-an-open-source-app-store-you-can-host-yourself-60623.html">
+    <meta property="og:title" content="I built an open-source app store you can host yourself">
+    <meta property="og:description" content="According to recent reports, every team I've worked with builds small tools for itself: a flashing utility, a config script, a VS Code extension, a desktop">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fvineetjk%2Fkofra%2Fmain%2Fdocs%2Fimages%2Fapp-page.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/i-built-an-open-source-app-store-you-can-host-yourself-60623.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I built an open-source app store you can host yourself", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fvineetjk%2Fkofra%2Fmain%2Fdocs%2Fimages%2Fapp-page.png"], "datePublished": "2026-12-18T21:52:04", "dateModified": "2026-12-18T21:53:39.454958", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/i-built-an-open-source-app-store-you-can-host-yourself-60623.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "I built an open-source app store you can host yourself", "item": "https://railfansday.github.io/artikelsemuanew/artikel/i-built-an-open-source-app-store-you-can-host-yourself-60623.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I built an open-source app store you can host yourself?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, every team I've worked with builds small tools for itself: a flashing utility, a config script, a VS Code extension, a desktop app for the test bench. And every time, the same thing happens. The tool goes out as a chat attachment. A week later there's a fixed version in "}}, {"@type": "Question", "name": "What are the key details about I built an open-source app store you can host yourself?", "acceptedAnswer": {"@type": "Answer", "text": "Public app stores don't help, because this software has to stay inside the organisation. So I built Kofra: an app store you run on your own server, for the software your organisation makes and uses. It's MIT licensed, and version 0.6.0 is out now."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T21:52:04">
+    <meta property="article:modified_time" content="2026-12-18T21:53:39.454958">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I built an open-source app store you can host yourself">
+    <meta name="twitter:description" content="According to recent reports, every team I've worked with builds small tools for itself: a flashing utility, a config script, a VS Code extension, a desktop">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fvineetjk%2Fkofra%2Fmain%2Fdocs%2Fimages%2Fapp-page.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I built an open-source app store you can host yourself</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 3 min read (506 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I built an open-source app store you can host yourself%20https://railfansday.github.io/artikelsemuanew/artikel/i-built-an-open-source-app-store-you-can-host-yourself-60623.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I built an open-source app store you can host yourself&url=https://railfansday.github.io/artikelsemuanew/artikel/i-built-an-open-source-app-store-you-can-host-yourself-60623.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, every team I've worked with builds small tools for itself: a flashing utility, a config script, a VS Code extension, a desktop app for the test bench.</li><li style='margin-bottom:6px;'>Public app stores don't help, because this software has to stay inside the organisation.</li><li style='margin-bottom:6px;'>Recent findings suggest that kofra is one server process with a web UI, a REST API and an embedded PostgreSQL.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-60623"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-60623"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-60623"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I built an open-source app store you can host yourself" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fvineetjk%2Fkofra%2Fmain%2Fdocs%2Fimages%2Fapp-page.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-60623">According to recent reports, every team I've worked with builds small tools for itself: a flashing utility, a config script, a VS Code extension, a desktop app for the test bench. And every time, the same thing happens. The tool goes out as a chat attachment. A week later there's a fixed version in an email thread, and an older one still sits in a shared-drive folder. Nobody is sure which file is current, which one is for their machine, or whether it's safe to run.</p>
+<p>Public app stores don't help, because this software has to stay inside the organisation. So I built Kofra: an app store you run on your own server, for the software your organisation makes and uses. It's MIT licensed, and version 0.6.0 is out now.</p>
+<p>Recent findings suggest that kofra is one server process with a web UI, a REST API and an embedded PostgreSQL. Uploaded files are stored on disk (or in any S3-compatible bucket), addressed by their SHA-256, and published versions can't be changed afterwards.</p>
+<p>Industry observers note that on the other side, Kofra reads the visitor's platform from browser client hints, falling back to the user agent, and reads each file's platform from its name (.msi is Windows, _arm64.deb is Linux ARM64) unless the publisher sets it. The download button then offers the match first, with every other build listed underneath.</p>
+<p>An internal store only helps if people trust what's in it, so most of the work went here:.</p>
+<p id="sec-mid-60623">According to recent reports, sign-in is LDAP or Active Directory, OpenID Connect or SAML, with directory groups mapped to roles. Admins get an audit log of sign-ins and changes, and the admin and review screens live in a separate console, so the store stays a store.</p>
+<p>Kofra Desktop started as an Electron app. Its own logic was small, but every download carried a whole copy of Chromium and Node.js. For 0.6.0 I rebuilt it in Rust with Tauri 2: the code that downloads files, checks SHA-256 and starts installers is now Rust, behind a small set of commands the page can call. It also updates itself through your store, not from the internet. The store fetches each new version once and passes it on, so computers without internet access still get updates, and the app checks each patch's signature before installing it.</p>
+<p>It has been revealed that A note on how it was built: I used AI coding tools for a lot of the code. The ideas, the decisions and the testing were mine, and the repository's CI runs tests, type checks, CodeQL and dependency review on every pull request.</p>
+<p>Open the link, name your store, pick a brand colour and create the admin account. To click around with sample apps, clone the repo and run npm ci &amp;&amp; npm run dev:demo.</p>
+<p id="sec-end-60623">If your team shares tools the chat-attachment way, I'd love to know what would make you switch. Challenges, ideas and pull requests are all welcome, and a star helps more people find it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-open-source-ai-tool-compresses-agent-logs-14x-tighter-58631.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Open-source AI tool compresses agent logs 1.4x tighter and 34x faster than top non-AI rival by using a small LLM</a></li><li><a href="tech-report-rea-the-open-source-ai-tool-that-can-reverse-engineer-58566.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: REA: The Open-Source AI Tool That Can Reverse Engineer Almost Anything (2026 Guide)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/vineetjk/i-built-an-open-source-app-store-you-can-host-yourself-2c4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="qcon-ai-ny-2026-when-software-becomes-a-user-identity-and-authori-60624.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #60624. QCon AI NY 2026 - When Software Becomes a User: Identit</a></div>
+        <div><a href="glean-adds-automatic-model-routing-for-claude-code-and-codex-60622.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #60622. Glean Adds Automatic Model Routing for Claude Code and  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-open-source-ai-tool-compresses-agent-logs-14x-tighter-58631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58631. Tech Report: Open-source AI tool compresses agent logs 1.4x tighter and 34x faster than top non-AI rival by using a small LLM
+        </a>
+        
+        <a href="tech-report-rea-the-open-source-ai-tool-that-can-reverse-engineer-58566.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58566. Tech Report: REA: The Open-Source AI Tool That Can Reverse Engineer Almost Anything (2026 Guide)
+        </a>
+        
+        <a href="open-source-30-mb-go-alternative-to-openai-skydive-58168.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58168. Open-source ~30 MB Go alternative to OpenAI Skydive
+        </a>
+        
+        <a href="solutions-architect-lead-open-source-at-openzeppelin-57189.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57189. Solutions Architect Lead, Open Source at OpenZeppelin
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-61345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61345. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-61344.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61344. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="latest-update-taken-out-a-upcoming-mortgage-make-sure-you-dont-ov-61343.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61343. Latest Update: Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-budget-2026-the-key-announcements-for-business--61342.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61342. Industry News: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="tech-report-early-estate-planning-4-reasons-why-peace-of-mind-cou-61341.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61341. Tech Report: Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="brad-jacobs-stays-in-players-cup-playoff-hunt-downs-dunstone-6-4-61340.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61340. Brad Jacobs stays in Players&#x27; Cup playoff hunt, downs Dunstone 6-4</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-61339.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61339. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="guide-your-financial-safety-net-how-to-protect-what-matters-most--61338.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61338. Guide: Your financial safety net: How to protect what matters most to you</a></li><li style="margin-bottom:5px;"><a href="industry-news-ex-concordia-stinger-jessymaude-drapeau-signs-1-yea-61337.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61337. Industry News: Ex-Concordia Stinger Jessymaude Drapeau signs 1-year deal with Montréal Victoire</a></li><li style="margin-bottom:5px;"><a href="equifax-fined-for-giving-unregulated-overseas-firm-access-to-cons-61336.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61336. Equifax fined for giving unregulated overseas firm access to consumer records</a></li><li style="margin-bottom:5px;"><a href="andy-burnhams-ten-year-proposal-has-completely-overlooked-99-of-u-61335.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61335. Andy Burnham’s ten-year proposal has completely overlooked 99% of UK businesses - here’s why</a></li><li style="margin-bottom:5px;"><a href="breaking-pitching-in-working-with-rotary-club-to-raise-money-for--61334.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61334. Breaking: Pitching in: Working with Rotary Club to raise money for a Toronto dance school</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

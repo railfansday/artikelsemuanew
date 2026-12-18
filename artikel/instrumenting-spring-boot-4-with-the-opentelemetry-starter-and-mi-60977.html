@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer</title>
+    <meta name="description" content="Posted on December 17, 2026 by Aditya Reddy, OpenTelemetry Browser SIG Approver. An advisor put it this way. Imagine meeting someone at a bar. The conversa">
+    <meta name="keywords" content="instrumenting, spring, boot, opentelemetry, starter, micrometer">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-mi-60977.html">
+    <meta property="og:title" content="Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer">
+    <meta property="og:description" content="Posted on December 17, 2026 by Aditya Reddy, OpenTelemetry Browser SIG Approver. An advisor put it this way. Imagine meeting someone at a bar. The conversa">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Spring-Boot-4.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-mi-60977.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer", "image": ["https://www.cncf.io/wp-content/uploads/2026/12/Spring-Boot-4.jpg"], "datePublished": "2026-12-17T12:30:00+00:00", "dateModified": "2026-12-18T21:59:41.597869", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-mi-60977.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer", "item": "https://railfansday.github.io/artikelsemuanew/artikel/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-mi-60977.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on December 17, 2026\n\t\tby Aditya Reddy, OpenTelemetry Browser SIG Approver."}}, {"@type": "Question", "name": "What are the key details about Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer?", "acceptedAnswer": {"@type": "Answer", "text": "An advisor put it this way. Imagine meeting someone at a bar. The conversation is flowing, then the app you’re using together stalls on a slow mobile connection. The conversation stops while you wait for the screen. That example made us rethink what we measured."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T12:30:00+00:00">
+    <meta property="article:modified_time" content="2026-12-18T21:59:41.597869">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer">
+    <meta name="twitter:description" content="Posted on December 17, 2026 by Aditya Reddy, OpenTelemetry Browser SIG Approver. An advisor put it this way. Imagine meeting someone at a bar. The conversa">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Spring-Boot-4.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 11 min read (2110 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer%20https://railfansday.github.io/artikelsemuanew/artikel/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-mi-60977.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer&url=https://railfansday.github.io/artikelsemuanew/artikel/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-mi-60977.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on December 17, 2026
+		by Aditya Reddy, OpenTelemetry Browser SIG Approver.</li><li style='margin-bottom:6px;'>The conversation is flowing, then the app you’re using together stalls on a slow mobile connection.</li><li style='margin-bottom:6px;'>While the old and rebuilt stacks ran side by side, I moved latency measurement to the shared gateway so we could compare them from the same point.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-60977"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-60977"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-60977"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/12/Spring-Boot-4.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-60977">Posted on December 17, 2026
+		by Aditya Reddy, OpenTelemetry Browser SIG Approver.</p>
+<p>An advisor put it this way. Imagine meeting someone at a bar. The conversation is flowing, then the app you’re using together stalls on a slow mobile connection. The conversation stops while you wait for the screen. That example made us rethink what we measured.</p>
+<p>While the old and rebuilt stacks ran side by side, I moved latency measurement to the shared gateway so we could compare them from the same point. I added p95 and p99 because a request can succeed and still take long enough to interrupt the conversation.</p>
+<p>I also rewrote the OpenTelemetry Demo’s Recommendation service in Spring Boot 4, replacing its Python implementation.</p>
+<p>Industry observers note that A service can return the right response and still record the wrong metric. A trace can include every expected operation and still lose the parent span that explains why they ran. Neither problem automatically stops a deployment.</p>
+<p>Industry observers note that before opening the build file, clear up the two similar starter names. Spring ships org.springframework.boot:spring-boot-starter-opentelemetry while the OpenTelemetry community maintains io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter. Both export OTLP, but they wire instrumentation and properties differently. Spring covers the trade-offs in its OpenTelemetry integration article.</p>
+<p>It has been revealed that the examples below use Spring’s starter for the Micrometer path, and the public Recommendation service uses the community starter. I keep the two paths separate here because mixing their properties is an easy way to spend an afternoon staring at an empty dashboard.</p>
+<p>In a Spring-managed setup, an application operation belongs naturally in Micrometer Observation. Its handlers can produce metrics and spans from one lifecycle. A custom convention gives the operation a consistent name and determines which attributes become metric dimensions. Micrometer documents these components separately.</p>
+<p>Recent findings suggest that for a financial workflow, I would start with a bounded operation such as planning.calculate. A calculation type with three known values can be a metric tag. A customer identifier cannot. A request-specific identifier, if appropriate to retain at all, belongs in restricted trace data rather than a metric dimension.</p>
+<p>The financial and planning examples in this post are entirely generic. They don’t pertain to code at my employer, any financial product, or any observability product by any vendor. The following convention illustrates such a setup.</p>
+<p>Pass this convention directly to the intended observation. It accepts a generic context for brevity, so it should not be registered as a convention for every observation in an application. A shared production convention should use a specific context type and restrict supportsContext accordingly.</p>
+<p>Industry observers note that direct OpenTelemetry instrumentation still makes sense when a shared library already exposes it or when services across languages need to agree on an exact instrument name and attribute schema. Once you pick that route, owning that contract becomes part of the maintenance cost.</p>
+<p>According to recent reports, avoid wrapping an HTTP controller that Spring already instruments just to see another span. Spring’s observability reference warns that annotating already-instrumented components creates duplicate observations. Add a business operation when it answers a separate question.</p>
+<p>For an existing Boot 4 application whose dependencies are managed by the matching Spring Boot parent or BOM, the observability dependency is:.</p>
+<p>Keep the application’s web or messaging starter. The dependency above supplies the observability pieces, rather than replacing the application’s transport.</p>
+<p>Here is an HTTP OTLP configuration for a Collector reachable as otel-collector on the application’s container network:.</p>
+<p>The trace and metric properties have different prefixes. These names appear in the Boot 4.0 property reference. Full sampling and a ten-second metric step make a local exercise easier to inspect. Choose production values against the traffic volume and the operational question.</p>
+<p>From a host process, replace the container hostname with the actual published address. Inside a container, localhost refers to that container.</p>
+<p>For local inspection, a small Collector configuration can terminate the HTTP OTLP path and print received data:.</p>
+<p>Bind the host’s published port to loopback for this local exercise. Detailed output is useful with synthetic traffic. Use the normal secured Collector and backend configuration for production. The Collector configuration reference explains how components become active through pipelines.</p>
+<p>In a recent development, spring’s path sends Micrometer metrics through OtlpMeterRegistry. It does not route those meters through an OpenTelemetry SdkMeterProvider. Micrometer’s OTLP reference covers the registry’s export interval and temporality. A test attached only to an OpenTelemetry metric reader will therefore miss those Micrometer meters.</p>
+<p>In a recent development, treat the old telemetry as an interface with consumers. Before changing dependencies, pick one successful request and one failed request. Record the operation names, units, expected tags, trace relationships, and the queries that use them.</p>
+<p>For a Boot 3 service already using Micrometer with an OpenTelemetry tracing bridge and an OTLP metrics registry, the dependency consolidation looks like this:.</p>
+<p>This is a schematic dependency diff for that arrangement, not a copy of an employer build. Keep dependencies that are independently required by other code, and inspect the resolved graph after consolidation.</p>
+<p>Industry observers note that boot 4 also reorganized modules and packages. Use the Boot 4 migration guide when moving imports or custom auto-configuration. Updating the parent version does not establish that a hand-written SDK bean still belongs in the application.</p>
+<p id="sec-mid-60977">These are the checks I would put next to the dependency change:.</p>
+<p>Micrometer can transform meter names for each monitoring system. Its naming documentation is a useful reminder that the name in Java is not always the backend query name.</p>
+<p>In a recent development, the public Recommendation service supplies a concrete example. Its demo.recommendation.requests counter increments by the number of recommended products. A response containing five products adds five. The name contains “requests”, though the unit is recommendations. That behavior is visible in the merged service implementation.</p>
+<p>But this means we can’t divide the number of failed requests by demo.recommendation.requests to get the ratio of failed requests. For example, if we have 105 requests, 100 of which are successful responses and 5 of which are failed calls, then if each response returns 5 recommendations, demo.recommendation.requests will increase by 500. Now 5 / 500 is a 1% error rate. But if each successful response returns 2 recommendations, demo.recommendation.requests will increase by 200, and we will have a 2.5% error rate (5 / 200) even though we have the same number of total requests and the same number of failed requests.</p>
+<p>Recent findings suggest that for a new operation, write the measurement sentence before choosing the instrument: “This counts completed calculations”, or “This counts items returned”. Then use a separate request counter if both questions matter.</p>
+<p>For an illustrative planning service, I would begin with completion rate, failure rate, duration distribution, and the saturation of the resource that limits progress. Add queued work and its age if calculations can wait. CPU alone cannot tell you whether a useful result reached the caller.</p>
+<p>Let’s say you have two different versions of a service, and you are testing them with the same client or gateway. The first one returns all of the 100 requests in 100 ms each. The second one returns 90 requests at 100 ms each and 10 requests at two seconds each. The success rate is 100% for both, but the p95 and p99 latency jumps from 100 ms to two seconds.</p>
+<p>According to recent reports, when you are testing your own service, think about what you are measuring and make sure to use the same workload and measure from the same point. When you measure, remember that your tests will include failures and timeouts. Time them from the start to the end of the request lifecycle. Use a metric tag or attribute to represent the response, so that the failed calls don’t just disappear from the latency timer.</p>
+<p>Sources indicate that suppose an operation has four calculation types, three outcomes, and two regions. There are up to 24 combinations before considering instances, instruments, or histogram representation. Add a customer dimension with 100,000 values, and the possible combinations become 2.4 million. These are illustrative upper bounds, not measurements of a deployed system.</p>
+<p>Sources indicate that use stable categories for metric dimensions. Keep raw URLs, customer IDs, request IDs, and unbounded error messages out. If a dimension answers no operational question, remove it before export rather than waiting for a slow dashboard to identify it.</p>
+<p>It has been revealed that high-cardinality trace attributes also need a purpose. Moving an identifier from metrics to traces does not make it appropriate to collect. For the examples here, synthetic values are enough.</p>
+<p>A child span only links up if the parent context is active when it starts, and network calls also need injection on the sending side and extraction on the receiving side. Finding spans from both services in your backend is not enough on its own. You want to see them connected in the same trace with the right parent-child link.</p>
+<p>According to recent reports, with Spring-managed HTTP clients, build from the auto-configured RestClient.Builder, WebClient.Builder, or RestTemplateBuilder. Spring’s tracing reference explains why instantiating a client directly drops automatic propagation, and it also notes the default sampling rate, which catches people off guard when a local test request never reveals up.</p>
+<p>Sources indicate that across thread pools, test the real executor setup. Thread-local context will not hop to a worker thread just because both methods carry Spring annotations.</p>
+<p>The Recommendation service crosses a gRPC boundary, so its interceptor configuration wires OpenTelemetry client and server interceptors through Spring gRPC while its application configuration names the Product Catalog channel. Both pieces are wired explicitly rather than left to starter defaults.</p>
+<p>Start with an observation test. Micrometer’s observation testing module checks lifecycle and attributes. The following independent JUnit example checks the metric handler too. It uses a SimpleMeterRegistry, so it makes no claim about OTLP delivery:.</p>
+<p>It has been revealed that put this class and the convention in the test source set. The example needs micrometer-core, micrometer-observation, and JUnit Jupiter, with versions supplied by the application’s dependency management.</p>
+<p>Recent findings suggest that beyond this unit test, the integration tests of the Recommendation service configure its OpenTelemetry SDK with an InMemoryMetricReader and InMemorySpanExporter. The tests verify the change in the counter after a call. The tests also verify the parent-child relationship of spans during successful calls, and verify the spans generated by the Recommendation service during failures in the catalog. The assertions for spans wait on a condition bounded by time. This is because the server span may complete after the client has received the response.</p>
+<p>According to recent reports, the following three lines are from this public integration test (excluding the span assertions). The counter value is determined from the catalog metric points in the InMemoryMetricReader using the recommendationsCounted() helper method. A single gRPC call with five recommendations returned will cause the counter to increase by five.</p>
+<p>With Spring Boot’s Micrometer metrics integration, you can still use the SimpleMeterRegistry test mentioned above and add an OTLP transport test for testing your Spring Boot auto-configured OtlpMeterRegistry with a local test Collector. You can generate synthetic traffic to your service, wait for one configured publishing interval, and verify that the test Collector received the expected resource, metric name, unit, attributes, and values.</p>
+<p>The Recommendation rewrite was merged in pull request 3966 on October 13, 2026. At merge commit c7b195f4f0a866bd89ceeff3d662df43e2fe69b9, it builds with Spring Boot 4.1.1 and Java 21. The Boot 4.0 property examples above describe the Spring-managed path; they do not claim that the companion service uses those exact properties.</p>
+<p>To inspect a stable companion revision:.</p>
+<p>Follow the Demo’s Docker deployment guide for host requirements and UI access. The pinned service README describes its starter choice. OpenTelemetry recommends the Java agent as the default for Spring applications, with the community starter serving particular constraints described in its starter documentation.</p>
+<p>Sources indicate that if you want to try this yourself, add a second counter that increments once per completed RPC while keeping the existing recommendation counter. Write a test where the response returns fewer than five products so you can watch the two counters diverge, then force a catalog failure and decide which metric should record the failed attempt.</p>
+<p>Even a small exercise like that brings the real design questions out into the open: what unit you are counting, when the lifecycle ends, and how failures show up. Those are the choices worth reviewing before anyone builds the next dashboard.</p>
+<p id="sec-end-60977">Aditya Reddy is a senior software engineer at Northwestern Mutual. He works on production Java, Spring, Node.js, and React systems and serves as an OpenTelemetry Browser SIG Approver and OpenTelemetry Ecosystem Explorer Triager (Communications SIG). He writes about observability and web performance. GitHub profile.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-new-rel-61194.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How we cut Claude Code costs by 71% with OpenTelemetry and New Relic</a></li><li><a href="how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry-57573.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to trace multi-stage AI agent workflows with OpenTelemetry</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="why-network-automation-is-critical-for-mitigating-service-downtim-60978.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #60978. Why network automation is critical for mitigating servi</a></div>
+        <div><a href="latest-update-php-patches-15-more-flaws-but-not-every-server-is-i-60976.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #60976. Latest Update: PHP patches 15 more flaws, but not every &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-we-cut-claude-code-costs-by-71-with-opentelemetry-and-new-rel-61194.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #61194. How we cut Claude Code costs by 71% with OpenTelemetry and New Relic
+        </a>
+        
+        <a href="scouts-erevs-dont-have-a-traditional-starter-heres-what-happens-i-60108.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #60108. Scout's EREVs Don't Have A Traditional Starter. Here's What Happens If The Battery Dies
+        </a>
+        
+        <a href="marathons-getting-a-free-starter-edition-next-year-as-bungie-cont-59981.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #59981. Marathon's getting a free starter edition next year, as Bungie continue trying to make it easier to get your mates into running
+        </a>
+        
+        <a href="latest-update-how-to-keep-expensive-winter-costs-from-following-y-59811.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #59811. Latest Update: How to Keep Expensive Winter Costs From Following You Into Spring
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-61345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61345. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-61344.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61344. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="latest-update-taken-out-a-upcoming-mortgage-make-sure-you-dont-ov-61343.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61343. Latest Update: Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-budget-2026-the-key-announcements-for-business--61342.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61342. Industry News: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="tech-report-early-estate-planning-4-reasons-why-peace-of-mind-cou-61341.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61341. Tech Report: Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="brad-jacobs-stays-in-players-cup-playoff-hunt-downs-dunstone-6-4-61340.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61340. Brad Jacobs stays in Players&#x27; Cup playoff hunt, downs Dunstone 6-4</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-61339.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61339. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="guide-your-financial-safety-net-how-to-protect-what-matters-most--61338.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61338. Guide: Your financial safety net: How to protect what matters most to you</a></li><li style="margin-bottom:5px;"><a href="industry-news-ex-concordia-stinger-jessymaude-drapeau-signs-1-yea-61337.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61337. Industry News: Ex-Concordia Stinger Jessymaude Drapeau signs 1-year deal with Montréal Victoire</a></li><li style="margin-bottom:5px;"><a href="equifax-fined-for-giving-unregulated-overseas-firm-access-to-cons-61336.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61336. Equifax fined for giving unregulated overseas firm access to consumer records</a></li><li style="margin-bottom:5px;"><a href="andy-burnhams-ten-year-proposal-has-completely-overlooked-99-of-u-61335.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61335. Andy Burnham’s ten-year proposal has completely overlooked 99% of UK businesses - here’s why</a></li><li style="margin-bottom:5px;"><a href="breaking-pitching-in-working-with-rotary-club-to-raise-money-for--61334.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61334. Breaking: Pitching in: Working with Rotary Club to raise money for a Toronto dance school</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

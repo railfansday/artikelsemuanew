@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It took me 13 years to build a successor to Excel VBA</title>
+    <meta name="description" content="In a recent development, on December 15, 2013, almost exactly 13 years ago, I made the first commit to an open-source project I called xlwings. Back then, ">
+    <meta name="keywords" content="took, years, build, successor, excel">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/it-took-me-13-years-to-build-a-successor-to-excel-vba-60648.html">
+    <meta property="og:title" content="It took me 13 years to build a successor to Excel VBA">
+    <meta property="og:description" content="In a recent development, on December 15, 2013, almost exactly 13 years ago, I made the first commit to an open-source project I called xlwings. Back then, ">
+    <meta property="og:image" content="https://www.xlwings.org/_astro/landing-page.BWhbOI0O.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/it-took-me-13-years-to-build-a-successor-to-excel-vba-60648.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "It took me 13 years to build a successor to Excel VBA", "image": ["https://www.xlwings.org/_astro/landing-page.BWhbOI0O.png"], "datePublished": "2026-12-18T00:00:00.000Z", "dateModified": "2026-12-18T21:53:43.715588", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/it-took-me-13-years-to-build-a-successor-to-excel-vba-60648.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "It took me 13 years to build a successor to Excel VBA", "item": "https://railfansday.github.io/artikelsemuanew/artikel/it-took-me-13-years-to-build-a-successor-to-excel-vba-60648.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding It took me 13 years to build a successor to Excel VBA?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, on December 15, 2013, almost exactly 13 years ago, I made the first commit to an open-source project I called xlwings. Back then, I was a financial analyst, mainly doing two things with Excel:."}}, {"@type": "Question", "name": "What are the key details about It took me 13 years to build a successor to Excel VBA?", "acceptedAnswer": {"@type": "Answer", "text": "However, combining VBA and MATLAB was hard, and deploying the MATLAB code to other users was a nightmare: everyone needed the bulky MATLAB Runtime installed. This made me look for an open-source language that could do both parts: Excel automation and scientific computing. I picked Python, as it had "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T00:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-18T21:53:43.715588">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="It took me 13 years to build a successor to Excel VBA">
+    <meta name="twitter:description" content="In a recent development, on December 15, 2013, almost exactly 13 years ago, I made the first commit to an open-source project I called xlwings. Back then, ">
+    <meta name="twitter:image" content="https://www.xlwings.org/_astro/landing-page.BWhbOI0O.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>It took me 13 years to build a successor to Excel VBA</h1>
+        <div class="meta-line">🌐 Source: <strong>Xlwings</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 8 min read (1546 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=It took me 13 years to build a successor to Excel VBA%20https://railfansday.github.io/artikelsemuanew/artikel/it-took-me-13-years-to-build-a-successor-to-excel-vba-60648.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=It took me 13 years to build a successor to Excel VBA&url=https://railfansday.github.io/artikelsemuanew/artikel/it-took-me-13-years-to-build-a-successor-to-excel-vba-60648.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, on December 15, 2013, almost exactly 13 years ago, I made the first commit to an open-source project I called xlwings.</li><li style='margin-bottom:6px;'>However, combining VBA and MATLAB was hard, and deploying the MATLAB code to other users was a nightmare: everyone needed the bulky MATLAB Runtime installed.</li><li style='margin-bottom:6px;'>Industry observers note that thirteen years later, I think xlwings Studio (formerly xlwings Lite) finally delivers what I was looking for.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-60648"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-60648"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-60648"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="It took me 13 years to build a successor to Excel VBA" loading="lazy" src="https://www.xlwings.org/_astro/landing-page.BWhbOI0O.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-60648">In a recent development, on December 15, 2013, almost exactly 13 years ago, I made the first commit to an open-source project I called xlwings. Back then, I was a financial analyst, mainly doing two things with Excel:.</p>
+<p>However, combining VBA and MATLAB was hard, and deploying the MATLAB code to other users was a nightmare: everyone needed the bulky MATLAB Runtime installed. This made me look for an open-source language that could do both parts: Excel automation and scientific computing. I picked Python, as it had pywin32 for Excel automation, NumPy for numerical computing, and a young library called pandas for data analysis.</p>
+<p>Industry observers note that thirteen years later, I think xlwings Studio (formerly xlwings Lite) finally delivers what I was looking for. One reason it took so long was that I first had to understand that replacing VBA meant more than switching to Python.</p>
+<p>According to recent reports, if you’d rather try it than read about it, install xlwings Studio for free from Microsoft Marketplace. Otherwise, let’s start with what I was trying to replace.</p>
+<p>It has been revealed that the VBA language has barely changed since Excel 2000, yet it’s still hugely popular. It took off for four reasons:.</p>
+<p>VBA has one severe concern, though: it isn’t secure because it has access to your whole computer. A single user could infect an entire tech giant with malware just by opening a spreadsheet, which is why Microsoft now blocks macros in files from the internet by default. VBA still works, but it doesn’t run in Excel on the web, so Microsoft started looking for an alternative.</p>
+<p>Over the years, Microsoft added other ways to program Excel: Power Query for data preparation, Office.js for add-ins, Office Scripts for automation, and Python in Excel to work more efficiently with data. However, each of these tools lacks at least one of VBA’s four strengths:.</p>
+<p>Each of these tools has its place, but even a simple workflow that spans file access, data analysis and workbook automation forces Excel people to combine several of them.</p>
+<p>xlwings 0.1.0 came out on March 19, 2014. On Windows, it talked to Excel via COM, and macOS support followed via AppleScript. xlwings let you read and write Excel ranges from Python with syntax close to VBA’s, e.g., sheet["A1"].value = 1 instead of sheet.Range("A1").Value = 1. A VBA function called RunPython let you call a Python script from Excel. Later came custom functions and a VBA-based Excel add-in.</p>
+<p>According to recent reports, for a single developer working on their own machine, this worked well, and it still does: classic xlwings remains useful when you want Excel connected to a full local Python environment. The trouble starts when you give your workbook to someone else. They need Python, the right packages in the right versions, and the Python code, which lives in a separate file. That’s manageable for a team of four sitting at the same desk, but beyond that it promptly gets painful. On top of that, IT departments increasingly don’t want end consumers to have a full Python installation, and some block VBA entirely for security reasons. In these environments, classic xlwings isn’t an option.</p>
+<p>According to recent reports, so in 2022, I moved Python to the server. xlwings Server lets you build an Office.js add-in that runs your Python code on your own server. Office.js add-ins are web apps that Excel loads from a web server and displays in a task pane. They run in a browser that’s built into Excel (WebView2 on Windows, WKWebView on macOS). With Excel on the web, they simply run in the same browser as Excel itself.</p>
+<p>It has been revealed that this solved the distribution problem: consumers share one Python environment, and updating the server updates the code for everyone. It also comes with single sign-on (SSO), so there are no credentials on the user’s machine or in the workbook.</p>
+<p>Industry observers note that essentially, xlwings Server is Office.js with Python instead of JavaScript. That works well for centrally managed applications or when you don’t want customers to see the source code, but it doesn’t feel like VBA. Analysts and engineers who can’t install Python locally have to push every change to the server and wait for it to deploy before they can test it. And since the code and its packages don’t travel with the workbook, an old workbook can break when the server’s packages are updated. Keeping workbooks on different package versions would mean running and maintaining a separate deployment for each, which is too complex for most companies. So I looked further.</p>
+<p>Industry observers note that to make the VBA experience possible, I had to wait for a upcoming technology called WebAssembly (Wasm), which arrived in browsers in 2017. It lets browsers run code written in languages other than JavaScript, including Python. Since Office.js add-ins run in a browser, this was exactly what I needed.</p>
+<p>xlwings Server is already an Office.js add-in, so I could reuse most of its client side and replace the server with Pyodide, a Python distribution for Wasm that runs inside the add-in. Pyodide supports most scientific packages, such as NumPy, pandas and Matplotlib. It’s still young, but it already does serious work: Cloudflare, for example, runs its Python Workers on it. Now Python runs inside Excel instead of on a server. I released it as xlwings Studio (then called xlwings Lite) in March 2025 via Microsoft Marketplace, Excel’s add-in store. After a break to work on the second edition of my book Python for Excel, I spent most of 2026 making it as close to VBA as possible, so that it checks all four boxes.</p>
+<p id="sec-mid-60648">Let’s see how xlwings Studio is doing in the above table:.</p>
+<p>Here’s what a script, a custom function and an event handler look like:.</p>
+<p>However, I didn’t just want to match VBA’s capabilities: I wanted to give VBA owners an upgrade.</p>
+<p>If you’ve used the VBA editor, a lot will look familiar:.</p>
+<p>It has been revealed that to get a job done, AI agents in Excel, such as Microsoft’s Copilot, have to work across the disconnected tools from the table above, for example Power Query to get the data, Python in Excel to analyze it, and Office Scripts to automate the workbook. Wingman doesn’t have this problem because everything is Python, from querying data on S3 with DuckDB to creating a PowerPoint presentation with python-pptx.</p>
+<p>Also, as of today, Copilot can’t even create an Office Script: it can only print the code in the chat, so you have to copy it into the Code Editor yourself. Wingman can do everything in xlwings Studio that you’d do manually, from creating fresh modules and writing code to installing packages and running your tests.</p>
+<p>Industry observers note that wingman writes reusable Python code: scripts, custom functions and notebooks that are saved in your workbook. You can read the code, rerun it without using AI tokens, and share it with the workbook.</p>
+<p>According to recent reports, it also processes large datasets and whole folders of files locally in xlwings Studio, without uploading every file to the AI model. And if your data can’t leave the organization, you can connect it to a self-hosted LLM. To see it in action, watch the Wingman demo.</p>
+<p>Building Wingman also demonstrated me that the xlwings API wasn’t good enough. An agent can only do what its API lets it do, and to compete with tools like Claude for Excel, which write Office.js code directly, Wingman needed much more of Excel’s object model. So I’ve added a whole bunch of features that were on the xlwings issue tracker for a decade: PivotTables, conditional formatting, data validation, borders, and many more. Since they’re part of xlwings, they also work with classic xlwings on Windows and macOS.</p>
+<p>However, Excel’s object model is huge, and I couldn’t possibly implement everything in a nice API. So for whatever xlwings doesn’t cover yet, xlwings Studio gives you access to the full Office.js Excel API from Python:.</p>
+<p>The Office.js API is ugly as hell, but that isn’t a big deal anymore when AI writes the code: Wingman knows it well and only falls back to it when the native xlwings API doesn’t cover a feature. This means that Wingman can do anything in your workbook that Claude for Excel can do, since both have access to the same API.</p>
+<p>Running Python in the browser comes with trade-offs:.</p>
+<p>A word on licensing: the xlwings library is open source under the BSD 3-clause license. xlwings Studio itself is closed source, but it’s free from Microsoft Marketplace for both private and business use. Only the self-hosted version requires a paid blueprint. And since Wingman uses your own API key, you pay your AI provider directly.</p>
+<p>Thirteen years ago, I thought replacing VBA meant switching to Python. It turned out I also had to keep what made VBA great: nothing to install, the code in the workbook, one language for everything and an easy start. And I was convinced that you’d always need a local Python installation. I was wrong; it just took a while for the technology to catch up.</p>
+<p id="sec-end-60648">Install xlwings Studio for free and let me know what you think in the comments below.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cyberpocalypse-build-a-fortress-61284.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Cyberpocalypse? Build A Fortress</a></li><li><a href="latest-update-most-of-the-world-isnt-using-ai-yetheres-how-to-bui-61233.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Most Of The World Isn&#x27;t Using AI Yet—Here&#x27;s How To Build Your Lead Now</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.xlwings.org/blog/it-took-me-13-years-to-build-a-vba-successor" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="what-we-shipped-on-docker-hub-in-2026-60649.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #60649. What we shipped on Docker Hub in 2026</a></div>
+        <div><a href="breaking-rust-anything-automates-incremental-rust-migrations-usin-60647.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #60647. Breaking: Rust Anything Automates Incremental Rust Migr &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="luigi-mangione-sentenced-to-more-than-35-years-in-prison-in-killi-61286.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #61286. Luigi Mangione sentenced to more than 35 years in prison in killing of UnitedHealthcare CEO
+        </a>
+        
+        <a href="cyberpocalypse-build-a-fortress-61284.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #61284. Cyberpocalypse? Build A Fortress
+        </a>
+        
+        <a href="latest-update-most-of-the-world-isnt-using-ai-yetheres-how-to-bui-61233.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #61233. Latest Update: Most Of The World Isn't Using AI Yet—Here's How To Build Your Lead Now
+        </a>
+        
+        <a href="what-it-took-to-be-warren-buffett-61205.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #61205. What it Took to Be Warren Buffett
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-61345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61345. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-61344.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61344. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="latest-update-taken-out-a-upcoming-mortgage-make-sure-you-dont-ov-61343.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61343. Latest Update: Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-budget-2026-the-key-announcements-for-business--61342.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61342. Industry News: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="tech-report-early-estate-planning-4-reasons-why-peace-of-mind-cou-61341.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61341. Tech Report: Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="brad-jacobs-stays-in-players-cup-playoff-hunt-downs-dunstone-6-4-61340.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61340. Brad Jacobs stays in Players&#x27; Cup playoff hunt, downs Dunstone 6-4</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-61339.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61339. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="guide-your-financial-safety-net-how-to-protect-what-matters-most--61338.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61338. Guide: Your financial safety net: How to protect what matters most to you</a></li><li style="margin-bottom:5px;"><a href="industry-news-ex-concordia-stinger-jessymaude-drapeau-signs-1-yea-61337.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61337. Industry News: Ex-Concordia Stinger Jessymaude Drapeau signs 1-year deal with Montréal Victoire</a></li><li style="margin-bottom:5px;"><a href="equifax-fined-for-giving-unregulated-overseas-firm-access-to-cons-61336.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61336. Equifax fined for giving unregulated overseas firm access to consumer records</a></li><li style="margin-bottom:5px;"><a href="andy-burnhams-ten-year-proposal-has-completely-overlooked-99-of-u-61335.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61335. Andy Burnham’s ten-year proposal has completely overlooked 99% of UK businesses - here’s why</a></li><li style="margin-bottom:5px;"><a href="breaking-pitching-in-working-with-rotary-club-to-raise-money-for--61334.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61334. Breaking: Pitching in: Working with Rotary Club to raise money for a Toronto dance school</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

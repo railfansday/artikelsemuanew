@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Using Lakebase to make Lakebase more reliable</title>
+    <meta name="description" content="Industry observers note that increasingly, code is written by factories of agents that run autonomously. When shipping speeds up, the rest of the software ">
+    <meta name="keywords" content="tech, using, lakebase, make, reliable">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-using-lakebase-to-make-lakebase-more-reliable-61167.html">
+    <meta property="og:title" content="Tech Report: Using Lakebase to make Lakebase more reliable">
+    <meta property="og:description" content="Industry observers note that increasingly, code is written by factories of agents that run autonomously. When shipping speeds up, the rest of the software ">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/2026-12/reliability-factory.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/tech-report-using-lakebase-to-make-lakebase-more-reliable-61167.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Using Lakebase to make Lakebase more reliable", "image": ["https://www.databricks.com/sites/default/files/2026-12/reliability-factory.png"], "datePublished": "Fri, 12/18/2026 - 14:21", "dateModified": "2026-12-18T22:03:24.018144", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-using-lakebase-to-make-lakebase-more-reliable-61167.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Using Lakebase to make Lakebase more reliable", "item": "https://railfansday.github.io/artikelsemuanew/artikel/tech-report-using-lakebase-to-make-lakebase-more-reliable-61167.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Using Lakebase to make Lakebase more reliable?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that increasingly, code is written by factories of agents that run autonomously. When shipping speeds up, the rest of the software lifecycle has to keep pace, including reliability. If finding and fixing problems still depends on an engineer digging through logs, it becomes t"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Using Lakebase to make Lakebase more reliable?", "acceptedAnswer": {"@type": "Answer", "text": "We felt that pressure on Lakebase. Big incidents already had a fast path: when error rates spike, engineers get paged and fix the problem right away. The harder part was everything below that alerting threshold, the smaller failures that never page anyone but still add up to our reliability problems"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Fri, 12/18/2026 - 14:21">
+    <meta property="article:modified_time" content="2026-12-18T22:03:24.018144">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Using Lakebase to make Lakebase more reliable">
+    <meta name="twitter:description" content="Industry observers note that increasingly, code is written by factories of agents that run autonomously. When shipping speeds up, the rest of the software ">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/2026-12/reliability-factory.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Using Lakebase to make Lakebase more reliable</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Fri, 12/18 &bull; ⏱️ 12 min read (2327 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Using Lakebase to make Lakebase more reliable%20https://railfansday.github.io/artikelsemuanew/artikel/tech-report-using-lakebase-to-make-lakebase-more-reliable-61167.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Using Lakebase to make Lakebase more reliable&url=https://railfansday.github.io/artikelsemuanew/artikel/tech-report-using-lakebase-to-make-lakebase-more-reliable-61167.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that increasingly, code is written by factories of agents that run autonomously.</li><li style='margin-bottom:6px;'>Big incidents already had a fast path: when error rates spike, engineers get paged and fix the problem right away.</li><li style='margin-bottom:6px;'>Those were triaged automatically into a weekly report, and engineers then investigated them with the help of AI agents.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-61167"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-61167"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-61167"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Using Lakebase to make Lakebase more reliable" loading="lazy" src="https://www.databricks.com/sites/default/files/2026-12/reliability-factory.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-61167">Industry observers note that increasingly, code is written by factories of agents that run autonomously. When shipping speeds up, the rest of the software lifecycle has to keep pace, including reliability. If finding and fixing problems still depends on an engineer digging through logs, it becomes the bottleneck. We wanted the opposite: a system that does the investigating so engineers have less to investigate.</p>
+<p>We felt that pressure on Lakebase. Big incidents already had a fast path: when error rates spike, engineers get paged and fix the problem right away. The harder part was everything below that alerting threshold, the smaller failures that never page anyone but still add up to our reliability problems.</p>
+<p>Those were triaged automatically into a weekly report, and engineers then investigated them with the help of AI agents. But every investigation meant prompting an agent by hand, which took a lot of engineering time. Nothing one investigation learned carried over to the next, and there was no single view of which problems mattered most. Left to themselves, the agents also tended to grab the first error they found and write an explanation that sounded right but fell apart when we checked.</p>
+<p>Recent findings suggest that so we built a software factory to improve our reliability, which we call SLAyer. It finds availability dips on its own, investigates them with agents that check each other's work, and opens tested pull requests when the evidence supports a fix. We also designed it to get better as it goes: every dip that the factory investigates teaches it something for the next one. That makes it less of a pipeline and more of a flywheel.</p>
+<p>Before we built the factory, we'd already defined per-endpoint connection availability indicators against our 99.99% target, put them on a dashboard, and wired dips into our weekly service health review. We'd triage a dip, file a ticket for the owning team, and check the same indicator after a fix went out. That loop surfaced failures we'd missed, including system failures we'd been counting as user errors and single-database outages hidden by regional averages. The report made it easier to find something worth fixing, but an engineer still had to figure out what happened.</p>
+<p>When we planned the factory, we mapped out six stages of reliability automation:.</p>
+<p>Our weekly loop was stage 3. SLAyer works at stages 4 and 5 today, for Lakebase Postgres on both Databricks and Neon, each with its own data sources and runbooks.</p>
+<p>We built the factory to take on the investigation and, where the evidence supports it, put a tested change in front of the team. Each dip becomes a case: a record in Postgres that holds everything the factory and our engineers learn about it. That turned our weekly loop into a reliability flywheel: the same availability data picks the dips to investigate and tells us whether a fix worked.</p>
+<p>What keeps the flywheel speeding up is that every case teaches the factory something. A case can leave behind a better runbook for the next investigation. Recurring failures get their own shortcut: one bad node pool can cause 20 or more dips over a few days, and investigating each one from scratch rediscovers the same answer. So when three or more cases end up under the same root cause with no reviewer rejections, an agent we call the Librarian turns that cause into a signature: a few conditions checked by code, plus up to six evidence-backed checks. A latest dip that passes every check goes straight to an engineer for review. A dip that fails any check gets a full investigation. And if an matter we marked fixed comes back, its case jumps to the front of the queue.</p>
+<p>Recent findings suggest that we also wanted the factory to find its own work. It runs on a schedule, decides which failures to investigate next and, where it can, proposes a fix for the underlying cause. When an engineer rejects a finding, a later run picks the case back up with their feedback.</p>
+<p>According to recent reports, we wanted the work to outlive the agents that did it, too. Long-running agents in a chat session, or in a cron script with local files, break in predictable ways: sessions die mid-run, agents lose track of state, retries duplicate work, and prompt rules get ignored under pressure. The query results, the ruled-out hypotheses and the test runs have to be there for the next run, the next reviewer and the next fix.</p>
+<p>According to recent reports, finally, we wanted code, not agents, to own the rules. Agents get bounded reasoning steps, and the only way they can write to the factory's state is through a CLI that validates every write:.</p>
+<p>Reading settled telemetry and grouping it into dips.</p>
+<p>Working out what caused each dip.</p>
+<p>Budgets: rounds, cases in flight, query sizes, open PRs per team.</p>
+<p>Choosing which queries, logs and code to look at next.</p>
+<p>Running queries and storing every result as evidence.</p>
+<p>Writing hypotheses with a testable prediction.</p>
+<p>Checking that a dip's minutes add up, and setting each cause's confidence.</p>
+<p>Challenging hypotheses and writing plain-language summaries.</p>
+<p>Running tests, recording results and enforcing diff limits.</p>
+<p>Writing the fix, the regression test and the PR summary.</p>
+<p>Because all durable state lives in Postgres, and the CLI rebuilds its view from the database on every command, sessions and workers are disposable. If one crashes, the next hourly tick reclaims its work from the database and carries on without losing history.</p>
+<p>Every hour, a scheduled orchestrator calls a Python CLI to read settled telemetry from Lakehouse, our data warehouse, and file each dip as a case in Lakebase Postgres. ("Settled" means the rows have stopped arriving; more on that below.) The orchestrator hands cases to the investigation agents; the CLI records their queries, predictions and results. An agent can write up a cause, for example, but the CLI computes its confidence score from the recorded checks.</p>
+<p>The warehouse tells us which endpoints lost connectivity, and Lakebase Postgres tells us who's working on each case and what they've found. It's all ordinary Postgres, and it does five jobs:.</p>
+<p>Engineers review the factory's work in a small FastAPI app, deployed as a Databricks App on top of the same database. Running it this way gives us:.</p>
+<p>To illustrate how things work, let’s follow what happens to a single dip, from the moment it highlights up in the telemetry to the pull request that fixes it.</p>
+<p>Recent findings suggest that first, the factory has to decide what counts as downtime. Counting failed connection attempts gives too much weight to one unlucky database, because a client that loses its connection might retry dozens of times. A regional success rate has the opposite problem: one database that's completely down barely moves the average.</p>
+<p id="sec-mid-61167">So the factory counts bad endpoint-minutes. A bad endpoint-minute is a minute in which a database endpoint saw at least one system error and no successful connection. Each endpoint counts once per minute, however many times its clients retried. A cluster of bad endpoint-minutes in the same region is a dip, and one dip can have several causes.</p>
+<p>The factory doesn't accept an explanation unless it comes with a check that could prove it wrong. Here's what that looks like:.</p>
+<p>In a recent development, say a dip includes computes that were slow to start, and one of them is a large compute that sat waiting for a machine. One hypothesis: it asked for more capacity than the warm pool, the spare capacity kept ready for new computes, had available. If that's true, the slow starts should show requests bigger than the pool could supply, followed by a wait for a machine. Starts that succeeded in the same region and time window act as a control: if they asked for the same capacity and started normally, the hypothesis is wrong or incomplete. An incident that overlaps the dip is a good lead, but overlapping timestamps alone don't show which endpoints it affected.</p>
+<p>Five agents work each case, each with one job:.</p>
+<p>Then code takes over. It drops any hypothesis whose prediction failed and gives the rest a confidence score, based on the checks, any objections still open and whether the investigator looked for a counterexample. Code also checks that the minutes add up: together, the causes have to account for every bad endpoint-minute in the dip. If they explain 20 of 60 minutes, the other 40 still need an account, even if it's just "unexplained.".</p>
+<p>Service owners review causes in the Databricks App. Each cause highlights a one-line summary, a plain-language chain of whys, the confidence level, and links to the exact dashboard panel and time window. Code builds those links from a verified catalog, so agents can't invent broken URLs. Reviewers don't see the agents' back-and-forth: reading a debate makes people judge the debate instead of the failure.</p>
+<p>For each cause, a reviewer can do one of three things:.</p>
+<p>Recent findings suggest that every verdict feeds back into the factory. After each review, the Librarian updates the relevant runbook, so the next investigation starts from what this one learned.</p>
+<p>Not every cause gets a fix. A cause qualifies if it's explained, no reviewer has rejected it, and it caused more than 5 bad endpoint-minutes in the past week. The factory then hands it to a fix worker, which gets its own isolated environment with clean copies of our repositories. Up to three workers run at once, and no team has more than three open factory PRs at a time, so reviewers don't get flooded.</p>
+<p>Every worker follows the same four rules:.</p>
+<p>It has been revealed that after a PR opens, later hourly runs watch it for review comments, CI failures and merge conflicts. They can send the worker back up to three times before flagging the PR for its owner. An engineer approves every merge. Rolling changes out automatically, watching the original failure signal and rolling back on a regression are future work.</p>
+<p>We track eight KPIs on the factory health page in our Databricks App:.</p>
+<p>These KPIs help us identify potential factory improvement opportunities.</p>
+<p>Running SLAyer against production taught us a few things we didn't plan for:.</p>
+<p>Four changes brought costs under control:.</p>
+<p>Coding agents built most of our first review app, and it demonstrated. Pages were walls of text full of agent jargon, with six generic dashboard links on every cause that reviewers rarely clicked. We redesigned it around real user journeys:.</p>
+<p>Agents can only find what your telemetry records. When the investigator can't find evidence for a cause, it doesn't guess. It has to list every telemetry source it checked and name the signal that would have answered the question. Over time, those dead ends added up to a concrete list of observability gaps for us to close, such as more detailed error codes from our proxy and Kubernetes events we could query from the warehouse.</p>
+<p>The same goes for the factory's next step. Going from agents that propose fixes to agents that ship them safely on their own (stage 6) depends on infrastructure outside the agents: feature flags we can flip at runtime, progressive rollouts that watch health signals, and isolated environments for reproducing bugs.</p>
+<p>It has been revealed that we’re designing a way to track each root cause from the first dip through rollout. Service owners could confirm the cause, prioritize the fix, and see which regions have it. If the failure recurs, SLAyer could automatically reopen the concern.</p>
+<p>We’re making our factory multi-tenant so teams can bring their own service level indicators (SLIs) and reuse those parts of the factory without turning on code changes.</p>
+<p>In a recent development, we’re also working toward stage 6, where agents can merge, deploy, and verify fixes on their own. For example, an agent could use a feature flag to roll out a fix to a few endpoints, check whether the error rate drops, and automatically roll it back if it worsens.</p>
+<p>Sources indicate that building SLAyer taught us a lot about getting real work out of agents. Here's what we'd tell a team starting today:.</p>
+<p>It has been revealed that if 20 investigations point to the same root cause, ask the service owner to review it once. Limit how many pull requests you send each team at a time. Every time the factory stops for a person, ask whether it really needs their judgment. If it does, say exactly what you need them to decide.</p>
+<p>Agents should only be able to write state through a CLI that validates every write. Code, not agents, should enforce budgets, state changes, test runs, size limits on changes and confidence scores. And make "no, and here's why" a valid answer.</p>
+<p>Industry observers note that ask a model to investigate the same failure twice and you can get two plausible answers. Have the investigator make a prediction, ask a skeptic to look for a counterexample and let the investigator revise its explanation.</p>
+<p>In a recent development, confirmed causes, rejections and reassignments should update the runbooks and signatures in your database. That's what makes a factory cheaper and more accurate over time.</p>
+<p>Where did the factory get stuck? Which failures did it spend time investigating all over again? Each day, we ask an agent to review SLAyer’s metrics, failed runs, blockers and past recommendations. It can suggest up to three changes. For each one, it has to show the evidence, explain what would improve and spell out the trade-off.</p>
+<p>A factory needs two things: a transactional database that disposable workers can come and go from, and a thin app where people make decisions. Lakebase Postgres gives you the first, and with scale to zero, every factory can have its own database without paying for idle time. Databricks Apps gives you the second, with sign-in and database credentials handled for you.</p>
+<p id="sec-end-61167">To get started, follow the tutorial for connecting a Databricks App to Lakebase.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-open-source-ai-tool-compresses-agent-logs-14x-tighter-58631.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Open-source AI tool compresses agent logs 1.4x tighter and 34x faster than top non-AI rival by using a small LLM</a></li><li><a href="tech-report-why-designers-always-avoid-using-this-paint-color-in--58346.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Why Designers Always Avoid Using THIS Paint Color in Historic Homes—and What They Use Instead</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="the-databricks-decisions-api-is-now-generally-available-28x-faste-61168.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #61168. The Databricks Decisions API is now generally available</a></div>
+        <div><a href="how-pc-insurers-can-make-ai-supported-decisions-pay-off-61166.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #61166. How P&amp;C insurers can make AI-supported decisions pay of &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-i-have-an-extremely-long-car-commute-this-is-the-gear-60350.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #60350. Tech Report: I Have an Extremely Long Car Commute. This Is the Gear I’ve Chosen to Make It Comfortable and Safe.
+        </a>
+        
+        <a href="tech-report-open-source-ai-tool-compresses-agent-logs-14x-tighter-58631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58631. Tech Report: Open-source AI tool compresses agent logs 1.4x tighter and 34x faster than top non-AI rival by using a small LLM
+        </a>
+        
+        <a href="tech-report-why-designers-always-avoid-using-this-paint-color-in--58346.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58346. Tech Report: Why Designers Always Avoid Using THIS Paint Color in Historic Homes—and What They Use Instead
+        </a>
+        
+        <a href="tech-report-stop-wrestling-bikes-into-your-car-these-10-editor-te-57265.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #57265. Tech Report: Stop Wrestling Bikes Into Your Car. These 10 Editor-Tested Hitch Racks Make Hauling Easier and More Secure
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-your-health-deserves-as-much-investment-and-attention-as-your-61345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61345. Why your health deserves as much investment and attention as your finances</a></li><li style="margin-bottom:5px;"><a href="financial-independence-v-retirement-whats-the-difference-61344.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61344. Financial independence v retirement: What’s the difference?</a></li><li style="margin-bottom:5px;"><a href="latest-update-taken-out-a-upcoming-mortgage-make-sure-you-dont-ov-61343.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61343. Latest Update: Taken out a upcoming mortgage? Make sure you don’t overlook this vital step</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-budget-2026-the-key-announcements-for-business--61342.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61342. Industry News: The Budget 2026: The key announcements for business owners</a></li><li style="margin-bottom:5px;"><a href="tech-report-early-estate-planning-4-reasons-why-peace-of-mind-cou-61341.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61341. Tech Report: Early estate planning: 4 reasons why peace of mind could be the greatest gift to your family</a></li><li style="margin-bottom:5px;"><a href="brad-jacobs-stays-in-players-cup-playoff-hunt-downs-dunstone-6-4-61340.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61340. Brad Jacobs stays in Players&#x27; Cup playoff hunt, downs Dunstone 6-4</a></li><li style="margin-bottom:5px;"><a href="4-common-esg-investment-myths-and-the-truth-behind-them-61339.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61339. 4 common ESG investment myths and the truth behind them</a></li><li style="margin-bottom:5px;"><a href="guide-your-financial-safety-net-how-to-protect-what-matters-most--61338.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61338. Guide: Your financial safety net: How to protect what matters most to you</a></li><li style="margin-bottom:5px;"><a href="industry-news-ex-concordia-stinger-jessymaude-drapeau-signs-1-yea-61337.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61337. Industry News: Ex-Concordia Stinger Jessymaude Drapeau signs 1-year deal with Montréal Victoire</a></li><li style="margin-bottom:5px;"><a href="equifax-fined-for-giving-unregulated-overseas-firm-access-to-cons-61336.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61336. Equifax fined for giving unregulated overseas firm access to consumer records</a></li><li style="margin-bottom:5px;"><a href="andy-burnhams-ten-year-proposal-has-completely-overlooked-99-of-u-61335.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61335. Andy Burnham’s ten-year proposal has completely overlooked 99% of UK businesses - here’s why</a></li><li style="margin-bottom:5px;"><a href="breaking-pitching-in-working-with-rotary-club-to-raise-money-for--61334.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #61334. Breaking: Pitching in: Working with Rotary Club to raise money for a Toronto dance school</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

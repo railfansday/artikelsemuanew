@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding segmentation and text-free pointing to vLLM for Molmo 3</title>
+    <meta name="description" content="📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin. According to recent reports, A few weeks ago we released Molmo 3, an enhancement to the Molmo 2 vision-l">
+    <meta name="keywords" content="adding, segmentation, text, free, pointing, vllm">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-3-62235.html">
+    <meta property="og:title" content="Adding segmentation and text-free pointing to vLLM for Molmo 3">
+    <meta property="og:description" content="📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin. According to recent reports, A few weeks ago we released Molmo 3, an enhancement to the Molmo 2 vision-l">
+    <meta property="og:image" content="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-3-62235.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Adding segmentation and text-free pointing to vLLM for Molmo 3", "image": ["https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png"], "datePublished": "2026-12-17T19:24:18", "dateModified": "2026-12-19T04:40:05.260775", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-3-62235.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Adding segmentation and text-free pointing to vLLM for Molmo 3", "item": "https://railfansday.github.io/artikelsemuanew/artikel/adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-3-62235.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Adding segmentation and text-free pointing to vLLM for Molmo 3?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, A few weeks ago we released Molmo 3, an enhancement to the Molmo 2 vision-language model (VLM) that supports many fresh 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads"}}, {"@type": "Question", "name": "What are the key details about Adding segmentation and text-free pointing to vLLM for Molmo 3?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that I will leave the details of Molmo 3 to the original post and the tech report. Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kin"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T19:24:18">
+    <meta property="article:modified_time" content="2026-12-19T04:40:05.260775">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Adding segmentation and text-free pointing to vLLM for Molmo 3">
+    <meta name="twitter:description" content="📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin. According to recent reports, A few weeks ago we released Molmo 3, an enhancement to the Molmo 2 vision-l">
+    <meta name="twitter:image" content="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Adding segmentation and text-free pointing to vLLM for Molmo 3</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 11 min read (2166 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Adding segmentation and text-free pointing to vLLM for Molmo 3%20https://railfansday.github.io/artikelsemuanew/artikel/adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-3-62235.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Adding segmentation and text-free pointing to vLLM for Molmo 3&url=https://railfansday.github.io/artikelsemuanew/artikel/adding-segmentation-and-text-free-pointing-to-vllm-for-molmo-3-62235.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, A few weeks ago we released Molmo 3, an enhancement to the Molmo 2 vision-language model (VLM) that supports many fresh 3D and grounding tasks.</li><li style='margin-bottom:6px;'>It has been revealed that I will leave the details of Molmo 3 to the original post and the tech report.</li><li style='margin-bottom:6px;'>First, a quick overview of Molmo 3 and how the pointing and segmentation heads work.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62235"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62235"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62235"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Adding segmentation and text-free pointing to vLLM for Molmo 3" loading="lazy" src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62235">📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin.</p>
+<p>According to recent reports, A few weeks ago we released Molmo 3, an enhancement to the Molmo 2 vision-language model (VLM) that supports many fresh 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks.</p>
+<p>It has been revealed that I will leave the details of Molmo 3 to the original post and the tech report. Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline. I will also discuss my experience coding the project and the more general problem of how code infrastructure affects AI model design.</p>
+<p>First, a quick overview of Molmo 3 and how the pointing and segmentation heads work.</p>
+<p>A flow schematic using Molmo 2 as an example.</p>
+<p>Molmo 3 follows a pretty standard VLM approach that combines a language model, a vision transformer (ViT), and a connector, as shown above.</p>
+<p>Recent findings suggest that typical VLMs point by outputting image coordinates in literal text (e.g., generating “x=64.2, y=45.2”). In MolmoPoint we argued that this is an inherently clunky and inefficient approach, and found that using an attention-based pointing head improved performance and learning efficiency. Molmo 3 uses this approach and extends it to support segmentation. The way it works is:.</p>
+<p>There are many additional details, including RoPE embeddings for the query and key vectors to mark relative distance from the last point generated, and special handling for determining when the model should stop or continue pointing, which I will leave to the tech report.</p>
+<p>In a recent development, that’s Molmo 3; now let’s look at the vLLM framework we need to fit it into. vLLM handles a request with this pipeline:.</p>
+<p>According to recent reports, this is fine for most VLMs, but the pointing and segmentation heads, while only adding a few extra parameters, significantly complicate the picture because they add more dependencies between steps. For Molmo 3 the diagram needs to look like this:.</p>
+<p>That is a lot of extra arrows. From top to bottom:.</p>
+<p>In a plain PyTorch Module it’s not too hard to accommodate these pieces, since forward builds the logits end-to-end, but vLLM’s more regimented structure makes things more complicated.</p>
+<p>To handle this we are going to use various side channels and hacks to get the information where it needs to go. This will become a bit of a mess, so bear with me.</p>
+<p>Input grounding tokens need input location IDs to use for their embeddings, so requests need a way to include them and they need to be sent to the embedding stage. We handle this by sneaking the location IDs into the token sequence itself. The trick is to add some fake tokens to the tokenizer that are never used by the model, but can be used to piggyback extra information into the token sequence. In particular, we add tokens like &lt;|PATCH_591|&gt;, which represents a &lt;|PATCH|&gt; token with a location ID of 591. pre_process adds these tokens to the tokenizer, rewrites the query to use this extended token format, and then lets vLLM pass these extended token IDs into embed_input_ids as normal which can then convert those IDs back into “regular” token IDs and location IDs.</p>
+<p>According to recent reports, the location mapping also needs to get passed through to forward. To do this we start by passing it forward to embed_multimodal which, this one time, is easy, since it takes arbitrary keyword arguments from pre_process. We pass the image size the same way, and embed_multimodal keeps forwarding both.</p>
+<p>To send points or masks as input, we allow the client to either (1) send text in the extended token format, which is convenient for continuing a conversation with the model since we can have vLLM return tokens in that format or (2) send a JSON object containing points, or other grounding objects, in JSON, in which case the pre-processor will detect them, tokenize them into tokens and location IDs, and use that as input.</p>
+<p>Sources indicate that this function runs the ViT and connector to get the image embeddings. It also needs to pass the location mapping and image size from pre_process, and the ViT features, along to forward. vLLM caches the output of this function for each image so it is not recomputed, so we have to be careful that nothing breaks when the cached output is used instead of calling this function.</p>
+<p>In a recent development, to do this we use another hack: vLLM expects this function to return a tensor matching the model’s embedding width. However, the width is never actually checked, and the tensor only ever gets passed to our own embed_input_ids, so we can sneak out a wider tensor and no one will know. Our strategy is therefore to pack everything into our own extended output tensor. Each row holds:.</p>
+<p>Since the tensor is bf16, which can only represent integers exactly up to 256, we split each integer into several base-256 digits, each stored as its own bf16 value.</p>
+<p>This approach plays nicely with the caching mechanism, since vLLM will happily store this extended tensor and re-use it when an image is used in multiple requests.</p>
+<p>According to recent reports, this function gets the extended image embeddings that we are using to side-channel the ViT features, and the extended token IDs that we are using to side-channel the location IDs. It unpacks both to recover the original token IDs and image embeddings, and embeds them into one sequence. The location IDs are not embedded into the sequence yet; they require some bits of state-tracking (e.g., you need to know what the &lt;|PATCH|&gt; token selected to correctly embed a &lt;|SUBPATCH|&gt; token), which makes it easier to do this embedding in forward where this state is tracked anyway.</p>
+<p id="sec-mid-62235">According to recent reports, this function also needs to pass the side-channeled data on to forward. At this point we are out of hacks: the output embedding needs to be the correct size, since it gets written into a block of memory vLLM pre-reserves for input embeddings, so we can’t repeat our trick of returning an extended tensor.</p>
+<p>Luckily, we can get away with a simple approach here. We add a field to the model, stuff the extra data in there, and then pick it up again when forward is called. This works because, on every step, vLLM calls embed_input_ids and then forward right after it.</p>
+<p>According to recent reports, forward runs the LLM as usual, which means it runs both prefilling and individual decoding steps. It also has three jobs vLLM knows nothing about: giving grounding tokens the right input embeddings, running the pointing and segmentation heads, and tracking the state those need across decoding steps.</p>
+<p>First, the embedding of each token that follows a grounding token is updated using the location IDs and the ViT features. These embeddings are built using lightweight encoders on the image embeddings or ViT features of the location each grounding token selected.</p>
+<p>For any image tokens, the image keys are built using their final hidden state and the ViT features.</p>
+<p>Recent findings suggest that then the image keys need to be cached (so they can be used by the pointing and segmentation heads), and the ViT features also need to be cached (to embed future grounding tokens). Additionally, forward needs to track some state about the previous grounding tokens it generated, which is needed for the RoPE embeddings and for enforcing that the grounding tokens are generated in a valid order. Together, these make up the grounding state.</p>
+<p>This is tricky: forward processes many requests at once, some prefilling and some decoding. Their order isn’t guaranteed and changes between steps as requests finish, and vLLM can also preempt a request to free memory and restart it later.</p>
+<p>According to recent reports, vLLM-Omni comes to our rescue here. vLLM-Omni is an extension of vLLM primarily built for multi-stage models that generate images or audio, but critically for us its model runner gives the model a dictionary per request in which to track arbitrary state. Switching our implementation to vLLM-Omni instead of base vLLM means we use this to store the grounding state.</p>
+<p>It has been revealed that by default we offload the large tensors to the CPU. This is cheap, since each grounding token only reads a few rows. We also support storing them in their own KV cache group (MOLMO3_GROUNDING_STORE=kv), which keeps them on the GPU and inside vLLM’s memory accounting.</p>
+<p>vLLM-Omni also gives us a way to return the output of the pointing and segmentation heads: our forward returns an OmniOutput, whose multimodal_outputs field carries the heads’ output next to the hidden states. vLLM-Omni collects it per request and attaches it to the request’s output, where post_process can pick it up. We use this to return the location IDs and masks those heads predict.</p>
+<p>Sources indicate that we also store the location mapping and image size in the multimodal_outputs of the first output token generated after an image, where post_process can pick them up. This is how the figure’s arrow from pre_process to post_process is actually implemented.</p>
+<p>Sources indicate that when vLLM restarts a preempted request, it re-runs the prefill over the prompt plus everything generated so far. This means we also need to track the location IDs used for each request so that if the request gets replayed they will be available to rebuild the embeddings for the grounding tokens.</p>
+<p>There is one last bit of side-channeling needed: compute_logits needs to mask out some tokens to stop the model from predicting invalid grounding tokens (e.g., it must predict &lt;|PATCH|&gt; &lt;|SUBPATCH|&gt; &lt;|LOCATION|&gt; in order). We again use a model field for this (relying on the fact that compute_logits is called right after forward), which compute_logits checks to see which grounding tokens were last generated, and then masks the output logits as needed.</p>
+<p>post_process gets the token IDs as well as the location IDs, location mapping, and image size, which have all been passed through the multimodal_outputs field. It now has all the information it needs to decode the location IDs into image pixel coordinates, and to build the final segmentation by resizing and thresholding the soft mask from forward and then compressing it into run-length encoding to be returned.</p>
+<p>Putting it all together, here is how the data actually flows through the port, and the side channel that carries it at each step:.</p>
+<p>These hacks result in a few limitations in vLLM:.</p>
+<p>Sources indicate that I used Claude Opus 5.1 to 5.4 for this work; I wrote practically none of the code by hand. I did end up doing a lot of back-and-forth with the agent over how to solve the technical problems. I don’t usually run into limitations with the latest generation of coding agents, but I did run into a few with this project:.</p>
+<p>Industry observers note that as a side note, building this also turned up a core vLLM bug where image tokens could get incorrectly split and fed into forward in chunks. This results in a small degradation for models using bidirectional attention on image tokens, but critically breaks our setup, which led to us finding this error during stress-testing.</p>
+<p>In a recent development, the amount of effort involved in this makes me reflect on what you could call infrastructure lock-in: where software infrastructure gets so optimized for certain kinds of models it becomes a disincentive to work on anything else. It's understandable why this happens—heavy performance optimizing, and/or wanting to have simpler APIs, naturally pushes infrastructure to make assumptions about what models they are supporting, and those assumptions often pay off in practice.</p>
+<p>However, as a researcher, it’s hard not to wince at how this puts pressure on the space of solutions we are willing to consider. Even very academic projects are well aware that fitting cleanly into the existing software ecosystem is a significant asset to the project, and projects that aim to be deployed or widely adopted see that incentive increased.</p>
+<p id="sec-end-62235">Recent findings suggest that this is not a knock on vLLM. It has made a real effort to support a wide range of architectures, including SSMs and hybrid models, and it's to its credit that Molmo 3 could be supported as a plugin without forking at all. Still, I think we should be wary of this effect nudging us towards a local minimum for what models can look like, albeit a very good local minimum. The research community can avoid this by not over-indexing on short-term deployability, and infrastructure maintainers keeping as much flexibility as possible in their model APIs would be a major asset as well.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-grid-strategies-joins-enverus-adding-power-grid-and-62505.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Grid Strategies Joins Enverus, Adding Power Grid and Regulatory Expertise</a></li><li><a href="tech-report-has-the-traditional-cfd-brokerage-model-worn-out-why--58903.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Has the Traditional CFD Brokerage Model Worn Out? Why Brokers Are Adding Prop Trading, Prediction Markets and Perpetuals</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/allenai/molmo3-vllm" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="major-changes-in-2026-that-are-making-ground-beef-a-less-budget-f-62236.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62236. Major Changes In 2026 That Are Making Ground Beef A Les</a></div>
+        <div><a href="tech-report-skip-buttermilk-add-this-creamy-ingredient-to-pancake-62234.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62234. Tech Report: Skip Buttermilk: Add This Creamy Ingredien &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-grid-strategies-joins-enverus-adding-power-grid-and-62505.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62505. Industry News: Grid Strategies Joins Enverus, Adding Power Grid and Regulatory Expertise
+        </a>
+        
+        <a href="tech-report-strings-in-text-overflow-a-win-for-truncated-text-62282.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62282. Tech Report: Strings in text-overflow: A Win for Truncated Text!
+        </a>
+        
+        <a href="openai-brings-skydive-to-windows-with-temporary-free-access-62260.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62260. OpenAI Brings Skydive to Windows with Temporary Free Access
+        </a>
+        
+        <a href="tech-report-magnolia-a-free-post-quantum-ca-operated-in-europe-62252.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62252. Tech Report: Magnolia, a free post-quantum CA operated in Europe
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

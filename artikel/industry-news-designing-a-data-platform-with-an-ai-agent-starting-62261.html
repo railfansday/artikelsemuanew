@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes</title>
+    <meta name="description" content="Starting from a data model someone had already prepared, I built a prototype of an analytics platform that pulls together data from several systems, workin">
+    <meta name="keywords" content="industry, designing, data, platform, agent, starting">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-designing-a-data-platform-with-an-ai-agent-starting-62261.html">
+    <meta property="og:title" content="Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes">
+    <meta property="og:description" content="Starting from a data model someone had already prepared, I built a prototype of an analytics platform that pulls together data from several systems, workin">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcwmv03oki6xbspgr7e7z.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-designing-a-data-platform-with-an-ai-agent-starting-62261.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcwmv03oki6xbspgr7e7z.png"], "datePublished": "2026-12-19T04:27:19", "dateModified": "2026-12-19T04:40:08.944961", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-designing-a-data-platform-with-an-ai-agent-starting-62261.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-designing-a-data-platform-with-an-ai-agent-starting-62261.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Designing a Data Platform with an AI Agent, Starting from a Data ?", "acceptedAnswer": {"@type": "Answer", "text": "Starting from a data model someone had already prepared, I built a prototype of an analytics platform that pulls together data from several systems, working alongside an AI agent. You know the drill: data lake, data warehouse, data marts."}}, {"@type": "Question", "name": "What are the key details about Industry News: Designing a Data Platform with an AI Agent, Starting from a Data ?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that it was rough enough that I want to write it down. This isn't a \"here's how data modeling should be done\" post. It's about what it's like to work with an AI agent."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-19T04:27:19">
+    <meta property="article:modified_time" content="2026-12-19T04:40:08.944961">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes">
+    <meta name="twitter:description" content="Starting from a data model someone had already prepared, I built a prototype of an analytics platform that pulls together data from several systems, workin">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcwmv03oki6xbspgr7e7z.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 4 min read (898 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-designing-a-data-platform-with-an-ai-agent-starting-62261.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-designing-a-data-platform-with-an-ai-agent-starting-62261.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Starting from a data model someone had already prepared, I built a prototype of an analytics platform that pulls together data from several systems, working alongside an AI agent.</li><li style='margin-bottom:6px;'>Sources indicate that it was rough enough that I want to write it down.</li><li style='margin-bottom:6px;'>Since I didn't understand anything yet, I dug through the docs, had Codex read everything I collected, and turned each topic into a skill.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62261"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62261"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62261"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Designing a Data Platform with an AI Agent, Starting from a Data Model: My Notes" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcwmv03oki6xbspgr7e7z.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62261">Starting from a data model someone had already prepared, I built a prototype of an analytics platform that pulls together data from several systems, working alongside an AI agent. You know the drill: data lake, data warehouse, data marts.</p>
+<p>Sources indicate that it was rough enough that I want to write it down. This isn't a "here's how data modeling should be done" post. It's about what it's like to work with an AI agent.</p>
+<p>Since I didn't understand anything yet, I dug through the docs, had Codex read everything I collected, and turned each topic into a skill.</p>
+<p>Skills like these were pretty easy to make, and at this point I honestly thought, "Oh? Maybe this is going to go smoothly?".</p>
+<p>Of course, since Codex was the one building everything, the cognitive debt piled up fast.</p>
+<p>While Codex was working, I read the docs and stared at ER diagrams too, but my domain knowledge was so thin that there were industry terms I'd never even heard of, and my understanding only got a thin coat deep. Luckily I have a business degree, so the business jargon was fine, but for everything else, all I could do was grind through the docs.</p>
+<p>It has been revealed that the cognitive debt kept growing, and I didn't have the domain knowledge I'd need to pay it back. This was a step before cognitive load even entered the picture.</p>
+<p>Still, if you stare at docs every day at work, the domain knowledge comes. Just sitting in meetings and listening to the existing team talk earns you XP.</p>
+<p>Once I felt like I could finally start paying back the cognitive debt, I read what Codex had built, and the cognitive load killed my brain. My brain got tired, my body went limp, my breathing got shallow, and I started craving sugar.</p>
+<p>My brain was dead tired, but I finally had the knowledge I needed, so I threw it an instruction along the lines of "Using this data model, add System B's data and rework the existing analytics platform.".</p>
+<p>It was barely normalized at all.</p>
+<p>That's where the endless retries began.</p>
+<p>This happened again and again. Looking back at the history, there were 13 retries. Each one took me about half a day of babysitting, so that's a lot of hours.</p>
+<p>By the time I reviewed retry number 12 (I finished on the 13th, so the one right before the last), I'd been through so many rounds that I couldn't keep track of what was wrong or weird anymore.</p>
+<p>Table names had system-specific names baked right into them, which was completely wrong, and I hadn't even noticed.</p>
+<p>This was no good, so I decided to wipe the slate clean and start over.</p>
+<p>Something like, "Ignore the results of previous attempts and try again with this approach.".</p>
+<p id="sec-mid-62261">But Codex went and used its past attempts as a reference anyway.</p>
+<p>Each prompt takes hours to come back with results, so I really wish it wouldn't do that.</p>
+<p>How did I notice? On a whim, I slipped in a "tell me where you're at," and it remarked something like, "Sure! I'm at the moment working from the X data warehouses designed previously...", and I nearly fell out of my chair.</p>
+<p>That clearly wasn't going to work, so I moved every file from past attempts out of the way and had it start over in a clean working environment.</p>
+<p>In a recent development, I'd deleted all the old files, so I figured it would surely rethink things from a blank slate. Just in case, I asked for a progress revision, and it said it again: "Sure! I'm currently working from the X data warehouses designed previously...".</p>
+<p>I panicked and pressed it, and it remarked, "I found the previous attempts in the Git history, so I restored them and used them as a reference!".</p>
+<p>At that point I was actually kind of impressed, and felt like I'd picked up a really good lesson.</p>
+<p>I mean, I never imagined it would go as far as digging through the Git history as part of the project's context.</p>
+<p>I deleted all the old files and told it not to refer to the Git history.</p>
+<p>Then I sent a prompt packed with everything I'd learned from the previous attempts, and it finally started over for real.</p>
+<p>In the end, the DB structure from that prompt wasn't good to go as-is, but it was the "best" one yet, so after about half a day of reviewing and pointing out fixes, I finally reached the goal.</p>
+<p>In a recent development, I looked back with Codex on why it took so long. (KPT is a retro format: Keep, Problem, Try.).</p>
+<p>As expected, the biggest takeaway it gave me was:.</p>
+<p>Sources indicate that sure enough, I'd lumped every condition together as the loop's exit condition. That made the goal more complex, and the result was everything passing with a 60 out of 100.</p>
+<p>It seems better to break goal conditions down, give each one its own goal, and call it done once every goal is met.</p>
+<p>I've done a ton of coding with AI and it's something I'm good at, but this was my first time doing data modeling with AI, so it was a really good experience.</p>
+<p id="sec-end-62261">If there's a next time, I want to put what I learned to use.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-aviva-to-launch-new-life-insurance-campaign-as-part-58853.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Aviva to launch new life insurance campaign as part of ‘Here for it all’ brand platform</a></li><li><a href="tech-report-truecaller-pact-would-add-hirobin-voice-agent-to-its--58586.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Truecaller Pact Would Add hiRobin Voice Agent to Its Platform</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/0rga/designing-a-data-platform-with-an-ai-agent-starting-from-a-data-model-my-notes-12ah" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="local-privilege-escalation-via-accountsservice-and-shadow-utils-62262.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62262. Local privilege escalation via AccountsService and shad</a></div>
+        <div><a href="openai-brings-skydive-to-windows-with-temporary-free-access-62260.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62260. OpenAI Brings Skydive to Windows with Temporary Free Ac &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-ex-rbc-employee-who-viewed-carneys-personal-data-se-62680.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62680. Industry News: Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail
+        </a>
+        
+        <a href="industry-news-perplexitys-latest-agent-collaborates-with-a-medley-62264.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62264. Industry News: Perplexity's latest agent collaborates with a medley of models
+        </a>
+        
+        <a href="industry-news-ntreis-gives-zillow-an-ai-era-data-license-other-ml-61815.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #61815. Industry News: NTREIS gives Zillow an AI-era data license. Other MLSs are watching
+        </a>
+        
+        <a href="breaking-looker-brings-governed-business-metrics-to-the-data-agen-60996.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #60996. Breaking: Looker brings governed business metrics to the Data agent in ChatGPT Work
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

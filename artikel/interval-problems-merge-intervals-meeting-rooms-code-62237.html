@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interval Problems: Merge Intervals, Meeting Rooms & Code</title>
+    <meta name="description" content="First published on CodeKairo, where the figures in this lesson are animated step by step. Industry observers note that in short: Interval problems ask abou">
+    <meta name="keywords" content="interval, problems, merge, intervals, meeting, rooms">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/interval-problems-merge-intervals-meeting-rooms-code-62237.html">
+    <meta property="og:title" content="Interval Problems: Merge Intervals, Meeting Rooms & Code">
+    <meta property="og:description" content="First published on CodeKairo, where the figures in this lesson are animated step by step. Industry observers note that in short: Interval problems ask abou">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fapi.codekairo.com%2Fapi%2Fseo%2Fcard.png%3Fpath%3D%252Froadmap%252Fintervals%26d%3D1%26v%3D182dpio">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/interval-problems-merge-intervals-meeting-rooms-code-62237.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Interval Problems: Merge Intervals, Meeting Rooms & Code", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fapi.codekairo.com%2Fapi%2Fseo%2Fcard.png%3Fpath%3D%252Froadmap%252Fintervals%26d%3D1%26v%3D182dpio"], "datePublished": "2026-12-19T04:33:25", "dateModified": "2026-12-19T04:40:05.667345", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/interval-problems-merge-intervals-meeting-rooms-code-62237.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Interval Problems: Merge Intervals, Meeting Rooms & Code", "item": "https://railfansday.github.io/artikelsemuanew/artikel/interval-problems-merge-intervals-meeting-rooms-code-62237.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Interval Problems: Merge Intervals, Meeting Rooms & Code?", "acceptedAnswer": {"@type": "Answer", "text": "First published on CodeKairo, where the figures in this lesson are animated step by step."}}, {"@type": "Question", "name": "What are the key details about Interval Problems: Merge Intervals, Meeting Rooms & Code?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that in short: Interval problems ask about ranges on a line, such as meetings or bookings. The core move is to sort the intervals by start and sweep once from left to right: an interval that starts before the current group ends overlaps it and joins it, otherwise a new group "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T04:33:25">
+    <meta property="article:modified_time" content="2026-12-19T04:40:05.667345">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Interval Problems: Merge Intervals, Meeting Rooms & Code">
+    <meta name="twitter:description" content="First published on CodeKairo, where the figures in this lesson are animated step by step. Industry observers note that in short: Interval problems ask abou">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fapi.codekairo.com%2Fapi%2Fseo%2Fcard.png%3Fpath%3D%252Froadmap%252Fintervals%26d%3D1%26v%3D182dpio">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Interval Problems: Merge Intervals, Meeting Rooms & Code</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 8 min read (1641 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Interval Problems: Merge Intervals, Meeting Rooms & Code%20https://railfansday.github.io/artikelsemuanew/artikel/interval-problems-merge-intervals-meeting-rooms-code-62237.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Interval Problems: Merge Intervals, Meeting Rooms & Code&url=https://railfansday.github.io/artikelsemuanew/artikel/interval-problems-merge-intervals-meeting-rooms-code-62237.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>First published on CodeKairo, where the figures in this lesson are animated step by step.</li><li style='margin-bottom:6px;'>Industry observers note that in short: Interval problems ask about ranges on a line, such as meetings or bookings.</li><li style='margin-bottom:6px;'>An interval is a range on a line with a start and an end: a meeting, a train at a platform, a hotel booking.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62237"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62237"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62237"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Interval Problems: Merge Intervals, Meeting Rooms &amp; Code" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fapi.codekairo.com%2Fapi%2Fseo%2Fcard.png%3Fpath%3D%252Froadmap%252Fintervals%26d%3D1%26v%3D182dpio" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62237">First published on CodeKairo, where the figures in this lesson are animated step by step.</p>
+<p>Industry observers note that in short: Interval problems ask about ranges on a line, such as meetings or bookings. The core move is to sort the intervals by start and sweep once from left to right: an interval that starts before the current group ends overlaps it and joins it, otherwise a new group begins. Sorting costs O(n log n) and the sweep O(n), against O(n²) for comparing every pair.</p>
+<p>An interval is a range on a line with a start and an end: a meeting, a train at a platform, a hotel booking. Interval questions come in a few shapes — merge the ones that overlap, fit a newly introduced one into a schedule, count how many run at the busiest moment, remove the fewest so that nothing clashes — and almost all of them are solved by the same two moves: sort, then sweep once from left to right. Each interval is a pair [start, end], so the input is a 2D array.</p>
+<p>Sources indicate that everything starts with one question: do two intervals overlap? It is easier to say when they do not — one ends before the other starts — and the overlap test is the negation of that.</p>
+<p>Figure: One test for every way two intervals can sit.</p>
+<p>In a recent development, two intervals miss only when one ends before the other starts; the test is the negation of that, so it covers touching ends and one interval inside another with no special case. When they overlap, the shaded common part runs from the later start to the earlier end.</p>
+<p>It has been revealed that settle what the end point means before you write a comparison. A closed interval [start, end] includes both ends, so [1, 4] and [4, 5] overlap, as in Merge Intervals. A half-open interval [start, end) stops just before its end, so a meeting ending at 10 frees the room for one starting at 10, as in the meeting-room problems. A phrase such as "touching intervals merge" tells you which you have.</p>
+<p>It has been revealed that the direct way to merge compares every pair, combines any two that overlap, and repeats until nothing changes. One round is n × (n − 1) / 2 comparisons — five billion for n = 100,000 — and one round is not enough, because merging creates new overlaps: [1, 3] misses [5, 8], but once [2, 6] joins it, [1, 6] reaches [5, 8]. In the order given, overlapping intervals can sit anywhere in the list. Sorting fixes exactly that.</p>
+<p>The sort is O(n log n) and the sweep looks at each interval once: about two million steps for n = 100,000 instead of billions.</p>
+<p>▶ The step-by-step walkthrough for this topic is on CodeKairo.</p>
+<p>It has been revealed that the sweep closes a block the moment a start passes its end and never looks at it again. That is safe only because of the sort: every interval still to come starts at that start or later, so none can reach back.</p>
+<p>Figure: Why the sweep never has to look back — intervals = [[2, 6], [8, 10], [1, 3], [15, 18], [9, 12]].</p>
+<p>▶ Watch this figure animated, step by step.</p>
+<p>Industry observers note that that gives the sweep its invariant: after the first k intervals in sorted order, the output holds exactly their merged groups, and every block already output is final. The decision for each interval needs only the one block still open — the shape of every sweep in this lesson: sort so that everything behind you fits in a variable or two.</p>
+<p>Recent findings suggest that the open block is simply the last interval in the output list. The second input tests both boundaries: [1, 4] and [4, 5] touch, and [2, 3] lies inside [1, 4].</p>
+<p>Change &lt;= to &lt; and touching intervals stay apart — right for half-open meetings, wrong for Merge Intervals.</p>
+<p>When the input is already sorted, the sweep alone is the job. Insert Interval adds one interval to a sorted, non-overlapping list in O(n): copy what ends before it, absorb what overlaps it, copy the rest. The absorbed intervals are consecutive because the list is sorted.</p>
+<p>Figure: Insert an interval in three phases — intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], latest = [4, 8].</p>
+<p>Interval List Intersections asks for every stretch covered by both of two sorted lists: a walk with two pointers, one per list. The interval that ends first can meet nothing else in the other list, whose later intervals all start after it ends, so its pointer moves. That makes the walk O(n + m).</p>
+<p>Figure: Intersect two sorted interval lists with two pointers — A = [[1, 4], [6, 9], [13, 16]], B = [[2, 7], [8, 11], [12, 15]].</p>
+<p>Recent findings suggest that meeting Rooms asks whether one person can attend everything: sort by start and compare each meeting with the one before it. Neighbours are enough, because if any two meetings overlap, the first also overlaps the meeting straight after it.</p>
+<p id="sec-mid-62237">Sources indicate that meeting Rooms II asks how many rooms are needed: the largest number of meetings running at one moment. That many are necessary, since those meetings run at once, and enough, because a new room opens only when every room is busy. So you want the peak of a running count — a sweep line, +1 at every start and −1 at every end. Only when matters, not which meeting, so starts and ends are sorted as separate lists.</p>
+<p>Figure: Meeting rooms: a sweep line counts what is running — meetings = [[0, 30], [5, 10], [10, 20], [15, 25], [20, 35]].</p>
+<p>Ties carry the boundary rule: for half-open meetings an end at t goes before a start at t; for closed intervals, as in Minimum Number of Platforms, the start goes first. The function takes that rule as a flag.</p>
+<p>Recent findings suggest that A min-heap of the rooms' end times gives the same answer in O(n log n) and can say which room each meeting gets. Car Pooling is the sweep with weights, and with small whole-number stops a difference array — the prefix sum idea run backwards — does it without sorting.</p>
+<p>Sources indicate that non-overlapping Intervals asks for the fewest removals so that nothing overlaps — the same as keeping the most. Sorting by start fails here; the greedy algorithm that works sorts by end and keeps each interval that starts at or after the last kept end.</p>
+<p>Figure: Fewest removals: keep the interval that ends first — intervals = [[1, 10], [2, 3], [4, 5], [6, 7]].</p>
+<p>The proof is an exchange argument: in any best selection, swap the first interval for the one that ends earliest overall. Everything else started after the old first one ended, so also after the newly introduced one ends — still valid, same size. Repeat on the rest. With closed ends and a strict comparison, the same loop counts the arrows in Minimum Number of Arrows to Burst Balloons.</p>
+<p>The sort is nearly always the expensive part; when the input arrives sorted, the sweep alone is the cost.</p>
+<p>Sources indicate that the intervals problem list has every interval problem in the catalogue, easiest first. When the first five feel routine, the next stage is the heap: a second way to solve Meeting Rooms II and a tool for every "keep the k best" question.</p>
+<p>How do you check if two intervals overlap?</p>
+<p>Recent findings suggest that two closed intervals [a, b] and [c, d] overlap when a ≤ d and c ≤ b, that is, each one starts no later than the other ends. It is the negation of the only two ways they can miss: one ends before the other starts. For half-open intervals, where the end point is not included, use a strict &lt; in both comparisons.</p>
+<p>Why do you sort intervals by start time?</p>
+<p>After sorting by start, every interval that overlaps the group being built comes straight after it in the list, so one left-to-right pass finds every merge. In the order given, overlapping intervals can sit far apart, and you would have to compare every pair.</p>
+<p>What is the time complexity of merge intervals?</p>
+<p>Recent findings suggest that O(n log n) for the sort plus O(n) for the sweep, so O(n log n) in all. The output takes O(n) space in the worst case, when no two intervals overlap. If the input already arrives sorted, as in Insert Interval, the whole job is O(n).</p>
+<p>How do you find the minimum number of meeting rooms?</p>
+<p>It has been revealed that the answer is the largest number of meetings in progress at the same moment. Sort the start times and the end times separately, sweep through both, add one at every start and subtract one at every end, and keep the peak. A min-heap of end times gives the same answer, also in O(n log n).</p>
+<p>Should I sort by start or by end for non-overlapping intervals?</p>
+<p>To keep the most intervals, or remove the fewest, sort by end and keep each interval that starts at or after the end of the last one kept. The interval that finishes first leaves the most room for the rest, which an exchange argument proves optimal. Merging and meeting-room problems sort by start instead.</p>
+<p>This is part of CodeKairo's free DSA roadmap. The 9 practice problems for it are at the end of the original lesson — solve them in any of 13 languages, free.</p>
+<p id="sec-end-62237">It has been revealed that preparing for a company? The company-wise coding questions for TCS, Infosys, Wipro, Amazon, Google and 50+ more are on GitHub.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="burnham-holdings-inc-announces-annual-meeting-date-61796.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Burnham Holdings, Inc. Announces Annual Meeting Date</a></li><li><a href="latest-update-embattled-ttc-ceo-ousted-following-special-board-me-61316.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Embattled TTC CEO ousted following special board meeting</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/codekairo/interval-problems-merge-intervals-meeting-rooms-code-3382" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-granite-switch-412-augmenting-frontier-models-with--62238.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62238. Industry News: Granite Switch 4.1.2: Augmenting Frontie</a></div>
+        <div><a href="major-changes-in-2026-that-are-making-ground-beef-a-less-budget-f-62236.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62236. Major Changes In 2026 That Are Making Ground Beef A Les &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="oracle24shell-cve-2026-127507-frequently-asked-questions-about-re-62560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62560. Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database
+        </a>
+        
+        <a href="qodo-reviews-code-15x-as-fast-with-50-fewer-tokens-62557.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62557. Qodo reviews code 1.5x as fast with 50% fewer tokens
+        </a>
+        
+        <a href="tech-report-critical-nodejs-26-jsonparse-flaw-could-allow-unauthe-62467.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62467. Tech Report: Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution
+        </a>
+        
+        <a href="php-security-updates-resolve-critical-code-execution-vulnerabilit-62462.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62462. PHP Security Updates Resolve Critical Code Execution Vulnerabilities
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

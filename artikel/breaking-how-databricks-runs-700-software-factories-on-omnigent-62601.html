@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: How Databricks runs 700+ software factories on Omnigent</title>
+    <meta name="description" content="A prompt gets a task done once. An automation gets that task done every time an event occurs or on a schedule. A factory runs the whole line: it finds the ">
+    <meta name="keywords" content="databricks, runs, software, factories, omnigent">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-databricks-runs-700-software-factories-on-omnigent-62601.html">
+    <meta property="og:title" content="Breaking: How Databricks runs 700+ software factories on Omnigent">
+    <meta property="og:description" content="A prompt gets a task done once. An automation gets that task done every time an event occurs or on a schedule. A factory runs the whole line: it finds the ">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-og.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-databricks-runs-700-software-factories-on-omnigent-62601.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: How Databricks runs 700+ software factories on Omnigent", "image": ["https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-og.png"], "datePublished": "Thu, 12/17/2026 - 17:00", "dateModified": "2026-12-19T04:46:32.458414", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-databricks-runs-700-software-factories-on-omnigent-62601.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: How Databricks runs 700+ software factories on Omnigent", "item": "https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-databricks-runs-700-software-factories-on-omnigent-62601.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: How Databricks runs 700+ software factories on Omnigent?", "acceptedAnswer": {"@type": "Answer", "text": "A prompt gets a task done once. An automation gets that task done every time an event occurs or on a schedule. A factory runs the whole line: it finds the work, does it, checks it, hands you the result to approve, and continuously improves from prior feedback. At Databricks we’ve built over 700 fact"}}, {"@type": "Question", "name": "What are the key details about Breaking: How Databricks runs 700+ software factories on Omnigent?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that for example, in the last ten days, a reliability factory merged more than 650 PRs, including 150 bug fixes and added 2000 tests into Databricks services. 92% of them merged without additional human iteration. An on-call factory that triages incoming pages, proposes fixes, and l"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="Thu, 12/17/2026 - 17:00">
+    <meta property="article:modified_time" content="2026-12-19T04:46:32.458414">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: How Databricks runs 700+ software factories on Omnigent">
+    <meta name="twitter:description" content="A prompt gets a task done once. An automation gets that task done every time an event occurs or on a schedule. A factory runs the whole line: it finds the ">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-og.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: How Databricks runs 700+ software factories on Omnigent</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Thu, 12/17 &bull; ⏱️ 9 min read (1870 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: How Databricks runs 700+ software factories on Omnigent%20https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-databricks-runs-700-software-factories-on-omnigent-62601.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: How Databricks runs 700+ software factories on Omnigent&url=https://railfansday.github.io/artikelsemuanew/artikel/breaking-how-databricks-runs-700-software-factories-on-omnigent-62601.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>An automation gets that task done every time an event occurs or on a schedule.</li><li style='margin-bottom:6px;'>Sources indicate that for example, in the last ten days, a reliability factory merged more than 650 PRs, including 150 bug fixes and added 2000 tests into Databricks services.</li><li style='margin-bottom:6px;'>In a recent development, all of those run on Omnigent, which began as an open-source meta-harness: one interface for running Claude Code, Codex, and other harnesses and switching models between them.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62601"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62601"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62601"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: How Databricks runs 700+ software factories on Omnigent" loading="lazy" src="https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62601">A prompt gets a task done once. An automation gets that task done every time an event occurs or on a schedule. A factory runs the whole line: it finds the work, does it, checks it, hands you the result to approve, and continuously improves from prior feedback. At Databricks we’ve built over 700 factories, which merged 46,000 PRs in the last month to tune service performance, migrate legacy codebases, smooth out customer UX friction and run code reviews.</p>
+<p>Sources indicate that for example, in the last ten days, a reliability factory merged more than 650 PRs, including 150 bug fixes and added 2000 tests into Databricks services. 92% of them merged without additional human iteration. An on-call factory that triages incoming pages, proposes fixes, and learns from on-call feedback accurately root-caused and fixed 65% of alert issues and prevented repeat outages. A support factory resolved 58% of escalation tickets autonomously and improved 24-hour resolution from 27% to 70%.</p>
+<p>In a recent development, all of those run on Omnigent, which began as an open-source meta-harness: one interface for running Claude Code, Codex, and other harnesses and switching models between them. What we found is that the capabilities of a meta-harness are actually core ingredients for a factory: combining multi-agent work across harnesses, triggering work from intake, building consistent workflows that execute the same steps each time, managing hundreds of sessions in a single view and building a continual self-improving loop that takes feedback across harnesses.</p>
+<p>This post covers how factories work and how engineering teams are automating recurring work using five fresh features in Omnigent: automations, workflows, Kanban boards, cross-harness memory and orchestration tools.</p>
+<p>Sources indicate that A factory starts with people. Engineers set the direction and priorities, grant access and budgets and approve what ships. They track and steer parallel sessions so when an agent requires a decision, it asks them.</p>
+<p>It has been revealed that each task starts with an orchestrator session that breaks a task into subtasks and hands them to workers, each with its own harness and sandbox. Any of these sessions can run on a laptop, a dev box or a sandbox. A sandbox isolates the session so an agent can install packages and run builds and tests without touching anything else, and it keeps running as long as the work takes. You can also tailor each sandbox with a custom image, so a session starts with your packages, tools and configuration already installed.</p>
+<p>Sources indicate that work can be triggered by a schedule or an event such as a Jira ticket, a Slack message or a PagerDuty alert. Steps are encoded as a workflow, meaning an agent runs tasks through the same steps, so the agent can't skip validation or improvise the proposal.</p>
+<p>Industry observers note that before each task, agents read from their memory and the repo's context. After it, they write what they learned to memory that carries across harnesses, so they don’t make the same assumptions or mistakes again.</p>
+<p>Next, we’ll share how new features in Omnigent fit together to run a factory and what we’ve learned from our own teams at Databricks.</p>
+<p>Industry observers note that scaling a software factory means moving past single-loop execution and choosing the right type of coordination for the job. We’ve seen three agent patterns used across Databricks:.</p>
+<p>Omnigent gives agents built-in orchestration tools through the Omnigent MCP server, so an orchestrator can run whichever coordination strategy fits the work. An agent can start new sessions with any harness or model, each in its own git worktree or sandbox so they don't overwrite each other's changes. It can hand tasks to several workers at once and collect each result as soon as that worker finishes, with a cost budget per worker that asks for your approval before it spends more.</p>
+<p>Every worker is an Omnigent session, so you can open its transcript and steer it. You can also @-mention any session in a prompt. The agent can then read that session's recent history or send it a message, so you can point an orchestrator at an earlier run's findings without copying them over. For example, a Claude Code orchestrator can pick up a broken build. You @-mention the build-watcher session in your prompt, so the orchestrator can pull in its history of recent CI failures. It then has two workers try different fixes in parallel, one on Codex and one on Claude Code, each in its own sandbox, and keeps whichever passes the tests before you decide what ships.</p>
+<p>It has been revealed that most factory work starts with intake: a ticket lands in Jira, a request comes in on Slack or an alert pages someone. Before automations, someone had to watch for new tickets, start each run manually or keep a cron job running on a laptop that stalled whenever it went to sleep. With newly released automations, Omnigent triggers agents based on a schedule or directly from these events.</p>
+<p>We use automations to review pull requests in the Omnigent repo. When a PR opens, the automation triggers both a Codex agent and a Claude Code agent to review the PR separately so one model’s blind spots don’t go unchecked. Their findings are combined and posted as a comment in the PR with suggested fixes. So engineers start their review with this context and decide whether to merge.</p>
+<p>According to recent reports, because each automation lets you choose the compute it runs on, automations can keep running after you shut your laptop. And each run lets you continue from an existing Omnigent session or spin up an isolated session so when an event fires, you have a live view of the work and can ask follow-up questions.</p>
+<p>Prompting your agent with the same task doesn’t always lead it to the same outcome. Your agent might skip a step, run steps in a different order or stop before validation.</p>
+<p id="sec-mid-62601">To ensure consistency and debuggability of multi-step tasks, we’re introducing workflows where you describe the plan to your agent, refine it as a workflow diagram, and run it with each step inspectable.</p>
+<p>In a recent development, our code migration factory learned this firsthand. A target can't migrate until its upstream dependencies are green. Before encoding a workflow, the agent decided on its own what to migrate next and which steps to run: it migrated targets out of order, skipped validation, and had workers trampling each other's changes.</p>
+<p>So we saved the migration as an Omnigent workflow, with the dependency graph deciding which target goes next. Each target then runs its own small workflow in its own git worktree:.</p>
+<p>Each step of the workflow is visible both in the Tasks tab and on the workflow diagram. Expand any step to see its inputs, what the agent did, its outputs and when it ran to figure out what went wrong and refine your workflow.</p>
+<p>When agents execute work at a higher level, engineers need a bird’s-eye view to see what’s running, what’s blocked, and what’s ready for review. We kept seeing teams vibe-code Kanban boards just to track multiple agents. Whereas boards used to swiftly go stale without constant human updates, in a factory, the cool part is that the board updates itself as agents progress.</p>
+<p>In Omnigent, we’re introducing Kanban boards for projects with each session as a card. Cards move across lanes automatically based on the session's actual runtime state. Engineers can triage work directly from this view, open cards in a side panel to inspect the transcript and steer the agent, and launch newly introduced sessions from the board.</p>
+<p>Many of our developers have built a self-improvement cycle where agents retain what worked, skip approaches that already failed and adapt to reviewer feedback by refining their memories and rules.</p>
+<p>But it’s difficult to create an automated feedback loop when your agent runs are fragmented across different harnesses: one harness doesn’t have access to what happened in another, so there are gaps when consolidating learnings.</p>
+<p>This is why we are bringing cross-harness memory, built on Agent Bricks memory, to Omnigent. Claude Code and Codex each keep their own memory, so a lesson learned in one is lost when the next run uses the other. Omnigent memory belongs to the user, not the harness. Every session, on any harness or model, regardless of where the agent is running, reads the same memory at startup and can write back to it.</p>
+<p>Sources indicate that it captures preferences in real time while overnight dreaming jobs replay, compress and reorganize memory in the background. Writes are versioned in an immutable history, giving teams the ability to track changes and roll them back when needed. In our internal benchmark, memory triples the agent's pass rate over stateless runs while using 31% fewer tokens and running 26% faster.</p>
+<p>With cross-harness memory, our performance factory runs two loops. In the inner loop, an agent checks past attempts on a service before proposing a change, across sessions from every harness, so it doesn't retry ideas that have already failed. In the outer loop, the factory reviews results, groups them by theme, and drafts changes to its prompts, rules and policies. Results include benchmark changes, what validation caught and which PRs were merged or closed. A human approves those changes before the next run picks them up.</p>
+<p>Getting started on Omnigent is easy. Omnigent brings over your existing coding agent setup: your harnesses, MCP servers, skills and plugins. You can also import your past sessions from each harness, so your agents pick up where you left off. Get started with the open source meta-harness today.</p>
+<p>Industry observers note that 1. What is a software factory?A software factory is a system of agents that runs a whole line of engineering work. It finds the work, does it, checks it, hands the result to a person to approve, and improves from earlier feedback.</p>
+<p>In a recent development, omnigent is an open-source meta-harness, meaning it’s an orchestration layer that sits above your harnesses. It gives you one interface for running coding agents such as Claude Code and Codex, and for switching models between them, so it works with those harnesses instead of replacing them.</p>
+<p>Industry observers note that 3. What does Omnigent add for building factories?Omnigent provides the core ingredients for a software factory. We added five latest features to support this: orchestration tools, automations, workflows, Kanban boards, and cross-harness memory. Together they let one agent split work across workers, start work from a schedule or an event such as a Jira ticket, run the same steps every time, show every session on one board, and carry what agents learn across coding agents such as Claude Code and Codex.</p>
+<p>According to recent reports, 4. Do engineers still review what a factory ships?Yes. Engineers set the direction and priorities, grant access and budgets, and approve what ships. When an agent is missing access or needs a decision, it asks a person.</p>
+<p id="sec-end-62601">5. Do I have to rebuild my coding agent setup to use Omnigent?No. Omnigent carries over your existing setup, including your harnesses, MCP servers, skills, and plugins. You can also import past sessions from each harness, so agents pick up where you left off.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="natural-gas-rally-runs-out-of-steam-as-warmer-weather-cuts-demand-62474.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Natural gas rally runs out of steam as warmer weather cuts demand</a></li><li><a href="flying-christmas-day-american-runs-32-fewer-flights-cuts-53-route-60311.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Flying Christmas Day? American Runs 32% Fewer Flights, Cuts 53 Routes</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-turn-signals-into-compliance-insights-under-apra-cp-62602.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62602. Latest Update: Turn signals into compliance insights un</a></div>
+        <div><a href="fda-approves-novos-next-generation-obesity-injection-glemway-62600.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62600. FDA approves Novo&#x27;s next-generation obesity injection,  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-how-we-upgraded-thousands-of-databases-to-mysql-84--62595.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62595. Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks
+        </a>
+        
+        <a href="latest-update-beyond-retrieval-improving-document-reasoning-with--62590.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62590. Latest Update: Beyond retrieval: Improving document reasoning with Databricks and NVIDIA
+        </a>
+        
+        <a href="op-ed-software-vs-bootware-62578.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62578. Op-Ed: Software vs Bootware
+        </a>
+        
+        <a href="interact-software-says-hello-to-haiilo-62508.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62508. Interact Software Says Hello To Haiilo
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

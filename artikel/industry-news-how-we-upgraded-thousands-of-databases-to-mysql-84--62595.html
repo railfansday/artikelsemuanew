@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks</title>
+    <meta name="description" content="It has been revealed that databricks operates thousands of database instances supporting business-critical OLTP services across 70+ regions on AWS, Azure, ">
+    <meta name="keywords" content="industry, upgraded, thousands, databases, mysql, databricks">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-upgraded-thousands-of-databases-to-mysql-84--62595.html">
+    <meta property="og:title" content="Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks">
+    <meta property="og:description" content="It has been revealed that databricks operates thousands of database instances supporting business-critical OLTP services across 70+ regions on AWS, Azure, ">
+    <meta property="og:image" content="https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-og.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-upgraded-thousands-of-databases-to-mysql-84--62595.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks", "image": ["https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-og.png"], "datePublished": "Thu, 12/17/2026 - 18:30", "dateModified": "2026-12-19T04:46:31.778156", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-upgraded-thousands-of-databases-to-mysql-84--62595.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks", "item": "https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-upgraded-thousands-of-databases-to-mysql-84--62595.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that databricks operates thousands of database instances supporting business-critical OLTP services across 70+ regions on AWS, Azure, and GCP. Many of these instances run MySQL. When MySQL 8.0 entered Oracle Sustaining Support in April 2026, MySQL 8.4 became the next long-term s"}}, {"@type": "Question", "name": "What are the key details about Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that upgrading this fleet safely required coordinating database changes and fixing compatibility problems across many dependent services and tools. At a large tech giant, these fixes often span multiple teams and engineering organizations, adding substantial coordination over"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="Thu, 12/17/2026 - 18:30">
+    <meta property="article:modified_time" content="2026-12-19T04:46:31.778156">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks">
+    <meta name="twitter:description" content="It has been revealed that databricks operates thousands of database instances supporting business-critical OLTP services across 70+ regions on AWS, Azure, ">
+    <meta name="twitter:image" content="https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-og.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks</h1>
+        <div class="meta-line">🌐 Source: <strong>Databricks</strong> &bull; 📅 Thu, 12/17 &bull; ⏱️ 8 min read (1672 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks%20https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-upgraded-thousands-of-databases-to-mysql-84--62595.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks&url=https://railfansday.github.io/artikelsemuanew/artikel/industry-news-how-we-upgraded-thousands-of-databases-to-mysql-84--62595.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that databricks operates thousands of database instances supporting business-critical OLTP services across 70+ regions on AWS, Azure, and GCP.</li><li style='margin-bottom:6px;'>Recent findings suggest that upgrading this fleet safely required coordinating database changes and fixing compatibility problems across many dependent services and tools.</li><li style='margin-bottom:6px;'>It has been revealed that A fleet-wide database upgrade entails running the same long-lived, stateful process thousands of times across our three clouds.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62595"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62595"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62595"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: How we upgraded thousands of databases to MySQL 8.4 at Databricks" loading="lazy" src="https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62595">It has been revealed that databricks operates thousands of database instances supporting business-critical OLTP services across 70+ regions on AWS, Azure, and GCP. Many of these instances run MySQL. When MySQL 8.0 entered Oracle Sustaining Support in April 2026, MySQL 8.4 became the next long-term support target for this part of our fleet.</p>
+<p>Recent findings suggest that upgrading this fleet safely required coordinating database changes and fixing compatibility problems across many dependent services and tools. At a large tech giant, these fixes often span multiple teams and engineering organizations, adding substantial coordination overhead. For MySQL 8.4, coding agents helped two engineers resolve those issues in a matter of weeks, completing work that had required multiple teams over several quarters during previous version upgrades.</p>
+<p>It has been revealed that A fleet-wide database upgrade entails running the same long-lived, stateful process thousands of times across our three clouds. Individual cloud operations can take hours or fail midway, so every execution needs a durable record of checkpoints: what has been completed and where to resume. Cloud provider differences add another layer of complexity: each cloud exposes different upgrade and validation primitives, different degrees of managed automation, and reports health through its own metrics and dashboards.</p>
+<p>Industry observers note that to operate consistently across these environments, we have invested over several years in a database lifecycle control plane built on Temporal. Each upgrade runs as an independent, durable workflow that records operations and state in a workflow history designed as a state machine, allowing it to resume safely after interruptions.</p>
+<p>The control plane encapsulates provider-specific steps and guardrails, including eligibility checks and health gates. Alongside it, a provider-agnostic monitoring layer normalizes operational signals and gives engineers a unified view of engine versions, workflow progress, and database health across the fleet.</p>
+<p>This allows our engineers to use a consistent high-level workflow and operational view across AWS, Azure, and GCP. During the MySQL 8.4 migration, this allowed us to focus on compatibility, replication, and recovery rather than provider-specific orchestration.</p>
+<p>A major-version upgrade reaches beyond the database servers. SQL used by services, authentication settings, schema migration tools, CDC pipelines, and operational automation can all depend on version-specific behavior.</p>
+<p>For MySQL 8.4, we treated the upgrade documentation and problems uncovered in testing as a checklist covering deprecated SQL, authentication changes, schema restrictions, and tooling gaps. Coding agents used this checklist to search our codebase, trace affected call sites, and prepare fixes. Rather than handing every incompatibility to the owning team for initial investigation, we used agents to implement the fixes and run them through the service’s existing tests using MySQL test containers. After the tests passed, the owning team performed the final review and domain-specific validation. This reduced compatibility remediation from a multi-quarter, multi-team effort to a project that a lean infrastructure team completed in weeks. At the database level, we also ran the MySQL Shell Upgrade Checker before each upgrade to identify server-side incompatibilities.</p>
+<p>The length of the rollout created another compatibility requirement. Across 70+ regions to upgrade, the fleet could not move to MySQL 8.4 all at once, so MySQL 8.0 and 8.4 remained in production side by side for an extended period. Shared code had to work correctly with both versions. To enforce this, we ran CI and integration suites against both versions throughout the migration, helping catch changes that would break either version before they reached production.</p>
+<p>For the full list of engine-level changes, see What Is Newly introduced in MySQL 8.4 since MySQL 8.0. In our multi-cloud fleet, five areas required additional attention:.</p>
+<p>This checklist can also serve as a concrete scan blueprint for a coding agent:.</p>
+<p>“Using the checklist above and the linked MySQL 8.4 documentation, scan this repository for MySQL 8.4 compatibility complications. For each finding, identify the file and line, explain the incompatibility, propose the smallest safe fix, and run the relevant tests.</p>
+<p>Sources indicate that compatibility work reduced the risk of problems before rollout, but it was only one part of the upgrade. We also tuned replication to minimize Blue/Green downtime for write-heavy databases and validated a failback path for serious problems discovered after promotion. The next two sections cover both.</p>
+<p>According to recent reports, we used Blue/Green upgrades selectively, depending on the capabilities available from each cloud provider. For these upgrades, the existing MySQL 8.0 source (Blue) continued serving production traffic while a separate MySQL 8.4 instance (Green) was provisioned and kept in sync with replication. This allowed us to validate the upgraded target before exposing it to production. During switchover, writes were paused while the target applied the remaining binlog events and production traffic was redirected to the latest instance. The resulting downtime was usually minimal, but write-heavy databases were the exception: any residual replication lag lengthened the write-unavailability window. To remedy this, we tuned replication to keep the target nearly caught up before switchover.</p>
+<p id="sec-mid-62595">Sources indicate that for most of our databases, two changes were enough. We enabled binlog_transaction_dependency_tracking=WRITESET on the MySQL 8.0 source and raised replica_parallel_workers on the MySQL 8.4 target. WRITESET recorded which transactions were independent, allowing replica workers to apply them concurrently. It only helped binlog events created after it was enabled, so we applied it before a large backlog formed. This kept lag low enough for a short switchover.</p>
+<p>A few of our most write-heavy databases still accumulated lag after this tuning. On those Green instances, we temporarily set innodb_flush_log_at_trx_commit=2 and sync_binlog=0 to reduce synchronous I/O, trading crash durability for faster replication catch-up. Where commit ordering limited throughput, we also set replica_preserve_commit_order=OFF, allowing transactions to commit out of source order at the cost of possibly invalid states on the replica, which had no readers. Before switchover, we restored the original settings: innodb_flush_log_at_trx_commit from 2 to 1, sync_binlog from 0 to 1, and replica_preserve_commit_order from OFF to ON. This restored durable log flushing and source-order replication commits before the Green instance began serving production traffic. On several write-heavy databases, tuning these variables helped us reduce write unavailability during cutover from over 8 minutes to under 60 seconds.</p>
+<p>Industry observers note that another consideration is client error handling during switchover. Services should generally be designed to recover from failures encountered during normal database operations, such as dropped connections or temporary unavailability. A Blue/Green switchover can expose a less common failure mode: an existing connection remains open but begins rejecting writes because the database has entered read-only mode. Before the upgrade rollout, consider using coding agents to scan client code for read-only error handling and verify that these errors trigger the appropriate reconnection and safe-retry behavior.</p>
+<p>Compatibility testing and a well-tuned Blue/Green deployment reduce the likelihood and impact of upgrade concerns. Critical systems still need a rollback contingency for problems that surface after cutover. Because MySQL cannot downgrade an 8.4 instance in place, we validated a custom emergency failback path before the production rollout.</p>
+<p>Our custom procedure had four stages:.</p>
+<p>Sources indicate that the difficult step was reverse replication from 8.4 to 8.0. All three cloud providers exposed replication primitives that we could use, but none offered the resulting MySQL 8.4-to-8.0 topology as a supported downgrade path. The replication mechanism also differed by provider:.</p>
+<p>We treated reverse replication as a workload-specific contingency, not a generally supported downgrade mechanism. From MySQL Manual 19.5.2: Replication Compatibility Between MySQL Versions:.</p>
+<p>“Replication from newer sources to older replicas might be possible, but is generally not supported.”.</p>
+<p>Sources indicate that if an 8.0 replica receives SQL that is latest to 8.4 via replication, it cannot apply these transactions and replication will fail. Internally, we could guarantee our workloads stayed backward compatible. For our most critical databases across AWS, Azure, and GCP, we validated the reverse replication path end-to-end using a daisy-chain topology: a MySQL 8.4 replica of the production database served as the source for a downstream MySQL 8.0 replica.</p>
+<p>In a recent development, pre-production validation and early compatibility fixes have helped reduce rollout risk. Fortunately, we have not needed to invoke this rollback procedure in production. Even so, we recommend validating an emergency failback path end to end before upgrading any mission-critical database.</p>
+<p>According to recent reports, at Databricks, tens of thousands of unit tests exercise code paths backed by MySQL. Historically, service teams owned both their test cases and the configuration of their MySQL test containers. This meant introducing a new major version across the codebase required updates in many repositories. During this migration, we separated those responsibilities: service teams continue to own their test cases, while the storage infra team centrally manages the MySQL test infrastructure, versions, and shared settings. We can now add a new target version in one place and run all existing suites against both the current and target versions. During the migration, this shared configuration extended dual-version coverage to thousands of test suites.</p>
+<p>It has been revealed that we are using this centralized model to introduce the next MySQL long-term support (LTS) release as a non-blocking N+1 CI target. Initially, failures will serve as early warnings rather than release blockers, giving engineers and coding agents concrete starting points for locating affected code and preparing fixes for service-owner review. As we understand and close the known gaps, high-confidence compatibility checks can become blocking. By the time the fleet migration to that LTS release begins, many incompatibilities should already be identified and resolved. With an N+1 mindset, the next upgrade starts in CI, and we expect that early work to make the migration faster and more predictable.</p>
+<p>Industry observers note that durable workflows, replication tuning, and a tested rollback path have supported a smooth MySQL 8.4 rollout across three clouds without major production issues. Coding agents have reduced coordination overhead and shortened compatibility work from quarters to weeks. These investments give us a repeatable process for future LTS upgrades, with centralized testing to identify and resolve incompatibilities earlier.</p>
+<p>If leveraging AI agents at scale and operating critical OLTP workloads across multiple clouds and an expansive global footprint sounds like something you’d enjoy, we are hiring.</p>
+<p id="sec-end-62595">How we debug thousands of databases using AI.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li><a href="industry-news-anthropic-falls-below-stock-market-listing-price-62706.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Anthropic falls below stock market listing price</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="five-predictions-for-the-agentic-enterprise-in-2027-62596.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62596. Five predictions for the agentic enterprise in 2027</a></div>
+        <div><a href="feds-warsh-may-not-be-able-to-avoid-the-cook-case-much-longer-62594.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62594. Fed&#x27;s Warsh may not be able to avoid the Cook case much &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?
+        </a>
+        
+        <a href="industry-news-anthropic-falls-below-stock-market-listing-price-62706.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62706. Industry News: Anthropic falls below stock market listing price
+        </a>
+        
+        <a href="industry-news-home-prices-are-falling-so-why-is-housing-still-so--62686.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62686. Industry News: Home prices are falling. So why is housing still so unaffordable?
+        </a>
+        
+        <a href="industry-news-ex-rbc-employee-who-viewed-carneys-personal-data-se-62680.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62680. Industry News: Ex-RBC employee who viewed Carney’s personal data sentenced to six months in jail
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

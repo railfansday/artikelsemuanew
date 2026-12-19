@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What code looks like when you're blind</title>
+    <meta name="description" content="Someone on Lobsters suggested I write a post about my programming setup, in the thread about how I rewrote Paperback in Rust. I'm completely blind, and I s">
+    <meta name="keywords" content="code, looks, like, blind">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/what-code-looks-like-when-youre-blind-62247.html">
+    <meta property="og:title" content="What code looks like when you're blind">
+    <meta property="og:description" content="Someone on Lobsters suggested I write a post about my programming setup, in the thread about how I rewrote Paperback in Rust. I'm completely blind, and I s">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/what-code-looks-like-when-youre-blind-62247.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "What code looks like when you're blind", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-18T23:15:58", "dateModified": "2026-12-19T04:40:07.174734", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/what-code-looks-like-when-youre-blind-62247.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "What code looks like when you're blind", "item": "https://railfansday.github.io/artikelsemuanew/artikel/what-code-looks-like-when-youre-blind-62247.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding What code looks like when you're blind?", "acceptedAnswer": {"@type": "Answer", "text": "Someone on Lobsters suggested I write a post about my programming setup, in the thread about how I rewrote Paperback in Rust. I'm completely blind, and I suspect they were expecting something a little more interesting than Notepad2 and a command prompt."}}, {"@type": "Question", "name": "What are the key details about What code looks like when you're blind?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that I got as far as explaining how I have my screen reader configured before it occurred to me that I'd spent a fair bit of time thinking about what code sounds like and very little thinking about what it looks like. Which is a shame, because it turns out I have some fairly str"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T23:15:58">
+    <meta property="article:modified_time" content="2026-12-19T04:40:07.174734">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What code looks like when you're blind">
+    <meta name="twitter:description" content="Someone on Lobsters suggested I write a post about my programming setup, in the thread about how I rewrote Paperback in Rust. I'm completely blind, and I s">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>What code looks like when you're blind</h1>
+        <div class="meta-line">🌐 Source: <strong>Quin</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 8 min read (1502 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=What code looks like when you're blind%20https://railfansday.github.io/artikelsemuanew/artikel/what-code-looks-like-when-youre-blind-62247.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=What code looks like when you're blind&url=https://railfansday.github.io/artikelsemuanew/artikel/what-code-looks-like-when-youre-blind-62247.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Someone on Lobsters suggested I write a post about my programming setup, in the thread about how I rewrote Paperback in Rust.</li><li style='margin-bottom:6px;'>It has been revealed that I got as far as explaining how I have my screen reader configured before it occurred to me that I'd spent a fair bit of time thinking about what code sounds like and very little thinking about what it looks like.</li><li style='margin-bottom:6px;'>On Windows I use NVDA with a speech synthesizer called Eloquence, at about 910 words a minute and a pitch of 55, a little lower than most people seem to like it.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62247"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62247"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62247"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="What code looks like when you're blind" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62247">Someone on Lobsters suggested I write a post about my programming setup, in the thread about how I rewrote Paperback in Rust. I'm completely blind, and I suspect they were expecting something a little more interesting than Notepad2 and a command prompt.</p>
+<p>It has been revealed that I got as far as explaining how I have my screen reader configured before it occurred to me that I'd spent a fair bit of time thinking about what code sounds like and very little thinking about what it looks like. Which is a shame, because it turns out I have some fairly strong opinions about what it looks like for someone who's never seen a line of it.</p>
+<p>Here's a line of C++ from that post.</p>
+<p>On Windows I use NVDA with a speech synthesizer called Eloquence, at about 910 words a minute and a pitch of 55, a little lower than most people seem to like it. On the Mac I use VoiceOver with Alex at God knows what rate, but it sounds about the same to me.</p>
+<p>NVDA has a setting for how much punctuation you want it to read. You can also go in and change the level at which it'll read an individual symbol, and what it'll say when it encounters one. This is the part where I suspect a few of the blind programmers reading this are going to think I'm nuts. I have mine set to "some", with one concession to the fact that I write software for a living. I've told it to read braces.</p>
+<p>Recent findings suggest that take the get() in that line of C++. I know doc is a std::unique_ptr, I know get is a method, and I've called the damn thing often enough that I don't need to hear "left paren right paren" to know how to spell it. My brain fills in the punctuation automagically as I'm reading. If I want to find out what I actually typed, which occasionally bears some resemblance to what I meant to type, I can arrow through it a character at a time.</p>
+<p>Sources indicate that there's one bit of formatting I do want to hear, and I want to hear it on pretty much every line. Take this extremely useful Rust program that prints the even numbers from 0 through 8.</p>
+<p>In a recent development, as I arrow down through that, NVDA reads each line and plays a tone whose pitch depends on how far indented the line is. The println! gets the highest pitch, and the closing braces walk back down through the same pitches I heard on the way up. The tone plays while NVDA's speaking the line, which is a fairly key detail if you'd like this to sound even remotely pleasant.</p>
+<p>Industry observers note that if I stop and picture doc.get() in my head, it's in braille. I do the same thing with math. You can read me an equation over the phone and I'll sit there working it out in braille in my head, despite neither of us having touched a piece of braille in the process.</p>
+<p>For the braille nerds among you, it's six-dot braille, mostly English Braille, American Edition (EBAE) and Nemeth, with Unified English Braille (UEB) parentheses, square brackets, and braces. For everyone else, I should probably explain how I managed to need three braille codes to call a function that takes no arguments.</p>
+<p>A braille cell has two columns of three dots each. Any given dot can be raised or flat, so we have 64 possible combinations to play with, assuming we're feeling generous and counting the one where we haven't bothered to raise any of them. That's a space.</p>
+<p>Let's say we'd like to represent the uppercase and lowercase letters of the English alphabet and the digits 0 through 9. That's 62. Throw in the space and we've got one left. I'm going to use it for a semicolon, since I'd like to finish that line of C++ at some point.</p>
+<p>Fortunately, nobody put me in charge of designing English braille. In actual English braille, a lowercase a is a single dot in the upper left corner of the cell. Put a dot in the bottom right corner of the cell before it and you've got a capital A. Put a numeric indicator before the lowercase a instead and you've got the number 1. The same trick works for b through j, giving you 2 through 9 and 0.</p>
+<p id="sec-mid-62247">It has been revealed that the numeric indicator puts you in what's called numeric mode, so you only need one of them to write an entire number. 123 is ⠼⠁⠃⠉, or a numeric indicator followed by the letters abc. This does raise the slightly inconvenient question of how you're supposed to write 1abc. The answer is ⠼⠁⠰⠁⠃⠉. That extra ⠰ is a grade 1 indicator, which in this case gets us back out of numeric mode. (EBAE calls the same cell a letter sign.) You don't need one to write 1xyz, since we've conveniently run out of digits by the time we get to x.</p>
+<p>Industry observers note that nemeth, a braille code for mathematics and science, uses the same basic patterns for its digits, but shifted down a row. These are generally referred to as dropped numbers. So where a 1 in UEB is dot 1, a 1 in Nemeth is dot 2, which also happens to be a comma in literary braille. Context is doing a fair bit of heavy lifting here.</p>
+<p>It has been revealed that I always picture numbers in code as dropped numbers. The operators are all Nemeth as well. A plus sign is ⠬, dots 346, a minus sign is ⠤, dots 36, and an equals sign is ⠨⠅, dots 46 followed by dots 13. This is all perfectly reasonable so far, given that Nemeth is how I learned math.</p>
+<p>Sources indicate that in EBAE, the old American literary braille code, the opening and closing parentheses are both ⠶, dots 2356. UEB has distinct opening and closing parentheses, ⠐⠣ and ⠐⠜. Square brackets are ⠨⠣ and ⠨⠜, and braces are ⠸⠣ and ⠸⠜. The first cell tells you what kind of bracket you're dealing with, and the second tells you which direction it's facing.</p>
+<p>I quite like that system. Apparently enough to have adopted it independently of most of the rest of UEB.</p>
+<p>In a recent development, so if I'm thinking about something as mundane as array[i + 1], the square brackets are UEB, the plus sign is Nemeth, and the 1 is a dropped number. I don't consciously translate any of this, any more than I imagine a sighted programmer has to stop and decide what font to think in.</p>
+<p>Recent findings suggest that there's also eight-dot computer braille, which gives you 256 possible combinations and makes it quite easy to have a one-to-one mapping between ASCII characters and braille cells. Given that I spend a good chunk of my waking life writing software, you'd think that'd be what I picture in my head. I suspect the explanation is simply that I learned to read and write braille as a little kid, long before I had any particularly pressing need to represent all 95 printable ASCII characters.</p>
+<p>Sources indicate that I've spent a fairly ridiculous amount of time lately working on MathBridge, a library that, among other things, translates math into Nemeth and UEB. I have several hundred test cases for the two of them. If somebody opened an problem tomorrow with a sample of the braille I use in my head, the first thing I'd ask them is what the hell they had their translator set to.</p>
+<p>It has been revealed that I've used Notepad2 on Windows for about as long as I've been writing code. On the Mac I used TextMate for years and eventually switched to CotEditor. I don't use autocomplete, and as you can probably imagine, I'm not terribly picky about my syntax highlighting.</p>
+<p>I use xplorer² as my file manager on Windows, and ripgrep to find things. If I wanted to find the function that line of C++ came from, for instance, I'd check out an old copy of Paperback and run.</p>
+<p>Industry observers note that that gets me a filename and a line number. I open the file in Notepad2, hit Ctrl+G, and type in the line number. To find the call sites, I leave off the class name and search for just the function name.</p>
+<p>Recent findings suggest that in the case of data-&gt;doc = doc.get();, I'd saved a pointer to the document in a tab that was going to stick around until somebody closed it. The unique_ptr that owned the document was a local variable, so the document stuck around until the end of open_document.</p>
+<p id="sec-end-62247">I've given NVDA explicit instructions to read braces to me. It told me, out loud, exactly where the document was going to be freed, and I went ahead and shipped it anyway.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="does-avengers-doomsday-explain-why-doctor-doom-looks-like-tony-st-58164.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Does Avengers: Doomsday Explain Why Doctor Doom Looks Like Tony Stark?</a></li><li><a href="why-brands-need-to-think-like-content-creators-62655.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Why Brands Need To Think Like Content Creators</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://quin.fyi/posts/what-code-looks-like.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-hugging-face-memo-series-62248.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62248. Tech Report: Hugging Face Memo Series</a></div>
+        <div><a href="metas-muse-interests-connector-will-share-preference-summaries-62246.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62246. Meta’s Muse Interests Connector Will Share Preference S &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="does-avengers-doomsday-explain-why-doctor-doom-looks-like-tony-st-58164.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58164. Does Avengers: Doomsday Explain Why Doctor Doom Looks Like Tony Stark?
+        </a>
+        
+        <a href="why-brands-need-to-think-like-content-creators-62655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62655. Why Brands Need To Think Like Content Creators
+        </a>
+        
+        <a href="industry-news-stupid-crap-like-this-gop-hawks-erupt-as-farm-bill--62642.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62642. Industry News: "Stupid Crap Like This": GOP Hawks Erupt As Farm Bill Drops China Farmland Ban
+        </a>
+        
+        <a href="oracle24shell-cve-2026-127507-frequently-asked-questions-about-re-62560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62560. Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why full reloads fail at scale</title>
+    <meta name="description" content="In a recent development, delta processing is a scalable alternative to full-reload architecture that processes only the changed data, thereby reducing the ">
+    <meta name="keywords" content="full, reloads, fail, scale">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/why-full-reloads-fail-at-scale-62457.html">
+    <meta property="og:title" content="Why full reloads fail at scale">
+    <meta property="og:description" content="In a recent development, delta processing is a scalable alternative to full-reload architecture that processes only the changed data, thereby reducing the ">
+    <meta property="og:image" content="https://www.infoworld.com/wp-content/uploads/2025/01/2274930-0-92724000-1737757206-shutterstock_2362078849.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/why-full-reloads-fail-at-scale-62457.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why full reloads fail at scale", "image": ["https://www.infoworld.com/wp-content/uploads/2025/01/2274930-0-92724000-1737757206-shutterstock_2362078849.jpg?quality=50&strip=all&w=1024"], "datePublished": "December 16, 2026", "dateModified": "2026-12-19T04:43:01.861475", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/why-full-reloads-fail-at-scale-62457.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemuanew/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Why full reloads fail at scale", "item": "https://railfansday.github.io/artikelsemuanew/artikel/why-full-reloads-fail-at-scale-62457.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why full reloads fail at scale?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, delta processing is a scalable alternative to full-reload architecture that processes only the changed data, thereby reducing the workload and providing faster insights. The most common use cases for enterprise data include reporting, forecasting, incentive calculations and "}}, {"@type": "Question", "name": "What are the key details about Why full reloads fail at scale?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, A full reload extracts, transforms and reloads the entire data set each time it is run. Thus, all records in the data set are processed each time the full reload is run, even if only a few records have changed since the last full reload. This simplicity can quickly become a "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="December 16, 2026">
+    <meta property="article:modified_time" content="2026-12-19T04:43:01.861475">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why full reloads fail at scale">
+    <meta name="twitter:description" content="In a recent development, delta processing is a scalable alternative to full-reload architecture that processes only the changed data, thereby reducing the ">
+    <meta name="twitter:image" content="https://www.infoworld.com/wp-content/uploads/2025/01/2274930-0-92724000-1737757206-shutterstock_2362078849.jpg?quality=50&strip=all&w=1024">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why full reloads fail at scale</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoworld</strong> &bull; 📅 December 1 &bull; ⏱️ 4 min read (852 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why full reloads fail at scale%20https://railfansday.github.io/artikelsemuanew/artikel/why-full-reloads-fail-at-scale-62457.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why full reloads fail at scale&url=https://railfansday.github.io/artikelsemuanew/artikel/why-full-reloads-fail-at-scale-62457.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, delta processing is a scalable alternative to full-reload architecture that processes only the changed data, thereby reducing the workload and providing faster insights.</li><li style='margin-bottom:6px;'>In a recent development, A full reload extracts, transforms and reloads the entire data set each time it is run.</li><li style='margin-bottom:6px;'>Delta processing identifies changed records and processes only those records which have changed since the last successful processing of the data.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why full reloads fail at scale" loading="lazy" src="https://www.infoworld.com/wp-content/uploads/2025/01/2274930-0-92724000-1737757206-shutterstock_2362078849.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62457">In a recent development, delta processing is a scalable alternative to full-reload architecture that processes only the changed data, thereby reducing the workload and providing faster insights. The most common use cases for enterprise data include reporting, forecasting, incentive calculations and executive decision-making. As the volume of data increases, full-reload architectures can become more expensive, require more infrastructure and increase reporting latency. This is particularly true in financial analytics where timely and accurate results are critical.</p>
+<p>In a recent development, A full reload extracts, transforms and reloads the entire data set each time it is run. Thus, all records in the data set are processed each time the full reload is run, even if only a few records have changed since the last full reload. This simplicity can quickly become a liability as data volumes and dependency chains grow.</p>
+<p>Delta processing identifies changed records and processes only those records which have changed since the last successful processing of the data. This includes inserts, updates and deletes. In a financial analytical environment, correction to a previously processed sales transaction may require recalculating commissions, updating representative-level incentive totals and revising historical financial reports. An effective delta-processing architecture must identify these downstream dependencies rather than simply update the changed source record.</p>
+<p>Source changes → Delta detection → Incremental ETL → Data warehouse → Reports and dashboards.</p>
+<p>Large-scale incentive analytics platforms support executive reporting, commission and incentive calculations, revenue analytics, client performance metrics and account analysis. Reporting tables at the lowest grain of reporting can contain over 100 million records over several years and are processed daily.</p>
+<p>It has been revealed that the 100-million-row reporting table with 200,000 daily changes (0.2%) is processed as a full reload of the entire dataset or as a delta processing of the changes and the affected downstream records. The figures are illustrative and performance and costs may vary depending on the complexity of the workload, the platform configuration and the environment in which it is running.</p>
+<p>It has been revealed that fig.1. Full reload vs. delta processing in large-scale analytics.</p>
+<p>Considering my experience working with large-scale enterprise data and analytics platforms, the following anonymized scenario illustrates how financial corrections can affect downstream processing and reporting. Assume a sales transaction is being credited to the wrong sales representative in a closed month. To correct the error, the source transaction must be updated. This will result in one commission amount being reversed and another created, as well as changes to the sales representative’s quota attainment, territory and management reporting for the period. The period-end liability reported to finance will also be updated. The delta process must record the correction, identify all impacted keys and accounting periods, invalidate the impacted aggregates, re-apply the strategy rules for the corrected transaction, and republish only the dependent outputs. Original and corrected values with effective timestamps and a reason code must also be preserved.</p>
+<p>It has been revealed that A production design should do more than just add a filter to the last enhancement timestamp. It should account for extraction boundaries, be robust to failure, avoid calculating the same value repetitively, and assure that the values in the source and destination are in sync.</p>
+<p>Fig.2. Reliable delta-processing architecture and control flow.</p>
+<p id="sec-mid-62457">Timestamp-based work with reliable timestamps. Deletion of records must be handled separately. Gaps in the timestamp sequence can be caused by clock skew, but adding a business key to the watermark can ensure that the sequence is ordered correctly.</p>
+<p>WHERE LAST_UPDATE_TS &gt; LAST_RUN_TS.</p>
+<p>It has been revealed that CDC handles source-system inserts, updates and deletes and loads only those events into the warehouse. Consider an illustrative customer table before the next load.</p>
+<p>Since the last load, CDC captures three changes: 1003 is inserted, 1001 has been changed to Inactive and 1002 is deleted. The resulting warehouse records are:.</p>
+<p>In a recent development, CDC reduces processing by capturing only changed records. Historical records must be explicitly retained to support an audit trial. For example, an address change from Newly introduced York to Chicago can retain the previous value for audit and reporting.</p>
+<p>Key insight: CDC enables organizations to process only inserts, updates and deletes, reducing data movement.</p>
+<p>Key insight: Validation, reconciliation, monitoring and governance implementation are key to efficient delta processing.</p>
+<p>The choice should be based on dataset size, change rate, source capabilities, recoverability, audit requirements and downstream recalculation costs. Delta processing is not always the ideal method, but it is particularly valuable when selective processing is reliable and can significantly reduce unnecessary work.</p>
+<p>Organizations should prioritize high-volume tables with low change rates and long runtimes for delta processing. A pilot should be established for reliable change detection, watermarks, idempotent loading, dependency mapping, reconciliation and fallback recovery and measure performance under the same conditions.</p>
+<p id="sec-end-62457">In a recent development, in the case of financial analytics, there are four key metrics to measure for success: speed, accuracy, auditability and the ability to process late-arriving corrections and any subsequent recalculations. Delta processing is a key element of scalable, near real-time analytics, while full reloads and targeted rebuilds provide recovery from failures and migration from legacy systems.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="introducing-gpt-live-12-with-full-duplex-video-62551.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Introducing GPT-Live-1.2 with full-duplex video</a></li><li><a href="jessica-biel-and-justin-timberlakes-full-relationship-timeline-61988.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Jessica Biel and Justin Timberlake’s Full Relationship Timeline</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoworld.com/article/4260999/why-full-reloads-fail-at-scale.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="governing-ai-agents-comes-down-to-these-three-questions-62458.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62458. Governing AI agents comes down to these three questions</a></div>
+        <div><a href="latest-update-what-is-a-coding-harness-exactly-62456.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62456. Latest Update: What is a coding harness, exactly? &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="introducing-gpt-live-12-with-full-duplex-video-62551.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62551. Introducing GPT-Live-1.2 with full-duplex video
+        </a>
+        
+        <a href="how-to-start-and-scale-a-forex-brokerage-in-2027-a-12-step-guide--62438.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62438. How to Start and Scale a Forex Brokerage in 2027: A 12 Step Guide for Investors and Broker Owners
+        </a>
+        
+        <a href="tech-report-amazon-taps-zipline-to-scale-drone-deliveries-in-2027-62427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62427. Tech Report: Amazon Taps Zipline to Scale Drone Deliveries in 2027
+        </a>
+        
+        <a href="jessica-biel-and-justin-timberlakes-full-relationship-timeline-61988.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #61988. Jessica Biel and Justin Timberlake’s Full Relationship Timeline
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

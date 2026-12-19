@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness</title>
+    <meta name="description" content="According to recent reports, third-party evaluation provides external scrutiny of AI systems and plays an important role in assessing their safety and secu">
+    <meta name="keywords" content="mapping, evaluation, ecosystem, expertise, access, openness">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuanew/artikel/mapping-the-ai-evaluation-ecosystem-expertise-access-and-openness-62241.html">
+    <meta property="og:title" content="Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness">
+    <meta property="og:description" content="According to recent reports, third-party evaluation provides external scrutiny of AI systems and plays an important role in assessing their safety and secu">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/mapping-evaluation-ecosystem/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuanew/artikel/mapping-the-ai-evaluation-ecosystem-expertise-access-and-openness-62241.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness", "image": ["https://huggingface.co/blog/assets/mapping-evaluation-ecosystem/thumbnail.png"], "datePublished": "2026-12-17T00:00:00", "dateModified": "2026-12-19T04:40:06.270155", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuanew/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuanew/artikel/mapping-the-ai-evaluation-ecosystem-expertise-access-and-openness-62241.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuanew/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemuanew/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness", "item": "https://railfansday.github.io/artikelsemuanew/artikel/mapping-the-ai-evaluation-ecosystem-expertise-access-and-openness-62241.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, third-party evaluation provides external scrutiny of AI systems and plays an important role in assessing their safety and security before and after deployment. The growing availability of open-weight models, public benchmarks and open-source evaluation tools has enabled "}}, {"@type": "Question", "name": "What are the key details about Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness?", "acceptedAnswer": {"@type": "Answer", "text": "Drawing on our work with the EvalEval Coalition, an open community of evaluation researchers and practitioners, and discussions at recent evaluator convenings, we examine how access to frontier models is distributed across the evaluation ecosystem, the range of risks assessed and the role of open ev"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T00:00:00">
+    <meta property="article:modified_time" content="2026-12-19T04:40:06.270155">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness">
+    <meta name="twitter:description" content="According to recent reports, third-party evaluation provides external scrutiny of AI systems and plays an important role in assessing their safety and secu">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/mapping-evaluation-ecosystem/thumbnail.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 11 min read (2252 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness%20https://railfansday.github.io/artikelsemuanew/artikel/mapping-the-ai-evaluation-ecosystem-expertise-access-and-openness-62241.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness&url=https://railfansday.github.io/artikelsemuanew/artikel/mapping-the-ai-evaluation-ecosystem-expertise-access-and-openness-62241.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, third-party evaluation provides external scrutiny of AI systems and plays an important role in assessing their safety and security before and after deployment.</li><li style='margin-bottom:6px;'>Drawing on our work with the EvalEval Coalition, an open community of evaluation researchers and practitioners, and discussions at recent evaluator convenings, we examine how access to frontier models is distributed across the evaluation ecosystem, the range of risks assessed and the role of open evaluation infrastructure in broadening participation and facilitating public scrutiny.</li><li style='margin-bottom:6px;'>Recent findings suggest that we introduce the Third-Party AI Evaluator Rolodex, an interactive directory of 72 organizations involved in AI evaluation, alongside guidance on openness and disclosure to support a stronger evaluation ecosystem.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-62241"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-62241"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-62241"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness" loading="lazy" src="https://huggingface.co/blog/assets/mapping-evaluation-ecosystem/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-62241">According to recent reports, third-party evaluation provides external scrutiny of AI systems and plays an important role in assessing their safety and security before and after deployment. The growing availability of open-weight models, public benchmarks and open-source evaluation tools has enabled a broader community of researchers to assess model capabilities, investigate potential harms and develop safeguards tailored to different deployment contexts.</p>
+<p>Drawing on our work with the EvalEval Coalition, an open community of evaluation researchers and practitioners, and discussions at recent evaluator convenings, we examine how access to frontier models is distributed across the evaluation ecosystem, the range of risks assessed and the role of open evaluation infrastructure in broadening participation and facilitating public scrutiny.</p>
+<p>Recent findings suggest that we introduce the Third-Party AI Evaluator Rolodex, an interactive directory of 72 organizations involved in AI evaluation, alongside guidance on openness and disclosure to support a stronger evaluation ecosystem. The Rolodex brings together information on organizational expertise, previous evaluation engagements, publicly documented commitments and the availability of benchmarks and evaluation tools.</p>
+<p>Of the 72 organizations reviewed, 31 had documented pre-release or embedded access, including six with embedded access through arrangements with Anthropic or OpenAI. Organizations headquartered in the US and UK accounted for 25 of the 31. Access also varied considerably across areas of expertise, with organizations specializing in safeguards and monitoring more frequently receiving access than those focused on consumer safety, societal harms, fairness or regional and linguistic contexts.</p>
+<p>We will continue to expand this resource as new models, evaluation partnerships and research findings are announced.</p>
+<p>The Rolodex includes organizations that conduct, commission or support evaluations of open-weight and closed-weight frontier models. We identified organizations through publicly documented evaluations, model and system cards, research publications and announcements of evaluation partnerships.</p>
+<p>Third-party evaluations are assessments conducted by organizations external to the model developer. These include evaluations of publicly available models and assessments conducted before release. A subset of third-party evaluators participate in embedded evaluations, where researchers gain access to developers’ internal systems, documentation and personnel. Pre-release and embedded evaluations may overlap.</p>
+<p>Readers can explore the Rolodex by area of expertise, geographic location, institutional affiliation, availability of public benchmarks and evaluation tools, and documented relationships with model developers. Open model developers and AI Safety and Security Institutes can use the directory to identify potential evaluation partners, examine their previous work and discover resources relevant to their assessments.</p>
+<p>Explore the full interactive Rolodex ↗.</p>
+<p>According to recent reports, recent evaluations span model families across open and closed weights. While some are conducted pre-release, open weights have enabled international testing post-release as well.</p>
+<p>Figure 1 traces these developments from November 2024 to December 2026.</p>
+<p>Figure 1. Selected developments in third-party AI evaluation, November 2024–December 2026. The timeline covers evaluation arrangements, security incidents, emerging standards and policy proposals.</p>
+<p>According to recent reports, the range of risks examined before deployment depends in part on which organizations have access to unreleased models and internal systems. Assessing how a system performs across languages or affects particular communities, for example, requires expertise in the contexts in which it will be used.</p>
+<p>Sources indicate that drawing on developer system cards, evaluator reports and public announcements, we mapped 72 organizations involved in third-party AI evaluation. The Rolodex of third-party evaluators documents their areas of expertise, institutional affiliations, locations, public evaluation resources and relationships with developers.</p>
+<p>Of the 72 organizations, 40 had a publicly documented arrangement with at least one developer. Twenty-eight had tested a model before release and six had participated in embedded evaluations. Three organizations (METR, Apollo Research and Faculty) had done both, bringing the total with either form of access to 31. The other nine had research partnerships, advisory roles or other arrangements with developers.</p>
+<p>In a recent development, while embedded evaluation arrangements remain concentrated among developers of closed-weight frontier models, the growing availability of open-weight frontier models has expanded opportunities for third-party evaluation. Access to model weights, public benchmarks and open-source evaluation frameworks enables researchers to conduct assessments independently of formal agreements with developers, adapt evaluation methodologies to local contexts and examine the effects of subsequent model modifications.</p>
+<p>Recent findings suggest that figure 2. Relationships between 16 developers and 42 evaluators, grouped by region. Each pair appears once. Dashed circles mark 11 illustrative examples of evaluations for which we found no developer agreement. Source: developer and evaluator disclosures compiled in the Rolodex, 2024–2026.</p>
+<p>All six organizations with documented embedded access worked with Anthropic, OpenAI or both. Pre-release evaluation arrangements were more widespread, particularly for assessments of general model capabilities. Epoch AI, Artificial Analysis and the ARC Prize Foundation, for example, have evaluated unreleased models from OpenAI, while METR’s Frontier Risk Report draws on internal models from four developers.</p>
+<p>We observed differences in cross-border participation across the US and Chinese AI ecosystems. None of the eight US developers in Figure 2 publicly identified an evaluation partner headquartered in China, while Chinese developers reported engaging both domestic and international evaluators. Tencent credits Fangcun AI, ALICE and Singapore’s Neo Research, while Belgium-based Aikido Security conducted a pre-release assessment of Z.ai’s GLM-5.3. Differences in disclosure practices, however, limit direct comparisons. An October 2026 analysis of nine leading Chinese developers found model-specific safety results for only 3.6% of their releases.</p>
+<p>Open weights facilitate cross-border evaluation even where direct institutional collaboration is limited. Researchers and government institutes can assess models developed in other jurisdictions against locally relevant safety requirements using their own evaluation infrastructure. Recent examples include the US and UK institutes’ joint assessment of Kimi K3, Vals AI’s assessment of MiniMax M4 and SaferAI’s evaluation of GLM-5.2.</p>
+<p>Industry observers note that figure 3. The 72 organizations by primary area of expertise and documented relationship with a developer. Each organization appears once, including those that conduct assessments across several domains. Source: the Rolodex, 11 December 2026.</p>
+<p>Fifteen of the 19 organizations specializing in red-teaming and safeguards or control and monitoring had documented pre-release or embedded access. Only one of the 16 specializing in child and consumer safety, societal harms and fairness, or language and regional context had either form of access. Pattrn AI assessed Gemini 4 Argon for harmful manipulation before release.</p>
+<p id="sec-mid-62241">Other specialists contributed through different arrangements. Thorn conducts child safety assessments for OpenAI, MLCommons is expanding its AILuminate benchmark with Microsoft and Google DeepMind, and the Collective Intelligence Project and Karya have conducted community-based evaluations in India. Figure 3 measures the participation of specialist organizations. Individual assessments may cover additional risks, as illustrated by Concordia AI’s evaluation of DeepSeek, which also examined harmful manipulation.</p>
+<p>Public procurement provides an opportunity to expand the range of expertise represented in independent evaluations. The EU AI Office’s procurement of technical support across six risk areas includes dedicated assessments of harmful manipulation and sociotechnical risk alongside work on chemical, biological, radiological and nuclear risks and cybersecurity. These arrangements enable public authorities to commission assessments reflecting their regulatory priorities and draw on specialized expertise across multiple institutions.</p>
+<p>In a recent development, we recommend that developers and public agencies select evaluators with expertise in the settings where they intend to deploy a system. For applications in healthcare, education, employment and public services, this includes familiarity with the institutions using the system and the populations affected by its decisions.</p>
+<p>Of the 72 organizations in our analysis, 36 are headquartered in the US and seven in the UK. Together, the two countries account for 25 of the 31 organizations with documented pre-release or embedded access (81%), including all six embedded evaluators.</p>
+<p>We found no documented pre-release or embedded access for AI4Bharat, Karya, CENIA or Masakhane, the four organizations in our sample based in India, Latin America or Africa. Headquarters alone give an incomplete picture of multinational research teams. Locally based institutions can contribute expertise in regional languages, cultural contexts and the distribution of harms across populations.</p>
+<p>Geographic concentration also extends to the development of evaluation standards. Of the AI Evaluator Forum’s 14 members, 12 are headquartered in the US, with the remaining two based in the UK and France. Greater participation by institutions across jurisdictions would help ensure that emerging standards account for differences in regulatory requirements, research capacity and deployment contexts.</p>
+<p>Our analysis identified 29 nonprofit organizations, 28 commercial firms, ten government or state-backed institutions and five academic groups. Commercial firms accounted for 20 of the 31 organizations with documented pre-release or embedded access, while none of the five academic groups had either form of access. Participants at the EvalEval Coalition microconference identified the cost of conducting evaluations as a barrier to academic participation.</p>
+<p>Public benchmarks, evaluation code, and results allow researchers to assess the validity of evaluation methods and attempt to reproduce findings. We examined which resources evaluation organizations make available on GitHub and the Hugging Face Hub, and how developers and evaluators document the terms of individual assessments. These two forms of disclosure serve different purposes, particularly when public agencies rely on evaluation findings to inform procurement decisions.</p>
+<p>According to recent reports, of the 72 organizations examined, 20 (28%) published both benchmarks and evaluation tools, while 34 (47%) made some evaluation resources publicly available. For the remaining 18, we found neither public benchmarks nor evaluation code on GitHub or the Hugging Face Hub.</p>
+<p>Figure 4. Public availability of benchmarks and tools by institutional sector (A), embedded access (B) and primary area of work (C). Each panel covers the same 72 organizations. Bar segments show shares within each group and labels give counts. Source: the Rolodex.</p>
+<p>Organizations with greater access to frontier models do not necessarily make more evaluation resources publicly available. While commercial firms accounted for the majority of organizations with pre-release or embedded access, only two of 28 published both benchmarks and evaluation tools, compared with all five academic groups. Organizations specializing in societal, consumer and regional complications also published both resources more frequently than those specializing in safeguards and monitoring, despite having considerably less access to unreleased models.</p>
+<p>Differences in disclosure practices may reflect institutional incentives, contractual obligations and the sensitivity of evaluation materials. Academic researchers may benefit from wider adoption of their methods, while commercial providers may rely on proprietary benchmarks for revenue. Publishing complete test sets can also compromise the validity of subsequent assessments. Gray Swan, for example, publishes representative test items and scoring methodologies while restricting access to its complete test set.</p>
+<p>In a recent development, the appropriate level of disclosure also varies across evaluation domains. While multilingual capability evaluations may benefit from the publication of complete datasets and evaluation code, certain cybersecurity and biosecurity assessments may warrant restrictions on specific test materials that could facilitate misuse. Evaluations involving healthcare, children or other sensitive personal data may similarly require additional privacy protections. In many of these cases, evaluation methodologies, scoring criteria, aggregate results and appropriately curated examples can still be made publicly available.</p>
+<p>We recommend that evaluators and commissioning organizations document the resources used in each assessment, identify any restrictions on their publication and explain the risks informing those decisions. Where full public disclosure is inappropriate, controlled access for qualified researchers can support independent scrutiny and validation.</p>
+<p>Industry observers note that assessing the credibility and independence of third-party evaluations requires visibility into both the technical methodologies employed and the institutional arrangements governing their conduct. We recommend that model developers, evaluators and commissioning organizations publicly disclose the terms of third-party assessments alongside evaluation results, including how evaluators were selected and funded, the scope of access provided and any restrictions on publication or independent retesting.</p>
+<p>According to recent reports, drawing on discussions with the EvalEval Coalition and the AI Evaluator Forum’s AEF-1 standard, we identify 13 institutional conditions supporting evaluator independence and eight technical disclosures supporting reproducibility. Ten of the 13 institutional conditions can generally be disclosed in full without releasing sensitive evaluation materials. The remaining three, concerning redactions, methodologies and independent verification of corrective measures, may warrant partial or staged disclosure.</p>
+<p>Table 1. Recommended technical and institutional disclosures for third-party AI evaluations, organized by responsible party, timing and scope of disclosure. Expand individual entries for implementation guidance and examples from the Hugging Face Hub.</p>
+<p>Industry observers note that our guide to agentic evaluations illustrates how researchers can document evaluation methodologies while protecting sensitive test materials. Together with the EvalEval Coalition, we have also mapped Evaluation Cards to reporting requirements under California’s SB 813 and AB 1405. Wider adoption of interoperable documentation standards could reduce duplicative reporting across jurisdictions and facilitate independent scrutiny of evaluation findings.</p>
+<p>According to recent reports, as AI systems become more capable and are deployed across a broader range of applications, researchers, policymakers and customers will increasingly rely on independent evaluations to understand their capabilities, limitations and societal impacts. Broadening access to models, evaluation datasets, tooling and computational resources will be essential to ensuring that organizations with diverse areas of expertise can contribute to these assessments and independently scrutinize their findings.</p>
+<p>Commercial, academic and nonprofit evaluators play complementary roles in this ecosystem, with differing institutional incentives, funding models and approaches to openness. As policymakers consider accreditation frameworks and qualification requirements for third-party evaluators, particular attention should be paid to how evaluators are selected and funded, the independence of their assessments and the infrastructure necessary to support their work.</p>
+<p>In the coming weeks, we will share further recommendations on the institutional and policy frameworks necessary to support a diverse, independent and accountable evaluation ecosystem.</p>
+<p>Industry observers note that we have been working on eval for non profits. Open source project used by dozens of orgs impacting 10's of millions of lives. Code: https://github.com/ARTPARK-SAHAI-ORG/calibrateIndia FOSS talk: https://fossunited.org/c/bengaluru/jun-2026/cfp/4al5bkcug2.</p>
+<p id="sec-end-62241">Use case report: https://theagencyfund.substack.com/p/building-a-reliable-ai-coaching-assistant.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="re-architecting-finance-mapping-ai-internal-controls-into-the-arc-61257.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Re-Architecting Finance: Mapping AI Internal Controls Into The Architecture</a></li><li><a href="industry-news-the-neuroinclusive-social-contract-one-year-of-neur-62471.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: The neuroinclusive social contract: One year of neurodiversity in the cloud native ecosystem</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/mapping-evaluation-ecosystem" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="route-your-subagents-to-gemini-helium-same-price-40-fewer-output--62242.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #62242. Route Your Subagents to Gemini Helium: Same Price, 40% </a></div>
+        <div><a href="industry-news-no-pc-no-problem-how-to-build-real-software-with-ai-62240.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #62240. Industry News: No PC? No Problem: How to Build Real Sof &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-tim-hortons-removes-seating-washroom-access-over-safe-62669.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62669. Tech Report: Tim Hortons removes seating, washroom access over safety at Kamloops, B.C., location
+        </a>
+        
+        <a href="industry-news-grid-strategies-joins-enverus-adding-power-grid-and-62505.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62505. Industry News: Grid Strategies Joins Enverus, Adding Power Grid and Regulatory Expertise
+        </a>
+        
+        <a href="industry-news-the-neuroinclusive-social-contract-one-year-of-neur-62471.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62471. Industry News: The neuroinclusive social contract: One year of neurodiversity in the cloud native ecosystem
+        </a>
+        
+        <a href="latest-update-more-retirees-could-delay-social-security-with-bett-62382.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #62382. Latest Update: More retirees could delay Social Security with better savings access
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-can-you-build-financial-freedom-together-62723.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62723. How can you build financial freedom together?</a></li><li style="margin-bottom:5px;"><a href="2027-pension-tax-changes-and-your-legacy-62722.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62722. 2027 pension tax changes and your legacy</a></li><li style="margin-bottom:5px;"><a href="are-your-finances-as-secure-as-you-think-in-your-50s-62721.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62721. Are your finances as secure as you think in your 50s?</a></li><li style="margin-bottom:5px;"><a href="industry-news-could-changes-to-the-triple-lock-affect-your-retire-62720.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62720. Industry News: Could changes to the triple lock affect your retirement from 2030?</a></li><li style="margin-bottom:5px;"><a href="time-to-make-your-pension-allowance-work-harder-for-you-62719.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62719. Time to make your pension allowance work harder for you?</a></li><li style="margin-bottom:5px;"><a href="beyond-your-working-years-make-your-wealth-work-for-you-62718.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62718. Beyond your working years, make your wealth work for you</a></li><li style="margin-bottom:5px;"><a href="three-mexicans-sentenced-for-role-in-group-smuggling-migrants-int-62717.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62717. Three Mexicans sentenced for role in group smuggling migrants into U.S. from Canada</a></li><li style="margin-bottom:5px;"><a href="breaking-same-as-a-burned-book-alberta-libraries-gearing-up-to-me-62716.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62716. Breaking: &#x27;Same as a burned book&#x27;: Alberta libraries gearing up to meet demands of upcoming rules</a></li><li style="margin-bottom:5px;"><a href="anthropic-plunges-as-wall-street-suffers-ai-sell-off-62715.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62715. Anthropic plunges as Wall Street suffers AI sell-off</a></li><li style="margin-bottom:5px;"><a href="oilers-star-connor-mcdavid-named-canadas-athlete-of-the-year-for--62714.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62714. Oilers star Connor McDavid named Canada’s athlete of the year for first time</a></li><li style="margin-bottom:5px;"><a href="respect-earned-between-oilers-and-sens-after-edmonton-ekes-out-1--62713.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62713. Respect earned between Oilers and Sens after Edmonton ekes out 1-0 overtime win</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-artificial-intelligence-minister-over-all-62712.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #62712. Quebec premier suspends artificial intelligence minister over allegations about CV</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
